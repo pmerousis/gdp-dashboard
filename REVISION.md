@@ -1,0 +1,238 @@
+# Research revision — what survives, what does not, and what has to be measured next
+
+**Date:** 2026-11-21
+**Status:** revision of the research programme, not of any study. No study script, log or
+CSV was touched to produce this file, and **no reported number in this repo changes.**
+Every figure below is quoted from an existing output, named in the sources table in §6.
+**Book:** `data/fade_book_ext.csv` — 326 trades, 110 sessions, 193 symbols,
+2026-05-04 .. 2026-11-18, $10,000 notional, exit at the close (326/326 `why=close`,
+`bar=77`).
+**Scope:** the gap-fade book only. The burst/momentum work is out of scope except where
+it was proposed as a filter or overlay for this book.
+
+---
+
+## 0. The revised headline
+
+| | gross | net @ 18 bps (assumed) | net @ measured floor (2.86 bps) |
+|---|---|---|---|
+| full book (326 trades / 110 sessions) | +0.450% | +0.270% · $8,804 | **+0.421%** · ≈$13.7k |
+| walk-forward test window (235 trades / 80 sessions) | — | — | **+0.654%** [+0.04, +1.25] |
+
+The largest revision is not a filter, it is the cost line. 18 bps was never measured:
+`data/` holds bars only, no quotes and no prints. The defensible number is the tick-floor
+lower bound plus 2 bps commission, **2.86 bps round trip** (p10 2.15, p90 4.04). Every
+18 bps figure in this repo — including every dollar total in `STRATEGY.md` — is therefore
+about 15 bps too pessimistic, and the book's **break-even round-trip cost is ≈45 bps**
+(its gross mean). That is the number the live decision turns on, and it is the number we
+cannot yet measure. The paper premise this desk is testing carries a 56 bps median
+spread, which is *above* break-even.
+
+Read the headline as: **the fade is a real, small, cost-surviving effect on 110 sessions;
+the screen on gap severity is real in direction and not separable into a specific cut;
+and the only remaining question that can change the decision is execution cost.**
+
+---
+
+## 1. What we keep
+
+1. **The fade as direction and entry.** Gap-opposed 09:35 bar, close entry, close exit,
+   top-20 RVOL. It is the only book here with positive expectancy that survives cost, a
+   5% trim (+0.487%, 95% CI [+0.10, +0.85], t = 2.53 on the 300-trade book), both sides
+   on the same read (LONG +0.49 [−0.16, +1.11], SHORT +0.53 [−0.19, +1.30], difference
+   +0.04 [−0.94, +1.01]), and leave-one-month-out (+0.28% to +0.67%).
+2. **The measured-cost correction.** Keep permanently and quote both numbers: the floor
+   as the base case, 18 bps as the stress case. Do **not** present the floor as a measured
+   spread — it is an exact lower bound and nothing more.
+3. **Severity as a region, not a point: "≥6%".** The ladder direction is positive at every
+   cut from 6% up; 6% is the only cell with multiplicity evidence (+0.885%,
+   [+0.38, +2.13], 165 trades, adjusted p 0.040, on the 18 bps book). The honest statement
+   is *the screen lives in roughly 6–15%, do not go tighter than 6%, and do not claim a
+   specific cut.* The clean evidence for the segment is the **within-session** rank
+   correlation (ρ +0.246, [+0.091, +0.391]); the between-session ρ is −0.002
+   ([−0.190, +0.186]), so the screen is not just "busy sessions with big gaps".
+4. **Close exit.** 10:00 captures 96% of the move but is −0.02 pp against holding; 11:00
+   −0.12, 12:00 −0.19, 14:00 −0.14. Nothing beats the close on this book. Stop testing
+   exit clocks.
+5. **The stop, as tail control only.** The 1.0×-range stop fires on 84 of 312 trades (27%)
+   and costs 0.02 pp (+0.19% vs +0.21% no-stop). Keep it because the worst trade is
+   −10.25% and the desk needs the drawdown bound, but record it as insurance, not edge.
+6. **The audit chain** (`LOGIC_AND_FINDINGS.md` §3): gap quoted at the 09:30 open, `price`
+   is the 09:30–09:35 bar's closing print (exact 312/312), range denominator is the bar's
+   open (exact 312/312), and the range describes the pre-entry bar only. This is the part
+   of the work that will still be right in a year.
+
+---
+
+## 2. What we discard
+
+| discard | evidence |
+|---|---|
+| **10% as "the cut"** | Fails the multiplicity test: adjusted p 0.128 across the nine-cut grid. 65 trades over 45 sessions; 51% of kept dollars from five trades and 25% from one session (2026-08-05). It is the top-quintile boundary of this sample. |
+| **The 6–12% band** | R2 − R1 = −1.232 pp [−2.65, +0.19], p 0.091, and the sign flips across test halves (−2.237 / −0.097). Wrong shape, not merely wider: it drops the ≥12% tail (+2.258% in the test window) and buys 6–10% (+0.635%). |
+| **The ≥12% cut** | DR1 +0.083 pp [−1.01, +1.26], p 0.893; DR2 −0.394 / +0.593; DR3 walk-forward +1.870% vs fixed 10% +2.175%. 30 trades and $6,775 against 50 trades and $10,875. Nominated from a slice of the test window after the fact. |
+| **Adaptive cut selection / threshold walk-forward as a policy** | The chooser picks 10% on 56 of 80 sessions and 12% on 7; adaptive +1.861% is worse than simply fixing 10% (+2.025%). The level of the cut does the work; re-selecting it on history adds nothing. |
+| **All pre-market inputs** | On the extended book: `pm_vol` +0.05, `pm_rvol` +0.09, `pm_share` +0.09, `pm_dollar` +0.07, `pm_trades` +0.04. The one cell excluding zero (`pm_at_edge`, −0.15) is an artefact — it is 1.0 for all but one trade. The 55-trade "drop the busiest third" result (+0.49 pp) does not replicate. |
+| **Burst/momentum overlay on the fade, and the burst long book** | No fade feature correlates beyond an absolute rank correlation of 0.24 and no cell clears zero; the long book is +0.11%/trade for ~4× the capital, PF 1.11, and goes negative near 30 bps round trip. |
+| **SPY/index kill-switch as edge** | Best setting adds +0.086%/trade, 90% CI [−0.018, +0.277], 8 trades improved and 7 hurt; it missed 2026-10-28 entirely. Keep only as a stated disaster brake. |
+| **The 21-session discovery numbers** (Tier A +1.56%, PF 2.51, 65% win, the 0.70 and 0.25 thresholds as "findings") | Superseded by the 110-session book. Keep solely as provenance for why those thresholds exist. |
+| **Any further refinement of the cut** | 10%, 6%, 12% and the 6–12% band are four passes over one 110-session book. A fifth is mining. The cut question is closed in the negative: no screen tighter than roughly 6–10% is separable from the rest. |
+
+---
+
+## 3. What is missing
+
+**Missing and currently unobtainable**
+
+1. **Real quoted spreads.** `POLYGON_API_KEY` has no quotes entitlement (`Unknown API
+   Key`, 401/404 on `/v3/quotes`), and `data/` contains no quotes. The cost input is a
+   lower bound, and the paper's premise is a spread we cannot check.
+2. **A second, forward sample.** The book ends 2026-11-18. November is −0.95% and −$6,219;
+   we have no data after it and no ability to manufacture the out-of-sample evidence the
+   screen still lacks.
+
+**Missing and obtainable from data already on disk**
+
+3. **Executable entry.** Every result is priced at the 09:35:00 print. The 0.22% per five
+   minutes delay curve is a model; the 09:35–09:40 VWAP, the next-bar open, and the
+   marketable-limit-5bp fill have never been measured.
+4. **The traded policy, as opposed to the studied one.** The book is 326/326
+   `why=close` — no stop. The stated stop is the opening bar's *opposite extreme*, which
+   is a per-trade distance, not a range multiple: it was measured only on the 55-trade
+   sample (`gap_go_check`: 14 fills, −0.46%/trade, 29% win) and never on the 326-trade
+   book at measured cost. The 312-trade ladder that exists is in range multiples, which is
+   a different rule.
+5. **Portfolio reality.** Book dollars assume every qualifying trade fills at $10,000 with
+   no caps. The 5-open / 6-per-session / 2-per-sector / 3%-open-risk rules, borrow on the
+   short side, and ADV participation are all absent, so `$/window` overstates what the
+   rule would actually have made. Short borrow is not modelled anywhere in the repo.
+6. **Universe integrity.** The scan uses the current S&P 500 list, so names that left the
+   index during the window are absent — a survivorship bias of unknown size, never
+   quantified.
+7. **Independence.** On the 65-trade ≥10% cell the clustered SE is 0.678 against an iid
+   0.552: design effect 1.23, effective n ≈ 43. Every interval quoted on a screen is
+   already corrected for this; nothing else in the book is.
+
+---
+
+## 4. Crucial for testing — pre-registered
+
+Ordered by what can change the decision. Each test states its data, its statistic, and a
+decision rule written before the result is seen. **The rules below are fixed; do not edit
+them after a result.** Any test that returns "inconclusive" is reported as inconclusive and
+is not re-run with a different seed, window or threshold.
+
+### T1 — Real round-trip cost (NBBO). *Blocking; decides tradability.*
+
+- **Data:** Polygon `/v3/quotes` at 09:35:00 and 15:59:00 ET for the 326 (symbol, session)
+  pairs — 652 requests, cached per pair under `data/nbbo/`, resumable. Run as
+  `python3 fade_spread_measure.py --nbbo`.
+- **Statistic:** per trade `c = 0.5·(s_entry + s_exit) + 2 bps`, where `s` is the quoted
+  spread in bps at that timestamp; replace `net_floor` with `c` and re-run the full book
+  and the ≥6% region with the session-clustered bootstrap (10,000 draws, seed 20261123,
+  95%).
+- **Decision rule:**
+  - **TRADABLE** — mean `c` ≤ 20 bps **and** the full book's clustered 95% interval still
+    excludes zero: keep the book, size per `STRATEGY.md` §6.
+  - **CONDITIONAL** — mean `c` in (20, 45] bps with the interval still excluding zero: the
+    book is only tradable with passive entry (limit at or inside the 09:35 close), and
+    that fill study becomes the next required piece of work. No size until it exists.
+  - **DEAD** — mean `c` > 45 bps, **or** the full book's interval includes zero at
+    measured cost: the fade is not tradable at $10,000 in these names as specified. Stop;
+    do not search for a cost-friendly subset.
+- **Secondary, pre-registered:** if `c` > 60 bps on more than 10% of trades, those names
+  are removed by a **liquidity screen stated in advance** (not by their P&L), and the book
+  is reported both ways.
+
+### T2 — Executable entry. *Can halve the edge without touching the signal.*
+
+- **Data:** the 326 trades, from `data/pm_5m` (the 09:30 bar is there). Compare the
+  recorded `price` (09:35 bar close, exact 312/312) against (a) the 09:35–09:40 VWAP and
+  (b) the 09:40 bar's open.
+- **Statistic:** per-trade drag in percentage points, `(price − fill)/price × 100`,
+  session-clustered 95% interval on the mean; then the book re-run at each fill.
+- **Decision rule:**
+  - **PASS** — mean drag ≤ 5 bps: keep market orders at 09:35:05–09:35:30 as written.
+  - **CONDITIONAL** — drag in (5, 15] bps: entries must be limit orders at or better than
+    the 09:35 close; the live runbook changes and the limit-fill rate becomes the new
+    measurement.
+  - **FAIL** — drag ≥ 15 bps: no market entry; the strategy is not implementable at the
+    size and time it is specified for.
+- **Secondary, pre-registered:** report the same drag for the 50 ≥10% test-window trades
+  separately. If the drag on that subset is more than 2× the book's, the screen's
+  advantage is partly an artefact of entering the widest-spread names.
+
+### T3 — The traded policy at measured cost. *Turns the book into a rule.*
+
+- **Data:** the 326 trades with intraday paths from `data/pm_5m`.
+- **Specification:** stop at the opening bar's opposite extreme, hard from entry, filled at
+  the level or at the bar's open if it gaps through; no re-entry; exit at the close; the
+  portfolio caps from `STRATEGY.md` §6 (5 open, 6/session, 2/sector, 3% open risk at 0.5%
+  risk per trade); measured per-trade cost from T1; short borrow charged at 0, 50 and 200
+  bps annualised as a sensitivity, never as a single assumed value.
+- **Statistic:** dollars per session and per traded session, session-clustered 95%
+  interval, maximum drawdown, and the P&L removed by each cap.
+- **Decision rule:** acceptable only if **all three** hold —
+  1. the clustered 95% interval on dollars per session excludes zero;
+  2. the caps together remove less than 25% of total P&L (if they remove more, the book is
+     a sector or single-day bet and must be described and sized as one);
+  3. the book's net mean is still positive with 200 bps annualised borrow on the short
+     half.
+  Failing (1) or (3) withdraws the strategy; failing (2) does not withdraw it but forces
+  the concentration statement into the headline.
+
+### T4 — Forward log. *The only new evidence left.*
+
+- **Data:** every session from 2026-11-19 onward, logged whether or not it is traded:
+  signal, planned fill, actual fill, stop, exit, measured cost.
+- **Decision rule:** the kill switch is unchanged (rolling 20-trade profit factor < 1.0 →
+  stop and re-run `entry_cost.py`). Formal reassessment at **40 forward trades or 20
+  sessions, whichever comes first**, with the same session-clustered interval.
+  "Decay" is declared if the forward 95% interval lies entirely below +0.10%/trade; the
+  book is then suspended pending a new sample, not re-tuned. **No threshold, cut or filter
+  may be changed before that reassessment.**
+
+---
+
+## 5. What is not on the list, and why
+
+- **More features** (pre-market, momentum, relative volume variants, sector, float). Two
+  feature families have already been tested on this book and both died on the extended
+  sample. The remaining risk is execution and cost, not signal.
+- **More cuts or bands.** Four passes, one sample; the direction is supported and the
+  level is not identifiable. Further refinement is sample mining.
+- **More exits.** Tested and negative; the close wins.
+- **A different entry time.** 09:40 costs 0.22%/5 min by the delay curve; T2 measures
+  whether that curve is real before anything is moved.
+
+---
+
+## 6. Sources for every number quoted above
+
+| claim | source |
+|---|---|
+| 326 trades / 110 sessions / 193 symbols, `why=close` | `data/fade_book_ext.csv` |
+| gross +0.450%, net18 +0.270%, $8,804 | `logs/fade_severity_screen.log` (S1, "the book itself") |
+| measured cost 2.86 bps (p10 2.15, p90 4.04), net +0.421%, ≈$13.7k | `logs/fade_band_vs_cut.log` (full book, R0) |
+| test window +0.654% [+0.04, +1.25] | `logs/fade_band_vs_cut.log` (test window, R0) |
+| cut ladder, 6% p_adj 0.040, 10% p_adj 0.128, 12% p_adj 0.454 | `logs/fade_severity_screen.log` (S1) |
+| within/between-session ρ | `logs/fade_severity_screen.log` (S3) |
+| design effect 1.23, effective n 43, top-5 = 51%, one session = 25% | `logs/fade_severity_screen.log` (S5) |
+| halves +1.774 / +1.272 | `logs/fade_severity_screen.log` (S6) |
+| adaptive +1.861% vs fixed 10% +2.025% | `logs/fade_severity_screen.log` (S7) |
+| band R2 − R1 −1.232 pp, halves −2.237 / −0.097, ≥12% slice +2.258% | `logs/fade_band_vs_cut.log` |
+| ≥12% DR1–DR3, $6,775 vs $10,875 | `logs/fade_cut12_vs_cut10.log` |
+| 10% x56, 12% x7, 6% x17 in 80 chooser sessions | `logs/fade_band_vs_cut.log` (P4) / `logs/fade_cut12_vs_cut10.log` (P8) |
+| exit ladder, peak timing, give-back | `data/fade_exit_study.txt` |
+| stop ladder 1.0× vs 1.5×, 84 stops (27%) | `data/fade_stop_study.txt` |
+| trim +0.487% t=2.53, drop-best-20 −0.132%, worst −10.25% | `data/fade_stress.txt`; trim as quoted in `STRATEGY.md` §9 item 9 |
+| both sides, leave-one-month-out, MRVL concentration | `data/fade_stress.txt`, `STRATEGY.md` §9 item 9 |
+| pre-market nulls, `pm_at_edge` artefact | `data/pm_ext_report.txt` |
+| burst nulls, long book +0.11% | `data/burst_report.txt`, `data/burst_book.txt` |
+| SPY kill-switch +0.086% [−0.018, +0.277] | `STRATEGY.md` §9 item 6 |
+| stop-at-extreme on 55 trades: 14 fills, −0.46% | `STRATEGY.md` §3 (`gap_go_check.py`) |
+| quotes entitlement failure | `logs/fade_spread_measure.log` |
+
+Scripts that would be run, unchanged in logic: `fade_spread_measure.py --nbbo` (T1),
+`fade_severity_screen.py` / `fade_cut12_vs_cut10.py` (reported, not re-fitted). T2 and T3
+require new files under the repo's convention — no existing script is edited.
