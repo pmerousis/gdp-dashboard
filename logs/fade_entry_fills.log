@@ -1,0 +1,66 @@
+T2  EXECUTABLE ENTRY -- 09:35 print vs the 09:35-09:40 VWAP vs the 09:40 open
+book 326 trades, 110 sessions, 193 symbols, 2026-05-04 .. 2026-11-18
+drag = sign*(fill-price)/price*100 pp, positive = worse fill; bootstrap 10000 draws, seed 20261125, clustered by session
+cost = per-trade measured floor (pnl - net_floor), mean 2.86 bps round trip
+both alternative fills are five minutes after the recorded entry; neither measures slippage inside 09:35:05-09:35:30
+
+S1  INTEGRITY  326/326 trades priced on all three entries
+    09:30-bar close == recorded `price` on 326/326 (1e-6); book `pnl` re-derived from the closing print on 326/326
+    vwap = (h+l+c)/3 of the single 09:35-09:40 bar: an estimator, not a print-level VWAP
+    |vwap drag - open drag| max 1.874 pp; vwap better than open on 48.2% of trades
+
+S2  ENTRY DRAG  (pp vs the 09:35 print; positive = the alternative fill is worse)
+    fill                n  sess     drag        95% interval   median  worse %   literal
+    09:35-09:40 vwap  326   110   +0.134   [-0.00,+0.28]    +0.073    53.4%    +0.058
+    09:40 open        326   110   +0.192   [-0.01,+0.39]    +0.013    50.9%    +0.069
+    'worse %' = fills above the recorded entry; 'literal' = the pre-registered (price-fill)/price expression, unsigned, shown for audit
+                                           by side, signed drag
+    LONG vwap         161    77   +0.078   [-0.11,+0.28]
+    LONG open         161    77   +0.124   [-0.14,+0.41]
+    SHORT vwap        165    80   +0.190   [-0.02,+0.40]
+    SHORT open        165    80   +0.258   [-0.04,+0.55]
+
+S3  THE BOOK RE-RUN AT EACH FILL  (net of measured cost, % per trade)
+    entry                 n  sess    gross      net      net 95% interval   vs recorded
+    09:35 print         326   110   +0.450   +0.421   [-0.09,+0.92]   +0.000 [+0.00,+0.00]
+    09:35-09:40 vwap    326   110   +0.317   +0.288   [-0.17,+0.74]   -0.134 [-0.27,+0.01]
+    09:40 open          326   110   +0.258   +0.230   [-0.20,+0.65]   -0.192 [-0.40,+0.01]
+    'vs recorded' is the paired per-trade difference in net %, same trades, same sessions.
+
+T2  DECISION -- one pre-registered rule, two readings of its statistic
+    thresholds unchanged: PASS <= 5 bps, CONDITIONAL (5, 15], FAIL >= 15 bps
+    fill              statistic   mean bps      95% interval      verdict
+    09:35-09:40 vwap  literal        +5.77   [-7.90,+20.00]  CONDITIONAL
+    09:35-09:40 vwap  signed        +13.45   [-0.28,+27.27]  CONDITIONAL
+    09:40 open        literal        +6.94   [-13.14,+27.15]  CONDITIONAL
+    09:40 open        signed        +19.18   [-1.23,+39.73]         FAIL
+    literal = the pre-registered (price - fill)/price x 100, applied as written;
+    signed  = sign * (fill - price)/price x 100, the labelled reinterpretation
+
+    What the two readings say. As written, the rule returns CONDITIONAL on the vwap (+5.77 bps) and CONDITIONAL on the open (+6.94 bps).
+    Sign-corrected, it returns CONDITIONAL on the vwap (+13.45 bps) and FAIL on the open (+19.18 bps).
+    The readings disagree, so neither is presented as "the" result: the
+    literal column is what was pre-registered, and the signed column is the
+    cost a desk pays.
+    No rule for combining the two fills was pre-registered, so none is applied;
+    the per-fill verdicts above are the whole of T2's decision output.
+
+    These are five-minute-delayed fills, not the trade's execution window.
+    (a) is the VWAP of 09:35-09:40 and (b) is the 09:40 open; neither is a
+    fill inside 09:35:05-09:35:30. Any FAIL above therefore means arriving
+    five minutes late is too expensive. It does not measure slippage inside
+    the window the runbook specifies, and it cannot confirm the rule's PASS
+    clause about keeping market orders at 09:35:05-09:35:30 as written.
+
+S4  SECONDARY, PRE-REGISTERED  |gap| >= 10% in the test window
+    test window 235 trades / 80 sessions; subset 50 trades / 31 sessions
+    group                 n                 vwap drag                 open drag
+    full book           326    +0.134 [ -0.00, +0.27]    +0.192 [ -0.01, +0.40]
+    >= 10% test          50    +0.474 [ +0.09, +0.86]    +0.728 [ +0.13, +1.33]
+    vwap: subset / book = 3.53x  (threshold > 2.0x) -> artefact? YES
+    open: subset / book = 3.80x  (threshold > 2.0x) -> artefact? YES
+    A 'YES' would mean the >=10% cell's edge is partly the price of entering
+    the widest-spread names; it is reported, not acted on.
+
+-> data/fade_entry_fills.csv  (326 rows)
+-> data/fade_entry_fills_summary.csv  (3 rows)

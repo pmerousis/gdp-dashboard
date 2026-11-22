@@ -1,0 +1,54 @@
+T2b  09:35-09:40 FILL -- one 5-minute bar vs five 1-minute bars
+book 326 trades / 110 sessions / 193 symbols
+data/pm_1m carries no volume, so neither reading is a measured VWAP:
+  1m_tp = mean of (h+l+c)/3 over 09:35..09:39; 5m_tp = (h+l+c)/3 of the 09:35-09:40 bar
+both are five-minute-delayed estimators; neither is slippage inside 09:35:05-09:35:30
+
+S1  COVERAGE  313/326 trades (96.0%), 107/110 sessions, 190 symbols
+    covered sessions 2026-05-04 .. 2026-11-12; 13 trades skipped, none substituted
+        10  0/5 one-minute bars
+         3  no 1m file
+
+S2  ESTIMATOR AGREEMENT  (1m_tp - 5m_tp, bps of the entry price)
+    mean -0.805  [-4.29,+2.55]   median -2.019   sd 23.900   |err| p90 42.295
+    same sign as 5m drag on 52.7% of trades; 1m and 5m agree to within 5 bps on 23.0%
+    for reference, mean of the five 1-min closes - 5m_tp: -1.724 [-5.00,+1.50] (a TWAP-flavoured alternative, not a VWAP)
+
+S3  THE FILL RE-PRICED  (pp; 1m and 5m on the same trades)
+    reading                 n     mean        95% interval     verdict
+    1m signed drag        313    +9.27   [-3.16,+21.78] CONDITIONAL
+      literal 1m          313   +10.75   [-1.74,+23.59] CONDITIONAL
+    5m signed drag        313   +10.81   [-1.91,+23.61] CONDITIONAL
+      literal 5m          313    +9.95   [-3.11,+23.38] CONDITIONAL
+    paired 1m - 5m signed drag: -1.53 bps [-5.11,+2.49]  (same trades, same sessions)
+    paired 1m - 5m literal:     +0.80 bps [-2.69,+4.35]
+    T2 full book, 5m signed drag: +13.45 bps over 326 trades / 110 sessions
+    T2 full book, 5m literal:     +5.77 bps
+    'literal' is the pre-registered (price - fill)/price x 100, unsigned, as written.
+    coverage split: the 13 uncovered trades (2026-11-12, 2026-11-16, 2026-11-17, 2026-11-18) average +76.98 bps signed
+      and -94.86 bps literal drag, on +1.64% gross return; they, not the estimator, are
+      why the full book (+13.45) sits above this subsample (+10.81). All comparisons here are within-subsample.
+      They are the largest-drag trades, and the 1-minute bars cannot check them.
+
+S4  BOOK RE-RUN ON THE COVERED TRADES  (net of measured cost, % per trade)
+    entry                 n      net        95% interval     vs recorded
+    09:35 print         313   +0.372   [-0.15,+0.90]   +0.000 [+0.00,+0.00]
+    5m tp (T2)          313   +0.265   [-0.22,+0.75]   -0.107 [-0.24,+0.02]
+    1m tp (this)        313   +0.281   [-0.20,+0.76]   -0.091 [-0.22,+0.03]
+    the recorded-entry row here is the covered subsample, not T2's full-book +0.421.
+
+S5  WHAT THIS CHANGES
+    Signed drag: 1m +9.27 bps vs 5m +10.81 bps on the same trades; paired difference -1.53 bps
+    [-5.11,+2.49]. Verdicts at the vwap are CONDITIONAL (1m) and CONDITIONAL (5m): unchanged.
+    Five extra bars do not move the verdict, and the paired difference
+    straddles zero, so there is no evidence the single-bar estimator was
+    manufacturing the drag. Per trade the two estimators still disagree by
+    a wide spread (S2), so any single trade's drag is noisy even though the
+    book mean is stable; quote the mean, not the trade.
+    Unchanged either way: both readings are five-minute-delayed estimators,
+    neither is a measured VWAP (no volume in either cache), and neither is a
+    fill inside 09:35:05-09:35:30. T2's thresholds, verdicts and files are
+    untouched.
+
+-> data/fade_vwap_1m.csv  (313 rows)
+-> data/fade_vwap_1m_summary.csv
