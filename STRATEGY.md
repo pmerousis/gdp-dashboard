@@ -117,6 +117,8 @@ thin to size up on.
   15:30 = +0.79%, at 15:55 = +0.94%, at 16:00 = +0.95%. The last half-hour is
   worth +0.16%/trade and helped only 45% of trades, so no reliable drift is being
   given up by leaving at 15:55 — the official-close alternative is worth 1 bp.
+  (That +0.16 is the 55-trade sample with the stop applied, not the 326-trade
+  no-stop book, which measures +0.069 on the same window; see `PAPERS.md` §1.3.)
 - No overnight holds, including names that are still working at 15:59.
 
 ## 6. Position sizing
