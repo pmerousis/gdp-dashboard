@@ -1,0 +1,33 @@
+fade_1m_refresh  book 326 trades / 110 sessions / 193 symbols
+cache /workspace/chats/7d785f54fd1d983928886389/data/pm_1m  files 190
+symbols whose cache stops before their last book session: 13
+symbol            cache_last short sessions                            fetch_from bars_before
+AMD         2026-11-12 15:59 2026-11-16                          2026-11-16 00:00       34320
+APH         2026-10-29 15:59 2026-11-12                          2026-11-12 00:00        1170
+BE          2026-08-28 15:59 2026-11-12                          2026-11-12 00:00       16770
+COHR        2026-11-12 15:59 2026-11-17                          2026-11-17 00:00       52650
+COIN        2026-08-21 15:59 2026-11-16                          2026-11-16 00:00        1170
+DELL        2026-11-06 15:59 2026-11-12                          2026-11-12 00:00         780
+HD                   no file 2026-11-17                          2026-11-17 00:00           0
+LITE        2026-08-13 15:59 2026-11-12                          2026-11-12 00:00       27690
+LOW                  no file 2026-11-18                          2026-11-18 00:00           0
+NVDA        2026-11-10 15:59 2026-11-12                          2026-11-12 00:00         780
+SMCI        2026-11-06 15:59 2026-11-12                          2026-11-12 00:00         780
+SNDK        2026-10-14 15:59 2026-11-12                          2026-11-12 00:00       17160
+TXT                  no file 2026-11-18                          2026-11-18 00:00           0
+target sessions: 2026-11-12, 2026-11-16, 2026-11-17, 2026-11-18
+ 1/13 AMD: +780 bars, last 2026-11-17 15:59, sessions 90, 2026-11-16 window bars 5/5  (1s)
+ 2/13 APH: +780 bars, last 2026-11-13 15:59, sessions 5, 2026-11-12 window bars 5/5  (12s)
+ 3/13 BE: +780 bars, last 2026-11-13 15:59, sessions 45, 2026-11-12 window bars 5/5  (13s)
+ 4/13 COHR: +780 bars, last 2026-11-18 15:59, sessions 137, 2026-11-17 window bars 5/5  (14s)
+ 5/13 COIN: +780 bars, last 2026-11-17 15:59, sessions 5, 2026-11-16 window bars 5/5  (11s)
+ 6/13 DELL: +780 bars, last 2026-11-13 15:59, sessions 4, 2026-11-12 window bars 5/5  (12s)
+ 7/13 HD: +780 bars, last 2026-11-18 15:59, sessions 2, 2026-11-17 window bars 5/5  (12s)
+ 8/13 LITE: +780 bars, last 2026-11-13 15:59, sessions 73, 2026-11-12 window bars 5/5  (13s)
+ 9/13 LOW: +780 bars, last 2026-11-19 15:59, sessions 2, 2026-11-18 window bars 5/5  (12s)
+10/13 NVDA: +780 bars, last 2026-11-13 15:59, sessions 4, 2026-11-12 window bars 5/5  (14s)
+11/13 SMCI: +780 bars, last 2026-11-13 15:59, sessions 4, 2026-11-12 window bars 5/5  (12s)
+12/13 SNDK: +780 bars, last 2026-11-13 15:59, sessions 46, 2026-11-12 window bars 5/5  (12s)
+13/13 TXT: +756 bars, last 2026-11-19 15:59, sessions 2, 2026-11-18 window bars 5/5  (13s)
+-> data/fade_1m_refresh.csv
+backup of replaced files -> data/backups/pm_1m_pre_refresh_20261122_155418

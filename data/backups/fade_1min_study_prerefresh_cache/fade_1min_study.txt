@@ -1,0 +1,30 @@
+1-minute sequencing on 313 of 326 trades (13 without 1-minute bars)
+sanity: no-stop close + cost vs book pnl max 0.00pp, exact 313/313
+
+--- sequence at 1-minute resolution (5-min result in brackets) ---
+  MAE before MFE: 54.6%  [54.5%]
+  median MAE 10:09  [10:07]   median MFE 10:23  [10:20]
+  MAE 0-1%: n= 92, MAE first  91%, closed green  95%, mean close +2.95%
+  MAE 1-2%: n= 62, MAE first  73%, closed green  76%, mean close +1.85%
+  MAE 2-3%: n= 59, MAE first  36%, closed green  39%, mean close +0.18%
+  MAE 3-5%: n= 53, MAE first  34%, closed green  21%, mean close -0.75%
+  MAE 5-100%: n= 47, MAE first   6%, closed green   2%, mean close -4.92%
+
+rule                          net%         95% CI (net)   win%  total net $  stops
+no stop, close                0.22       [-0.29, +0.74]   52.1        6,901      0   (5-min +0.21%)
+no stop, 10:00                0.20       [-0.13, +0.55]   55.9        6,333      0   (5-min +0.19%)
+1.0x range, close             0.20       [-0.28, +0.68]   50.5        6,365     84   (5-min +0.19%)
+1.0x range, 10:00             0.20       [-0.12, +0.55]   55.9        6,242     25   (5-min +0.19%)
+1.5x range, close             0.20       [-0.32, +0.72]   51.8        6,290     43   (5-min +0.19%)
+1.5x range, 10:00             0.20       [-0.14, +0.53]   55.9        6,120      7   (5-min +0.18%)
+
+--- did the 1-minute bars change any stop decision? ---
+  1.0x: fires on 84 (27%), mean -3.45% vs -3.38% held; 6 would have closed green
+      net effect -5.4pp (-536 $)
+  1.5x: fires on 43 (14%), mean -4.38% vs -4.23% held; 1 would have closed green
+      net effect -6.1pp (-611 $)
+
+--- how much did 5-minute bars overstate the extremes? ---
+  1-minute MFE mean +3.02% median +2.50%
+  1-minute MAE mean -2.56% median -2.01%
+  (5-minute study: MFE mean +2.32%, MAE mean -2.22%; extremes cannot exceed the true ones, so differences here are the entry-bar convention, not resolution)

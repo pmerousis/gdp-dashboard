@@ -1,0 +1,29 @@
+T2b RE-RUN AFTER data/pm_1m TAIL REFRESH
+fade_book_ext.csv md5  e42c07c28d5fe733f139044252a9481d (unchanged)
+fade_vwap_1m.csv pre-refresh md5 694b35a6ae7f9e404bf7025e272c1217
+fade_vwap_1m.csv post-refresh md5 5b3513c7efb8baa50346c7b2190633c5
+
+previously covered trades: 313; identical on every re-priced column: True
+
+coverage                         pre      post
+trades                           313       326
+sessions                         107       110
+symbols                          190       193
+
+signed drag, bps                 pre      post
+1m (five-bar mean tp)          +9.27    +11.94
+5m (single-bar tp, T2)        +10.81    +13.45
+literal 1m                    +10.75     +6.70
+literal 5m                     +9.95     +5.77
+
+the 13 newly covered: 1m +76.01 bps, 5m +76.98 bps, paired -0.98 bps
+they carry 25.4% of summed 1m drag (22.8% of 5m) on 4.0% of trades
+
+net per trade, bps               pre      post
+09:35 print                   +37.19    +42.15
+5m tp                         +26.53    +28.80
+1m tp                         +28.12    +30.36
+
+verdicts (REVISION.md section 4, bps): pre 1m CONDITIONAL / 5m CONDITIONAL; post 1m CONDITIONAL / 5m CONDITIONAL -- unchanged
+T2's full-book +13.45 bps is identical pre and post: the 5m read never depended on
+coverage, and the 13 trades are now priced by both estimators instead of one.

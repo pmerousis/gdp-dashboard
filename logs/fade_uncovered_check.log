@@ -1,0 +1,173 @@
+T2c  THE 13 UNCOVERED TRADES -- market effect or cache hole?
+book 326 trades / 110 sessions / 193 symbols
+covered 313   uncovered 13 (2026-11-12 .. 2026-11-18)
+
+S0  WHY THEY ARE UNCOVERED  (1-minute cache is a per-symbol pull, not a snapshot)
+    symbol session     last 1m session    window bars   last 5m session
+    APH    2026-11-12  2026-10-29                   0        2026-11-18
+    BE     2026-11-12  2026-08-28                   0        2026-11-18
+    DELL   2026-11-12  2026-11-06                   0        2026-11-18
+    LITE   2026-11-12  2026-08-13                   0        2026-11-18
+    NVDA   2026-11-12  2026-11-10                   0        2026-11-18
+    SMCI   2026-11-12  2026-11-06                   0        2026-11-18
+    SNDK   2026-11-12  2026-10-14                   0        2026-11-18
+    AMD    2026-11-16  2026-11-12                   0        2026-11-18
+    COIN   2026-11-16  2026-08-21                   0        2026-11-18
+    COHR   2026-11-17  2026-11-12                   0        2026-11-18
+    HD     2026-11-17  no 1m file                   0        2026-11-18
+    LOW    2026-11-18  no 1m file                   0        2026-11-18
+    TXT    2026-11-18  no 1m file                   0        2026-11-18
+    3 have no 1-minute file; 10 have a file that stops before the session; 0 have bars in the window.
+    every miss is the cache's last-refresh date, not a malformed session: the
+    coverage hole selects on when a symbol was pulled, and the last four
+    sessions fall after almost every pull. Nothing about the trade selected it.
+
+S1  THE 13 AGAINST THE OTHER 313  (09:35 bar and the day, from 5-minute bars)
+                               13 mean   313 mean    13 med   313 med
+    |gap| %                       7.07       7.91      6.51      6.14
+    rvol                          0.13       0.18      0.09      0.14
+    sign*09:30 bar %              2.16       2.22      1.81      1.84
+    09:35 range %                 2.18       1.89      2.06      1.71
+    sign*09:35 move %             1.18       0.16      1.24      0.02
+    tp position in bar            0.58       0.50      0.62      0.50
+    signed drag bps              76.98      10.81     86.41      4.31
+    gross pnl %                   1.64       0.40      1.31      0.42
+    close vs 09:35 %              0.47       0.24      0.90      0.39
+    MFE after 09:35 %             3.32       2.74      2.63      2.13
+    MAE after 09:35 %            -2.28      -2.47     -1.48     -1.63
+
+    side mix: 13 = LONG 11 / SHORT 2; 313 = LONG 150 / SHORT 163
+    sessions carrying the 13: 2026-11-12 x7, 2026-11-16 x2, 2026-11-17 x2, 2026-11-18 x2
+    percentile of the 13's mean 09:35 range in the book: 70th
+    percentile of the 13's mean |gap| in the book: 59th
+
+S2  ARE THEIR BARS SOUND?  (all 326 re-checked, no exemption for the 13)
+    price == 09:30 close, last close == exit_px, drag == sign*(tp-price)/price
+    -> 326/326 pass. 09:35 range is inside the day's: 326/326 bars with positive range
+    typical price inside [low,high] on all 326: 326/326
+    the 13's bars are not malformed, thin or stale: they are ordinary 5-minute
+    bars from a session the 1-minute pull never reached.
+
+S3  INTRADAY BEHAVIOUR AFTER THE 09:35 FILL
+    13   close vs 09:35  +0.47%  MFE  +3.32%  MAE  -2.28%  MFE/MAE 1.46
+    313  close vs 09:35  +0.24%  MFE  +2.74%  MAE  -2.47%  MFE/MAE 1.11
+    13 held their gains: 9/13 profitable at the close, mean gross +1.64%; 313: 54%, mean +0.40%
+    13 reached their best print at median 11:10; 313 at 10:30
+    13 held the move: 8/13 closed beyond the 09:35 close in the trade's favour; 313: 55%
+    the opening impulse was not faded: their best print came at 11:10 on average
+    (313: 10:30) and most of the move was still there at the close. The drag is
+    paid at the top of a five-minute leg that kept running, not on a spike that
+    reverted -- which is why their gross return is the book's best, not its worst.
+
+S4  HOW MUCH OF THE BOOK'S DRAG DO THEY CARRY?
+    13 / 326 trades = 4.0% of the book, 22.8% of total drag (1001 of 4384 bps-summed)
+    13 signed drag  +76.98 bps  [-39.59,+121.35]  (4 session clusters -- wide, interval spans zero)
+    313 signed drag +10.81 bps  [-2.37,+23.98]
+    full book       +13.45 bps  [-0.16,+27.23]
+    full book ex-13 +10.81 bps (the covered subsample; identical by construction)
+    13 minus 2026-11-12: +16.45 bps over 6 trades -- indistinguishable from the 313's +10.81
+    the 13 are therefore not a group with a drag problem: one session is
+    (902 bps of the 1001 bps the 13 sum to).
+
+    top sessions by total drag contributed (bps summed over that session's trades)
+    session        n   mean drag bps  % of book drag
+    2026-11-12     8           130.1           23.7%
+    2026-08-05     6           123.4           16.9%
+    2026-05-27     4            99.6            9.1%
+    2026-06-29     2           187.9            8.6%
+    2026-08-04     5            75.1            8.6%
+    2026-05-13     4            89.6            8.2%
+
+    full-book mean drag with one session removed (the four late sessions):
+      drop 2026-11-12: +10.51 bps (8 trades)
+      drop 2026-11-16: +12.98 bps (2 trades)
+      drop 2026-11-17: +14.04 bps (2 trades)
+      drop 2026-11-18: +13.27 bps (2 trades)
+
+S5  IS THEIR DRAG A SEPARATE ANIMAL, OR THE BOOK'S OWN MECHANISM?
+    drag = sign*(tp - price) and price == the 09:35 bar's open, so drag is
+    close to a restatement of how far that bar ran in the trade's favour:
+    Spearman(drag, sign*09:35 bar move) over 326: +0.937   mean |resid| 37.4 bps
+    Spearman(drag, 09:35 range)  over 326: +0.196
+    Spearman(drag, sign*09:30 bar) over 326: +0.042
+    Spearman(drag, |gap|)        over 326: +0.042
+    Spearman(drag, rvol)         over 326: +0.063
+    the 13's 09:35 bar ran +1.18% in their favour vs +0.16% for the rest, while their 09:30 bar ran the
+    same as everyone else's (+2.16% vs +2.22%): the difference is entirely the second bar.
+
+    signed drag by quintile of the 09:35 bar's range (all 326)
+    quintile      n   range %   drag bps  13 trades
+    1            66      0.89        1.0          2
+    2            65      1.38        1.1          1
+    3            65      1.73       -0.9          2
+    4            65      2.19        1.2          2
+    5            65      3.33       65.1          6
+
+    relation is a threshold, not a slope: quintiles 1-4 are flat near zero and
+    quintile 5 carries it. 6 of the 13 sit in quintile 5.
+    quintile-5 drag with the 13 removed: +55.4 bps vs +65.1 bps with them -- the wide-bar penalty
+    is the book's, not these 13 trades'.
+
+S6  WHAT IT DOES TO THE MONEY  (net of measured cost, % per trade)
+    13: gross +1.64, drag +0.77, net at the record +1.616, net at the vwap fill +0.834
+    313: gross +0.40, drag +0.11, net at the record +0.372, net at the vwap fill +0.265
+    the 13 are the book's best trades, not its problem: they pay the largest
+    drag and still return +0.83% net at the vwap fill.
+
+    verdicts at the signed drag (REVISION.md section 4: PASS <= 5 bps,
+    CONDITIONAL (5,15], FAIL >= 15)
+      full book   +13.45 bps   CONDITIONAL
+      ex-13       +10.81 bps   CONDITIONAL
+      13 only     +76.98 bps   FAIL
+      13 ex 11-12 +16.45 bps   FAIL
+    no verdict moves for the book: full book (+13.45) and ex-13 (+10.81)
+    are both CONDITIONAL. The 13's own +76.98 is FAIL but its interval is
+    [-40,+121] on four sessions -- it is a description, not an estimate.
+    The 6 late trades outside 11-12 print +16.45 (FAIL by the
+    cut, on 6 trades and 3 sessions) while being indistinguishable from the
+    book's +10.81: the threshold is being applied to noise at that size.
+    Either way the pre-registered verdict on the book is unchanged.
+
+S6b THE TAPE ON THOSE FOUR SESSIONS  (SPY, QQQ: gap and 09:30-09:35 move)
+    session       SPY gap  SPY move  QQQ gap  QQQ move
+    2026-11-12     -0.58%    +0.26%   -0.97%    +0.53%
+    2026-11-16     -0.86%    +0.18%   -1.76%    +0.40%
+    2026-11-17     -0.32%    +0.06%   -0.15%    +0.07%
+    2026-11-18     +0.15%    -0.18%   +0.45%    -0.38%
+    the index tape was quiet on 2026-11-12 (SPY -0.6%, QQQ -1.0% gap,
+    both roughly flat through the window). The book's 11-12 names were
+    semis and AI hardware (NVDA -13.1%, DELL -10.1%, SMCI -10.3%, SNDK -9.3%,
+    LITE -8.6%, COHR -8.8%) rebounding together: a sector shock, not a market
+    reversal, and exactly the population the fade book trades.
+
+S7  ANSWER
+    Data problem?  Yes, and only as a coverage question. The 1-minute cache is
+    a per-symbol pull whose last session varies from 2026-08-13 to 2026-11-12;
+    no symbol has any 1-minute bar after 2026-11-12, so the four late sessions
+    are outside every pull. 10 of the 13 have a file that stops before the
+    session and 3 have no file at all; not one has a partial window. The hole
+    is a refresh date and it selects on nothing about the trade.
+    Bars broken?  No. All 326 rows re-pass price==09:30 close, last
+    close==exit, and drag==sign*(tp-price)/price; every typical price sits
+    inside its bar (S2).
+    Real market effect?  Yes, and it is fully mechanical. The drag is the
+    09:35 bar's own signed run: correlation +0.94 (S5). The 13's 09:35 bar ran
+    1.18% in their favour against 0.16% for the other 313, while their 09:30
+    bar ran the same as everyone else's. They arrived five minutes late into
+    the fastest five minutes in the book, in a semis-wide bounce, and the move
+    kept going (best print 11:10, 9/13 profitable at the close).
+    Propping up +13.45?  Yes, disproportionately: 4.0% of trades carry 23% of the summed drag, and 2026-11-12's 8
+    trades carry 24%. Remove the 13 and the book is +10.81 bps;
+    remove only 11-12 and the 13 fall to +16.45 bps -- about 1.5x the book's
+    +10.81 and well inside six trades' noise. The concentration is one
+    sector-shock session, not the coverage hole, and not the 13 as a group.
+    Not unique to them: 2026-08-05 carries 17% of the drag and the top two sessions 41%.
+    Meaning for T2: quote the signed drag as 10.8-13.5 bps depending on whether
+    2026-11-12 is in the average, say it is a five-minute-delayed fill either
+    way, and note that the widest drags fell on the book's most profitable
+    trades (+0.83% net at the vwap fill vs +0.27%). No verdict moves:
+    full book, ex-13 are unchanged and the 13's own FAIL is a four-session
+    sample. What is now settled is that the 13 are not evidence of a data
+    fault, and that T2's headline rests on one session being in the sample.
+
+-> data/fade_uncovered_check.csv  (326 rows)
