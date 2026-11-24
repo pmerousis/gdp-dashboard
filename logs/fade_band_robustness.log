@@ -1,0 +1,283 @@
+fade_band_robustness   does the >=6% cut survive the test that killed >=10%?
+source data/fade_vwap_volume.csv   book 326 trades / 110 sessions / 193 symbols
+book drag: mean +10.65 bps, median +5.04, sd 80.14
+pre-registered: (a) 10%-trimmed ratio >= 2.0  (b) LOO min ratio >= 1.75  (c) bootstrap 5th pct >= 1.25
+              (d) premium test: ratio > 1 and bootstrap 5th pct > 1.0  (e) monotone: rho > 0 with clustered CI off 0 and no negative step
+note: the bands overlap by construction (>=6% contains 6-10% and >=10%; 5-10% contains
+      6-10%).  Each row is its own population; the counts must not be added together.
+
+==============================================================================
+3-5%   n=117  sessions=74
+==============================================================================
+--- distribution of signed drag, bps ---
+  band   n=117  mean   +7.84  median  +3.93  sd  69.52  min  -173.94  max  +186.08
+  book   n=326  mean  +10.65  median  +5.04  sd  80.14
+  band is worse than the print on 65/117 (55.6%), against 54.6% for the book
+  ratio to whole book 0.74x   |  ratio to the rest of the book (+12.22, n=209) 0.64x
+
+--- median ---
+  median drag +3.93 vs book +5.04  -> median ratio 0.78x   (band median 95% -12.51, +14.96)
+  band trades above the book mean drag: 50/117
+
+--- trimmed means (symmetric, floor(n*frac) dropped each end) ---
+    trim  n kept      band      book   ratio
+      0%     117     +7.84    +10.65   0.74x
+      5%     107     +8.03     +9.40   0.85x
+     10%      95     +7.19     +8.26   0.87x
+     20%      71     +6.05     +7.13   0.85x
+
+--- concentration of the band's total drag ---
+  band total +917.7 bps over 117 trades; mean = +7.84
+  top  1 hold    +186.1 bps =  20.3% of the total   (dropped, the remaining 116 average   +6.31 = 0.59x book)
+  top  3 hold    +512.1 bps =  55.8% of the total   (dropped, the remaining 114 average   +3.56 = 0.33x book)
+  top  5 hold    +812.2 bps =  88.5% of the total   (dropped, the remaining 112 average   +0.94 = 0.09x book)
+  top 10 hold   +1423.3 bps = 155.1% of the total   (dropped, the remaining 107 average   -4.73 = -0.44x book)
+
+--- leave-one-out (drop one band trade) ---
+  full-sample ratio 0.74x
+  band mean only, book fixed:  0.59x .. 0.88x   median 0.74x
+  both means recomputed:       0.62x .. 0.84x   median 0.74x
+  tightest: dropping HOOD (2026-07-10) -> 0.62x
+  widest:   dropping WDAY (2026-06-01) -> 0.84x
+
+--- bootstrap of the ratio of means (independent resampling, 20000 draws) ---
+  ratio 0.74x   95% [-0.59x, 3.92x]   5th pct -0.29x   P(ratio < 1) = 0.646
+
+--- verdict ---
+  (a) 10%-trimmed ratio 0.87x >= 2.0 ? FAIL
+  (b) LOO min ratio      0.62x >= 1.75 ? FAIL
+  (c) bootstrap 5th pct  -0.29x >= 1.25 ? FAIL
+  -> 2x claim: WITHDRAWN
+  (d) premium: ratio 0.74x > 1 and 5th pct -0.29x > 1.0 ? FAIL
+
+--- context only, not part of the pre-registered test: net edge at the floor/stress cost ---
+  mean net_floor -0.231%  median +0.251%   mean net_stress -0.383%
+
+==============================================================================
+5-10%   n=144  sessions=67
+==============================================================================
+--- distribution of signed drag, bps ---
+  band   n=144  mean   +6.41  median  +1.78  sd  74.88  min  -151.44  max  +206.66
+  book   n=326  mean  +10.65  median  +5.04  sd  80.14
+  band is worse than the print on 75/144 (52.1%), against 54.6% for the book
+  ratio to whole book 0.60x   |  ratio to the rest of the book (+14.00, n=182) 0.46x
+
+--- median ---
+  median drag +1.78 vs book +5.04  -> median ratio 0.35x   (band median 95% -7.93, +14.06)
+  band trades above the book mean drag: 63/144
+
+--- trimmed means (symmetric, floor(n*frac) dropped each end) ---
+    trim  n kept      band      book   ratio
+      0%     144     +6.41    +10.65   0.60x
+      5%     130     +4.40     +9.40   0.47x
+     10%     116     +3.07     +8.26   0.37x
+     20%      88     +2.83     +7.13   0.40x
+
+--- concentration of the band's total drag ---
+  band total +923.5 bps over 144 trades; mean = +6.41
+  top  1 hold    +206.7 bps =  22.4% of the total   (dropped, the remaining 143 average   +5.01 = 0.47x book)
+  top  3 hold    +581.4 bps =  63.0% of the total   (dropped, the remaining 141 average   +2.43 = 0.23x book)
+  top  5 hold    +921.8 bps =  99.8% of the total   (dropped, the remaining 139 average   +0.01 = 0.00x book)
+  top 10 hold   +1669.3 bps = 180.7% of the total   (dropped, the remaining 134 average   -5.57 = -0.52x book)
+
+--- leave-one-out (drop one band trade) ---
+  full-sample ratio 0.60x
+  band mean only, book fixed:  0.47x .. 0.71x   median 0.61x
+  both means recomputed:       0.50x .. 0.67x   median 0.60x
+  tightest: dropping WST (2026-07-23) -> 0.50x
+  widest:   dropping HPE (2026-05-14) -> 0.67x
+
+--- bootstrap of the ratio of means (independent resampling, 20000 draws) ---
+  ratio 0.60x   95% [-0.75x, 3.49x]   5th pct -0.43x   P(ratio < 1) = 0.709
+
+--- verdict ---
+  (a) 10%-trimmed ratio 0.37x >= 2.0 ? FAIL
+  (b) LOO min ratio      0.50x >= 1.75 ? FAIL
+  (c) bootstrap 5th pct  -0.43x >= 1.25 ? FAIL
+  -> 2x claim: WITHDRAWN
+  (d) premium: ratio 0.60x > 1 and 5th pct -0.43x > 1.0 ? FAIL
+
+--- context only, not part of the pre-registered test: net edge at the floor/stress cost ---
+  mean net_floor +0.238%  median +0.055%   mean net_stress +0.086%
+
+==============================================================================
+6-10%   n=100  sessions=59
+==============================================================================
+--- distribution of signed drag, bps ---
+  band   n=100  mean   +3.94  median  +0.54  sd  73.68  min  -137.52  max  +206.66
+  book   n=326  mean  +10.65  median  +5.04  sd  80.14
+  band is worse than the print on 51/100 (51.0%), against 54.6% for the book
+  ratio to whole book 0.37x   |  ratio to the rest of the book (+13.62, n=226) 0.29x
+
+--- median ---
+  median drag +0.54 vs book +5.04  -> median ratio 0.11x   (band median 95% -11.74, +11.72)
+  band trades above the book mean drag: 41/100
+
+--- trimmed means (symmetric, floor(n*frac) dropped each end) ---
+    trim  n kept      band      book   ratio
+      0%     100     +3.94    +10.65   0.37x
+      5%      90     +1.45     +9.40   0.15x
+     10%      80     -0.01     +8.26  -0.00x
+     20%      60     -0.21     +7.13  -0.03x
+
+--- concentration of the band's total drag ---
+  band total +394.0 bps over 100 trades; mean = +3.94
+  top  1 hold    +206.7 bps =  52.5% of the total   (dropped, the remaining 99 average   +1.89 = 0.18x book)
+  top  3 hold    +580.0 bps = 147.2% of the total   (dropped, the remaining 97 average   -1.92 = -0.18x book)
+  top  5 hold    +885.4 bps = 224.7% of the total   (dropped, the remaining 95 average   -5.17 = -0.49x book)
+  top 10 hold   +1519.9 bps = 385.7% of the total   (dropped, the remaining 90 average  -12.51 = -1.17x book)
+
+--- leave-one-out (drop one band trade) ---
+  full-sample ratio 0.37x
+  band mean only, book fixed:  0.18x .. 0.50x   median 0.37x
+  both means recomputed:       0.19x .. 0.48x   median 0.37x
+  tightest: dropping WST (2026-07-23) -> 0.19x
+  widest:   dropping CCL (2026-06-23) -> 0.48x
+
+--- bootstrap of the ratio of means (independent resampling, 20000 draws) ---
+  ratio 0.37x   95% [-1.42x, 3.13x]   5th pct -0.93x   P(ratio < 1) = 0.789
+
+--- verdict ---
+  (a) 10%-trimmed ratio -0.00x >= 2.0 ? FAIL
+  (b) LOO min ratio      0.19x >= 1.75 ? FAIL
+  (c) bootstrap 5th pct  -0.93x >= 1.25 ? FAIL
+  -> 2x claim: WITHDRAWN
+  (d) premium: ratio 0.37x > 1 and 5th pct -0.93x > 1.0 ? FAIL
+
+--- context only, not part of the pre-registered test: net edge at the floor/stress cost ---
+  mean net_floor +0.547%  median +0.267%   mean net_stress +0.395%
+
+==============================================================================
+>=6%   n=165  sessions=83
+==============================================================================
+--- distribution of signed drag, bps ---
+  band   n=165  mean  +12.27  median  +4.79  sd  87.75  min  -314.77  max  +267.69
+  book   n=326  mean  +10.65  median  +5.04  sd  80.14
+  band is worse than the print on 89/165 (53.9%), against 54.6% for the book
+  ratio to whole book 1.15x   |  ratio to the rest of the book (+8.99, n=161) 1.37x
+
+--- median ---
+  median drag +4.79 vs book +5.04  -> median ratio 0.95x   (band median 95% -3.89, +16.26)
+  band trades above the book mean drag: 77/165
+
+--- trimmed means (symmetric, floor(n*frac) dropped each end) ---
+    trim  n kept      band      book   ratio
+      0%     165    +12.27    +10.65   1.15x
+      5%     149    +10.39     +9.40   1.11x
+     10%     133     +8.79     +8.26   1.06x
+     20%      99     +6.80     +7.13   0.95x
+
+--- concentration of the band's total drag ---
+  band total +2024.6 bps over 165 trades; mean = +12.27
+  top  1 hold    +267.7 bps =  13.2% of the total   (dropped, the remaining 164 average  +10.71 = 1.01x book)
+  top  3 hold    +758.9 bps =  37.5% of the total   (dropped, the remaining 162 average   +7.81 = 0.73x book)
+  top  5 hold   +1185.5 bps =  58.6% of the total   (dropped, the remaining 160 average   +5.24 = 0.49x book)
+  top 10 hold   +2158.7 bps = 106.6% of the total   (dropped, the remaining 155 average   -0.87 = -0.08x book)
+
+--- leave-one-out (drop one band trade) ---
+  full-sample ratio 1.15x
+  band mean only, book fixed:  1.01x .. 1.34x   median 1.16x
+  both means recomputed:       1.09x .. 1.22x   median 1.15x
+  tightest: dropping CDW (2026-08-05) -> 1.09x
+  widest:   dropping ZBRA (2026-05-12) -> 1.22x
+
+--- bootstrap of the ratio of means (independent resampling, 20000 draws) ---
+  ratio 1.15x   95% [-0.18x, 5.37x]   5th pct 0.06x   P(ratio < 1) = 0.425
+
+--- verdict ---
+  (a) 10%-trimmed ratio 1.06x >= 2.0 ? FAIL
+  (b) LOO min ratio      1.09x >= 1.75 ? FAIL
+  (c) bootstrap 5th pct  0.06x >= 1.25 ? FAIL
+  -> 2x claim: WITHDRAWN
+  (d) premium: ratio 1.15x > 1 and 5th pct 0.06x > 1.0 ? FAIL
+
+--- context only, not part of the pre-registered test: net edge at the floor/stress cost ---
+  mean net_floor +0.912%  median +0.866%   mean net_stress +0.760%
+
+==============================================================================
+>=10%   n=65  sessions=45   (control: must reproduce the committed 2.36x)
+==============================================================================
+--- distribution of signed drag, bps ---
+  band   n= 65  mean  +25.09  median +16.26  sd 105.17  min  -314.77  max  +267.69
+  book   n=326  mean  +10.65  median  +5.04  sd  80.14
+  band is worse than the print on 38/65 (58.5%), against 54.6% for the book
+  ratio to whole book 2.36x   |  ratio to the rest of the book (+7.05, n=261) 3.56x
+
+--- median ---
+  median drag +16.26 vs book +5.04  -> median ratio 3.23x   (band median 95% -8.97, +39.63)
+  band trades above the book mean drag: 36/65
+
+--- trimmed means (symmetric, floor(n*frac) dropped each end) ---
+    trim  n kept      band      book   ratio
+      0%      65    +25.09    +10.65   2.36x
+      5%      59    +26.25     +9.40   2.79x
+     10%      53    +23.64     +8.26   2.86x
+     20%      39    +20.40     +7.13   2.86x
+
+--- concentration of the band's total drag ---
+  band total +1630.6 bps over 65 trades; mean = +25.09
+  top  1 hold    +267.7 bps =  16.4% of the total   (dropped, the remaining 64 average  +21.29 = 2.00x book)
+  top  3 hold    +758.9 bps =  46.5% of the total   (dropped, the remaining 62 average  +14.06 = 1.32x book)
+  top  5 hold   +1185.5 bps =  72.7% of the total   (dropped, the remaining 60 average   +7.42 = 0.70x book)
+  top 10 hold   +1952.7 bps = 119.8% of the total   (dropped, the remaining 55 average   -5.86 = -0.55x book)
+
+--- leave-one-out (drop one band trade) ---
+  full-sample ratio 2.36x
+  band mean only, book fixed:  2.00x .. 2.85x   median 2.37x
+  both means recomputed:       2.16x .. 2.61x   median 2.37x
+  tightest: dropping CDW (2026-08-05) -> 2.16x
+  widest:   dropping ZBRA (2026-05-12) -> 2.61x
+
+--- bootstrap of the ratio of means (independent resampling, 20000 draws) ---
+  ratio 2.36x   95% [-0.24x, 11.20x]   5th pct 0.23x   P(ratio < 1) = 0.153
+
+--- verdict ---
+  (a) 10%-trimmed ratio 2.86x >= 2.0 ? PASS
+  (b) LOO min ratio      2.16x >= 1.75 ? PASS
+  (c) bootstrap 5th pct  0.23x >= 1.25 ? FAIL
+  -> 2x claim: WITHDRAWN
+  (d) premium: ratio 2.36x > 1 and 5th pct 0.23x > 1.0 ? FAIL
+
+--- context only, not part of the pre-registered test: net edge at the floor/stress cost ---
+  mean net_floor +1.473%  median +1.517%   mean net_stress +1.322%
+
+==============================================================================
+MONOTONICITY: is drag a gradient in gap size, or a step?
+==============================================================================
+        band     n      mean    median   ratio     step
+        3-5%   117     +7.84     +3.93   0.74x  
+        5-6%    44    +12.03    +10.53   1.13x    +4.19
+        6-8%    59     +6.40     -1.32   0.60x    -5.63
+       8-10%    41     +0.39     +5.28   0.04x    -6.01
+      10-12%    25    +30.29    +31.70   2.84x   +29.90
+      12-15%    16    -25.39     -6.57  -2.38x   -55.68
+      15-25%    16     +1.09    -15.96   0.10x   +26.47
+       >=25%     8   +157.76   +201.23  14.81x  +156.68
+  adjacent steps: 7, negative 3 (NOT monotone)
+
+  |gap| >= 3%   n=326
+    Spearman rho(|gap|, drag)  +0.031   cluster 95% [-0.100, +0.161]
+    OLS slope (bps per 1 pp of gap) +1.91   cluster 95% [-0.02, +4.33]
+
+  |gap| >= 6%   n=165
+    Spearman rho(|gap|, drag)  +0.092   cluster 95% [-0.100, +0.165]
+    OLS slope (bps per 1 pp of gap) +2.51   cluster 95% [-0.05, +4.32]
+
+--- monotonicity verdict ---
+  negative adjacent steps: 3 of 7
+  (e) monotone ? FAIL
+
+==============================================================================
+SUMMARY (thresholds as pre-registered; nothing moved)
+==============================================================================
+      band     n   ratio   trim10   LOOmin   boot5          2x   premium
+      3-5%   117   0.74x    0.87x    0.62x  -0.29x   WITHDRAWN      FAIL
+     5-10%   144   0.60x    0.37x    0.50x  -0.43x   WITHDRAWN      FAIL
+     6-10%   100   0.37x   -0.00x    0.19x  -0.93x   WITHDRAWN      FAIL
+      >=6%   165   1.15x    1.06x    1.09x   0.06x   WITHDRAWN      FAIL
+     >=10%    65   2.36x    2.86x    2.16x   0.23x   WITHDRAWN      FAIL
+
+control note: the >=10% row is resampled on seed 20261124+4, not the seed used in
+data/fade_vwap_severity_check.txt, so its bootstrap 5th pct reads 0.23x here against
+0.26x there.  Ratio 2.36x, median ratio 3.23x, the four trims and the LOO 2.16x-2.61x
+range reproduce to 2 dp, and the verdict is the same FAIL on leg (c).

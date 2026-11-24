@@ -276,3 +276,49 @@ quantity, and the 6% cut remains the only multiplicity survivor.
 Sources: `fade_vwap_severity_check.py`, `data/fade_vwap_severity_check.txt`,
 `logs/fade_vwap_severity_check.log`. Bootstrap 20,000 independent resamples of each mean,
 seed 20261124. Nothing in `STRATEGY.md`, `REVISION.md` or any legacy script changes.
+
+### 5.1 Band battery (2026-11-24) — the ≥6% cut carries no drag premium either
+
+The same pre-registered battery from §5, run on the ≥6% cut and on the 3–5%, 5–10% and
+6–10% bands (`fade_band_robustness.py`; report `data/fade_band_robustness.txt`). The ≥10%
+row reproduces §5 exactly (2.36×, 10% trim 2.86×, LOO min 2.16×, FAIL), so this is the
+same harness, not a looser one. Bands overlap by construction and are separate
+populations; their counts are not additive.
+
+| band | n | mean drag | ratio to book | 10% trim | LOO min | boot 5th | premium |
+|---|---|---|---|---|---|---|---|
+| 3–5% | 117 | +7.84 | 0.74× | 0.87× | 0.62× | −0.29× | FAIL |
+| 5–10% | 144 | +6.41 | 0.60× | 0.37× | 0.50× | −0.43× | FAIL |
+| 6–10% | 100 | +3.94 | 0.37× | −0.00× | 0.19× | −0.93× | FAIL |
+| ≥6% | 165 | +12.27 | 1.15× | 1.06× | 1.09× | 0.06× | FAIL |
+| ≥10% (control) | 65 | +25.09 | 2.36× | 2.86× | 2.16× | 0.23× | FAIL |
+
+The 6–10% band is where the ≥6% figure comes from, and it does not pay the book's drag:
+mean +3.94 bps against +10.65, median +0.54 against +5.04, ratio 0.37× the book (0.29×
+the rest of the book), 10% trimmed mean −0.01 bps (ratio −0.00×), 20% trim −0.21, LOO
+0.19–0.48×, bootstrap 95% [−1.42×, 3.13×], P(ratio < 1) = 0.789. It is worse than the
+print on 51 of 100 trades — a coin flip — and its total drag is +394.0 bps, of which one
+trade (top 1) is 52.5%; drop the top five and the remaining 95 average −5.17 bps. Drag in
+this band is ~0 with the sign undetermined.
+
+The ≥6% aggregate is the ≥10% tail in disguise. Its +2024.6 bps of signed drag is
+**+1630.6 bps (80.5%) from the ≥10% trades**, which are 39.4% of the bucket; the whole
+6–10% part contributes +394.0 (19.5%). The ≥6% bucket fails the premium test on
+precision as well: ratio 1.15×, 10% trim 1.06×, LOO 1.09–1.22×, bootstrap 95%
+[−0.18×, 5.37×], 5th percentile 0.06×, P(ratio < 1) = 0.425. So **+12.27 bps is the
+≥6% aggregate, not the cost of a 6%-and-up entry, and must never be quoted as one.**
+Equivalently: entry cost does not penalise the 6–10% entry, it slightly favours it; the
+penalty that makes ≥6% look expensive belongs to the ≥10% tail.
+
+Drag is not monotone across bands. Band means run 3–5% +7.84, 5–6% +12.03, 6–8% +6.40,
+8–10% +0.39, 10–12% +30.29, 12–15% −25.39, 15–25% +1.09, >25% +157.76; 3 of the 7
+adjacent steps are negative. Spearman ρ(|gap|, drag) = +0.031 (session-clustered 95%
+[−0.100, +0.161]) over ≥3% and +0.092 [−0.100, +0.165] over ≥6%; the OLS slope over ≥6%
+is +2.51 bps per gap point, [−0.05, +4.32]. Gaps do not price a drag gradient, so no band
+cut can be justified by one.
+
+The 6% cut itself is unchanged and still rests on the net-edge multiplicity result. What
+this removes is the last drag-based reason to keep it, and the licence to describe the
+≥6% bucket's entry cost with the ≥10% number. Sources: `fade_band_robustness.py`,
+`data/fade_band_robustness.txt`, `logs/fade_band_robustness.log`; bootstrap 20,000 draws
+for ratios, 10,000 session-clustered draws for ρ and the slope, seed 20261124.
