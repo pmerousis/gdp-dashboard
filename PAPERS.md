@@ -225,3 +225,54 @@ decaying, and it cannot trigger a trade.
 
 Scripts: `fade_exit_legs.py` is new and edits nothing existing. It imports only
 `fade_common.clustered` and `read_book`. Runtime ~14 s.
+
+---
+
+## 5. Correction (2026-11-24) — the ≥10% "2× drag" secondary is withdrawn
+
+**This is a labelled retraction of a secondary result, not of any T2 number.** The claim
+being withdrawn is the one recorded in commit `ffe98c4` and implied by the band table of
+`data/fade_vwap_volume.txt`: that trades gapping ≥10% pay **2.36× the book's signed entry
+drag** (+25.09 bps vs +10.65 bps). The measurement behind it is unchanged and
+reproducible; what fails is the claim built on top of it.
+
+`fade_vwap_severity_check.py` wrote its pass rule into the docstring before the run: the
+ratio stands only if (a) the 10%-trimmed ratio is ≥ 2.0, (b) the leave-one-out minimum is
+≥ 1.75, and (c) the bootstrap 5th percentile of the ratio of means is ≥ 1.25.
+
+| leg | result | threshold | verdict |
+|---|---|---|---|
+| (a) 10%-trimmed ratio | 2.86× | ≥ 2.0 | PASS |
+| (b) LOO min ratio (both means recomputed) | 2.16× | ≥ 1.75 | PASS |
+| (c) bootstrap 5th pct of the ratio | **0.26×** | ≥ 1.25 | **FAIL** |
+
+It is not a single-outlier artifact: the median ratio is 3.23×, the 20% trim is 2.86×,
+and no one trade takes the ratio below 2.16× (tightest case, dropping CDW 2026-08-05).
+What kills it is **precision**. The group's signed drag has sd 105.2 bps against a mean of
+25.1 on n=65; the 95% interval for the ratio is [−0.21×, +11.31×] and P(ratio < 1) =
+0.152. The five largest trades hold 73% of the group's signed total — drop them and the
+remaining 60 average +7.42 bps, 0.70× the book.
+
+There is also **no monotone severity gradient**, so "≥10%" is a pooling artifact rather
+than a threshold:
+
+| band | n | mean drag (bps) | ratio to book |
+|---|---|---|---|
+| 10–12% | 25 | +30.29 | 2.84× |
+| 12–15% | 16 | −25.39 | −2.38× |
+| 15–25% | 16 | +1.09 | 0.10× |
+| >25% | 8 | +157.76 | 14.81× |
+
+Spearman ρ(\|gap\|, drag) ≈ 0 over the whole book (+0.017; ≈+0.03 with ties handled
+explicitly). Two adjacent bands carry opposite signs, and the whole ratio is carried by
+eight trades above 25%.
+
+**What stands.** T2's measured entry cost — +10.65 bps signed, [−1.82, +23.27] — and the
+re-priced book at the floor (+0.316%) and at stress (+0.164%) are untouched. **What does
+not stand.** Any use of "≥10% trades pay 2× the drag" as a rule, as a severity story, or
+as a reason to size up wide gaps. Severity stays a region (≈6–15%), not a monotone
+quantity, and the 6% cut remains the only multiplicity survivor.
+
+Sources: `fade_vwap_severity_check.py`, `data/fade_vwap_severity_check.txt`,
+`logs/fade_vwap_severity_check.log`. Bootstrap 20,000 independent resamples of each mean,
+seed 20261124. Nothing in `STRATEGY.md`, `REVISION.md` or any legacy script changes.

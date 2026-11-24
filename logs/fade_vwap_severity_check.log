@@ -1,0 +1,72 @@
+fade_vwap_severity_check   T2 secondary: is the >=10% drag a mean-effect?
+source data/fade_vwap_volume.csv   book 326 trades / 110 sessions   group |gap| >= 10%  n=65
+pre-registered pass rule: stands only if (a) 10%-trimmed ratio >= 2.0, (b) LOO min ratio >= 1.75, (c) bootstrap 5th pct of mean ratio >= 1.25.
+
+--- distribution of signed drag, bps ---
+  book        n=326  mean  +10.65  median  +5.04  sd  80.14  min  -314.77  max  +267.69
+  >=10% group n= 65  mean  +25.09  median +16.26  sd 105.17  min  -314.77  max  +267.69
+  group is worse than the print on 38/65 trades (58.5%), against 54.6% for the book
+
+--- median ---
+  median drag: >=10% +16.26 vs book +5.04  -> median ratio 3.23x   (bootstrap 95% for the group median -8.97, +39.63)
+  trades above the book mean drag inside the group: 36/65
+
+--- trimmed means (symmetric, floor(n*frac) dropped each end) ---
+    trim  n kept     >=10%      book   ratio
+      0%      65    +25.09    +10.65   2.36x
+      5%      59    +26.25     +9.40   2.79x
+     10%      53    +23.64     +8.26   2.86x
+     20%      39    +20.40     +7.13   2.86x
+
+--- concentration of the group's total drag ---
+  group total +1630.6 bps over 65 trades; mean = total/n = +25.09
+  top  1 trade(s) hold    +267.7 bps =  16.4% of the total  (dropped, the remaining 64 average  +21.29 = 2.00x book)
+  top  3 trade(s) hold    +758.9 bps =  46.5% of the total  (dropped, the remaining 62 average  +14.06 = 1.32x book)
+  top  5 trade(s) hold   +1185.5 bps =  72.7% of the total  (dropped, the remaining 60 average   +7.42 = 0.70x book)
+  top 10 trade(s) hold   +1952.7 bps = 119.8% of the total  (dropped, the remaining 55 average   -5.86 = -0.55x book)
+
+
+--- finer gap bands inside the >=10% group (is severity continuous or a threshold?) ---
+    10-12%  n= 25  mean  +30.29  median  +31.70  ratio-to-book 2.84x
+    12-15%  n= 16  mean  -25.39  median   -6.57  ratio-to-book -2.38x
+    15-25%  n= 16  mean   +1.09  median  -15.96  ratio-to-book 0.10x
+      >25%  n=  8  mean +157.76  median +201.23  ratio-to-book 14.81x
+  Spearman rho(|gap|, drag) over the whole book: +0.017
+
+  worst drag trades in the group (top 10):
+    symbol session    side     gap%  drag bps  entry vol
+    CDW    2026-08-05 LONG   -25.16   +267.69       170k
+    CHTR   2026-06-29 SHORT  +25.77   +257.28       674k
+    HPE    2026-06-02 SHORT  +34.08   +233.95      7820k
+    PODD   2026-08-05 LONG   -23.27   +216.08       334k
+    GNRC   2026-09-17 SHORT  +31.06   +210.48       362k
+    CHTR   2026-07-24 LONG   -11.63   +201.22       383k
+    FTNT   2026-10-29 LONG   -26.59   +191.97       802k
+    DELL   2026-11-12 LONG   -10.07   +135.59       331k
+    SNA    2026-10-22 LONG   -10.64   +119.37        32k
+    FLEX   2026-07-29 LONG   -11.75   +119.08       214k
+
+--- leave-one-out (drop one group trade) ---
+  full-sample ratio 2.36x
+  group mean only, book mean fixed:  range 2.00x .. 2.85x   median 2.37x
+  both means recomputed:             range 2.16x .. 2.61x   median 2.37x
+  tightest case: dropping CDW (2026-08-05) -> 2.16x
+  widest case:  dropping ZBRA (2026-05-12) -> 2.61x
+
+--- bootstrap of the ratio of means (independent resampling, seed 20261124) ---
+  ratio 2.36x   95% [-0.21x, 11.31x]   P(ratio < 1) = 0.152
+
+--- verdict against the pre-registered rule ---
+  (a) 10% trimmed ratio 2.86x >= 2.0 ? PASS
+  (b) LOO min ratio      2.16x >= 1.75 ? PASS
+  (c) bootstrap 5th pct  0.26x >= 1.25 ? FAIL
+
+  RESULT: the 2x secondary FAILS the pre-registered rule and is withdrawn
+
+--- what actually failed (interpretation, thresholds above unchanged) ---
+  central tendency: median ratio 3.23x, 10% trimmed 2.86x, 20% trimmed 2.86x, LOO min 2.16x
+  so the point estimate is not built by a few trades lifting the mean: the middle
+  of the group is elevated too, and no single trade takes the ratio below 2.16x.
+  what fails is precision: within-group sd 105.2 bps against a mean of 25.1, n=65,
+  and a ratio interval whose lower bound is below 1.0.  The top 5 trades also hold
+  73% of the group's signed total, so the tail, not the body, is what a 2x claim would have to rely on.
