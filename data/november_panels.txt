@@ -1,5 +1,5 @@
 November 2026 - fade vs burst, per session
-costs: 18 bps round trip (28 bps when a stop fills), $10,000 per trade; data ends 2026-11-23
+costs: 18 bps round trip (28 bps when a stop fills), $10,000 per trade; data ends 2026-11-24
 
 Mon 2 Nov 2026   (0 burst positions carried in)
   FADE   2 trades  day     +177  cumulative      +177
@@ -180,5 +180,12 @@ Mon 23 Nov 2026   (2 burst positions carried in)
     HPE    SHORT entry     46.37 exit     48.31  gross  -4.19% cost 18bp  net  -4.37%     -437
   BURST  0 entries day       +0  cumulative   -15,409
 
-november total: fade -4,822 on 68 trades, burst -15,409 on 51 trades
-cumulative after 15 sessions: fade -4,822, burst -15,409
+Tue 24 Nov 2026   (0 burst positions carried in)
+  FADE   1 trades  day     +179  cumulative    -4,643
+    SJM    LONG  entry    128.34 exit    130.87  gross  +1.97% cost 18bp  net  +1.79%     +179
+  BURST  2 entries day     -550  cumulative   -15,959
+    J      LONG  entry    152.07 exit    152.01  1/5 time     gross  -0.04% net  -0.22%      -22
+    CDW    LONG  entry    169.94 exit    161.44  1/5 stop     gross  -5.00% net  -5.28%     -528
+
+november total: fade -4,643 on 69 trades, burst -15,959 on 53 trades
+cumulative after 16 sessions: fade -4,643, burst -15,959

@@ -2,13 +2,13 @@ DAILY PANEL - every monitored strategy, one section per session
 costs: 18 bps round trip, $10,000 per trade; gross from each engine
 orb: whole record on the Polygon cache (orb_record_ext.py); one book, one feed
 burst: a hold cut short by the last session is marked there and labelled an edge mark
-sessions covered: 142 (Mon 04 May 2026 .. Mon 23 Nov 2026)
+sessions covered: 143 (Mon 04 May 2026 .. Tue 24 Nov 2026)
 
 strategy               sessions  trades        first         last   win%      net $  best day  worst day
-GAP-BAND FADE               113     343   2026-05-04   2026-11-23   51.9      7,936     2,997     -2,311
-OPENING-RANGE BIAS          142    2059   2026-05-04   2026-11-23   45.9    -13,654     4,623     -4,986
-TOP-20 DOJI                  16     187   2026-11-02   2026-11-23   46.5     -2,177     2,346     -1,867
-MOMENTUM BURST              103     388   2026-05-04   2026-11-19   37.9      1,138     8,066    -12,752
+GAP-BAND FADE               114     344   2026-05-04   2026-11-24   52.0      8,114     2,997     -2,311
+OPENING-RANGE BIAS          143    2075   2026-05-04   2026-11-24   46.1    -12,631     4,623     -4,986
+TOP-20 DOJI                  17     200   2026-11-02   2026-11-24   47.5     -1,305     2,346     -1,867
+MOMENTUM BURST              104     390   2026-05-04   2026-11-24   37.7        588     8,066    -12,752
 
 ================================================================================================
 Mon 04 May 2026   (22 trades across 3 strategies)
@@ -3788,4 +3788,43 @@ Mon 23 Nov 2026   (45 trades across 3 strategies)
     HPE    SHORT     46.37  gross  -4.67%  net  -4.85%    -485   bias stop
 
 ================================================================================================
-totals: GAP-BAND FADE +7,936   OPENING-RANGE BIAS -13,654   TOP-20 DOJI -2,177   MOMENTUM BURST +1,138
+Tue 24 Nov 2026   (32 trades across 4 strategies)
+  GAP-BAND FADE           1 trades  day    +179  cum    +8,114  win 100%
+    SJM    LONG     128.34 ->    130.87  gross  +1.97%  net  +1.79%    +179   close
+  OPENING-RANGE BIAS     16 trades  day  +1,023  cum   -12,631  win  62%
+    SNDK   SHORT     80.26 ->     77.91  gross  +2.93%  net  +2.75%    +275   bias stop
+    NKE    LONG      34.76 ->     35.75  gross  +2.85%  net  +2.67%    +267   bias stop
+    ADI    SHORT    322.00 ->    313.59  gross  +2.61%  net  +2.43%    +243   bias stop
+    DE     SHORT    628.21 ->    613.69  gross  +2.31%  net  +2.13%    +213   bias stop
+    DELL   SHORT    301.42 ->    294.58  gross  +2.27%  net  +2.09%    +209   bias stop
+    HPE    SHORT     40.77 ->     40.19  gross  +1.42%  net  +1.24%    +124   bias stop
+    SJM    LONG     129.19 ->    130.87  gross  +1.30%  net  +1.12%    +112   bias stop
+    KLAC   SHORT    134.97 ->    133.65  gross  +0.97%  net  +0.79%     +79   bias stop
+    DLTR   LONG     153.29 ->    154.66  gross  +0.89%  net  +0.71%     +71   bias stop
+    KKR    LONG      92.90 ->     93.08  gross  +0.19%  net  +0.01%      +1   bias stop
+    DG     LONG     138.66 ->    138.67  gross  +0.01%  net  -0.17%     -17   bias stop
+    TECH   LONG      72.83 ->     72.84  gross  +0.01%  net  -0.17%     -17   bias stop
+    A      SHORT    182.11 ->    183.50  gross  -0.76%  net  -0.94%     -94   bias stop
+    AMD    SHORT    410.00 ->    413.25  gross  -0.79%  net  -0.97%     -97   bias stop
+    IQV    LONG     255.38 ->    252.08  gross  -1.29%  net  -1.47%    -147   bias stop
+    CRWD   LONG     214.80 ->    210.89  gross  -1.82%  net  -2.00%    -200   bias stop
+  TOP-20 DOJI            13 trades  day    +872  cum    -1,305  win  62%
+    SNDK   SHORT     80.90  gross  +2.93%  net  +2.75%    +275   bias stop
+    NKE    LONG      34.64  gross  +2.85%  net  +2.67%    +267   bias stop
+    DE     SHORT    629.95  gross  +2.31%  net  +2.13%    +213   bias stop
+    DELL   SHORT    302.22  gross  +2.27%  net  +2.09%    +209   bias stop
+    HPE    SHORT     41.54  gross  +1.42%  net  +1.24%    +124   bias stop
+    SJM    LONG     128.34  gross  +1.30%  net  +1.12%    +112   bias stop
+    KLAC   SHORT    136.18  gross  +0.97%  net  +0.79%     +79   bias stop
+    DLTR   LONG     152.06  gross  +0.89%  net  +0.71%     +71   bias stop
+    DG     LONG     137.54  gross  +0.01%  net  -0.17%     -17   bias stop
+    TECH   LONG      72.82  gross  +0.01%  net  -0.17%     -17   bias stop
+    AMD    SHORT    414.66  gross  -0.79%  net  -0.97%     -97   bias stop
+    IQV    LONG     255.13  gross  -1.29%  net  -1.47%    -147   bias stop
+    CRWD   LONG     213.56  gross  -1.82%  net  -2.00%    -200   bias stop
+  MOMENTUM BURST          2 trades  day    -550  cum      +588  win   0%
+    J      LONG     152.07  gross  -0.04%  net  -0.22%     -22   hold 5 · time · 2026-11-24 · edge mark 1/5
+    CDW    LONG     169.94  gross  -5.00%  net  -5.28%    -528   hold 5 · stop · 2026-11-24
+
+================================================================================================
+totals: GAP-BAND FADE +8,114   OPENING-RANGE BIAS -12,631   TOP-20 DOJI -1,305   MOMENTUM BURST +588

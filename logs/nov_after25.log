@@ -1,0 +1,154 @@
+=== 2026-11-25 19:39:29 waiting for pull pid=, rebuild end=2026-11-24 ===
+=== 2026-11-25 19:39:29 pull did not report done; aborting rebuild ===
+=== 2026-11-25 21:22:35 waiting for pull pid=, rebuild end=2026-11-24 ===
+pm_5m: merged 503 files, 39180 new bars, 0 refused (would have lost bars)
+pm_hist: merged 395 files, 6425 new bars, 0 refused (would have lost bars)
+pm_5m: symbols by last bar date -> 2026-10-30:1, 2026-11-24:503
+pull exit: 0
+=== 2026-11-25 21:22:35 snapshots: data/backups/fade_book_pre_20261125-212235-5230.csv / data/backups/burst_book_pre_20261125-212235-5230.csv ===
+=== 2026-11-25 21:22:35 rebuild cache_ext from merged bars ===
+cache_ext: 503 symbols written, 0 index files copied (506 daily caches seen)
+=== 2026-11-25 21:22:58 rebuild fade book to a temp path (end 2026-11-24) ===
+Universe: 503 S&P 500 constituents (Wikipedia)
+skipped: {'doji': 656}
+
+candidates 2204 -> fade trades 344 over 114 sessions, 196 symbols
+baseline P&L: +0.416%/trade (total +143.1%), win 54.1%
+by side: LONG n=167 +0.47%, SHORT n=177 +0.37%
+-> data/fade_book_ext_new.csv
+=== 2026-11-25 21:27:24 verify and install the fade book ===
+fade: pre=343 subset=343 matched=343 maxdiff=8.881784197001252e-16 new=344
+INSTALLED fade book: 344 trades, 114 sessions, last 2026-11-24
+  new sessions: [datetime.date(2026, 11, 24)] (1 trades)
+=== 2026-11-25 21:27:25 rebuild burst book (end 2026-11-24) ===
+window 2026-05-04..2026-11-24 (signal session and entry must both fall inside)
+cost model: 8 bps slip + 1 bp commission per side = 18 bps round trip; stops pay 10 bps more
+pre-registered: hold 5 sessions, stop 5%
+universe: 502 S&P 500 names (today's list - survivorship)
+
+=== 1. primary configuration ===
+book                                  n sess     mean  95% CI                   med      win PF   total$      DD      avg cap  RoC   Sharpe
+young TI65 + 4%, hold 5, stop 5%    390  104   +0.02% [ -1.15, +1.32]  med  -2.30% win 37.7% PF 1.07  $    +588  DD $ -39161  cap $  106k  RoC   +0.6%  Sh -1.80
+4% + TI65 (not young), same exits   835  127   -0.55% [ -1.55, +0.49]  med  -4.49% win 36.4% PF 0.88  $  -45869  DD $ -95463  cap $  218k  RoC  -21.1%  Sh -2.78
+(5 signals dropped for insufficient forward bars)
+
+=== 2. what the stop does (primary hold) ===
+no stop    n= 390 mean  +0.35%  stopped  0.0%  mean stopped   +nan%  mean time-exit  +0.35%  win 44.4%
+stop 3%    n= 390 mean  +0.11%  stopped 62.1%  mean stopped  -3.51%  mean time-exit  +6.03%  win 30.3%
+stop 5%    n= 390 mean  +0.02%  stopped 43.8%  mean stopped  -5.66%  mean time-exit  +4.45%  win 37.7%
+stop 8%    n= 390 mean  +0.19%  stopped 21.5%  mean stopped  -8.89%  mean time-exit  +2.68%  win 42.8%
+
+=== 3. holding-period x stop sensitivity (mean net % / n) ===
+hold             no stop                3%                5%                8%
+3           +0.03% (390)      -0.21% (390)      -0.37% (390)      -0.06% (390)
+5           +0.35% (390)      +0.11% (390)      +0.02% (390)      +0.19% (390)
+10          +0.01% (390)      -0.20% (390)      -0.55% (390)      -0.40% (390)
+
+=== 4. cost sensitivity, primary exits ===
+  0 bps round trip: mean  +0.20%  [ -0.99, +1.48]  total $  +7608  win 39.0%
+ 10 bps round trip: mean  +0.10%  [ -1.08, +1.33]  total $  +3708  win 38.7%
+ 18 bps round trip: mean  +0.02%  [ -1.21, +1.28]  total $   +588  win 37.7%
+ 30 bps round trip: mean  -0.10%  [ -1.28, +1.20]  total $  -4092  win 37.7%
+ 50 bps round trip: mean  -0.30%  [ -1.47, +1.05]  total $ -11892  win 36.7%
+
+=== 5. against the fade, same sessions, same 18 bps ===
+book                                  n sess     mean  95% CI                   med      win PF   total$      DD      avg cap  RoC   Sharpe
+young TI65 + 4% (net)               390  104   +0.02% [ -1.19, +1.30]  med  -2.30% win 37.7% PF 1.07  $    +588  DD $ -39161  cap $  106k  RoC   +0.6%  Sh -1.80
+gap-band fade (gross, as reported)  344  114   +0.42% [ -0.06, +0.89]  med  +0.47% win 54.1% PF 1.53  $  +14306  DD $  -6381  cap $   26k  RoC  +54.8%  Sh 1.85
+gap-band fade (same 18 bps)         344  114   +0.24% [ -0.23, +0.72]  med  +0.29% win 52.0% PF 1.34  $   +8114  DD $  -6939  cap $   26k  RoC  +31.1%  Sh 0.92
+burst minus fade, per trade: -0.22%  95% CI [-1.47,+1.12]
+days held: burst 5 vs fade 1 - the RoC column is the fair comparison; the per-trade one flatters the fade.
+
+=== 6. is the burst book just its tail? ===
+total +5.9% on one $10k slot; top 5 trades 2729% of it, top 10 4782%
+drop best 1   mean  -0.09%  (n=389, win 38%)
+drop best 5   mean  -0.40%  (n=385, win 37%)
+drop best 10  mean  -0.73%  (n=380, win 36%)
+drop best 20  mean  -1.21%  (n=370, win 34%)
+sessions with positive realised P&L: 37% of 111; worst session -71.6%
+
+notes: entries are the next session's open (no intraday entry modelled),
+signals cluster on the same days, positions are $10k flat with no
+compounding, and today's S&P 500 membership flatters any long momentum book.
+burst: pre=388 settled=386 (edge 2026-11-23) matched=386 maxdiff=0.0 max|dentry_px|=0.0 new=390
+burst: 2 edge-marked holds may extend with the new session
+burst book kept: 390 rows, last entry 2026-11-24
+=== 2026-11-25 21:27:35 rebuild top20 candidates ===
+Universe: 503 S&P 500 constituents (Wikipedia)
+skipped: {'doji': 656}
+November picks after the doji rule: 263 over 17 sessions
+
+                               book  trades  win%  avg%  median%  net avg%  best%  worst%  gross $  net $
+             close 09:35, all picks     263  49.8 -0.11     0.00     -0.29    9.9   -11.3    -2849  -7583
+               bias stop, all picks     200  51.5  0.11     0.03     -0.07    9.1   -11.4     2295  -1305
+close 09:35 + opposite-extreme stop     263  41.4  0.08    -0.57     -0.10    9.9    -7.5     2013  -2721
+
+   session  picks  doji  bias trades  bias net $  close net $
+2026-11-02     18     0           17        2346         3075
+2026-11-03     17     0           10         160          -53
+2026-11-04     16     0           13       -1636        -2312
+2026-11-05     16     0           12        2264          952
+2026-11-06     13     0            9        -165         -343
+2026-11-09     15     0           10        -840        -3260
+2026-11-10     16     0           11       -1629        -1670
+2026-11-11     15     0           10       -1611        -1067
+2026-11-12     16     0           12        2161         1543
+2026-11-13     15     0           10         182         -857
+2026-11-16     14     0           11        -694         -879
+2026-11-17     15     0           11       -1283        -1845
+2026-11-18     17     0           13         687          186
+2026-11-19     12     0            8       -1867        -3557
+2026-11-20     17     0           15       -1025         -161
+2026-11-23     17     0           15         773          947
+2026-11-24     14     0           13         872         1721
+
+fade book, same month: 69 trades, -0.49%/trade gross, net $-4,643
+
+-> /workspace/chats/7d785f54fd1d983928886389/data/nov_top20_candidates.csv
+
+--- cross-check vs the fade book (same Polygon cache) ---
+November fade trades 69  present here 69  missing 0
+max |fade pnl - close_pct| = 0.00e+00  median 0.00e+00
+CROSS-CHECK PASSED
+=== 2026-11-25 21:31:45 rerun ORB bias on the extended cache ===
+Universe: 503 S&P 500 constituents (Wikipedia)
+cache: 502 symbols, 17 November sessions, 340 top-20 picks, 240 filled bias stops
+            picks  net_usd  avg_pct
+session                            
+2026-11-02     19  2135.45     1.12
+2026-11-03     11    48.54     0.04
+2026-11-04     16 -1536.21    -0.96
+2026-11-05     14  2346.17     1.68
+2026-11-06     13  -878.93    -0.68
+2026-11-09     13  -971.23    -0.75
+2026-11-10     13 -1396.25    -1.07
+2026-11-11     12 -1396.72    -1.16
+2026-11-12     14  1936.98     1.38
+2026-11-13     13  -186.79    -0.14
+2026-11-16     15 -1055.49    -0.70
+2026-11-17     13 -1532.95    -1.18
+2026-11-18     15   537.10     0.36
+2026-11-19     11 -2071.69    -1.88
+2026-11-20     15 -1025.26    -0.68
+2026-11-23     17   890.95     0.52
+2026-11-24     16  1023.04     0.64
+
+November ORB bias (Polygon cache): 240 trades, -0.13% net/trade, $-3,133, win 46.7%
+
+vintage overlap 2026-11-02: old book 17 trades +1.81% gross  |  Polygon 19 trades +1.30% gross  (different ranking, not a discrepancy)
+picks with no bias fill (no touch / no colour): 100
+-> data/orb_nov_ext.csv
+=== 2026-11-25 21:32:51 rerun the whole ORB record on the extended cache ===
+Universe: 503 S&P 500 constituents (Wikipedia)
+cache: 502 symbols, 143 sessions (2026-05-04 .. 2026-11-24), 2860 top-20 picks, 2075 filled bias stops
+record: 2075 trades, -0.06% net/trade, $-12,631, win 46.1%
+November slice: 240 trades, -0.13% net/trade, $-3,133
+November matches data/orb_nov_ext.csv row for row: True (240 vs 240 rows, 240 matched, 0 side differences, max pnl difference 0.0e+00)
+
+vintage overlap on 21 sessions (2026-10-05 .. 2026-11-02): Yahoo 305 trades -0.07% gross  |  Polygon 308 trades -0.01% gross (different ranking, not a discrepancy)
+picks with no bias fill (no touch / no colour): 785
+-> data/orb_record_ext.csv
+=== 2026-11-25 21:34:00 regenerate the panels ===
+-rw-r--r-- 1 fb7d785f54fd1d983928886389 freebuff 822860 Nov 25 21:34 data/daily_panel.html
+-rw-r--r-- 1 fb7d785f54fd1d983928886389 freebuff  66415 Nov 25 21:34 data/november_panels.html
+=== 2026-11-25 21:34:02 finished ===
