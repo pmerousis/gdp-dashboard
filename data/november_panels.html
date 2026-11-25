@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>November 2026 - fade vs burst</title>
+<style>
+  :root { --bg:#0f1115; --card:#171a21; --line:#242a35; --ink:#e7eaf0;
+           --muted:#8b93a7; --up:#3ddc97; --down:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+          font:14px/1.45 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { padding:28px 26px 10px; max-width:1400px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 6px; letter-spacing:-.2px; }
+  .sub { color:var(--muted); max-width:900px; margin:0 0 18px; }
+  .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;
+            margin-bottom:8px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px;
+           padding:12px 14px; }
+  .stat .k { color:var(--muted); font-size:11px; text-transform:uppercase;
+              letter-spacing:.6px; }
+  .stat .v { font-size:19px; font-variant-numeric:tabular-nums; margin-top:3px; }
+  main { max-width:1400px; margin:0 auto; padding:14px 26px 40px; }
+  .day { background:var(--card); border:1px solid var(--line); border-radius:12px;
+          padding:16px 18px 12px; margin-bottom:18px; }
+  .dayhead { display:flex; justify-content:space-between; align-items:baseline;
+              gap:12px; flex-wrap:wrap; }
+  h2 { font-size:16px; margin:0; }
+  .sess { color:var(--muted); font-size:11px; font-weight:400; margin-left:10px; }
+  .badges { display:flex; gap:8px; flex-wrap:wrap; }
+  .badge { border:1px solid var(--line); border-radius:999px; padding:3px 10px;
+            font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .badge b { color:var(--ink); }
+  .carry { color:var(--muted); font-size:11.5px; margin:6px 0 12px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .book h3 { font-size:12px; text-transform:uppercase; letter-spacing:.6px;
+              color:var(--muted); margin:0 0 8px; font-weight:600; }
+  table { width:100%; border-collapse:collapse;
+           font-variant-numeric:tabular-nums; }
+  th { text-align:right; font-size:10.5px; text-transform:uppercase;
+        letter-spacing:.5px; color:var(--muted); font-weight:600;
+        padding:0 6px 6px; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  td { padding:5px 6px; border-bottom:1px solid #1c212b; }
+  tbody tr:last-child td { border-bottom:none; }
+  .num { text-align:right; white-space:nowrap; }
+  .sym { font-weight:600; }
+  .muted { color:var(--muted); }
+  .up { color:var(--up); }
+  .down { color:var(--down); }
+  .flat { color:var(--muted); }
+  .side { font-size:10px; padding:1px 6px; border-radius:4px;
+           border:1px solid var(--line); }
+  .side.long { color:var(--up); }
+  .side.short { color:var(--down); }
+  .why { color:var(--muted); font-size:10px; margin-left:5px; }
+  .flag { color:#ffcf6b; font-size:10px; margin-left:4px; }
+  .none { color:var(--muted); font-size:12.5px; font-style:italic;
+           padding:8px 0 14px; margin:0; }
+  tfoot td { border-top:1px solid var(--line); color:var(--muted);
+              font-size:11.5px; padding-top:7px; }
+  .cum { color:var(--muted); font-size:11.5px; margin:10px 0 0; }
+  footer { max-width:1400px; margin:0 auto; padding:0 26px 40px;
+            color:var(--muted); font-size:11.5px; }
+  footer p { margin:4px 0; }
+  @media (max-width:980px) {
+    .grid { grid-template-columns:1fr; }
+    .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+</style></head><body>
+<header>
+  <h1>November 2026 &mdash; two books, day by day</h1>
+  <p class="sub">Every November session the books cover. <b>Fade</b>: gap of 3% or more,
+  position against the gap, entered at the 09:35 close, exited at the close.
+  <b>Burst</b>: the quoted system's young-TI65 + 4% breakout, entered at the next
+  open, held 5 sessions with a 5% stop. $10,000 per trade, 18 bps round-trip
+  cost (28 bps when a stop fills). Data ends 2026-11-23; later
+  November sessions are not in the dataset.</p>
+  <div class="stats">
+    <div class="stat"><div class="k">fade net, November</div>
+      <div class="v down">-4,822</div>
+      <div class="k">68 trades &middot; 44% win</div></div>
+    <div class="stat"><div class="k">burst net, November</div>
+      <div class="v down">-15,409</div>
+      <div class="k">51 entries &middot; 14% win</div></div>
+    <div class="stat"><div class="k">sessions covered</div>
+      <div class="v">15</div>
+      <div class="k">2 &ndash; 23 Nov 2026</div></div>
+    <div class="stat"><div class="k">per $10k position</div>
+      <div class="v">-71 <span class="muted">fade</span></div>
+      <div class="k">-302 burst per trade</div></div>
+  </div>
+</header>
+<main>
+<section class="day">
+      <div class="dayhead">
+        <h2>Mon 2 Nov 2026<span class="sess">session 1/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 2 · <b class="up">+177</b></span>
+          <span class="badge">burst 3 · <b class="up">+323</b></span>
+        </div>
+      </div>
+      <p class="carry">no positions carried in</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 2 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">ECHO</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">99.39</td>
+      <td class="num">98.26</td>
+      <td class="num up">+1.13%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+0.95%</td>
+      <td class="num up">+95</td>
+    </tr><tr>
+      <td class="sym">MAR</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">420.60</td>
+      <td class="num">416.41</td>
+      <td class="num up">+1.00%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+0.82%</td>
+      <td class="num up">+82</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num up">+177</td></tr></tfoot></table></div>
+        <div class="book"><h3>Burst · next open → 5 sessions · 3 entries</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Entry</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">CBOE</td>
+      <td class="num">336.15</td>
+      <td class="num">353.02</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num up">+5.02%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+4.84%</td>
+      <td class="num up">+484</td>
+    </tr><tr>
+      <td class="sym">VLTO</td>
+      <td class="num">112.76</td>
+      <td class="num">117.10</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num up">+3.85%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+3.67%</td>
+      <td class="num up">+367</td>
+    </tr><tr>
+      <td class="sym">LYB</td>
+      <td class="num">66.11</td>
+      <td class="num">62.80</td>
+      <td class="num muted">3/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num up">+323</td></tr></tfoot></table></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="up">+177</b>
+         · burst <b class="up">+323</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Tue 3 Nov 2026<span class="sess">session 2/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 4 · <b class="up">+543</b></span>
+          <span class="badge">burst 6 · <b class="up">+207</b></span>
+        </div>
+      </div>
+      <p class="carry">3 carried in: CBOE, LYB, VLTO</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 4 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">ZBRA</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">316.00</td>
+      <td class="num">329.08</td>
+      <td class="num up">+4.14%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+3.96%</td>
+      <td class="num up">+396</td>
+    </tr><tr>
+      <td class="sym">PLTR</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">170.25</td>
+      <td class="num">175.41</td>
+      <td class="num up">+3.03%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+2.85%</td>
+      <td class="num up">+285</td>
+    </tr><tr>
+      <td class="sym">AAPL</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">327.76</td>
+      <td class="num">331.72</td>
+      <td class="num up">+1.21%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+1.03%</td>
+      <td class="num up">+103</td>
+    </tr><tr>
+      <td class="sym">KDP</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">35.51</td>
+      <td class="num">34.72</td>
+      <td class="num down">-2.22%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-2.40%</td>
+      <td class="num down">-240</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num up">+543</td></tr></tfoot></table></div>
+        <div class="book"><h3>Burst · next open → 5 sessions · 6 entries</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Entry</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">STZ</td>
+      <td class="num">138.75</td>
+      <td class="num">145.55</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num up">+4.90%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+4.72%</td>
+      <td class="num up">+472</td>
+    </tr><tr>
+      <td class="sym">CCL</td>
+      <td class="num">30.30</td>
+      <td class="num">30.82</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num up">+1.70%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+1.52%</td>
+      <td class="num up">+152</td>
+    </tr><tr>
+      <td class="sym">ZTS</td>
+      <td class="num">82.29</td>
+      <td class="num">82.32</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num up">+0.04%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.14%</td>
+      <td class="num down">-14</td>
+    </tr><tr>
+      <td class="sym">MAR</td>
+      <td class="num">417.40</td>
+      <td class="num">417.14</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num down">-0.06%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.24%</td>
+      <td class="num down">-24</td>
+    </tr><tr>
+      <td class="sym">EFX</td>
+      <td class="num">189.05</td>
+      <td class="num">188.40</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num down">-0.34%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.52%</td>
+      <td class="num down">-52</td>
+    </tr><tr>
+      <td class="sym">FDS</td>
+      <td class="num">337.00</td>
+      <td class="num">326.61</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num down">-3.08%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-3.26%</td>
+      <td class="num down">-326</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num up">+207</td></tr></tfoot></table></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="up">+720</b>
+         · burst <b class="up">+530</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Wed 4 Nov 2026<span class="sess">session 3/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 2 · <b class="down">-979</b></span>
+          <span class="badge">burst 0 · <b class="flat">+0</b></span>
+        </div>
+      </div>
+      <p class="carry">9 carried in: CBOE, CCL, EFX, FDS, LYB, MAR, STZ, VLTO, ZTS</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 2 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">MMM</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">188.85</td>
+      <td class="num">193.99</td>
+      <td class="num down">-2.72%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-2.90%</td>
+      <td class="num down">-290</td>
+    </tr><tr>
+      <td class="sym">FIS</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">31.91</td>
+      <td class="num">29.77</td>
+      <td class="num down">-6.71%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-6.89%</td>
+      <td class="num down">-689</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-979</td></tr></tfoot></table></div>
+        <div class='book'><h3>Burst · next open → 5 sessions · 0 entries</h3><p class='none'>no burst signals this session</p></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-259</b>
+         · burst <b class="up">+530</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Thu 5 Nov 2026<span class="sess">session 4/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 5 · <b class="down">-1,193</b></span>
+          <span class="badge">burst 25 · <b class="down">-12,752</b></span>
+        </div>
+      </div>
+      <p class="carry">8 carried in: CBOE, CCL, EFX, FDS, MAR, STZ, VLTO, ZTS</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 5 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">PH</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">951.17</td>
+      <td class="num">892.65</td>
+      <td class="num up">+6.15%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+5.97%</td>
+      <td class="num up">+597</td>
+    </tr><tr>
+      <td class="sym">QCOM</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">154.60</td>
+      <td class="num">156.89</td>
+      <td class="num up">+1.47%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+1.29%</td>
+      <td class="num up">+129</td>
+    </tr><tr>
+      <td class="sym">CSCO</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">101.33</td>
+      <td class="num">95.77</td>
+      <td class="num down">-5.49%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-5.67%</td>
+      <td class="num down">-567</td>
+    </tr><tr>
+      <td class="sym">GEV</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">820.00</td>
+      <td class="num">770.82</td>
+      <td class="num down">-6.00%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-6.18%</td>
+      <td class="num down">-618</td>
+    </tr><tr>
+      <td class="sym">ZTS</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">88.50</td>
+      <td class="num">82.16</td>
+      <td class="num down">-7.17%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-7.35%</td>
+      <td class="num down">-735</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-1,193</td></tr></tfoot></table></div>
+        <div class="book"><h3>Burst · next open → 5 sessions · 25 entries</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Entry</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">MCK</td>
+      <td class="num">1,085.84</td>
+      <td class="num">1,080.13</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num down">-0.53%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.71%</td>
+      <td class="num down">-71</td>
+    </tr><tr>
+      <td class="sym">SWK</td>
+      <td class="num">118.08</td>
+      <td class="num">115.63</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num down">-2.07%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-2.25%</td>
+      <td class="num down">-225</td>
+    </tr><tr>
+      <td class="sym">AJG</td>
+      <td class="num">289.00</td>
+      <td class="num">281.97</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num down">-2.43%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-2.61%</td>
+      <td class="num down">-261</td>
+    </tr><tr>
+      <td class="sym">WSM</td>
+      <td class="num">270.92</td>
+      <td class="num">257.37</td>
+      <td class="num muted">1/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">UPS</td>
+      <td class="num">114.10</td>
+      <td class="num">108.39</td>
+      <td class="num muted">2/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">AOS</td>
+      <td class="num">67.28</td>
+      <td class="num">63.92</td>
+      <td class="num muted">4/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">CCI</td>
+      <td class="num">93.39</td>
+      <td class="num">88.72</td>
+      <td class="num muted">2/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">CCL</td>
+      <td class="num">31.25</td>
+      <td class="num">29.69</td>
+      <td class="num muted">1/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">CDW</td>
+      <td class="num">170.79</td>
+      <td class="num">162.25</td>
+      <td class="num muted">1/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">STZ</td>
+      <td class="num">146.84</td>
+      <td class="num">139.50</td>
+      <td class="num muted">2/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">RMD</td>
+      <td class="num">245.29</td>
+      <td class="num">233.03</td>
+      <td class="num muted">2/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">GDDY</td>
+      <td class="num">119.71</td>
+      <td class="num">113.72</td>
+      <td class="num muted">3/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">EBAY</td>
+      <td class="num">126.90</td>
+      <td class="num">120.56</td>
+      <td class="num muted">3/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">RCL</td>
+      <td class="num">334.02</td>
+      <td class="num">317.32</td>
+      <td class="num muted">1/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">IDXX</td>
+      <td class="num">702.00</td>
+      <td class="num">666.90</td>
+      <td class="num muted">1/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">PPG</td>
+      <td class="num">128.00</td>
+      <td class="num">121.60</td>
+      <td class="num muted">1/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">PODD</td>
+      <td class="num">167.33</td>
+      <td class="num">158.96</td>
+      <td class="num muted">1/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">VMC</td>
+      <td class="num">299.55</td>
+      <td class="num">284.57</td>
+      <td class="num muted">1/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">RL</td>
+      <td class="num">400.50</td>
+      <td class="num">380.47</td>
+      <td class="num muted">1/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr><tr>
+      <td class="sym">MDT</td>
+      <td class="num">106.05</td>
+      <td class="num">100.70</td>
+      <td class="num muted">5/5<span class="why">gap stop</span></td>
+      <td class="num down">-5.04%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.32%</td>
+      <td class="num down">-532</td>
+    </tr><tr>
+      <td class="sym">GEHC</td>
+      <td class="num">86.25</td>
+      <td class="num">81.71</td>
+      <td class="num muted">2/5 <span class='flag'>open</span><span class="why">gap stop</span></td>
+      <td class="num down">-5.26%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.54%</td>
+      <td class="num down">-554</td>
+    </tr><tr>
+      <td class="sym">MSCI</td>
+      <td class="num">680.00</td>
+      <td class="num">642.02</td>
+      <td class="num muted">2/5 <span class='flag'>open</span><span class="why">gap stop</span></td>
+      <td class="num down">-5.59%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.87%</td>
+      <td class="num down">-587</td>
+    </tr><tr>
+      <td class="sym">MAS</td>
+      <td class="num">87.24</td>
+      <td class="num">81.92</td>
+      <td class="num muted">2/5 <span class='flag'>open</span><span class="why">gap stop</span></td>
+      <td class="num down">-6.10%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-6.38%</td>
+      <td class="num down">-638</td>
+    </tr><tr>
+      <td class="sym">DLTR</td>
+      <td class="num">144.57</td>
+      <td class="num">134.62</td>
+      <td class="num muted">2/5 <span class='flag'>open</span><span class="why">gap stop</span></td>
+      <td class="num down">-6.89%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-7.17%</td>
+      <td class="num down">-717</td>
+    </tr><tr>
+      <td class="sym">ZTS</td>
+      <td class="num">84.87</td>
+      <td class="num">79.00</td>
+      <td class="num muted">2/5 <span class='flag'>open</span><span class="why">gap stop</span></td>
+      <td class="num down">-6.92%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-7.20%</td>
+      <td class="num down">-720</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-12,752</td></tr></tfoot></table></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-1,452</b>
+         · burst <b class="down">-12,223</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Fri 6 Nov 2026<span class="sess">session 5/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 10 · <b class="down">-971</b></span>
+          <span class="badge">burst 1 · <b class="up">+99</b></span>
+        </div>
+      </div>
+      <p class="carry">24 carried in: AJG, AOS, CBOE, CCI, CCL, DLTR, EBAY, EFX, FDS, GDDY ...</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 10 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">AVGO</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">304.33</td>
+      <td class="num">293.09</td>
+      <td class="num up">+3.69%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+3.51%</td>
+      <td class="num up">+351</td>
+    </tr><tr>
+      <td class="sym">DELL</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">339.97</td>
+      <td class="num">328.58</td>
+      <td class="num up">+3.35%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+3.17%</td>
+      <td class="num up">+317</td>
+    </tr><tr>
+      <td class="sym">MNST</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">45.42</td>
+      <td class="num">45.69</td>
+      <td class="num up">+0.59%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+0.41%</td>
+      <td class="num up">+41</td>
+    </tr><tr>
+      <td class="sym">CAT</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">558.55</td>
+      <td class="num">558.62</td>
+      <td class="num down">-0.01%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.19%</td>
+      <td class="num down">-19</td>
+    </tr><tr>
+      <td class="sym">CHTR</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">118.99</td>
+      <td class="num">118.03</td>
+      <td class="num down">-0.81%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.99%</td>
+      <td class="num down">-99</td>
+    </tr><tr>
+      <td class="sym">ABNB</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">187.59</td>
+      <td class="num">190.02</td>
+      <td class="num down">-1.29%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-1.47%</td>
+      <td class="num down">-147</td>
+    </tr><tr>
+      <td class="sym">SMCI</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">28.39</td>
+      <td class="num">28.76</td>
+      <td class="num down">-1.30%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-1.48%</td>
+      <td class="num down">-148</td>
+    </tr><tr>
+      <td class="sym">ANET</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">167.34</td>
+      <td class="num">170.75</td>
+      <td class="num down">-2.04%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-2.22%</td>
+      <td class="num down">-222</td>
+    </tr><tr>
+      <td class="sym">AMD</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">434.77</td>
+      <td class="num">449.03</td>
+      <td class="num down">-3.28%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-3.46%</td>
+      <td class="num down">-346</td>
+    </tr><tr>
+      <td class="sym">COHR</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">180.50</td>
+      <td class="num">192.81</td>
+      <td class="num down">-6.82%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-7.00%</td>
+      <td class="num down">-700</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-971</td></tr></tfoot></table></div>
+        <div class="book"><h3>Burst · next open → 5 sessions · 1 entries</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Entry</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">VRSK</td>
+      <td class="num">203.93</td>
+      <td class="num">206.32</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num up">+1.17%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+0.99%</td>
+      <td class="num up">+99</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num up">+99</td></tr></tfoot></table></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-2,423</b>
+         · burst <b class="down">-12,124</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Mon 9 Nov 2026<span class="sess">session 6/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 5 · <b class="down">-2,311</b></span>
+          <span class="badge">burst 1 · <b class="up">+343</b></span>
+        </div>
+      </div>
+      <p class="carry">14 carried in: AJG, AOS, CCL, EBAY, EFX, FDS, GDDY, MAR, MCK, MDT ...</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 5 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">NVDA</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">174.60</td>
+      <td class="num">178.60</td>
+      <td class="num up">+2.29%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+2.11%</td>
+      <td class="num up">+211</td>
+    </tr><tr>
+      <td class="sym">AKAM</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">81.11</td>
+      <td class="num">80.30</td>
+      <td class="num down">-1.00%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-1.18%</td>
+      <td class="num down">-118</td>
+    </tr><tr>
+      <td class="sym">NRG</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">92.11</td>
+      <td class="num">97.47</td>
+      <td class="num down">-5.82%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-6.00%</td>
+      <td class="num down">-600</td>
+    </tr><tr>
+      <td class="sym">AMD</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">470.33</td>
+      <td class="num">509.02</td>
+      <td class="num down">-8.23%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-8.41%</td>
+      <td class="num down">-841</td>
+    </tr><tr>
+      <td class="sym">CEG</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">252.22</td>
+      <td class="num">276.09</td>
+      <td class="num down">-9.46%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-9.64%</td>
+      <td class="num down">-964</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-2,311</td></tr></tfoot></table></div>
+        <div class="book"><h3>Burst · next open → 5 sessions · 1 entries</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Entry</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">VTRS</td>
+      <td class="num">20.11</td>
+      <td class="num">20.83</td>
+      <td class="num muted">0/5 <span class='flag'>open</span><span class="why">time exit</span></td>
+      <td class="num up">+3.61%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+3.43%</td>
+      <td class="num up">+343</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num up">+343</td></tr></tfoot></table></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-4,735</b>
+         · burst <b class="down">-11,781</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Tue 10 Nov 2026<span class="sess">session 7/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 4 · <b class="up">+13</b></span>
+          <span class="badge">burst 9 · <b class="down">-1,768</b></span>
+        </div>
+      </div>
+      <p class="carry">7 carried in: AJG, AOS, MCK, MDT, SWK, VRSK, VTRS</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 4 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">GEV</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">784.29</td>
+      <td class="num">796.69</td>
+      <td class="num up">+1.58%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+1.40%</td>
+      <td class="num up">+140</td>
+    </tr><tr>
+      <td class="sym">CAT</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">576.68</td>
+      <td class="num">584.47</td>
+      <td class="num up">+1.35%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+1.17%</td>
+      <td class="num up">+117</td>
+    </tr><tr>
+      <td class="sym">VRT</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">193.78</td>
+      <td class="num">194.19</td>
+      <td class="num up">+0.21%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+0.03%</td>
+      <td class="num up">+3</td>
+    </tr><tr>
+      <td class="sym">COHR</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">219.76</td>
+      <td class="num">214.73</td>
+      <td class="num down">-2.29%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-2.47%</td>
+      <td class="num down">-247</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num up">+13</td></tr></tfoot></table></div>
+        <div class="book"><h3>Burst · next open → 5 sessions · 9 entries</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Entry</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">CDW</td>
+      <td class="num">164.70</td>
+      <td class="num">165.83</td>
+      <td class="num muted">4/5 <span class='flag'>open</span><span class="why">time exit</span></td>
+      <td class="num up">+0.69%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+0.51%</td>
+      <td class="num up">+51</td>
+    </tr><tr>
+      <td class="sym">IDXX</td>
+      <td class="num">700.00</td>
+      <td class="num">700.77</td>
+      <td class="num muted">4/5 <span class='flag'>open</span><span class="why">time exit</span></td>
+      <td class="num up">+0.11%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.07%</td>
+      <td class="num down">-7</td>
+    </tr><tr>
+      <td class="sym">LUV</td>
+      <td class="num">46.66</td>
+      <td class="num">46.45</td>
+      <td class="num muted">4/5 <span class='flag'>open</span><span class="why">time exit</span></td>
+      <td class="num down">-0.45%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.63%</td>
+      <td class="num down">-63</td>
+    </tr><tr>
+      <td class="sym">MAS</td>
+      <td class="num">85.14</td>
+      <td class="num">84.61</td>
+      <td class="num muted">4/5 <span class='flag'>open</span><span class="why">time exit</span></td>
+      <td class="num down">-0.62%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.80%</td>
+      <td class="num down">-80</td>
+    </tr><tr>
+      <td class="sym">BBY</td>
+      <td class="num">104.00</td>
+      <td class="num">103.34</td>
+      <td class="num muted">4/5 <span class='flag'>open</span><span class="why">time exit</span></td>
+      <td class="num down">-0.63%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.81%</td>
+      <td class="num down">-81</td>
+    </tr><tr>
+      <td class="sym">DD</td>
+      <td class="num">153.87</td>
+      <td class="num">149.92</td>
+      <td class="num muted">4/5 <span class='flag'>open</span><span class="why">time exit</span></td>
+      <td class="num down">-2.57%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-2.75%</td>
+      <td class="num down">-275</td>
+    </tr><tr>
+      <td class="sym">IR</td>
+      <td class="num">86.21</td>
+      <td class="num">83.45</td>
+      <td class="num muted">4/5 <span class='flag'>open</span><span class="why">time exit</span></td>
+      <td class="num down">-3.20%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-3.38%</td>
+      <td class="num down">-338</td>
+    </tr><tr>
+      <td class="sym">EMR</td>
+      <td class="num">167.86</td>
+      <td class="num">160.68</td>
+      <td class="num muted">4/5 <span class='flag'>open</span><span class="why">time exit</span></td>
+      <td class="num down">-4.28%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-4.46%</td>
+      <td class="num down">-446</td>
+    </tr><tr>
+      <td class="sym">CCL</td>
+      <td class="num">30.84</td>
+      <td class="num">29.30</td>
+      <td class="num muted">3/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-1,768</td></tr></tfoot></table></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-4,721</b>
+         · burst <b class="down">-13,549</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Wed 11 Nov 2026<span class="sess">session 8/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 5 · <b class="down">-1,498</b></span>
+          <span class="badge">burst 0 · <b class="flat">+0</b></span>
+        </div>
+      </div>
+      <p class="carry">15 carried in: AJG, BBY, CCL, CDW, DD, EMR, IDXX, IR, LUV, MAS ...</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 5 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">COHR</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">232.24</td>
+      <td class="num">234.61</td>
+      <td class="num down">-1.02%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-1.20%</td>
+      <td class="num down">-120</td>
+    </tr><tr>
+      <td class="sym">LRCX</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">232.40</td>
+      <td class="num">235.71</td>
+      <td class="num down">-1.42%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-1.60%</td>
+      <td class="num down">-160</td>
+    </tr><tr>
+      <td class="sym">MRVL</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">165.20</td>
+      <td class="num">168.74</td>
+      <td class="num down">-2.14%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-2.32%</td>
+      <td class="num down">-232</td>
+    </tr><tr>
+      <td class="sym">AMD</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">532.23</td>
+      <td class="num">552.96</td>
+      <td class="num down">-3.89%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-4.07%</td>
+      <td class="num down">-407</td>
+    </tr><tr>
+      <td class="sym">MU</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">768.97</td>
+      <td class="num">812.00</td>
+      <td class="num down">-5.60%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-5.78%</td>
+      <td class="num down">-578</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-1,498</td></tr></tfoot></table></div>
+        <div class='book'><h3>Burst · next open → 5 sessions · 0 entries</h3><p class='none'>no burst signals this session</p></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-6,219</b>
+         · burst <b class="down">-13,549</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Thu 12 Nov 2026<span class="sess">session 9/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 8 · <b class="up">+2,141</b></span>
+          <span class="badge">burst 1 · <b class="down">-293</b></span>
+        </div>
+      </div>
+      <p class="carry">11 carried in: BBY, CCL, CDW, DD, EMR, IDXX, IR, LUV, MAS, VRSK ...</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 8 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">DELL</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">349.21</td>
+      <td class="num">371.35</td>
+      <td class="num up">+6.34%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+6.16%</td>
+      <td class="num up">+616</td>
+    </tr><tr>
+      <td class="sym">NVDA</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">156.26</td>
+      <td class="num">166.04</td>
+      <td class="num up">+6.26%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+6.08%</td>
+      <td class="num up">+608</td>
+    </tr><tr>
+      <td class="sym">SNDK</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">901.30</td>
+      <td class="num">937.14</td>
+      <td class="num up">+3.98%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+3.80%</td>
+      <td class="num up">+380</td>
+    </tr><tr>
+      <td class="sym">COHR</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">223.63</td>
+      <td class="num">232.15</td>
+      <td class="num up">+3.81%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+3.63%</td>
+      <td class="num up">+363</td>
+    </tr><tr>
+      <td class="sym">LITE</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">613.56</td>
+      <td class="num">624.47</td>
+      <td class="num up">+1.78%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+1.60%</td>
+      <td class="num up">+160</td>
+    </tr><tr>
+      <td class="sym">BE</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">198.51</td>
+      <td class="num">201.96</td>
+      <td class="num up">+1.74%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+1.56%</td>
+      <td class="num up">+156</td>
+    </tr><tr>
+      <td class="sym">APH</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">78.77</td>
+      <td class="num">79.68</td>
+      <td class="num up">+1.16%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+0.98%</td>
+      <td class="num up">+98</td>
+    </tr><tr>
+      <td class="sym">SMCI</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">27.59</td>
+      <td class="num">26.98</td>
+      <td class="num down">-2.21%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-2.39%</td>
+      <td class="num down">-239</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num up">+2,141</td></tr></tfoot></table></div>
+        <div class="book"><h3>Burst · next open → 5 sessions · 1 entries</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Entry</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">REGN</td>
+      <td class="num">972.30</td>
+      <td class="num">945.60</td>
+      <td class="num muted">4/5 <span class='flag'>open</span><span class="why">time exit</span></td>
+      <td class="num down">-2.75%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-2.93%</td>
+      <td class="num down">-293</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-293</td></tr></tfoot></table></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-4,078</b>
+         · burst <b class="down">-13,841</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Mon 16 Nov 2026<span class="sess">session 10/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 2 · <b class="down">-209</b></span>
+          <span class="badge">burst 1 · <b class="down">-381</b></span>
+        </div>
+      </div>
+      <p class="carry">9 carried in: BBY, CDW, DD, EMR, IDXX, IR, LUV, MAS, REGN</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 2 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">COIN</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">120.50</td>
+      <td class="num">119.83</td>
+      <td class="num down">-0.55%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.73%</td>
+      <td class="num down">-73</td>
+    </tr><tr>
+      <td class="sym">AMD</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">510.35</td>
+      <td class="num">504.37</td>
+      <td class="num down">-1.17%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-1.35%</td>
+      <td class="num down">-135</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-209</td></tr></tfoot></table></div>
+        <div class="book"><h3>Burst · next open → 5 sessions · 1 entries</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Entry</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">STE</td>
+      <td class="num">265.49</td>
+      <td class="num">255.84</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num down">-3.63%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-3.81%</td>
+      <td class="num down">-381</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-381</td></tr></tfoot></table></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-4,287</b>
+         · burst <b class="down">-14,223</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Tue 17 Nov 2026<span class="sess">session 11/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 2 · <b class="down">-80</b></span>
+          <span class="badge">burst 3 · <b class="down">-658</b></span>
+        </div>
+      </div>
+      <p class="carry">2 carried in: REGN, STE</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 2 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">COHR</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">211.28</td>
+      <td class="num">210.99</td>
+      <td class="num up">+0.14%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.04%</td>
+      <td class="num down">-4</td>
+    </tr><tr>
+      <td class="sym">HD</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">341.13</td>
+      <td class="num">339.17</td>
+      <td class="num down">-0.57%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.75%</td>
+      <td class="num down">-75</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-80</td></tr></tfoot></table></div>
+        <div class="book"><h3>Burst · next open → 5 sessions · 3 entries</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Entry</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">TSN</td>
+      <td class="num">63.01</td>
+      <td class="num">62.96</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num down">-0.08%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.26%</td>
+      <td class="num down">-26</td>
+    </tr><tr>
+      <td class="sym">TSCO</td>
+      <td class="num">37.88</td>
+      <td class="num">37.55</td>
+      <td class="num muted">5/5<span class="why">time exit</span></td>
+      <td class="num down">-0.86%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-1.04%</td>
+      <td class="num down">-104</td>
+    </tr><tr>
+      <td class="sym">CNC</td>
+      <td class="num">73.15</td>
+      <td class="num">69.49</td>
+      <td class="num muted">2/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-658</td></tr></tfoot></table></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-4,366</b>
+         · burst <b class="down">-14,881</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Wed 18 Nov 2026<span class="sess">session 12/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 2 · <b class="up">+412</b></span>
+          <span class="badge">burst 0 · <b class="flat">+0</b></span>
+        </div>
+      </div>
+      <p class="carry">5 carried in: CNC, REGN, STE, TSCO, TSN</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 2 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">LOW</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">215.94</td>
+      <td class="num">222.79</td>
+      <td class="num up">+3.17%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+2.99%</td>
+      <td class="num up">+299</td>
+    </tr><tr>
+      <td class="sym">TXT</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">83.89</td>
+      <td class="num">82.79</td>
+      <td class="num up">+1.31%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+1.13%</td>
+      <td class="num up">+113</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num up">+412</td></tr></tfoot></table></div>
+        <div class='book'><h3>Burst · next open → 5 sessions · 0 entries</h3><p class='none'>no burst signals this session</p></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-3,954</b>
+         · burst <b class="down">-14,881</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Thu 19 Nov 2026<span class="sess">session 13/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 1 · <b class="down">-1,073</b></span>
+          <span class="badge">burst 1 · <b class="down">-528</b></span>
+        </div>
+      </div>
+      <p class="carry">3 carried in: STE, TSCO, TSN</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 1 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">WSM</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">247.00</td>
+      <td class="num">220.95</td>
+      <td class="num down">-10.55%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-10.73%</td>
+      <td class="num down">-1,073</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-1,073</td></tr></tfoot></table></div>
+        <div class="book"><h3>Burst · next open → 5 sessions · 1 entries</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Entry</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">RCL</td>
+      <td class="num">319.29</td>
+      <td class="num">303.33</td>
+      <td class="num muted">1/5 <span class='flag'>open</span><span class="why">stop</span></td>
+      <td class="num down">-5.00%</td>
+      <td class="num muted">28 bp</td>
+      <td class="num down">-5.28%</td>
+      <td class="num down">-528</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-528</td></tr></tfoot></table></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-5,027</b>
+         · burst <b class="down">-15,409</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Fri 20 Nov 2026<span class="sess">session 14/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 3 · <b class="down">-1,014</b></span>
+          <span class="badge">burst 0 · <b class="flat">+0</b></span>
+        </div>
+      </div>
+      <p class="carry">3 carried in: STE, TSCO, TSN</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 3 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">ROST</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">215.36</td>
+      <td class="num">213.63</td>
+      <td class="num down">-0.80%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.98%</td>
+      <td class="num down">-98</td>
+    </tr><tr>
+      <td class="sym">PYPL</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">54.18</td>
+      <td class="num">53.31</td>
+      <td class="num down">-1.61%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-1.79%</td>
+      <td class="num down">-179</td>
+    </tr><tr>
+      <td class="sym">INTU</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">291.38</td>
+      <td class="num">270.43</td>
+      <td class="num down">-7.19%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-7.37%</td>
+      <td class="num down">-737</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num down">-1,014</td></tr></tfoot></table></div>
+        <div class='book'><h3>Burst · next open → 5 sessions · 0 entries</h3><p class='none'>no burst signals this session</p></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-6,041</b>
+         · burst <b class="down">-15,409</b></p>
+    </section><section class="day">
+      <div class="dayhead">
+        <h2>Mon 23 Nov 2026<span class="sess">session 15/15</span></h2>
+        <div class="badges">
+          <span class="badge">fade 13 · <b class="up">+1,219</b></span>
+          <span class="badge">burst 0 · <b class="flat">+0</b></span>
+        </div>
+      </div>
+      <p class="carry">2 carried in: TSCO, TSN</p>
+      <div class="grid">
+        <div class="book"><h3>Fade · 09:35 → close · 13 trades</h3>
+      <table><thead><tr>
+        <th>Symbol</th><th>Side</th>
+        <th>Entry</th><th>Exit</th><th>Gross</th><th>Cost</th><th>Net</th><th>Net $</th>
+      </tr></thead><tbody><tr>
+      <td class="sym">SNDK</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">95.04</td>
+      <td class="num">87.38</td>
+      <td class="num up">+8.06%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+7.88%</td>
+      <td class="num up">+788</td>
+    </tr><tr>
+      <td class="sym">COHR</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">228.00</td>
+      <td class="num">215.96</td>
+      <td class="num up">+5.28%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+5.10%</td>
+      <td class="num up">+510</td>
+    </tr><tr>
+      <td class="sym">SMCI</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">25.53</td>
+      <td class="num">24.56</td>
+      <td class="num up">+3.78%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+3.60%</td>
+      <td class="num up">+360</td>
+    </tr><tr>
+      <td class="sym">ANET</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">184.43</td>
+      <td class="num">178.18</td>
+      <td class="num up">+3.39%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+3.21%</td>
+      <td class="num up">+321</td>
+    </tr><tr>
+      <td class="sym">BE</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">173.72</td>
+      <td class="num">168.14</td>
+      <td class="num up">+3.21%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+3.03%</td>
+      <td class="num up">+303</td>
+    </tr><tr>
+      <td class="sym">CL</td>
+      <td><span class="side long">LONG</span></td>
+      <td class="num">96.28</td>
+      <td class="num">97.93</td>
+      <td class="num up">+1.71%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+1.53%</td>
+      <td class="num up">+153</td>
+    </tr><tr>
+      <td class="sym">VRT</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">188.36</td>
+      <td class="num">186.57</td>
+      <td class="num up">+0.95%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num up">+0.77%</td>
+      <td class="num up">+77</td>
+    </tr><tr>
+      <td class="sym">GOOG</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">278.22</td>
+      <td class="num">279.69</td>
+      <td class="num down">-0.53%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.71%</td>
+      <td class="num down">-71</td>
+    </tr><tr>
+      <td class="sym">CAT</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">543.81</td>
+      <td class="num">547.11</td>
+      <td class="num down">-0.61%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-0.79%</td>
+      <td class="num down">-79</td>
+    </tr><tr>
+      <td class="sym">TXN</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">288.65</td>
+      <td class="num">291.19</td>
+      <td class="num down">-0.88%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-1.06%</td>
+      <td class="num down">-106</td>
+    </tr><tr>
+      <td class="sym">KLAC</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">142.69</td>
+      <td class="num">145.92</td>
+      <td class="num down">-2.27%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-2.45%</td>
+      <td class="num down">-245</td>
+    </tr><tr>
+      <td class="sym">NVDA</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">159.79</td>
+      <td class="num">165.19</td>
+      <td class="num down">-3.38%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-3.56%</td>
+      <td class="num down">-356</td>
+    </tr><tr>
+      <td class="sym">HPE</td>
+      <td><span class="side short">SHORT</span></td>
+      <td class="num">46.37</td>
+      <td class="num">48.31</td>
+      <td class="num down">-4.19%</td>
+      <td class="num muted">18 bp</td>
+      <td class="num down">-4.37%</td>
+      <td class="num down">-437</td>
+    </tr></tbody>
+      <tfoot><tr><td colspan="7">day total</td>
+        <td class="num up">+1,219</td></tr></tfoot></table></div>
+        <div class='book'><h3>Burst · next open → 5 sessions · 0 entries</h3><p class='none'>no burst signals this session</p></div>
+      </div>
+      <p class="cum">cumulative · fade <b class="down">-4,822</b>
+         · burst <b class="down">-15,409</b></p>
+    </section>
+</main>
+<footer>
+  <p><b>Cost model.</b> Entry and exit each pay 8 bps of slippage plus 1 bp of
+  commission; a trade that exits through a stop pays a further 10 bps for the fill
+  below the level. The fade's book P&amp;L is gross, so the fade rows subtract the
+  18 bps here; the burst book already carries its costs, and its gross move is
+  recovered from the exit reason.</p>
+  <p><b>Prices.</b> Fade entry is the 09:30&ndash;09:35 bar close; its exit is the
+  last bar's close. Burst entry is the next session's open; its exit is the close of
+  the holding session, or the stop level when the stop fills (the open, if the
+  session gapped through it). Rows marked <span class="flag">open</span> had not
+  finished their 5-session hold when the data ends and are valued at that session's
+  close.</p>
+  <p>Flat $10,000 per trade, no compounding, no position sizing, one trade per
+  signal. Symbols are today's S&amp;P 500 members, so the long book's numbers are
+  flattered by survivorship. Generated by <code>november_panels.py</code>.</p>
+</footer>
+</body></html>
