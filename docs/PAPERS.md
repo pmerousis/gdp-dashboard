@@ -322,3 +322,35 @@ this removes is the last drag-based reason to keep it, and the licence to descri
 ≥6% bucket's entry cost with the ≥10% number. Sources: `fade_band_robustness.py`,
 `data/fade_band_robustness.txt`, `logs/fade_band_robustness.log`; bootstrap 20,000 draws
 for ratios, 10,000 session-clustered draws for ρ and the slope, seed 20261124.
+
+**Note (2026-11-27) — one corporate action sits inside the wide-gap bands.** Every table and
+verdict above is left exactly as published; this records where a split, not a gap, is what the
+band boundary read. Two splits fall inside this book's 2026-05-04..2026-11-24 window.
+
+CRWD split 4:1 for the 2026-07-02 session. The book's own row that day carries `gap_pct`
+−75.24%: the prior close is unadjusted at 772.45 and the 09:30 print is 191.255, a ratio of
+4.04, so the row is a split signature and nothing else. It is the widest |gap| in the
+344-trade book by a factor of 2.1 (next is PTC 2026-10-05 at 35.94%), and it is one of the
+eight trades behind the `>25%` row of the table above, with drag +77.02 bps. That row's FAIL
+survives the trade's removal rather than depending on it: +77.02 bps is 6.1% of the band's
++1,262.1 bps of signed drag, and dropping it moves the band mean from +157.76 to +169.29 bps
+and the ratio from 14.81× to 15.90×.
+
+SNDK split roughly 9.5:1 effective 2026-11-20 (prior close 754.99, that day's close 79.28,
+9.52×). The split session is not a fade-book trade. The book's next SNDK row, 2026-11-23, is
+computed wholly inside the post-split series (79.28 → 98.585, +24.35%), so its gap is real and
+it sits in the 15–25% band of the current book; what the split does distort is SNDK's RVOL
+baseline across 2026-11-20, which feeds the scanner, not this band table.
+
+What this does not license: reading CRWD's −75.24% as a severity observation, or comparing
+any SNDK price statistic that spans 2026-11-20 without adjusting. The fix, if these bands are
+ever re-run for publication, is a split adjustment on the daily bars applied to the whole book
+at once before `gap_pct` is computed, not a patch to this one row; it is not made here,
+because it would move figures that are already published. The counts quoted above (`n=65` for
+≥10%, `n=8` for `>25%`) come from the 326-trade `data/fade_vwap_volume.csv` source behind that
+run, not from the 344-row book on disk today.
+
+Sources: `data/fade_book_ext.csv`, `data/fade_vwap_volume.csv`, `data/cache_ext/1d_CRWD.json`,
+`data/cache_ext/1d_SNDK.json`. The same 4:1 step appears in the ORB record (`CRWD` 2026-07-02
+exits at 193.67 against 772.45 the session before), and no ORB statistic here is split-adjusted
+either.
