@@ -1,151 +1,136 @@
-import streamlit as st
-import pandas as pd
-import math
+"""The research book, as a dashboard.
+
+Reads `data/daily_panel.csv` — the one file that carries every trade of all four
+books on a common schema (session, strategy, symbol, side, entry_px, exit_px,
+gross, net, usd, note) — and shows it as headline numbers, an equity curve and a
+trade table. `gross` and `net` are percent of notional; `usd` is on the desk's
+$10,000 per trade. Nothing here recomputes a result: if a number is wrong, the
+fix belongs in the panel builder, not in this page.
+
+Run: streamlit run streamlit_app.py
+"""
+
 from pathlib import Path
 
-# Set the title and favicon that appear in the Browser's tab bar.
-st.set_page_config(
-    page_title='GDP dashboard',
-    page_icon=':earth_americas:', # This is an emoji shortcode. Could be a URL too.
-)
+import pandas as pd
+import streamlit as st
 
-# -----------------------------------------------------------------------------
-# Declare some useful functions.
+PANEL = Path(__file__).parent / "data" / "daily_panel.csv"
+
+BOOK_LABEL = {
+    "fade": "fade — gap-opposed 09:35 entry, close exit",
+    "orb": "ORB — opening-range breakout record",
+    "top20": "top-20 doji",
+    "burst": "burst",
+}
+
 
 @st.cache_data
-def get_gdp_data():
-    """Grab GDP data from a CSV file.
+def load_panel(path: Path) -> pd.DataFrame:
+    df = pd.read_csv(path)
+    df["session"] = pd.to_datetime(df["session"]).dt.date
+    return df.sort_values(["session", "strategy", "symbol"]).reset_index(drop=True)
 
-    This uses caching to avoid having to read the file every time. If we were
-    reading from an HTTP endpoint instead of a file, it's a good idea to set
-    a maximum age to the cache with the TTL argument: @st.cache_data(ttl='1d')
-    """
 
-    # Instead of a CSV on disk, you could read from an HTTP endpoint here too.
-    DATA_FILENAME = Path(__file__).parent/'data/gdp_data.csv'
-    raw_gdp_df = pd.read_csv(DATA_FILENAME)
+st.set_page_config(page_title="Gap-fade research book", page_icon="📉", layout="wide")
 
-    MIN_YEAR = 1960
-    MAX_YEAR = 2022
-
-    # The data above has columns like:
-    # - Country Name
-    # - Country Code
-    # - [Stuff I don't care about]
-    # - GDP for 1960
-    # - GDP for 1961
-    # - GDP for 1962
-    # - ...
-    # - GDP for 2022
-    #
-    # ...but I want this instead:
-    # - Country Name
-    # - Country Code
-    # - Year
-    # - GDP
-    #
-    # So let's pivot all those year-columns into two: Year and GDP
-    gdp_df = raw_gdp_df.melt(
-        ['Country Code'],
-        [str(x) for x in range(MIN_YEAR, MAX_YEAR + 1)],
-        'Year',
-        'GDP',
-    )
-
-    # Convert years from string to integers
-    gdp_df['Year'] = pd.to_numeric(gdp_df['Year'])
-
-    return gdp_df
-
-gdp_df = get_gdp_data()
-
-# -----------------------------------------------------------------------------
-# Draw the actual page
-
-# Set the title that appears at the top of the page.
-'''
-# :earth_americas: GDP dashboard
-
-Browse GDP data from the [World Bank Open Data](https://data.worldbank.org/) website. As you'll
-notice, the data only goes to 2022 right now, and datapoints for certain years are often missing.
-But it's otherwise a great (and did I mention _free_?) source of data.
-'''
-
-# Add some spacing
-''
-''
-
-min_value = gdp_df['Year'].min()
-max_value = gdp_df['Year'].max()
-
-from_year, to_year = st.slider(
-    'Which years are you interested in?',
-    min_value=min_value,
-    max_value=max_value,
-    value=[min_value, max_value])
-
-countries = gdp_df['Country Code'].unique()
-
-if not len(countries):
-    st.warning("Select at least one country")
-
-selected_countries = st.multiselect(
-    'Which countries would you like to view?',
-    countries,
-    ['DEU', 'FRA', 'GBR', 'BRA', 'MEX', 'JPN'])
-
-''
-''
-''
-
-# Filter the data
-filtered_gdp_df = gdp_df[
-    (gdp_df['Country Code'].isin(selected_countries))
-    & (gdp_df['Year'] <= to_year)
-    & (from_year <= gdp_df['Year'])
-]
-
-st.header('GDP over time', divider='gray')
-
-''
-
-st.line_chart(
-    filtered_gdp_df,
-    x='Year',
-    y='GDP',
-    color='Country Code',
+st.title("Gap-fade research book")
+st.caption(
+    "Every book, as built. `gross`/`net` in percent of notional, `usd` on $10,000 per "
+    "trade. Net is at the book's own cost basis — 2.86 bps is a floor, 18 bps the stress case."
 )
 
-''
-''
+if not PANEL.exists():
+    st.error(f"missing {PANEL.relative_to(Path(__file__).parent)} — run daily_panel.py first")
+    st.stop()
 
+panel = load_panel(PANEL)
 
-first_year = gdp_df[gdp_df['Year'] == from_year]
-last_year = gdp_df[gdp_df['Year'] == to_year]
+with st.sidebar:
+    st.header("Filter")
+    chosen = st.multiselect(
+        "Books",
+        options=sorted(panel["strategy"].unique()),
+        default=sorted(panel["strategy"].unique()),
+        format_func=lambda s: BOOK_LABEL.get(s, s),
+    )
+    lo, hi = panel["session"].min(), panel["session"].max()
+    rng = st.slider("Session range", min_value=lo, max_value=hi, value=(lo, hi))
 
-st.header(f'GDP in {to_year}', divider='gray')
+view = panel[panel["strategy"].isin(chosen) & panel["session"].between(rng[0], rng[1])]
 
-''
+if view.empty:
+    st.warning("No trades in that selection.")
+    st.stop()
 
-cols = st.columns(4)
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Trades", f"{len(view):,}")
+c2.metric("Sessions", f"{view['session'].nunique():,}")
+c3.metric("Mean net", f"{view['net'].mean():+.3f}%")
+c4.metric("Total P&L", f"${view['usd'].sum():+,.0f}")
 
-for i, country in enumerate(selected_countries):
-    col = cols[i % len(cols)]
+st.subheader("By book")
+by_book = (
+    view.groupby("strategy")
+    .agg(
+        trades=("net", "size"),
+        sessions=("session", "nunique"),
+        mean_gross_pct=("gross", "mean"),
+        mean_net_pct=("net", "mean"),
+        win_rate=("usd", lambda s: (s > 0).mean()),
+        total_usd=("usd", "sum"),
+    )
+    .rename(
+        columns={
+            "mean_gross_pct": "mean gross %",
+            "mean_net_pct": "mean net %",
+            "win_rate": "win rate",
+            "total_usd": "total $",
+        }
+    )
+)
+st.dataframe(
+    by_book.style.format(
+        {"mean gross %": "{:+.3f}", "mean net %": "{:+.3f}", "win rate": "{:.1%}", "total $": "${:+,.0f}"}
+    ),
+    use_container_width=True,
+)
 
-    with col:
-        first_gdp = first_year[first_year['Country Code'] == country]['GDP'].iat[0] / 1000000000
-        last_gdp = last_year[last_year['Country Code'] == country]['GDP'].iat[0] / 1000000000
+st.subheader("Cumulative P&L")
+curve = (
+    view.pivot_table(index="session", columns="strategy", values="usd", aggfunc="sum")
+    .sort_index()
+    .fillna(0.0)
+    .cumsum()
+)
+st.line_chart(curve, height=320)
 
-        if math.isnan(first_gdp):
-            growth = 'n/a'
-            delta_color = 'off'
-        else:
-            growth = f'{last_gdp / first_gdp:,.2f}x'
-            delta_color = 'normal'
+st.subheader("Sessions")
+per_session = (
+    view.pivot_table(index="session", columns="strategy", values="usd", aggfunc="sum")
+    .fillna(0.0)
+    .sort_index(ascending=False)
+)
+per_session["total"] = per_session.sum(axis=1)
+st.dataframe(per_session.style.format("${:+,.0f}"), use_container_width=True, height=260)
 
-        st.metric(
-            label=f'{country} GDP',
-            value=f'{last_gdp:,.0f}B',
-            delta=growth,
-            delta_color=delta_color
-        )
+st.subheader("Trades")
+st.dataframe(
+    view[
+        ["session", "strategy", "symbol", "side", "entry_px", "exit_px", "gross", "net", "usd", "note"]
+    ],
+    use_container_width=True,
+    hide_index=True,
+    column_config={
+        "gross": st.column_config.NumberColumn("gross %", format="%+.3f"),
+        "net": st.column_config.NumberColumn("net %", format="%+.3f"),
+        "usd": st.column_config.NumberColumn("P&L $", format="$%+.0f"),
+        "entry_px": st.column_config.NumberColumn("entry", format="%.2f"),
+        "exit_px": st.column_config.NumberColumn("exit", format="%.2f"),
+    },
+)
+
+st.caption(
+    "2.86 bps is a measured floor, not a spread — real NBBO spreads are not measurable here, "
+    "so T1 is not runnable. See docs/PAPERS.md."
+)

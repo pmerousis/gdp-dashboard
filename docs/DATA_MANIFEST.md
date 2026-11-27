@@ -1,5 +1,15 @@
 # Data manifest — everything collected
 
+> **Status 2026-11-26 — this file is a 2026-11-15 snapshot, left as written.** It was
+> generated when the fade book held 312 trades / 106 sessions; the book today is 344 trades
+> / 114 sessions through 2026-11-24, and every count below is that older moment. Two
+> sentences have since stopped being true and are corrected here rather than in the body:
+> the raw caches **are** in the current archive (they are no longer machine-local only), and
+> `DATA_BUNDLE.zip` was deleted on 2026-11-26 as fully superseded — every one of its 130
+> entries existed on disk at deletion time. `data/gdp_data.csv` (the unrelated macro pull at
+> §"derived") was removed with the leftover template app. Current layout and state: root
+> `README.md`.
+
 Generated 2026-11-15. Total on disk: **1.2G** across 4410 files.
 
 The raw price caches are large and machine-local; they are **not** in the bundled archive. Everything derived — the book, every per-trade study file, every report — is in `DATA_BUNDLE.zip` alongside this file.

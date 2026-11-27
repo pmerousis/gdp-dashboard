@@ -1,19 +1,75 @@
-# :earth_americas: GDP dashboard template
+# Gap-fade research book
 
-A simple Streamlit app showing the GDP of different countries in the world.
+One question, measured: **does fading the overnight gap — enter at the 09:35 close of the
+opening 5-minute bar, exit at the close — survive a measured spread and an 18 bps stress
+cost?** Every number here is per trade on **$10,000 notional**, net of the stated cost.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://gdp-dashboard-template.streamlit.app/)
+This repository is the whole desk: the scanners, the book builders, every study that was
+run, the documents that register what was and was not established, and the raw Polygon
+caches the numbers were built from.
 
-### How to run it on your own machine
+## State at the last complete session (2026-11-24)
 
-1. Install the requirements
+| book | trades | sessions | net @ 18 bps | total on $10k/trade |
+|---|---|---|---|---|
+| **fade** — gap-opposed 09:35 entry, close exit | 344 | 114 | **+0.236%** | **+$8,114** |
+| ORB — opening-range breakout record | 2,075 | 143 | −0.061% | −$12,631 |
+| top-20 doji — 17 late-October/November sessions | 200 | 17 | −0.065% | −$1,305 |
+| burst — volume/range burst book | 390 | — | +0.015% | +$588 |
 
-   ```
-   $ pip install -r requirements.txt
-   ```
+The fade book is **+0.416% gross** and **+0.387% at the 2.86 bps measured floor**. November
+is the losing month for every book: fade −0.673% (−$4,643), ORB −0.131%, burst −3.011%.
 
-2. Run the app
+Read `PAPERS.md` first for what is actually established. Two numbers govern the rest:
 
-   ```
-   $ streamlit run streamlit_app.py
-   ```
+- **2.86 bps is a floor, not a spread.** Real NBBO spreads are not measurable in this
+  account (no quotes entitlement), so T1 of `REVISION.md` §4 is **not runnable** and no
+  proxy for it may be read as a measured spread. 18 bps is the stress case used throughout.
+- **T2 is CONDITIONAL.** The measured 09:35 entry drag is +10.65 bps signed
+  ([−1.82, +23.27]); the 09:40 market fill fails as an entry.
+
+## The book
+
+`data/fade_book_ext.csv` — 344 trades, 114 sessions, 2026-05-04 .. 2026-11-24,
+md5 `2a78c24339dcf52e3653b13451e69a7e`. Everything downstream is built on it.
+
+**Never edit it by hand.** Rebuild it with `fade_book_ext.py` and install only through the
+`nov_after*.sh` contract: rebuild every shared session, refuse to install unless every old
+trade reproduces to the last digit. The current runbook is `nov_after25.sh`.
+
+## Layout
+
+| path | what |
+|---|---|
+| `*.py` (61 tracked) | The pipeline. `fade_common.py` = shared data access; `fade_book_ext.py` = the book builder; `daily_panel.py` / `november_panels.py` = the panels; `streamlit_app.py` = the dashboard. |
+| `*.sh` | The harvest-then-verify-then-rebuild runbooks (`nov_after.sh` … `nov_after25.sh`). |
+| `docs/` | `PAPERS.md`, `STRATEGY.md`, `REVISION.md`, `LOGIC_AND_FINDINGS.md`, `STRATEGIES_AND_CODE.md`, `DATA_MANIFEST.md`, `PANEL_REVIEW_QULLAMAGGIE.md`. |
+| `data/` | The book, the other three books, every study output and report, the panels, `data/backups/` (timestamped pre-change copies) and the raw Polygon caches (`cache_ext/`, `pm_5m/`, `pm_hist/`, `pm_1m/`, …). |
+| `logs/` | Run logs for every harvest, rebuild and panel. |
+
+## Running it
+
+```bash
+pip install -r requirements.txt            # streamlit, pandas, numpy
+streamlit run streamlit_app.py              # the dashboard over data/daily_panel.csv
+export POLYGON_API_KEY=...                  # only needed to re-harvest
+python fade_book_ext.py --window 2026-05-03:2026-11-24 --out /tmp/fade_check.csv
+diff <(cut -d, -f1- /tmp/fade_check.csv) <(cut -d, -f1- data/fade_book_ext.csv)
+```
+
+The rebuild check must reproduce all 344 trades column for column (max abs difference
+~9e-16 — floating-point summation order, not a logic difference). `nov_after25.sh` ran it
+before this snapshot and passed.
+
+## Known artifacts in the data
+
+- **CRWD 2026-07-02 is a 4:1 split**, not a −75% gap — the only split-signature trade in
+  the book (2,860 ORB rows are affected the same way). It is left in place and disclosed;
+  the book is not edited after the fact.
+- **SNDK split ~9.5:1 on 2026-11-20**, which distorts its RVOL baseline. It is not a book
+  trade.
+
+## History
+
+Branch `freebuff/7d785f54fd1d983928886389`. Not pushed anywhere; `POLYGON_API_KEY` is read
+from the environment and is not present in any file here.
