@@ -184,6 +184,24 @@ def target_exit(day: pd.DataFrame, entry: float, sign: float,
 # --------------------------------------------------------------------------- #
 # Inference
 # --------------------------------------------------------------------------- #
+def rolling_profit_factor(pnl, window: int = 20) -> np.ndarray:
+    """Profit factor of every trailing `window` trades, in log order.
+
+    Gains over gross losses; `inf` when a window holds no losing trade, and an
+    empty array when there are fewer trades than the window. This is the one
+    definition of the pre-registered kill switch (`REVISION.md` §T4): the
+    switch is triggered when any value here is below 1.0, and the lowest value
+    is the number reported.
+    """
+    vals = np.asarray(pnl, dtype=float)
+    out = []
+    for i in range(window, len(vals) + 1):
+        w = vals[i - window:i]
+        losses = -w[w < 0].sum()
+        out.append(w[w > 0].sum() / losses if losses > 0 else np.inf)
+    return np.array(out)
+
+
 def clustered(vals: pd.Series, sessions: pd.Series, rng: np.random.Generator,
               draws: int = DRAWS) -> tuple[float, float, float]:
     """Mean and 2.5/97.5 percentiles from resampling sessions with replacement."""

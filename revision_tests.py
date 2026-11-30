@@ -422,20 +422,13 @@ def t4(book: pd.DataFrame) -> None:
         print(f"  sessions after {book.session.max()} are NOT in the log: run")
         print("  forward_pull.py --fetch --build --run, then rerun this test.")
 
-    pf_roll = None
-    pnl = out.pnl.to_numpy(float)
-    if len(pnl) >= 20:
-        pfs = []
-        for i in range(20, len(pnl) + 1):
-            w = pnl[i - 20:i]
-            gains, losses = w[w > 0].sum(), -w[w < 0].sum()
-            pfs.append(gains / losses if losses > 0 else np.inf)
-        pf_roll = np.array(pfs)
+    pf_roll = fc.rolling_profit_factor(out.pnl)
+    if len(pf_roll):
         print(f"  rolling 20-trade profit factor: min {pf_roll.min():.2f}; "
               f"kill switch {'TRIGGERED' if (pf_roll < 1.0).any() else 'not triggered'}")
     else:
         print(f"  rolling 20-trade profit factor: not yet computable "
-              f"({len(pnl)} trades logged)")
+              f"({len(out)} trades logged)")
 
     mean, lo, hi = clustered(out.pnl, out.session)
     n, s = len(out), out.session.nunique()

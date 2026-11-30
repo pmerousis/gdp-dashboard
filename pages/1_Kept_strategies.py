@@ -14,12 +14,17 @@ Run: streamlit run streamlit_app.py   (then pick "Kept strategies" in the sideba
 """
 
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import fade_common as fc  # noqa: E402  (needs ROOT on sys.path first)
 PANEL = ROOT / "data" / "kept_panel.json"
 FORWARD = ROOT / "data" / "fade_forward.csv"
 
@@ -43,21 +48,15 @@ def load_panel(path: Path) -> dict:
 def load_forward(path: Path) -> dict | None:
     """The forward log: trades, sessions, and T4's rolling profit-factor kill switch.
 
-    The window is the pre-registered one, 20 trades in log order, the same
-    computation `revision_tests.py` prints for T4.
+    The window is the pre-registered one, 20 trades in log order, from
+    `fade_common.rolling_profit_factor` — the single definition T4's kill switch
+    uses, so this page and `revision_tests.py` cannot drift apart.
     """
     if not path.exists():
         return None
     df = pd.read_csv(path)
-    pnl = df["pnl"].to_numpy(float)
-    pf_min = None
-    if len(pnl) >= 20:
-        pfs = []
-        for i in range(20, len(pnl) + 1):
-            w = pnl[i - 20:i]
-            losses = -w[w < 0].sum()
-            pfs.append(w[w > 0].sum() / losses if losses > 0 else float("inf"))
-        pf_min = float(min(pfs))
+    pfs = fc.rolling_profit_factor(df["pnl"])
+    pf_min = float(pfs.min()) if len(pfs) else None
     return {
         "trades": int(len(df)),
         "sessions": int(df["session"].nunique()),
