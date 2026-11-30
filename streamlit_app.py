@@ -39,6 +39,12 @@ st.caption(
     "Every book, as built. `gross`/`net` in percent of notional, `usd` on $10,000 per "
     "trade. Net is at the book's own cost basis — 2.86 bps is a floor, 18 bps the stress case."
 )
+st.page_link(
+    "pages/1_Kept_strategies.py",
+    label="Kept strategies — the surviving set from REVISION.md §1, priced gross, at the "
+    "floor and at the stress cost, with the honest review",
+    icon="📉",
+)
 
 if not PANEL.exists():
     st.error(f"missing {PANEL.relative_to(Path(__file__).parent)} — run daily_panel.py first")
