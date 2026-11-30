@@ -5,10 +5,11 @@ the close exit, the stop as tail insurance, the measured-cost correction and the
 chain — priced three ways: gross, at the 2.86 bps measured floor, and at the 18 bps
 stress case.
 
-Every number on this page comes from `data/kept_panel.json`, which `kept_panel.py` writes
-from the two trade books (`data/fade_book_ext.csv`, `data/fade_book_oos.csv`). Nothing here
-recomputes a result: if a number is wrong, the fix belongs in `kept_panel.py`, not in this
-page.
+Every panel number comes from `data/kept_panel.json`, which `kept_panel.py` writes from the two
+trade books (`data/fade_book_ext.csv`, `data/fade_book_oos.csv`); if one of those is wrong, the
+fix belongs in `kept_panel.py`, not in this page. The forward log is the exception: T4's count
+and rolling profit factor are read live from `data/fade_forward.csv` through the same
+`fade_common` helper the test calls, so the page cannot show a figure the test would not print.
 
 Run: streamlit run streamlit_app.py   (then pick "Kept strategies" in the sidebar)
 """
@@ -21,10 +22,13 @@ import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).parent.parent
+# `streamlit run streamlit_app.py` already puts the root on sys.path; this keeps the page
+# importable when it is executed on its own, e.g. a headless AppTest.
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import fade_common as fc  # noqa: E402  (needs ROOT on sys.path first)
+
 PANEL = ROOT / "data" / "kept_panel.json"
 FORWARD = ROOT / "data" / "fade_forward.csv"
 
@@ -55,13 +59,13 @@ def load_forward(path: Path) -> dict | None:
     if not path.exists():
         return None
     df = pd.read_csv(path)
-    pfs = fc.rolling_profit_factor(df["pnl"])
-    pf_min = float(pfs.min()) if len(pfs) else None
+    pf_roll = fc.rolling_profit_factor(df["pnl"])
+    pf_min = float(pf_roll.min()) if len(pf_roll) else None
     return {
         "trades": int(len(df)),
         "sessions": int(df["session"].nunique()),
         "pf_min": pf_min,
-        "kill": pf_min is not None and pf_min < 1.0,
+        "kill": pf_min is not None and pf_min < fc.PF_KILL_SWITCH,
     }
 
 

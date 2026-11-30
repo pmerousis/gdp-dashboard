@@ -424,8 +424,9 @@ def t4(book: pd.DataFrame) -> None:
 
     pf_roll = fc.rolling_profit_factor(out.pnl)
     if len(pf_roll):
+        fired = (pf_roll < fc.PF_KILL_SWITCH).any()
         print(f"  rolling 20-trade profit factor: min {pf_roll.min():.2f}; "
-              f"kill switch {'TRIGGERED' if (pf_roll < 1.0).any() else 'not triggered'}")
+              f"kill switch {'TRIGGERED' if fired else 'not triggered'}")
     else:
         print(f"  rolling 20-trade profit factor: not yet computable "
               f"({len(out)} trades logged)")

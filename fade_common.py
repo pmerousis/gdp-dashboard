@@ -12,6 +12,7 @@ change in one place:
   clock_exit            exit at the close of the last bar before a clock time
   stop_exit             protective stop at a distance, optional clock exit
   target_exit           fixed profit limit or trailing exit, optional clock exit
+  rolling_profit_factor profit factor of every trailing window, in log order
   clustered             mean and 95% interval resampling sessions, not trades
 
 Every price series is 5-minute unless the caller says otherwise; the 1-minute
@@ -182,16 +183,19 @@ def target_exit(day: pd.DataFrame, entry: float, sign: float,
 
 
 # --------------------------------------------------------------------------- #
-# Inference
+# Statistics and inference
 # --------------------------------------------------------------------------- #
+PF_KILL_SWITCH = 1.0   # REVISION.md §T4: below 1.0 in any 20-trade window stops the fade
+
+
 def rolling_profit_factor(pnl, window: int = 20) -> np.ndarray:
     """Profit factor of every trailing `window` trades, in log order.
 
     Gains over gross losses; `inf` when a window holds no losing trade, and an
     empty array when there are fewer trades than the window. This is the one
     definition of the pre-registered kill switch (`REVISION.md` §T4): the
-    switch is triggered when any value here is below 1.0, and the lowest value
-    is the number reported.
+    switch is triggered when any value here is below `PF_KILL_SWITCH`, and the
+    lowest value is the number reported.
     """
     vals = np.asarray(pnl, dtype=float)
     out = []
