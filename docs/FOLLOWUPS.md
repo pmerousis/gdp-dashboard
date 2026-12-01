@@ -192,7 +192,7 @@ across 495 stocks instead of the book's 503.
 | win | 54.1% | 52.0% |
 | total on $10k notional | +$14,306 | −$2,043 |
 | 5% trimmed mean | +0.420% | −0.095% |
-| at measured cost (2.86 bps) | +0.387% | −0.167% |
+| at measured cost (2.86 book / 2.87 era bps) | +0.387% | −0.167% |
 | at 18 bps | +0.236% | −0.318% |
 | LONG | +0.467% (n=167) | **+0.469%** (n=63) |
 | SHORT | +0.367% (n=177) | **−0.588%** (n=85) |
