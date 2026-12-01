@@ -1,0 +1,13 @@
+book: 344 trades, 114 sessions (2026-05-04 .. 2026-11-24)
+
+=== T4 — forward log ===
+  + 11 trades from data/fade_book_fwd.csv (2026-11-25 .. 2026-11-27), built by forward_pull.py through the same pipeline
+  logged 29 trades over 6 sessions (2026-11-19 .. 2026-11-27) -> data/fade_forward.csv
+  the log starts at the revision date (2026-11-19), not at a fresh pull.
+  sessions after 2026-11-24 come from data/fade_book_fwd.csv
+  (data/pm_fwd/5m -> data/cache_fwd); fills and stops use the book's own
+  convention, so the two halves are comparable by construction.
+  rolling 20-trade profit factor: min 0.54; kill switch TRIGGERED
+  forward sample: 29 trades / 6 sessions, mean -0.985% [-4.063, +0.934]
+  reassessment at 40 trades or 20 sessions: 29/40 trades, 6/20 sessions -> collecting
+  decay cannot be declared yet; the interval above is not the trigger
