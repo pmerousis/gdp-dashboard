@@ -1,0 +1,46 @@
+=== 1. trial ledger: every look at this sample the repo records ===
+  severity cut ladder (3..20%)                      9  data/fade_severity_ladder.csv
+  cut/band policies R0-R3                           4  data/fade_band_vs_cut_rules.csv
+  >=12% rule                                        1  data/fade_cut12_rules.csv
+  severity bands                                   10  data/fade_severity_bands.csv
+  subset combinations                             345  data/subset_study_combos.csv
+  entry variants A-J                                7  data/variant_comparison_summary.csv
+  exit clocks                                       4  data/fade_exit_study.txt
+  stop ladder                                       5  data/fade_stop_study.txt
+  pre-market cells (volume, price, controls)       12  docs/STRATEGY.md §9.7
+  burst overlay features                           10  data/burst_report.txt
+  index kill-switch settings                        8  docs/STRATEGY.md §9.6
+  entry timing / fill rules                         5  gap_go_check.py, fade_entry_fills.csv
+  VWAP exit and stop variants                       8  fade_vwap_1m.py, fade_vwap_volume.py
+  gap-floor scans                                   2  data/gap_floor_scan.txt, data/gap_floor_holdout.txt
+  adaptive cut selection                            3  logs/fade_severity_screen.log (S7)
+  TOTAL (lower bound on distinct evaluations)     433
+  excluding the 55-trade subset study              88
+
+=== 2. the book's Sharpe, before and after deflation ===
+  n=344 trades / 114 sessions (3.02/session), sd 3.68%, skew +0.10, kurtosis 4.21
+  per-trade Sharpe 0.1131 (annualised x sqrt(760 trades/yr) = 3.12)
+  nominal t 2.10, naive p 3.60e-02
+  V[SR] from the 8 cut variants: 0.0106 (sr spread +0.113 to +0.390)
+  V[SR] fallback 1/(n-1) = 0.0029; using the larger of the two is the conservative choice
+  no multiplicity (N=1)              SR0 +0.000  DSR 0.982  stands
+  book-only ledger (N=88)            SR0 +0.256  DSR 0.004  not significant
+  full ledger (N=433)                SR0 +0.310  DSR 0.000  not significant
+  the 345-combination grid alone     SR0 +0.303  DSR 0.000  not significant
+
+  headline (N=433): DSR 0.000. Read it as: after 433 evaluations on these sessions,
+  there is a 0% chance the book's Sharpe is not the maximum of 433 noise draws.
+
+=== 3. how much effect this sample can actually carry ===
+  iid SE 0.1983 pp, session-clustered SE 0.2503 pp, design effect 1.59 (effective n 216)
+  observed +0.416%/trade; MDE at 80% power, 5% two-sided: 0.701 pp
+  the observed effect is 1.66 clustered SEs from zero; 80% power at that effect needs n = 978 trades (324 sessions)
+
+  the forward log's pre-registered reassessment (T4: 40 trades or 20 sessions):
+    n= 40: MDE 2.06 pp; power to separate +0.42% from zero   8%; smallest true mean that would be declared decay -1.34%
+    n= 80: MDE 1.45 pp; power to separate +0.42% from zero  12%; smallest true mean that would be declared decay -0.92%
+    n=160: MDE 1.03 pp; power to separate +0.42% from zero  20%; smallest true mean that would be declared decay -0.62%
+  -> at 40 trades the rule fires only if the forward mean is below -1.34%/trade, i.e. it can catch a collapse, not a decay to +0.10%.
+  -> detecting a fall from +0.42% to +0.10% at 80% power needs n = 1695 trades, about 562 sessions.
+
+-> data/fade_trial_ledger.csv
