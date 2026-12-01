@@ -271,8 +271,9 @@ Book statistics: n=344, sd 3.68%, skew +0.10, kurtosis 4.21, per-trade Sharpe
 | 88 (book-only ledger) | 0.256 | **0.004** | not significant |
 | 433 (full ledger) | 0.310 | **0.000** | not significant |
 
-V[SR] is taken from the dispersion of the nine cut-ladder Sharpes on this same book
-(0.0106, spread +0.113 to +0.390) and is the larger of that and 1/(n−1) — a
+V[SR] is taken from the dispersion of the eight cut-ladder Sharpes on this same book
+(0.0106, spread +0.113 to +0.390) — the 3–20% ladder minus the 20% cut, which has 18
+trades and falls below the script's >20 filter — and is the larger of that and 1/(n−1) — a
 knob-sensitivity estimate, stated as such, because genuinely independent trials from
 this population do not exist. It is also conservative in the obvious direction: the
 tighter cuts have high Sharpe on few trades, which inflates V[SR] and therefore SR0.
