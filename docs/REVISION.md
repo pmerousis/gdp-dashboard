@@ -93,9 +93,12 @@ and the only remaining question that can change the decision is execution cost.*
 
 **Missing and currently unobtainable**
 
-1. **Real quoted spreads.** `POLYGON_API_KEY` has no quotes entitlement (`Unknown API
-   Key`, 401/404 on `/v3/quotes`), and `data/` contains no quotes. The cost input is a
-   lower bound, and the paper's premise is a spread we cannot check.
+1. **Real quoted spreads.** `POLYGON_API_KEY` has no quotes entitlement: the tracked run
+   (`fade_spread_measure.py --nbbo`) returns `HTTP 404: quotes are not on this key's plan`
+   for `/v3/quotes` — one 404, with no 401 and no "unknown key" message — and `data/`
+   contains no quotes. The cost input is a lower bound, and the paper's premise is a spread
+   we cannot check. *(Corrected 2026-12-01: the draft's "Unknown API Key, 401/404" is not
+   what the log says.)*
 2. **A second, forward sample.** This 326-trade book ends 2026-11-18; November in it is
    −0.60% and −$3,036 on 51 trades. *(Corrected 2026-12-01: the draft's −0.95% and −$6,219
    are the 300-trade book's November, and $6,219 appears in no output; the 326 slice's
@@ -148,6 +151,10 @@ that test.
 - **Data:** Polygon `/v3/quotes` at 09:35:00 and 15:59:00 ET for the 326 (symbol, session)
   pairs — 652 requests, cached per pair under `data/nbbo/`, resumable. Run as
   `python3 fade_spread_measure.py --nbbo`.
+  *(Run note: `logs/fade_spread_measure.log` reports `344 trades x 2 timestamps, 688
+  requests`, because the book had grown to 344 by the time the run was made. The 326 pairs
+  above are the pre-registered sample; the request count does not enter T1's decision,
+  which fails on the interval at every cost.)*
 - **Statistic:** per trade `c = 0.5·(s_entry + s_exit) + 2 bps`, where `s` is the quoted
   spread in bps at that timestamp; replace `net_floor` with `c` and re-run the full book
   and the ≥6% region with the session-clustered bootstrap (10,000 draws, seed 20261123,
@@ -252,7 +259,7 @@ that test.
 | burst nulls, long book +0.11% | `data/burst_report.txt`, `data/burst_book.txt` |
 | SPY kill-switch +0.086% [−0.018, +0.277] | `STRATEGY.md` §9 item 6 |
 | stop-at-extreme on 55 trades: 14 fills, −0.46% | `STRATEGY.md` §3 (`gap_go_check.py`) |
-| quotes entitlement failure | `logs/fade_spread_measure.log` |
+| quotes entitlement failure, `HTTP 404: quotes are not on this key's plan` | `logs/fade_spread_measure.log` |
 
 Scripts that would be run, unchanged in logic: `fade_spread_measure.py --nbbo` (T1),
 `fade_severity_screen.py` / `fade_cut12_vs_cut10.py` (reported, not re-fitted). T2 and T3
