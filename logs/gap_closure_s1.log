@@ -1,0 +1,28 @@
+=== 1. gap 1: the spread proxy at 1-minute resolution ===
+  estimated 60 symbols
+  estimated 120 symbols
+  estimated 180 symbols
+  1-minute bars cover 326 of 344 book trades (95%), 110 sessions, 193 symbols
+  estimator                              p10   median      p90      p99      max
+  tick floor (exact lower bound)        0.15     0.46     2.04     4.47     7.47
+  Corwin-Schultz, 5m bars               2.02     6.76    14.86    22.43    31.98
+  Corwin-Schultz, 1m bars               0.02     2.07     4.61     7.52     9.51
+  Abdi-Ranaldo, 5m bars                 0.00     4.49    27.03    41.77    49.83
+  Abdi-Ranaldo, 1m bars                 0.00     3.82    11.69    20.65    31.72
+
+  validity
+    CS 1m below the exact floor: 28%  (5m: 7%)
+    CS 1m below 2 bps:          49%
+    CS 1m versus 5m (same trade): rank corr +0.470, median 1m - 5m -5.04 bps
+    CS 1m versus dollar volume: rank corr +0.658 (negative expected)
+
+  the book re-read at each bar width (round trip, $10k/trade)
+    tick floor + 2 bps       2.86 bps  +0.421% [-0.088, +0.928] $  +13,740  TRADABLE
+    CS 1m + 2 bps            4.30 bps  +0.407% [-0.099, +0.913] $  +13,268  TRADABLE
+    AR 1m + 2 bps            6.74 bps  +0.383% [-0.129, +0.895] $  +12,476  TRADABLE
+
+  is the T1 verdict invariant across every defensible width?
+    verdicts observed: TRADABLE -> INVARIANT
+    trades whose 1m proxy round trip exceeds 20 bps: 0%, 45 bps: 0%; the widest is 11.5 bps
+    a quote would still be the measurement; what this rules out is the possibility that
+the book's cost status flips depending on which bar width the estimator is fitted to.

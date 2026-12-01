@@ -1,0 +1,109 @@
+=== 1. gap 1: the spread proxy at 1-minute resolution ===
+  estimated 60 symbols
+  estimated 120 symbols
+  estimated 180 symbols
+  1-minute bars cover 326 of 344 book trades (95%), 110 sessions, 193 symbols
+  estimator                              p10   median      p90      p99      max
+  tick floor (exact lower bound)        0.15     0.46     2.04     4.47     7.47
+  Corwin-Schultz, 5m bars               2.02     6.76    14.86    22.43    31.98
+  Corwin-Schultz, 1m bars               0.02     2.07     4.61     7.52     9.51
+  Abdi-Ranaldo, 5m bars                 0.00     4.49    27.03    41.77    49.83
+  Abdi-Ranaldo, 1m bars                 0.00     3.82    11.69    20.65    31.72
+
+  validity
+    CS 1m below the exact floor: 28%  (5m: 7%)
+    CS 1m below 2 bps:          49%
+    CS 1m versus 5m (same trade): rank corr +0.470, median 1m - 5m -5.04 bps
+    CS 1m versus dollar volume: rank corr +0.658 (negative expected)
+
+  the book re-read at each bar width (round trip, $10k/trade)
+    tick floor + 2 bps       2.86 bps  +0.421% [-0.088, +0.928] $  +13,740  TRADABLE
+    CS 1m + 2 bps            4.30 bps  +0.407% [-0.099, +0.913] $  +13,268  TRADABLE
+    AR 1m + 2 bps            6.74 bps  +0.383% [-0.129, +0.895] $  +12,476  TRADABLE
+
+  is the T1 verdict invariant across every defensible width?
+    verdicts observed: TRADABLE -> INVARIANT
+    trades whose 1m proxy round trip exceeds 20 bps: 0%, 45 bps: 0%; the widest is 11.5 bps
+    a quote would still be the measurement; what this rules out is the possibility that
+the book's cost status flips depending on which bar width the estimator is fitted to.
+
+=== 2. gap 2: the screen, with gap size held fixed ===
+  pooled population: 1754 ranked candidates over 203 sessions (book 1281, era 473)
+
+  mean P&L inside each gap band (the bucket comparison, unconfounded)
+  band                   1-20              21-40              41-80                81+
+  3-6%            243  -0.16%        178  +0.10%        233  -0.09%        633  -0.05%
+  6-10%           153  +0.37%         62  +0.09%         50  -0.67%         61  -0.86%
+  10-15%           58  +0.77%         10  +2.30%          7    --           10  -0.65%
+  >=15%            38  +1.60%          4    --            3    --           11  +1.18%
+
+  session-paired difference inside each band, kept minus the rest
+    3-6%     117 sessions  -0.015 pp [-0.574, +0.547]  kept n=243, dropped n=1044
+    6-10%     38 sessions  +0.945 pp [-0.201, +2.123]  kept n=153, dropped n=173
+    10-15%   n_sessions=6 (too few)
+    >=15%    n_sessions=3 (too few)
+
+  within-session slope on rank (session fixed effects, 203 clusters)
+    -0.1402 pp per 100 ranks, cluster-robust SE 0.0743 pp (iid 0.0622), t=-1.89
+    the whole 1-20 to 81+ span is 61 ranks, i.e. -0.09 pp end to end
+    negative would mean better rank pays more; the point estimate is negative and cannot be told from zero
+
+=== 3. gap 3: what the interval includes, and what would move it ===
+  pooled book: 492 trades, 174 sessions, mean +0.249%, sd 3.75, design effect 1.62
+
+  cell            n     mean                 95% CI     MDE  n for mean=MDE  sessions
+  full book     492   +0.249 [ -0.169,  +0.668]   0.598           2,835     1,002
+  >=6%          249   +0.648 [ +0.044,  +1.240]   0.855             434       216
+  >=10%          96   +1.095 [ +0.079,  +2.050]   1.408             159       106
+  6-15%         211   +0.476 [ -0.153,  +1.114]   0.905             762       397
+  LONG          230   +0.468 [ -0.106,  +1.021]   0.805             681       347
+  SHORT         262   +0.057 [ -0.501,  +0.647]   0.820              --        --
+
+  the two cells that clear zero, at each cost convention (interval shifts by the cost):
+    >=6%   at gross             0.00 bps: +0.648% [+0.044, +1.240]  clears
+    >=6%   at tick floor + 2    2.86 bps: +0.619% [+0.015, +1.211]  clears
+    >=6%   at CS 5m + 2         9.65 bps: +0.551% [-0.053, +1.144]  includes zero
+    >=6%   at assumed 18       18.00 bps: +0.468% [-0.136, +1.060]  includes zero
+    >=10%  at gross             0.00 bps: +1.095% [+0.079, +2.050]  clears
+    >=10%  at tick floor + 2    2.86 bps: +1.066% [+0.051, +2.021]  clears
+    >=10%  at CS 5m + 2         9.65 bps: +0.998% [-0.017, +1.953]  includes zero
+    >=10%  at assumed 18       18.00 bps: +0.915% [-0.101, +1.870]  includes zero
+
+  the interval does not cross zero because the sample is too small: each cell's
+  'n for mean=MDE' column is the sample that would put the effect at the detection floor
+
+=== 4. gap 4: 433 trials against the length of the sample ===
+
+  book: 344 trades, 114 sessions (0.45 years), per-trade SR 0.1131, annualised SR 3.12
+    trials N  E[max SR]  MinBTL yrs  have yrs   ratio
+           1       0.00        0.00      0.45     inf
+          88       2.49        0.64      0.45    0.71
+         433       3.01        0.93      0.45    0.49
+  with 0.45 years and 433 trials, a zero-skill search would produce an annualised
+  Sharpe of about 4.47; the book shows 3.12 -> inside the noise envelope
+
+  pooled: 492 trades, 174 sessions (0.69 years), per-trade SR 0.0665, annualised SR 1.77
+    trials N  E[max SR]  MinBTL yrs  have yrs   ratio
+           1       0.00        0.00      0.69     inf
+          88       2.49        1.96      0.69    0.35
+         433       3.01        2.88      0.69    0.24
+  with 0.69 years and 433 trials, a zero-skill search would produce an annualised
+  Sharpe of about 3.62; the book shows 1.77 -> inside the noise envelope
+
+=== 5. gap 5: how long the era would have to be, and what survivorship can move ===
+  era: 148 trades, 60 sessions (2.9 months), mean -0.138%, half-width 0.761 pp
+   trades  sessions  months  half-width     MDE
+      148        60     2.9       0.761   1.088
+      296       120     5.7       0.538   0.769
+      592       240    11.4       0.380   0.544
+     1184       480    22.9       0.269   0.385
+     2368       960    45.7       0.190   0.272
+  to put a 0.42 pp effect at the detection floor (2.80 SE): 1,111 trades = 450 sessions = 21 months
+
+  survivorship: the era ranks the *current* S&P 500, so names that left the index
+  are missing. No point-in-time membership is available offline, so this is a bound.
+  if the ~3.5% of names that left the index would have traded at the
+  worst observed decile (-5.1%/trade), the mean moves by at most -0.17 pp -> -0.31%
+  if the ~3.5% of names that left the index would have traded at the
+  worst observed trade (-11.4%/trade), the mean moves by at most -0.39 pp -> -0.53%
+  for comparison, one extra month of data moves the point estimate by ~0.76 pp

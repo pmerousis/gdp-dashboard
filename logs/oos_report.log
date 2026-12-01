@@ -1,0 +1,31 @@
+=== the fade, both samples, identical rule and settlement ===
+  in-sample book         n=344 sessions=114 mean=+0.416% 95% CI [-0.078, +0.902] win=54.1% $+14,306 (3.02/session)
+  out-of-sample era      n=148 sessions= 60 mean=-0.138% 95% CI [-0.864, +0.658] win=52.0% $-2,043 (2.47/session)
+
+  era minus book: -0.554%  95% CI [-1.442, +0.389]
+
+=== era composition ===
+  LONG    n= 63 +0.469%  win 54%
+  SHORT   n= 85 -0.588%  win 51%
+  gap 3-6%    n= 78 -0.140%  win 54%
+  gap 6-10%   n= 49 +0.271%  win 53%
+  gap 10-15%  n= 15 -2.532%  win 27%
+  gap >=15%   n=  6 +2.529%  win 83%
+
+=== era concentration and months ===
+  2026-01  n= 21 sessions=  9 -0.017%  total -0.4%
+  2026-02  n= 37 sessions= 17 -0.159%  total -5.9%
+  2026-03  n= 39 sessions= 16 -0.017%  total -0.7%
+  2026-04  n= 51 sessions= 18 -0.265%  total -13.5%
+  top 10 trades = 75.9 of -20.4 points (-372% of the total)
+  best +12.22%  worst -11.35%
+
+=== era at the two cost conventions ===
+   2.86 bps: -0.167% [-0.892, +0.630]  $-2,466
+  18.00 bps: -0.318% [-1.044, +0.478]  $-4,707
+
+=== era by rvol rank inside the top 20 ===
+  q1 low   n= 37 +0.662%  win 57%
+  q2       n= 37 -0.422%  win 57%
+  q3       n= 37 -0.702%  win 46%
+  q4 high  n= 37 -0.090%  win 49%

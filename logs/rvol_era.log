@@ -1,0 +1,49 @@
+503 symbols from cache_oos
+  panels 100/503
+  panels 200/503
+  panels 300/503
+  panels 400/503
+  panels 500/503
+panel: 34998 symbol-sessions, 71 sessions, 495 symbols
+fade population (all ranks): 473 trades over 67 sessions
+
+=== fidelity: reconstruction versus data/fade_book_ext.csv ===
+  book 148 trades, reconstruction top-20 148
+  matched 148  only in book 0  only in reconstruction 0
+  P&L difference on the overlap: mean +0.0000 pp, max |0.0000| pp, corr 1.0000
+  -> PASS
+
+=== 1. the fade by RVOL rank bucket, identical rule and filters ===
+  1-20 (the book)        n= 148 sess= 60 -0.138% [-0.864, +0.658] win=52.0% med=+0.30% PF=0.91 $  -2,043
+  21-40                  n=  75 sess= 38 +0.405% [-0.585, +1.329] win=62.7% med=+0.46% PF=1.44 $  +3,036
+  41-80                  n=  72 sess= 34 -0.096% [-1.253, +0.839] win=55.6% med=+0.45% PF=0.93 $    -689
+  81+                    n= 178 sess= 35 +0.164% [-0.693, +0.837] win=51.1% med=+0.13% PF=1.18 $  +2,911
+
+=== 2. top-20 against the near miss, paired by session ===
+  a symbol cannot be in two rank buckets on one morning, so the pair is
+  the session: mean P&L of the names the screen kept minus the mean of the
+  names it dropped that same morning (sessions where both exist)
+  book minus 21-40 : -0.640 pp over  33 shared sessions, 95% CI [-1.971, +0.637]
+  book minus 41-80 : +0.264 pp over  31 shared sessions, 95% CI [-0.984, +1.597]
+  book minus 81+   : -0.576 pp over  31 shared sessions, 95% CI [-1.642, +0.477]
+  book minus ALL dropped ranks: -0.294 pp over 46 shared sessions, 95% CI [-1.273, +0.675]
+  every dropped rank pooled: +0.162% [-0.624, +0.833] on 325 trades
+
+  pre-registered verdict:
+    INCONCLUSIVE — the kept names are ahead in point estimate (-0.640 pp) but the difference is not separable from zero.
+
+=== 3. the screen as a capital question ===
+  all gap-opposed >=3%   n= 473 sess= 67 +0.068% [-0.595, +0.707] win=53.9% med=+0.26% PF=1.06 $  +3,214
+  a median 4 gap-opposed names exist per session (1..46); the screen keeps a median 2 of them, so the ranking is a real cut, not a formality
+  trading every gap-opposed name instead would be 3.2x the trades for +0.068% each
+
+=== 4. is rank itself informative inside the population? ===
+  within-session Spearman(rank, pnl): +0.013 [-0.119, +0.141] over 39 sessions (negative = better rank pays more)
+  pooled Spearman(rank, pnl): +0.010 on 473 candidates (10..473)
+
+=== 5. gap band by rank bucket (where the near misses live) ===
+  1-20 (the book) 3-6%   n= 78 -0.14%  6-10%  n= 49 +0.27%  10-15% n= 15 -2.53%  >=15%  n=  6 +2.53%
+  21-40          3-6%   n= 58 +0.30%  6-10%  n= 16 +0.48%  10-15% n=  1 +5.57%
+  41-80          3-6%   n= 65 -0.16%  6-10%  n=  6 +0.17%  10-15% n=  1 +2.18%
+
+-> data/fade_rvol_ranks_oos.csv

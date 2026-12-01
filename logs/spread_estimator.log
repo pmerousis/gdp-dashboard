@@ -1,0 +1,39 @@
+book: 344 trades over 196 symbols
+  estimated 50 symbols
+  estimated 100 symbols
+  estimated 150 symbols
+estimators available for 344 of 344 trades (100%)
+
+=== spread per leg, bps, over the book's trades ===
+  tick floor (exact lower bound)     p10    0.16  med    0.47  p90    2.04
+  Corwin-Schultz on 5m bars (proxy)  p10    1.91  med    6.92  p90   14.83
+  Abdi-Ranaldo on 5m bars (proxy)    p10    0.00  med    3.49  p90   27.09
+
+=== validity checks ===
+  CS below the tick floor (impossible): 7% of trades
+  AR below the tick floor:              49%
+  CS below 2 bps: 10%
+  CS versus AR rank correlation: +0.228
+  CS versus dollar volume rank correlation: +0.180 (negative expected)
+
+=== the book re-read at each defensible cost (round trip) ===
+  cost convention                    bps  net %/trade               95% CI          $  T1 verdict
+  tick floor + 2 bps                2.86       +0.387% [-0.107, +0.873]    +13,323  TRADABLE
+  Corwin-Schultz + 2 bps            9.65       +0.319% [-0.180, +0.801]    +10,988  TRADABLE
+  Abdi-Ranaldo + 2 bps             11.23       +0.304% [-0.193, +0.790]    +10,443  TRADABLE
+  fixed 18 bps                     18.00       +0.236% [-0.269, +0.716]     +8,114  TRADABLE
+  fixed 56 bps                     56.00       -0.144% [-0.642, +0.349]     -4,958  DEAD
+
+=== where the proxy sits by liquidity ===
+  small  n=115 floor med   0.78 CS med    5.96 AR med    6.38 CS>45bps:   0%
+  mid    n=114 floor med   0.52 CS med    6.78 AR med    0.00 CS>45bps:   0%
+  large  n=115 floor med   0.31 CS med    8.71 AR med    0.00 CS>45bps:   0%
+
+=== the pre-stated liquidity screen, both ways, at the CS cost ===
+  all trades               n=344 at   9.6 bps: +0.319% [-0.188, +0.806] $+10,988
+  drop the small tercile   n=229 at   9.9 bps: +0.263% [-0.318, +0.815] $+6,021
+
+=== trades whose proxy round trip exceeds the ~42 bps break-even ===
+  0 of 344 (0%), carrying +0.0 of +143.1 gross points
+
+-> data/fade_spread_proxy.csv

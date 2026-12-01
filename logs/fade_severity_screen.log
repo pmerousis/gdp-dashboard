@@ -1,0 +1,117 @@
+GAP SEVERITY SCREEN -- pre-registered test
+book 326 trades, 110 sessions, 193 symbols, 2026-05-04 .. 2026-11-18
+book sha256[:16] 335d80ecd465b0b5   notional $10,000/trade   cost 18 bps round trip
+primary cut 10%   grid [3, 4, 5, 6, 8, 10, 12, 15, 20]   bootstrap draws 10000
+note: |gap| >= 10% selects 65 trades, and the book's top-quintile boundary is 9.91% -- the cut is not independent of
+this sample. That is why S1-S7 exist; D1-D4 is the decision rule.
+provenance: STRATEGY.md line 199 records that the 3% entry threshold was
+chosen after seeing 21 sessions, and its R4 table already showed the band
+step at >=3% (n=55, +1.07% then). The 110-session book inherits that cut;
+this file does not re-fit it.
+
+S1  THRESHOLD LADDER  (net of 18 bps, $10,000 per trade;
+    95% interval resamples the 110 sessions; kept and
+    dropped recomputed inside each draw)
+    cut    n  sess  kept net%     95% interval  dropped%    diff     95% interval      p  p_adj    kept $ trades/eff
+      3  326   110     +0.270      (whole book)       n/a     n/a                      n/a    n/a     8,804        n/a
+      4  266   102     +0.333   [-0.57,+1.28]    -0.008  +0.341   [-0.57,+1.28]  0.447  0.992     8,853        3.9
+      5  209    87     +0.594   [-0.01,+1.82]    -0.309  +0.903   [-0.01,+1.82]  0.051  0.351    12,421        3.3
+      6  165    83     +0.885   [+0.38,+2.13]    -0.360  +1.245   [+0.38,+2.13]  0.005  0.040    14,598        2.2
+      8  106    60     +0.944   [-0.07,+2.07]    -0.055  +0.999   [-0.07,+2.07]  0.067  0.431    10,009        1.9
+     10   65    45     +1.573   [+0.28,+2.95]    -0.054  +1.627   [+0.28,+2.95]  0.021  0.128    10,225        1.5
+     12   40    34     +1.636   [-0.11,+3.26]    +0.079  +1.557   [-0.11,+3.26]  0.068  0.454     6,543        1.3
+     15   24    19     +1.241   [-1.27,+3.65]    +0.193  +1.048   [-1.27,+3.65]  0.403  0.982     2,978        1.3
+     20   12    11     +3.040   [-1.04,+6.28]    +0.164  +2.876   [-1.04,+6.28]  0.147  0.650     3,648        1.0
+  'trades/eff' = kept trades divided by their session-clustered effective
+  sample size. Above ~1 the 65 trades are not 65 independent observations.
+  The book itself is +0.270% per trade, $8,804 total.
+
+S2  FIXED GAP BANDS  (is the direction monotone, or two lucky bands?)
+  band         n  sess  mean |gap|     net%      95% interval   total $   win%
+  3-4         60    44        3.51   -0.008   [-0.78,+0.70]       -50     55
+  4-5         57    47        4.47   -0.626   [-1.77,+0.50]    -3,568     49
+  5-6         44    35        5.52   -0.495   [-1.42,+0.34]    -2,177     43
+  6-8         59    44        7.00   +0.778   [-0.09,+1.67]     4,589     56
+  8-10        41    26        9.02   -0.053   [-1.09,+1.01]      -216     41
+  10-12       25    20       10.83   +1.473   [-0.19,+3.00]     3,682     64
+  12-15       16    15       13.54   +2.228   [+0.12,+4.40]     3,565     69
+  15-20       12    11       17.76   -0.558   [-2.46,+1.49]      -669     42
+  20-30        8     7       24.78   +2.306   [-2.82,+6.63]     1,845     62
+  30+          4     4       44.08   +4.507   [+0.75,+8.26]     1,803    100
+  the >=10% cut pools the five bands above 10%: 10-12 (+1.473),
+  12-15 (+2.228), 15-20 (-0.558), 20-30 (+2.306), 30+ (+4.507).
+  the desk's '-0.31% in the 3-5% band' is these two bands pooled: 117 trades,
+  -0.309% -- reproduced exactly, but it mixes a flat 3-4%
+  band with the book's worst band, 4-5%.
+
+S3  RANK TREND, NO THRESHOLD  (Spearman(|gap|, net18), n=326)
+  all trades: rho +0.127   [-0.008,+0.258]
+  between sessions (mean |gap| vs mean net, n=110): rho -0.002   [-0.190,+0.186]
+  within session (both demeaned by session):            rho +0.246   [+0.091,+0.391]
+  the split matters. Between-session rho ~0 says the screen is not just
+  buying 'sessions with big gaps'; the ordering lives inside sessions.
+  caveat: demeaning biases the within-session rho *downward* when a
+  session has few trades (exactly -1 when it has two), so +0.25 is
+  a floor on the within-session effect, not a clean estimate.
+
+S5  CONCENTRATION OF THE >=10% CUT  (65 trades, 45 sessions, $10,225)
+  best session 2026-08-05 $2,548 (25% of the kept total, 4 trades)
+  best 5 trades $5,226 (51% of the kept total)
+  sessions with positive kept P&L: 29 of 45
+  symbols 55 for 65 trades; most-repeated STX 3x; 46 symbols appear once
+  leave-one-session-out kept mean: min +1.258%  max +1.842%  (point +1.573%)
+  clustered SE 0.678 vs iid SE 0.552  ->  design effect 1.23, effective n 43
+
+S6  CHRONOLOGICAL HALVES  (split at session 55: 2026-08-10)
+  half                    sess    n  mean |gap|  kept n   kept%      95% interval  dropped%
+  first half (earlier)      55  167        8.48      39  +1.774   [+0.05,+3.36]    -0.064
+  second half (later)       55  159        7.24      26  +1.272   [-0.54,+3.03]    -0.045
+
+S7  WALK-FORWARD  (cut chosen on all prior sessions each day, >=25 kept trades of history)
+  sessions with a trade  36   trades  58   selected-cut mean +1.861%   [+0.49,+3.20]
+  cut chosen on 80 sessions: 6% x17, 10% x56, 12% x7
+  same 80 sessions, no screen: +0.503%/trade (235 trades);  fixed 10% cut: +2.025% (50 trades)
+  the adaptive rule does not beat simply holding the 10% cut (+1.861% vs +2.025%), so
+  re-selecting the cut on history adds nothing here -- the level of the cut is doing the work.
+
+DECISION RULE ON THE >= 10% SCREEN
+  D1 diff > 0 with interval excluding zero:  +1.627%  [+0.28,+2.95]   PASS
+  D2 max-stat adjusted p < 0.05:             0.128                       FAIL
+  D3 same sign in both halves:               +1.77% / +1.27%      PASS
+  D4 walk-forward beats unfiltered:          +1.861% vs +0.503%   PASS
+  supported: NO (3/4)
+
+WHAT THE SCREEN DOES TO THE BOOK
+  full book      326 trades  +0.270%/trade  $8,804  (110 sessions)
+  >= 10% only      65 trades  +1.573%/trade  $10,225  (45 sessions)
+  trades dropped 261 at -0.054% = -$1,421
+  the mean roughly increases 5.8x, on 20% of the trades;
+  total dollars rise $1,421 because the
+  dropped trades lose money, so this is not a capital-efficiency trade-off
+  in this sample -- but every dollar of it comes from 45 sessions.
+
+READ THIS AS
+  1. Direction: supported. Every cut from 6% up has a positive kept-minus-
+     dropped difference with the interval off zero at 6% and 10%, the
+     within-session rank trend is positive, and the walk-forward does not
+     collapse. The paper's direction is not contradicted by this book.
+  2. The 10% / 65-trade number is a fitted cut. It fails D2: across the
+     nine-cut grid the adjusted p is 0.13, i.e. a ladder this
+     wide producing a +1.6% cell by chance is not rare. Unadjusted p is
+     0.021; the honest interval is [+0.28,+2.95] on
+     43 effective trades, not 65.
+  3. The cut with multiplicity evidence is 6%, not 10%: +0.885%/trade,
+     [+0.38,+2.13], 165 trades, adjusted p 0.040. But naming 6% now is
+     itself a post-hoc pick from the same grid, so treat it as the
+     best-supported *region* (6-12%), not a rule.
+  4. Severity is not smooth: 15-20% is -0.56% and 8-10% is -0.05%.
+     10-12 and 12-15 supply 71% of the >=10% pool's
+     P&L points on 41 of 65 trades, while 15-20% is negative; a monotone
+     'bigger gap, bigger fade' model is not what the data shows.
+  5. Dollars: the screen keeps $10,225 on
+     65 trades vs $8,804 on all 326, so it is not a
+     capital trade-off in this sample -- but 51% of the kept dollars are
+     five trades and 25% is one session (2026-08-05).
+
+-> data/fade_severity_ladder.csv  (9 rows)
+-> data/fade_severity_bands.csv  (10 rows)

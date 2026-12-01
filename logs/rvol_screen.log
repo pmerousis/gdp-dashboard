@@ -1,0 +1,36 @@
+reusing 1281 ranked candidates from data/fade_rvol_ranks.csv
+
+=== 1. the fade by RVOL rank bucket, identical rule and filters ===
+  1-20 (the book)        n= 344 sess=114 +0.416% [-0.078, +0.902] win=54.1% med=+0.47% PF=1.34 $ +14,306
+  21-40                  n= 179 sess= 78 +0.129% [-0.454, +0.718] win=49.7% med=-0.01% PF=1.11 $  +2,308
+  41-80                  n= 221 sess= 77 -0.146% [-0.671, +0.360] win=48.0% med=-0.06% PF=0.88 $  -3,218
+  81+                    n= 537 sess= 99 -0.198% [-0.534, +0.181] win=47.5% med=-0.12% PF=0.80 $ -10,613
+
+=== 2. top-20 against the near miss, paired by session ===
+  a symbol cannot be in two rank buckets on one morning, so the pair is
+  the session: mean P&L of the names the screen kept minus the mean of the
+  names it dropped that same morning (sessions where both exist)
+  book minus 21-40 : +0.373 pp over  69 shared sessions, 95% CI [-0.652, +1.312]
+  book minus 41-80 : +0.489 pp over  70 shared sessions, 95% CI [-0.274, +1.282]
+  book minus 81+   : +0.535 pp over  82 shared sessions, 95% CI [-0.249, +1.295]
+  book minus ALL dropped ranks: +0.614 pp over 103 shared sessions, 95% CI [-0.074, +1.288]
+  every dropped rank pooled: -0.123% [-0.456, +0.225] on 937 trades
+
+  pre-registered verdict:
+    INCONCLUSIVE — the kept names are ahead in point estimate (+0.373 pp) but the difference is not separable from zero.
+
+=== 3. the screen as a capital question ===
+  all gap-opposed >=3%   n=1281 sess=136 +0.022% [-0.262, +0.316] win=49.6% med=-0.02% PF=1.02 $  +2,784
+  a median 6 gap-opposed names exist per session (1..117); the screen keeps a median 2 of them, so the ranking is a real cut, not a formality
+  trading every gap-opposed name instead would be 3.7x the trades for +0.022% each
+
+=== 4. is rank itself informative inside the population? ===
+  within-session Spearman(rank, pnl): -0.075 [-0.157, +0.005] over 91 sessions (negative = better rank pays more)
+  pooled Spearman(rank, pnl): -0.091 on 1281 candidates (18..1281)
+
+=== 5. gap band by rank bucket (where the near misses live) ===
+  1-20 (the book) 3-6%   n=165 -0.17%  6-10%  n=104 +0.41%  10-15% n= 43 +1.92%  >=15%  n= 32 +1.42%
+  21-40          3-6%   n=120 +0.00%  6-10%  n= 46 -0.04%  10-15% n=  9 +1.94%  >=15%  n=  4 +1.75%
+  41-80          3-6%   n=168 -0.07%  6-10%  n= 44 -0.79%  10-15% n=  6 +2.57%  >=15%  n=  3 -0.38%
+
+-> data/fade_rvol_ranks.csv

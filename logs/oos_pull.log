@@ -1,0 +1,114 @@
+Universe: 503 S&P 500 constituents (Wikipedia)
+507 symbols in the universe, 507 to fetch, window 2026-01-20..2026-05-01 at 5/min
+  5/507 ACN bars=5538 elapsed=1m eta=84m
+  10/507 A bars=5537 elapsed=2m eta=103m
+  15/507 ARE bars=5538 elapsed=3m eta=101m
+  20/507 GOOGL bars=5538 elapsed=4m eta=105m
+  25/507 AEE bars=5538 elapsed=6m eta=107m
+  30/507 AWK bars=5538 elapsed=7m eta=104m
+  35/507 ADI bars=5538 elapsed=8m eta=102m
+  40/507 AMAT bars=5538 elapsed=9m eta=103m
+  45/507 ARES bars=5538 elapsed=10m eta=101m
+  50/507 ATO bars=5511 elapsed=11m eta=99m
+  55/507 AXON bars=5537 elapsed=12m eta=98m
+  60/507 BDX bars=5538 elapsed=13m eta=96m
+  BRK-B: no bars returned
+  65/507 BLK bars=5538 elapsed=14m eta=95m
+  70/507 BA bars=5538 elapsed=15m eta=93m
+  75/507 BR bars=5533 elapsed=16m eta=93m
+  BF-B: no bars returned
+  80/507 CHRW bars=5538 elapsed=17m eta=92m
+  85/507 CCL bars=5538 elapsed=18m eta=91m
+  90/507 CBOE bars=5489 elapsed=19m eta=89m
+  95/507 CNP bars=5538 elapsed=20m eta=88m
+  100/507 CVX bars=5538 elapsed=21m eta=87m
+  105/507 CI bars=5538 elapsed=22m eta=86m
+  110/507 CFG bars=5538 elapsed=23m eta=84m
+  115/507 CTSH bars=5538 elapsed=24m eta=83m
+  120/507 FIX bars=5526 elapsed=26m eta=83m
+  125/507 COO bars=5538 elapsed=27m eta=81m
+  130/507 COST bars=5538 elapsed=28m eta=80m
+  135/507 CMI bars=5538 elapsed=29m eta=79m
+  140/507 DVA bars=5487 elapsed=30m eta=78m
+  145/507 DVN bars=5538 elapsed=31m eta=77m
+  150/507 DLTR bars=5538 elapsed=32m eta=76m
+  155/507 DOW bars=5538 elapsed=33m eta=74m
+  160/507 ETN bars=5538 elapsed=34m eta=73m
+  ECHO: no bars returned
+  165/507 EW bars=5538 elapsed=35m eta=72m
+  170/507 EOG bars=5538 elapsed=36m eta=71m
+  175/507 ESS bars=5533 elapsed=37m eta=70m
+  180/507 ES bars=5538 elapsed=38m eta=69m
+  185/507 EXR bars=5533 elapsed=39m eta=68m
+  190/507 FAST bars=5538 elapsed=40m eta=67m
+  FDXF: no bars returned
+  195/507 FIS bars=5538 elapsed=41m eta=66m
+  200/507 FLEX bars=5538 elapsed=42m eta=64m
+  205/507 FOX bars=5538 elapsed=43m eta=63m
+  210/507 GE bars=5538 elapsed=44m eta=62m
+  215/507 GD bars=5538 elapsed=45m eta=61m
+  220/507 GPN bars=5538 elapsed=46m eta=60m
+  225/507 HIG bars=5538 elapsed=47m eta=59m
+  230/507 HSY bars=5533 elapsed=48m eta=58m
+  HONA: no bars returned
+  235/507 HON bars=5538 elapsed=49m eta=57m
+  240/507 HUBB bars=5533 elapsed=50m eta=56m
+  245/507 IEX bars=5476 elapsed=51m eta=55m
+  250/507 IR bars=5538 elapsed=52m eta=54m
+  255/507 IFF bars=5538 elapsed=54m eta=53m
+  260/507 INVH bars=5538 elapsed=55m eta=52m
+  265/507 JKHY bars=5516 elapsed=56m eta=51m
+  270/507 KDP bars=5538 elapsed=57m eta=50m
+  275/507 KMI bars=5538 elapsed=58m eta=49m
+  280/507 LHX bars=5538 elapsed=59m eta=48m
+  285/507 LEN bars=5538 elapsed=60m eta=46m
+  290/507 LMT bars=5538 elapsed=61m eta=45m
+  295/507 LYB bars=5538 elapsed=62m eta=44m
+  300/507 MLM bars=5536 elapsed=63m eta=43m
+  305/507 MCD bars=5538 elapsed=64m eta=42m
+  310/507 MET bars=5538 elapsed=65m eta=41m
+  315/507 MSFT bars=5538 elapsed=67m eta=41m
+  320/507 MNST bars=5538 elapsed=68m eta=40m
+  325/507 MSCI bars=5537 elapsed=69m eta=38m
+  330/507 NWSA bars=5538 elapsed=157m eta=84m
+  335/507 NDSN bars=5160 elapsed=158m eta=81m
+  340/507 NRG bars=5538 elapsed=159m eta=78m
+  345/507 ORLY bars=5538 elapsed=160m eta=75m
+  350/507 ON bars=5538 elapsed=161m eta=72m
+  355/507 PKG bars=5514 elapsed=162m eta=70m
+  360/507 PYPL bars=5538 elapsed=164m eta=67m
+  365/507 PM bars=5538 elapsed=165m eta=64m
+  370/507 PPL bars=5538 elapsed=166m eta=61m
+  375/507 PRU bars=5538 elapsed=167m eta=59m
+  380/507 Q bars=5538 elapsed=168m eta=56m
+  385/507 RJF bars=5535 elapsed=169m eta=53m
+  390/507 RF bars=5538 elapsed=170m eta=51m
+  395/507 ROK bars=5537 elapsed=171m eta=48m
+  400/507 RTX bars=5538 elapsed=172m eta=46m
+  405/507 SLB bars=5538 elapsed=173m eta=44m
+  410/507 SPG bars=5537 elapsed=174m eta=41m
+  SKYD: no bars returned
+  415/507 SNA bars=5517 elapsed=175m eta=39m
+  420/507 SBUX bars=5538 elapsed=177m eta=37m
+  425/507 SMCI bars=5538 elapsed=178m eta=34m
+  430/507 TROW bars=5538 elapsed=179m eta=32m
+  435/507 TEL bars=5538 elapsed=180m eta=30m
+  440/507 TPL bars=5531 elapsed=181m eta=28m
+  445/507 TSCO bars=5538 elapsed=182m eta=25m
+  450/507 TFC bars=5538 elapsed=183m eta=23m
+  455/507 UBER bars=5538 elapsed=184m eta=21m
+  460/507 UPS bars=5538 elapsed=185m eta=19m
+  465/507 VEEV bars=5538 elapsed=186m eta=17m
+  470/507 VZ bars=5538 elapsed=187m eta=15m
+  475/507 V bars=5538 elapsed=188m eta=13m
+  VMRK: no bars returned
+  VYLR: no bars returned
+  480/507 WRB bars=5538 elapsed=189m eta=11m
+  485/507 WM bars=5538 elapsed=190m eta=9m
+  490/507 WST bars=5537 elapsed=191m eta=7m
+  495/507 WTW bars=5535 elapsed=192m eta=5m
+  500/507 YUM bars=5538 elapsed=193m eta=3m
+  505/507 QQQ bars=5538 elapsed=195m eta=1m
+  ^VIX: no bars returned
+done: 498 cached, 9 without RTH bars, 0 failed
+  no RTH bars: BRK-B, BF-B, ECHO, FDXF, HONA, SKYD, VMRK, VYLR, ^VIX
