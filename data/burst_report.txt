@@ -1,0 +1,102 @@
+panel: 300 of 300 fades carry burst features (104 sessions)
+coverage: ti65 100%, maxret10 100%, dist_h65 100%, adr14 100%
+
+=== 1. the burst conditions on our fades, by side ===
+feature           LONG med  SHORT med   what it measures
+ti65                  1.00       1.00   avgC7/avgC65 (>=1.05 = uptrend)
+ti65_25               1.01       1.00   same ratio 25 bars earlier
+ret1                  0.10      -0.04   yesterday's move %
+ret5                  1.80       0.85   last 5 sessions %
+ret20                 1.30       2.65   last 20 sessions %
+maxret10              3.96       5.14   best day in the last 10 %
+rexp_yday             1.06       1.22   yesterday's range / 10-day range
+cstrength_yday        0.44       0.49   yesterday's close in its range (0-1)
+volratio_yday         1.35       1.43   yesterday's volume / 20-day avg
+dist_h20             -5.50      -7.11   distance below the 20-day high %
+dist_h65            -11.59     -13.94   distance below the 65-day high %
+adr14                 3.39       4.03   14-day average daily range %
+gap_vs_adr            1.94       1.47   |gap| / average daily range
+move_0935            -4.53       4.34   move from prior close at 09:35 %
+
+flag                LONG %  SHORT %
+uptrend                37%      35%
+young_ti65             14%      13%
+burst10                49%      65%
+burst_yday             14%      20%
+range_exp_yday         24%      28%
+bigvol10               35%      46%
+burst_at_0935           1%      53%
+
+=== 2. rank correlation with the fade's P&L (session-clustered) ===
+feature                                all                      LONG                     SHORT
+ti65                   +0.04 [-0.09,+0.17]       +0.04 [-0.12,+0.20]       +0.03 [-0.18,+0.24]
+ti65_25                +0.04 [-0.08,+0.16]       -0.12 [-0.29,+0.07]       +0.17 [-0.03,+0.35]
+ret1                   -0.03 [-0.17,+0.10]       -0.06 [-0.26,+0.15]       -0.02 [-0.24,+0.18]
+ret5                   -0.06 [-0.20,+0.07]       -0.10 [-0.32,+0.13]       -0.02 [-0.23,+0.19]
+ret20                  -0.04 [-0.16,+0.07]       +0.01 [-0.19,+0.18]       -0.07 [-0.25,+0.11]
+maxret10               +0.02 [-0.10,+0.15]       -0.02 [-0.18,+0.15]       +0.04 [-0.13,+0.22]
+rexp_yday              +0.00 [-0.11,+0.12]       +0.07 [-0.09,+0.23]       -0.07 [-0.23,+0.11]
+cstrength_yday         -0.04 [-0.15,+0.08]       -0.07 [-0.24,+0.10]       -0.02 [-0.19,+0.16]
+volratio_yday          +0.01 [-0.11,+0.13]       +0.12 [-0.04,+0.29]       -0.09 [-0.25,+0.09]
+dist_h20               -0.00 [-0.13,+0.11]       +0.03 [-0.17,+0.23]       -0.02 [-0.22,+0.18]
+dist_h65               -0.02 [-0.14,+0.10]       -0.02 [-0.17,+0.14]       -0.02 [-0.22,+0.18]
+adr14                  +0.01 [-0.11,+0.12]       -0.02 [-0.21,+0.18]       +0.03 [-0.15,+0.22]
+gap_vs_adr             +0.11 [-0.03,+0.23]       +0.19 [-0.03,+0.40]       +0.04 [-0.14,+0.21]
+move_0935              -0.05 [-0.18,+0.09]       -0.24 [-0.44,-0.04]       -0.01 [-0.21,+0.19]
+  12 features x 3 samples = 36 intervals; at 95% roughly 2 will exclude
+  zero by chance, so read direction and coherence, not single cells.
+
+=== 3. the two hypotheses the burst system implies ===
+(a) we are shorting momentum bursts -> SHORT fades with burst context lose
+(b) we are buying downtrends -> LONG fades with burst context do better
+slice                             n sess      mean
+-- SHORT --
+all                             156   77   +0.529% [ -0.20, +1.27] med  +0.81% win 56.4%
+ti65>=1.05                       54   35   +0.666% [ -0.40, +1.92] med  +0.40% win 57.4%
+no                              102   62   +0.456% [ -0.39, +1.40] med  +0.86% win 55.9%
+4% day in last 10               102   58   +0.632% [ -0.34, +1.74] med  +0.86% win 56.9%
+no 4% day                        54   39   +0.335% [ -0.50, +1.23] med  +0.75% win 55.6%
+young ti65                       20   19   -0.062% [ -1.39, +1.25] med  +0.08% win 55.0%
+9M-share day in last 10          71   47   +0.521% [ -0.37, +1.51] med  +0.16% win 53.5%
+still >=4% up/down at 09:35      82   52   +0.456% [ -0.58, +1.56] med  +0.34% win 51.2%
+-- LONG --
+all                             144   72   +0.493% [ -0.13, +1.11] med  +0.36% win 53.5%
+ti65>=1.05                       53   34   +0.831% [ -0.34, +1.95] med  +0.74% win 58.5%
+no                               91   60   +0.296% [ -0.42, +0.95] med  +0.04% win 50.5%
+4% day in last 10                71   44   +0.519% [ -0.47, +1.51] med  +0.39% win 53.5%
+no 4% day                        73   48   +0.467% [ -0.20, +1.07] med  +0.33% win 53.4%
+young ti65                       20   17   +1.159% [ -0.88, +3.34] med  +1.38% win 65.0%
+9M-share day in last 10          50   33   +0.405% [ -0.43, +1.32] med  +0.23% win 50.0%
+still >=4% up/down at 09:35       1    1   +1.460% [ +1.46, +1.46] med  +1.46% win 100.0%
+
+=== 4. terciles of the two strongest context features ===
+-- ti65 --
+SHORT ti65 low                   52   32   +0.724% [ -0.52, +2.21] med  +0.93% win 55.8%
+SHORT ti65 mid                   52   43   +0.146% [ -0.71, +1.03] med  +0.75% win 55.8%
+SHORT ti65 high                  52   34   +0.717% [ -0.36, +1.94] med  +0.74% win 57.7%
+LONG ti65 low                    48   34   +0.435% [ -0.63, +1.35] med  +0.48% win 56.2%
+LONG ti65 mid                    47   40   +0.431% [ -0.43, +1.24] med  +0.04% win 51.1%
+LONG ti65 high                   48   32   +0.682% [ -0.57, +1.92] med  +0.46% win 54.2%
+-- maxret10 --
+SHORT maxret10 low               52   38   +0.209% [ -0.65, +1.15] med  +0.69% win 53.8%
+SHORT maxret10 mid               52   36   +0.665% [ -0.24, +1.65] med  +1.15% win 67.3%
+SHORT maxret10 high              52   34   +0.713% [ -0.75, +2.35] med  -0.28% win 48.1%
+LONG maxret10 low                48   35   +0.398% [ -0.36, +1.10] med  +0.31% win 54.2%
+LONG maxret10 mid                48   36   +0.933% [ -0.13, +2.13] med  +0.67% win 56.2%
+LONG maxret10 high               48   30   +0.147% [ -1.04, +1.21] med  -0.06% win 50.0%
+
+=== 5. does dropping burst-context fades improve the book? ===
+rule                                            n sess      mean
+all fades                       300  104   +0.512% [ -0.00, +1.02] med  +0.60% win 55.0%
+drop SHORT with ti65>=1.05      246   95   +0.478% [ -0.05, +1.02] med  +0.61% win 54.5%
+drop SHORT with young ti65      280  101   +0.552% [ +0.04, +1.07] med  +0.63% win 55.0%
+drop SHORT with 4% day in 10    198   87   +0.450% [ -0.09, +0.96] med  +0.47% win 54.0%
+drop SHORT with 9M day in 10    229   97   +0.509% [ -0.01, +1.04] med  +0.60% win 55.5%
+drop SHORT still >=4% up at 09:35  218   94   +0.532% [ -0.00, +1.07] med  +0.60% win 56.4%
+drop LONG without uptrend       209   88   +0.606% [ -0.06, +1.26] med  +0.78% win 56.9%
+drop LONG in downtrend (ti65<1.0)  229   91   +0.670% [ +0.06, +1.29] med  +0.78% win 57.2%
+drop both burst-context fades   175   77   +0.672% [ +0.05, +1.31] med  +0.85% win 57.1%
+
+=== 6. are the shorted gap-ups actually burst days? ===
+SHORT fades with ti65>=1.05: 54 of 156 (35%); with a 4% day in the last 10: 102 (65%); with a 9M-share day in the last 10: 71 (46%)
+of those, mean P&L: uptrend +0.67% vs downtrend +0.46%; burst10 +0.63% vs +0.33%

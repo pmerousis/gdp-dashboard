@@ -1,0 +1,74 @@
+book: data/fade_book_ext.csv  312 trades  106 sessions  190 symbols  2026-05-04..2026-11-11
+bootstrap: 4000 draws, resampling sessions (clustered)
+
+=== 1. tail dependence ===
+slice                          n    sess      mean
+all trades                   312     106   +0.390% [ -0.13, +0.92] t= 1.45 med  +0.41% win 53.8%
+sum of per-trade returns = +121.5%  (top 1 = 13.4% of it, top 5 = 47.0%, top 10 = 77.9%, top 20 = 131.6%)
+
+drop best 1                  311     106   +0.339% [ -0.16, +0.82] t= 1.34 med  +0.39% win 53.7%
+drop best 3                  309     106   +0.268% [ -0.22, +0.75] t= 1.09 med  +0.33% win 53.4%
+drop best 5                  307     106   +0.210% [ -0.25, +0.67] t= 0.89 med  +0.30% win 53.1%
+drop best 10                 302     104   +0.089% [ -0.36, +0.55] t= 0.38 med  +0.20% win 52.3%
+drop best 20                 292     104   -0.132% [ -0.58, +0.33] t=-0.57 med  +0.03% win 50.7%
+drop best 30                 282     103   -0.329% [ -0.73, +0.08] t=-1.57 med  -0.07% win 48.9%
+drop best 40                 272     103   -0.500% [ -0.91, -0.08] t=-2.44 med  -0.16% win 47.1%
+trim best+worst 5% (16)      280     104   +0.374% [ -0.00, +0.76] t= 1.95 med  +0.41% win 54.3%
+mean stays >0 while dropping the best 13 trades; it first goes non-positive at drop-best 14 (-0.002%)
+best trade +16.24% (CDW 2026-08-05), worst -10.25% (KLAC 2026-07-29)
+profit factor 1.32; gross wins +501.9% vs gross losses -380.4%
+
+  after 0.00%/trade extra cost: mean +0.390%  95% [-0.13,+0.92]
+  after 0.05%/trade extra cost: mean +0.340%  95% [-0.18,+0.87]
+  after 0.10%/trade extra cost: mean +0.290%  95% [-0.22,+0.79]
+  after 0.20%/trade extra cost: mean +0.190%  95% [-0.34,+0.69]
+
+=== 2. by month ===
+month                          n    sess      mean
+2026-05                       48      18   -0.315% [ -1.40, +0.87] t=-0.54 med  -0.19% win 45.8%
+2026-06                       51      15   +0.530% [ -0.86, +1.94] t= 0.74 med  +0.10% win 52.9%
+2026-07                       49      18   +0.848% [ -0.50, +2.20] t= 1.20 med  +1.34% win 59.2%
+2026-08                       46      16   +0.492% [ -1.07, +1.83] t= 0.67 med  -0.37% win 43.5%
+2026-09                       26      13   +0.659% [ -0.46, +1.84] t= 1.13 med  +1.37% win 65.4%
+2026-10                       55      18   +1.524% [ +0.84, +2.21] t= 4.38 med  +1.52% win 70.9%
+2026-11                       37       8   -1.501% [ -2.91, -0.23] t=-2.20 med  -1.29% win 37.8%
+leave-one-month-out mean range: +0.147% .. +0.644% (all positive)
+across-month sd of the monthly mean: 0.969%
+
+first half (<2026-08-06)     159      53   +0.543% [ -0.22, +1.33] t= 1.37 med  +0.20% win 53.5%
+second half (>=2026-08-06)   153      53   +0.230% [ -0.45, +0.92] t= 0.67 med  +0.57% win 54.2%
+second-half minus first-half: -0.313%
+
+=== 3. by side ===
+slice                          n    sess      mean
+LONG                         149      73   +0.475% [ -0.15, +1.06] t= 1.55 med  +0.33% win 53.7%
+SHORT                        163      78   +0.311% [ -0.44, +1.13] t= 0.77 med  +0.60% win 54.0%
+SHORT minus LONG: -0.164%  95% [-1.12,+0.89]
+
+side x month (mean%/n):
+          mean        count      
+side      LONG  SHORT  LONG SHORT
+month                            
+2026-05 -1.437  0.019    11    37
+2026-06  0.534  0.527    23    28
+2026-07  0.495  1.281    27    22
+2026-08  0.516  0.471    21    25
+2026-09  0.128  1.115    12    14
+2026-10  1.694  1.145    38    17
+2026-11 -0.930 -1.986    17    20
+
+=== 4. concentration ===
+symbol     n     mean      sum  sessions
+MRVL       7   +3.44%   +24.1%  2026-05-27..2026-11-11
+TER        3   +5.60%   +16.8%  2026-05-27..2026-07-29
+CDW        1  +16.24%   +16.2%  2026-08-05..2026-08-05
+STX        5   +3.17%   +15.9%  2026-06-15..2026-10-13
+HOOD       5   +2.30%   +11.5%  2026-07-10..2026-10-28
+HUM        2   +5.58%   +11.2%  2026-07-16..2026-10-09
+CHTR       3   +3.08%    +9.2%  2026-06-29..2026-11-06
+CSGP       2   +4.35%    +8.7%  2026-07-14..2026-07-29
+top 5 symbols = 69.5% of total; symbols with a positive sum: 58% of 190
+mean excluding the single best symbol: +0.320%
+  its 95% CI [-0.19,+0.85]
+best session 2026-07-29 +31.6%, worst 2026-11-09 -22.2%; sessions negative 42%
+mean trades/session 2.94, max 10

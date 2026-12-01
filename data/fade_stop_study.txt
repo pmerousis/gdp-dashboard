@@ -1,0 +1,32 @@
+trades sequenced: 312
+sanity: no-stop close + cost vs book pnl max 0.00pp, exact 312/312
+
+--- sequence: which extreme comes first ---
+  MAE reached before MFE: 54.5% of trades
+  median clock of MAE 10:07   of MFE 10:20
+  median gap between them 20 minutes (MFE later when positive)
+  trades with MAE 0-1%: n= 91, MAE first  91%, closed green  95%, mean close +2.94%
+  trades with MAE 1-2%: n= 62, MAE first  73%, closed green  76%, mean close +1.85%
+  trades with MAE 2-3%: n= 59, MAE first  36%, closed green  39%, mean close +0.18%
+  trades with MAE 3-5%: n= 53, MAE first  34%, closed green  21%, mean close -0.75%
+  trades with MAE 5-100%: n= 47, MAE first   6%, closed green   2%, mean close -4.92%
+
+--- stop ladder (net of 18 bps + 10 bps stop penalty) ---
+rule                    trades  stops    net%         95% CI (net)   win%  total net $
+no stop, close             312      0    0.21       [-0.29, +0.74]   51.9        6,538
+no stop, 10:00             312      0    0.19       [-0.14, +0.53]   55.8        6,064
+1.0x range, close          312     84    0.19       [-0.27, +0.67]   50.3        6,010
+1.0x range, 10:00          312     26    0.19       [-0.13, +0.52]   55.8        5,840
+1.5x range, close          312     43    0.19       [-0.31, +0.72]   51.6        5,931
+1.5x range, 10:00          312      8    0.18       [-0.14, +0.53]   55.8        5,765
+
+--- what the stops cost and save ---
+  1x stop fired on 84 trades (27%); mean -3.44% vs -3.38% if held
+     of those, 6 would have closed green (mean -3.20%); net effect of stopping -5.3pp (-528 $)
+  1.5x stop fired on 43 trades (14%); mean -4.37% vs -4.23% if held
+     of those, 1 would have closed green (mean -4.05%); net effect of stopping -6.1pp (-608 $)
+  1.5x stop: helped 23, hurt 20, untouched 269
+
+--- by side, 1.5x stop + close ---
+  LONG  stop +0.27% [-0.33, +0.82]   no stop +0.30% [-0.33, +0.89]
+  SHORT stop +0.12% [-0.62, +0.92]   no stop +0.13% [-0.62, +0.95]

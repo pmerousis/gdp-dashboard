@@ -1,0 +1,40 @@
+
+  exit  trades  gross%    net%         95% CI (net)   win%    med%  total net $
+ 10:00     312    0.37    0.19       [-0.13, +0.54]   55.8    0.19        6,064
+ 11:00     312    0.27    0.09       [-0.39, +0.55]   52.6    0.22        2,724
+ 12:00     312    0.20    0.02       [-0.45, +0.51]   51.6    0.11          691
+ 14:00     312    0.25    0.07       [-0.45, +0.58]   53.8    0.41        2,104
+ close     312    0.39    0.21       [-0.30, +0.74]   51.9    0.23        6,538
+
+fraction of the close-to-close move captured at each exit (gross, per trade):
+   10:00 +0.37%  =  96.1% of the close exit
+   11:00 +0.27%  =  68.6% of the close exit
+   12:00 +0.20%  =  51.9% of the close exit
+   14:00 +0.25%  =  63.5% of the close exit
+   close +0.39%  = 100.0% of the close exit
+
+paired, each exit minus holding to the close (net, session-clustered):
+   10:00 -0.02pp  95% CI [-0.38, +0.35]
+   11:00 -0.12pp  95% CI [-0.37, +0.12]
+   12:00 -0.19pp  95% CI [-0.39, +0.03]
+   14:00 -0.14pp  95% CI [-0.30, +0.01]
+
+MFE / MAE (gross %, favourable positive):
+  MFE  median +2.49  mean +3.00  p90 +6.05  max +19.07
+  MAE  median -2.02  mean -2.56  worst -10.63
+  realised (close) +0.41 median, +0.39 mean
+  give-back from MFE to the close: median +2.13pp, mean +2.61pp
+
+when does the MFE happen?
+  before 10:00:  37.2% of trades
+  before 10:30:  51.3% of trades
+  before 11:00:  57.4% of trades
+  before 12:00:  65.1% of trades
+  before 14:00:  78.8% of trades
+  median MFE clock 10:20
+  trades whose best price came before 11:00: n=179, mean MFE +2.04%, mean close -1.48%, mean 11:00 exit -0.88%
+  after 11:00: n=133, mean MFE +4.30%, mean close +2.91%, mean 11:00 exit +1.81%
+
+by side, close exit (net%):
+  LONG  n=149  +0.30%  [-0.31, +0.88]  MFE +2.92  MAE -2.31
+  SHORT n=163  +0.13%  [-0.62, +0.95]  MFE +3.08  MAE -2.79
