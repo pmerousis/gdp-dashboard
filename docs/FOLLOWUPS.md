@@ -14,7 +14,7 @@ docstring *before* the run, and the result is reported against that rule.
 | 1 | does the top-20 RVOL screen do any work? | no separable work: the book's +0.373 pp pairs with −0.640 pp on the era, pooled +0.045 pp [−0.765, +0.835] |
 | 2 | what spread does the book actually face? | bar-based proxies say 7–11 bps round trip (reproduced on the era at 6.7–10.2), all inside T1's TRADABLE band — but the proxies fail their own validity checks |
 | 3 | how much cost does each trade survive? | the mean dies at 41.6 bps, and the full book's interval already includes zero at 0 bps; the era is negative before any cost |
-| 4 | does the rule work on data it never saw? | no replication, no refutation: −0.138% [−0.864, +0.658]; the long side replicates, the short side flips |
+| 4 | does the rule work on data it never saw? | no replication, no refutation: −0.138% [−0.874, +0.674]; the long side replicates, the short side flips |
 | 5 | what is the Sharpe worth after 433 trials? | DSR ≈ 0.00; two-sample t=1.47, DSR 0.000 even at N=1 |
 
 Files: `rvol_screen_validation.py`, `spread_estimator.py`, `cost_survival.py`,
@@ -188,7 +188,7 @@ across 495 stocks instead of the book's 503.
 |---|---|---|
 | trades / sessions | 344 / 114 | 148 / 60 |
 | mean gross | +0.416% | **−0.138%** |
-| 95% CI (session-clustered) | [−0.078, +0.902] | [−0.864, +0.658] |
+| 95% CI (session-clustered) | [−0.078, +0.902] | [−0.874, +0.674] |
 | win | 54.1% | 52.0% |
 | total on $10k notional | +$14,306 | −$2,043 |
 | 5% trimmed mean | +0.420% | −0.095% |
@@ -373,10 +373,17 @@ constraint on this book; the short side is.
 | sd / skew / kurtosis | 3.68 / +0.10 / 4.21 | 3.75 / −0.01 / 4.17 |
 | per-trade Sharpe | 0.113 | 0.0665 |
 | nominal t | 2.10 | **1.47** (p=0.14) |
-| clustered SE / design effect | 0.210 / 1.59 | 0.214 / 1.61 |
+| clustered SE / design effect | 0.250 / 1.59 | 0.214 / 1.61 |
 | DSR, N=1 | 0.982 | **0.929** |
 | DSR, N=88 / N=433 | 0.004 / 0.000 | 0.000 / 0.000 |
 | MDE at 80% power | 0.70 pp | **0.60 pp** |
+
+Both clustered SEs are the standard deviation of 10,000 session-resampling draws
+(`deflated_sharpe.py` §3), not an output of `cost_survival.py`: that script reports
+bootstrap percentile intervals, which is why the cost table's bounds are not ±1.96 SE.
+Recomputing the book's draws gives 0.2503 pp against an iid 0.1983 pp, design effect
+1.59; this row previously carried 0.210, which implies a design effect of 1.12 and
+does not come out of `data/fade_book_ext.csv`.
 
 About 2,851 pooled trades would be needed for 80% power at the pooled effect. The
 honest statement after six sections is that the two-sample estimate of the rule's
