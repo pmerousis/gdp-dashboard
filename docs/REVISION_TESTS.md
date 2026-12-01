@@ -133,8 +133,7 @@ branch on the 09:40 open rules out one bar later.
 close; caps 5 open / 6 a session / 2 a GICS sector / 3% open risk at 0.5% risk per trade;
 equity $100,000; cost from T1's bracket; short borrow at 0, 50 and 200 bps annualised.
 
-37% of trades hit the stop (the fixed-close book never did). Median stop distance 2.59%
-of price.
+37% of trades hit the stop (the fixed-close book never did).
 
 | cost | borrow | trades | $/session | 95% CI | $/trade | max DD | caps remove |
 |---|---|---|---|---|---|---|---|
