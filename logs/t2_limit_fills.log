@@ -1,0 +1,28 @@
+book: 344 trades, 114 sessions
+
+=== the limit at the recorded entry price ===
+  fill rate: 83.7% (288 of 344)
+  time to fill when it fills: median 5 min, p25 5, p75 5; 89% inside 30 minutes
+
+=== does the fill pick the right trades? ===
+  filled      n=288 book P&L -0.293% [-0.759, +0.169]  win 45%
+  not filled  n= 56 book P&L +4.063% [+3.426, +4.717]  win 100%
+  filled minus not filled, paired by session: -3.442 pp [-4.400, -2.526] over 32 sessions
+
+=== the passive policy, per signal (unfilled = 0) ===
+  passive limit:  +0.123% [-0.254, +0.486] per signal
+  book (market):  +0.416% [-0.079, +0.900] per trade
+  difference:     -0.293 pp
+
+=== by gap band (the widest gaps pay the most drag) ===
+  3-6%   n=165 fill   84%  passive -0.271% [-0.798, +0.243]  book -0.168%
+  6-10%  n=104 fill   91%  passive +0.545% [-0.202, +1.242]  book +0.412%
+  10-15% n= 43 fill   74%  passive +0.852% [+0.089, +1.598]  book +1.915%
+  >=15%  n= 32 fill   72%  passive -0.192% [-1.332, +0.711]  book +1.423%
+
+=== verdict against the stated reading ===
+  passive entry gives up 0.293 pp per signal against the market
+  fill. At this sample the CONDITIONAL branch has no executable form:
+  the limit fills the trades that keep going against it.
+
+-> data/fade_limit_fills.csv
