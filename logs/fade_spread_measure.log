@@ -1,0 +1,63 @@
+fade book: 344 trades, 114 sessions, 196 symbols, 2026-05-04 .. 2026-11-24
+entry = 09:35 close, exit = 15:59 print; c = 0.5*s_entry + 0.5*s_exit + 2 bps
+NBBO: 344 trades x 2 timestamps, 688 requests not yet cached
+NBBO: BLOCKED - HTTP 404: quotes are not on this key's plan
+      quotes need historical-quotes entitlement on the key; the
+      cached bar data cannot stand in for them (see BAR EVIDENCE).
+
+==============================================================================
+
+MEASURED FLOOR - the tick is the smallest spread an exchange allows,
+so 1 cent / price is exact, not an estimate.
+  per-name quoted-spread floor, bps:  median 0.47   p90 2.04   max 7.47
+  trade-weighted mean 0.86 bps;  notional-weighted identical (equal $10k clips)
+  price mix ($): median 213   p10 49   p90 637   min 13
+  names whose floor alone exceeds 5 bps: 3 of 344  (F, NCLH)
+  -> the paper's 56 bps median spread is a microcap number; at a
+     213 median price the tick floor is 0.47 bps, so cost is not bounded below by size here.
+NOTE: 18 trades have no usable 1-minute bars and are excluded from the bar evidence only
+
+BAR EVIDENCE - can 1-minute bars substitute for quotes?
+  Two independent estimators on the same 326 trades:
+  window      Roll med   CS med   ratio  Roll=0
+  entry           26.2      9.0     2.9     40%
+  exit             6.4      2.2     2.9     42%
+  day              5.2      2.1     2.5     42%
+  The two disagree by multiples of each other and both move with the
+  opening auction's volatility, not with liquidity: neither is a spread
+  measurement, and neither may be used as the book's cost. This is why
+  18 bps was an assumption and why quotes are the only settlement.
+
+==============================================================================
+
+cost basis                                        bps     net%      95% interval   total $   win   sess+
+gross  (no cost)                                 0.00   +0.416   [ -0.07, +0.91]    14,306   54%   65/114
+tick floor + 2bp comm  [measured lower bound]    2.86   +0.387   [ -0.11, +0.88]    13,323   53%   64/114
+18 bps  (incumbent assumption)                  18.00   +0.236   [ -0.24, +0.72]     8,114   52%   61/114
+30 bps                                          30.00   +0.116   [ -0.38, +0.61]     3,986   51%   60/114
+40 bps                                          40.00   +0.016   [ -0.49, +0.50]       546   50%   58/114
+56 bps  (Fehle paper, median spread)            56.00   -0.144   [ -0.64, +0.35]    -4,958   50%   55/114
+
+  gross edge +0.416%/trade  ->  18 bps costs $6,192 over 344 trades
+  reproduces the settled book: +0.236%/trade, $8,114
+
+BY GAP BUCKET   (gross / at 18 bps / at the measured floor)
+  gap         n   gross%   18bps%   floor%  floor bps  med $px
+  3-4%       62   +0.181   +0.001   +0.154       2.68      237
+  4-6%      103   -0.378   -0.558   -0.408       3.00      194
+  6-8%       61   +0.745   +0.565   +0.716       2.84      244
+  8-10%      43   -0.060   -0.240   -0.086       2.64      305
+  10%+       75   +1.705   +1.525   +1.676       2.96      172
+
+BREAK-EVEN
+  the book's gross edge is 41.6 bps/trade, so a round-trip
+  cost of 41.6 bps zeroes it. With 2 bps of
+  commission inside that, the two half-spreads must average 39.6 bps
+  per leg, i.e. a quoted spread of about 40 bps at 09:35 and at 15:59.
+  every 10 bps of round-trip cost is $3,440 on this book.
+
+-> data/fade_spread_book.csv, data/fade_spread_costs.csv
+
+RESULT: spread not measured - no quotes on this key. The book is
+        re-run at the exact tick floor and at the assumed ladder, and
+        the break-even above is the decision-relevant number.
