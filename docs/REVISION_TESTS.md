@@ -44,6 +44,15 @@ down. Session-clustered bootstrap, 10,000 draws, seed 20261123:
 | ≥6% | CS 5m + 2 | 11.11 | +0.843% | [+0.169, +1.502] | TRADABLE |
 | ≥6% | CS 1m + 2 | 6.12 | +0.893% | [+0.219, +1.550] | TRADABLE |
 
+Two of the cost constants are full-book figures applied to both regions: the floor
+row charges **2.86 bps** and the 1m row **6.12 bps**, both from `revision_tests.py`'s
+`T1_COSTS`; on the ≥6% subset the floor's own mean is 2.84 bps. The 1m constant sits
+1.8 bps above what `gap_closure.py` measures for the same convention — `c = s_1m + 2`
+comes to **4.30 bps**, net +0.407% [−0.099, +0.913] — because 6.12 charges the per-leg
+1m estimate to both legs. No verdict turns on it: the full book is DEAD by the interval
+clause either way, and ≥6% is TRADABLE at both costs. The row stands as run; rewriting
+a cost input after the result would re-parameterise a pre-registered test.
+
 At zero cost the full book is +0.416% [−0.096, +0.913]. **No admissible spread can lift
 that lower bound above zero**, so T1's rule returns DEAD and the missing quotes cannot
 change the answer. The cost half is separately *not* the problem: the proxy mean is
