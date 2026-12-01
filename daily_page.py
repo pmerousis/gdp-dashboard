@@ -228,7 +228,7 @@ body{margin:0;background:#080a0e;color:#e8ecf3;
     radial-gradient(760px 420px at 100% 0%,rgba(34,211,238,.10),transparent 58%);
   background-attachment:fixed}
 .wrap{max-width:1180px;margin:0 auto;padding:30px 24px 72px}
-.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;
   font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#6f7b8f;margin:0 0 20px}
 .brand{color:#8fb6ff;font-weight:700}
 h1{font-size:31px;line-height:1.12;letter-spacing:-.02em;font-weight:750;margin:0 0 10px;
@@ -238,12 +238,13 @@ h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8b97aa;
   margin:36px 0 10px;padding:0;border:0}
 .sub{color:#98a3b6;margin:0 0 22px;max-width:80ch}
 a{color:#7fb0ff;text-decoration:none} a:hover{text-decoration:underline}
-table{border-collapse:separate;border-spacing:0;width:100%;background:#0f131a;
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:680px;background:#0f131a;
   border:1px solid #1c2431;border-radius:14px;overflow:hidden;margin:12px 0 6px}
 th{background:#111722;color:#8592a6;font-size:10.5px;letter-spacing:.12em;
   text-transform:uppercase;padding:10px 12px;text-align:left;
   border-bottom:1px solid #1c2431;font-weight:600}
-td{padding:10px 12px;border-bottom:1px solid #161d27;vertical-align:top}
+td{padding:10px 12px;border-bottom:1px solid #161d27;vertical-align:top;white-space:nowrap}
+.scroll{overflow-x:auto;margin:12px 0 6px;border-radius:14px}
 tr:last-child td{border-bottom:0}
 tr:hover td{background:#131a24}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;
@@ -263,9 +264,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;
 .note{background:#0f141c;border:1px solid #1c2431;border-left:3px solid #4f8cff;
   border-radius:10px;padding:12px 15px;margin:16px 0;color:#aab4c4}
 .note b{color:#e8ecf3}
-.anno{white-space:normal;color:#a9b4c6;font-size:12px}
+.anno{white-space:normal;color:#a9b4c6;font-size:12px;min-width:260px}
 .today{background:#111a26}
-.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:4px 0 6px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:4px 0 6px}
 .hero-cell{background:linear-gradient(180deg,#10151d,#0c1016);border:1px solid #1c2431;
   border-radius:16px;padding:16px 18px;box-shadow:0 14px 30px rgba(0,0,0,.38)}
 .hero-cell .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7b879a}
@@ -321,7 +322,8 @@ def page_html(session: str, snap: dict, picks: list[dict], prev: str | None,
 
     if picks:
         parts.append('<h2>Picks, annotated</h2>')
-        parts.append('<table><tr><th>strategy</th><th>symbol</th><th class="n">side</th>'
+        parts.append('<div class="scroll"><table><tr><th>strategy</th><th>symbol</th>'
+                     '<th class="n">side</th>'
                      '<th class="n">entry</th><th class="n">exit</th><th class="n">gross</th>'
                      '<th class="n">net @2.86</th><th>why this stock</th></tr>')
         for t in picks:
@@ -336,7 +338,7 @@ def page_html(session: str, snap: dict, picks: list[dict], prev: str | None,
                 f'<td class="n">{html.escape(t["exit"] or "—")}</td>'
                 f'<td class="n">{gross}</td><td class="n">{yes}</td>'
                 f'<td class="anno">{html.escape(t["anno"])}</td></tr>')
-        parts.append("</table>")
+        parts.append("</table></div>")
 
     nav = []
     if prev:
@@ -362,6 +364,8 @@ def index_html(sessions: list[str], book: dict, latest: str, today: str,
                generated: str) -> str:
     parts = [f'<!doctype html><html><head><meta charset="utf-8"><title>Kept strategies '
              f'— daily pages</title><style>{STYLE}</style></head><body><div class="wrap">']
+    parts.append(f'<div class="topbar"><span class="brand">Kept strategies · daily</span>'
+                 f'<span>built {generated} · data to {latest}</span></div>')
     parts.append('<h1>The strategies we kept — a page per session</h1>')
     parts.append(f'<p class="sub">GAP-BAND FADE and MOMENTUM BURST, as the November '
                  f'review kept them. One page per session, written after the New York '
@@ -388,7 +392,7 @@ def index_html(sessions: list[str], book: dict, latest: str, today: str,
         f'<div class="hero-cell"><div class="k">Both, summed</div>'
         f'<div class="v {cls(both)}">{pct(both)}</div>'
         f'<div class="s">to {sessions[-1]} · not an account equity</div></div></div>')
-    parts.append('<h2>Progress</h2><table>')
+    parts.append('<h2>Progress</h2><div class="scroll"><table>')
     parts.append('<tr><th>session</th><th class="n">fade picks</th>'
                  '<th class="n">fade net @2.86</th><th class="n">burst picks</th>'
                  '<th class="n">burst net @2.86</th><th class="n">both, to date</th>'
@@ -405,7 +409,7 @@ def index_html(sessions: list[str], book: dict, latest: str, today: str,
             f'<td class="n">{pct(st["burst"]["net_floor"])}</td>'
             f'<td class="n"><span class="{cls}">{pct(both)}</span></td>'
             f'<td><a href="{s}.html">{s}.html</a></td></tr>')
-    parts.append('</table>')
+    parts.append('</table></div>')
     last = book[sessions[-1]]
     parts.append(
         f'<div class="note"><b>To date.</b> Fade {last["fade"]["trades"]} trades, '
