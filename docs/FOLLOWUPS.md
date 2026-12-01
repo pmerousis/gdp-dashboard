@@ -88,7 +88,7 @@ fade is weakest. It is a hypothesis for the forward log, not a change to the rul
 The cost input was a tick-floor lower bound (median 0.47 bps per leg). This adds the
 two standard bar-based estimators, applied on **5-minute bars inside each session**.
 That resolution is not cosmetic: run on *daily* highs and lows the Corwin–Schultz
-estimate has a **median of −27 bps** and sits below the tick floor on 63% of trades,
+estimate goes **negative**, below the exact tick floor where no true spread can sit,
 because these are gap names and an overnight gap inflates the daily range without any
 bid–ask bounce. The gap is the signal; it cannot also be the ruler.
 
