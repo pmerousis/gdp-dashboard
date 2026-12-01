@@ -1,0 +1,85 @@
+6-12% BAND vs >=10% CUT -- pre-registered out-of-sample comparison
+book 326 trades / 110 sessions / 193 symbols, 2026-05-04 .. 2026-11-18
+measured cost: mean 2.86 bps round trip (tick floor + 2 bps commission), p10 2.15, p90 4.04; 18 bps assumption would add 0.151 pp to every trade
+test window: sessions 31-110 (2026-06-24 onward), 80 sessions, 235 trades
+primary: R2 6-12% minus R1 >=10%, per-trade, clustered by session
+
+FULL BOOK  (net of measured cost, mean 2.86 bps round trip; 95% interval over sessions)
+  rule             n traded   gross%  cost    net%     95% interval  $/trade  $/traded  $/window  win%
+  R0 no screen   326    110   +0.450  2.86  +0.421   [-0.08,+0.92]       42       125       125    54
+  R1 >=10%        65     45   +1.753  2.94  +1.724   [+0.45,+2.94]      172       249       102    65
+  R2 6-12%       125     69   +0.824  2.79  +0.796   [+0.14,+1.47]       80       144        91    54
+  R3 >=6%        165     83   +1.065  2.84  +1.036   [+0.33,+1.75]      104       206       155    56
+  'traded' = sessions the rule puts on; $/traded divides by those, $/window by all 110 sessions.
+
+TEST WINDOW  (net of measured cost, mean 2.87 bps round trip; 95% interval over sessions)
+  rule             n traded   gross%  cost    net%     95% interval  $/trade  $/traded  $/window  win%
+  R0 no screen   235     80   +0.683  2.86  +0.654   [+0.06,+1.25]       65       192       192    58
+  R1 >=10%        50     31   +2.205  2.99  +2.175   [+0.63,+3.63]      218       351       136    68
+  R2 6-12%        92     50   +0.971  2.79  +0.943   [+0.17,+1.73]       94       173       108    57
+  R3 >=6%        122     59   +1.295  2.85  +1.266   [+0.40,+2.10]      127       262       193    59
+  'traded' = sessions the rule puts on; $/traded divides by those, $/window by all 80 sessions.
+
+PAIRED DIFFERENCES IN PER-TRADE MEAN  (a minus b, same sessions, measured cost)
+  window a            b                diff      95% interval      p
+  full   R2 6-12%     R1 >=10%       -0.927   [-2.11,+0.26]  0.124
+  full   R3 >=6%      R1 >=10%       -0.687   [-1.52,+0.15]  0.108
+  full   R1 >=10%     R0 no screen   +1.302   [+0.26,+2.35]  0.014
+  full   R2 6-12%     R0 no screen   +0.375   [-0.09,+0.90]  0.116
+  full   R3 >=6%      R2 6-12%       +0.240   [-0.19,+0.65]  0.277
+  test   R2 6-12%     R1 >=10%       -1.232   [-2.65,+0.19]  0.091
+  test   R3 >=6%      R1 >=10%       -0.909   [-1.93,+0.09]  0.070
+  test   R1 >=10%     R0 no screen   +1.521   [+0.25,+2.77]  0.020
+  test   R2 6-12%     R0 no screen   +0.289   [-0.30,+0.97]  0.367
+  test   R3 >=6%      R2 6-12%       +0.324   [-0.21,+0.84]  0.229
+
+WHY THE BAND AND THE CUT DIFFER  (R2 = [6,12), R1 = [10,inf))
+  slice   window    n  sess     net%      95% interval
+  6-10%   full    100    59   +0.590   [-0.13,+1.30]
+  10-12%  full     25    20   +1.624   [-0.05,+3.13]
+  >=12%   full     40    34   +1.786   [+0.14,+3.55]
+  6-10%   test     72    43   +0.635   [-0.25,+1.45]
+  10-12%  test     20    16   +2.050   [+0.02,+3.86]
+  >=12%   test     30    24   +2.258   [+0.23,+4.36]
+  so R2 minus R1 is not 'a wider cut': the band buys the 6-10% slice
+  and sells the >=12% tail. Whichever of those two is worth more
+  decides the comparison.
+
+WALK-FORWARD  (choice made on prior sessions only, >= 25 trades of history; same window and cost)
+
+P4  walk-forward, threshold grid
+  rule chosen on 80 sessions: ge10 x56, ge6 x17, ge12 x7
+  traded 58 trades in 36 sessions;  net +2.012% per trade  [+0.66,+3.32]  $11,669
+  per traded session +324;  per session of the 80-session window +146
+
+P5  walk-forward, four rules
+  rule chosen on 80 sessions: R1 >=10% x63, R3 >=6% x14, R2 6-12% x3
+  traded 57 trades in 35 sessions;  net +1.877% per trade  [+0.51,+3.21]  $10,697
+  per traded session +306;  per session of the 80-session window +134
+
+TEST-WINDOW SCOREBOARD  (net of measured cost)
+  policy                         trades  sess    net%     95% interval   $ total  $/traded  $/window
+  fixed R0 no screen                235    80  +0.654   [+0.06,+1.25]    15,369       192       192
+  fixed R1 >=10%                     50    31  +2.175   [+0.63,+3.63]    10,875       351       136
+  fixed R2 6-12%                     92    50  +0.943   [+0.17,+1.73]     8,673       173       108
+  fixed R3 >=6%                     122    59  +1.266   [+0.40,+2.10]    15,448       262       193
+  P4  walk-forward, threshold grid     58    36  +2.012   [+0.66,+3.32]    11,669       324       146
+  P5  walk-forward, four rules       57    35  +1.877   [+0.51,+3.21]    10,697       306       134
+
+STABILITY OF THE PRIMARY DIFFERENCE  (R2 minus R1, test window halves)
+  first   half: R2 +0.793%   R1 +3.030%   diff -2.237 pp
+  second  half: R2 +1.074%   R1 +1.172%   diff -0.097 pp
+
+DECISION
+  H1 diff -1.232 pp   [-2.65,+0.19]   p 0.091
+  sign in both halves: no
+  the 6-12% band is the better screen out of sample: NO -- R1 >=10% stands
+  the band is the wrong shape, not just a wider cut: against R1 it
+  drops the >=12% tail (+2.26%/trade) and adds the
+  6-10% slice (+0.64%/trade).
+  note the interval spans zero: the band is not significantly worse
+  than R1, and also not significantly better than no screen at all
+  (+0.29 pp)
+
+-> data/fade_band_vs_cut_rules.csv  (8 rows)
+-> data/fade_band_vs_cut_diffs.csv  (10 rows)
