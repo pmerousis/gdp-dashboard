@@ -1,0 +1,40 @@
+FADE EXIT LEGS -- pre-registered P1/P2 (see fade_exit_legs.py docstring)
+book 326 trades, 110 sessions, 193 symbols, 2026-05-04 .. 2026-11-18
+split 15:30 ET   legs gross   bootstrap 10000 draws, seed 20261124
+source data/pm_5m/ -- the same 5-minute cache fade_book_ext was built from
+
+trades with a full path 326 / 326;  cross term mean -0.0009 pp  (max |cross| 0.390)
+
+S1  LEGS OF THE TRADE  (gross %, signed; 15:30 split; clustered by session)
+    group                     n  sess      leg1 entry-15:30      leg2 15:30-close     total
+    full book               326   110     0.382 [ -0.13,  0.89]     0.069 [ -0.02,  0.16]     0.450
+    LONG                    161    77     0.608 [ -0.04,  1.22]    -0.020 [ -0.18,  0.14]     0.587
+    SHORT                   165    80     0.162 [ -0.59,  0.92]     0.156 [  0.01,  0.32]     0.316
+    first half              167    55     0.521 [ -0.23,  1.27]     0.028 [ -0.10,  0.15]     0.545
+    second half             159    55     0.235 [ -0.43,  0.91]     0.112 [ -0.02,  0.24]     0.350
+    leg1 = entry to the 15:30 print; leg2 = 15:30 to the closing print.
+    the book holds no stop, and every trade exits at the close (`why=close`),
+    so leg2 is the part of every trade that only the exit clock decides.
+
+P1  DECISION -- is the last half hour earning anything?
+    mean leg2 +0.0690 pp   [-0.023, +0.158]   n 326
+    between +0.05 and +0.10: INCONCLUSIVE -- report only, runbook unchanged
+    for scale: 18 bps round trip = 0.18 pp, and the book's net is +0.270 pp at that cost
+
+S2  INDEX REST-OF-DAY AGREEMENT  (SPY prior close -> 15:30, sign vs position)
+    sessions with a SPY rest-of-day 109 of 110; trades 323 of 326
+    group             n  sess   leg2 mean        95% interval  total mean  SPY |ROD| med
+    aligned         128    68      +0.003   [-0.20,+0.22]      +1.093           0.45
+    opposed         195    88      +0.106   [-0.03,+0.23]      -0.002           0.61
+    aligned minus opposed on leg2  -0.103 pp  [-0.365, +0.188]  (n 128 vs 195)
+
+P2  DECISION -- exit 15:30 when the index's day opposes the position?
+    first   half  aligned n  63  opposed n 101  difference +0.003 pp
+    second  half  aligned n  65  opposed n  94  difference -0.215 pp
+    (i) >= +0.20 pp        FAIL   -0.103
+    (ii) interval off zero  FAIL   [-0.365, +0.188]
+    (iii) same sign halves  FAIL   +0.003 / -0.215
+    adopt as an exit-only rule: NO -- report and drop
+
+-> data/fade_exit_legs.csv  (326 rows)
+-> data/fade_exit_legs_summary.csv  (5 rows)
