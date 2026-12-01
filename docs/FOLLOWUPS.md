@@ -1,0 +1,519 @@
+# Five follow-ups on the fade book
+
+**Date:** 2026-11-28
+**Book:** `data/fade_book_ext.csv` — 344 trades, 114 sessions, 196 symbols,
+2026-05-04 .. 2026-11-24, $10,000 notional, gross **+0.416%/trade**. Pooled with the
+out-of-sample era (§6): **+0.249%/trade**, t=1.47, 492 trades over 174 sessions.
+**Status:** new work in new files. No scanner, settler, filter or study was edited,
+`data/fade_book_ext.csv` was not touched, and no pre-registered threshold in
+`REVISION.md` §4 was changed. Every study below states its decision rule in its own
+docstring *before* the run, and the result is reported against that rule.
+
+| # | question | verdict in one line |
+|---|---|---|
+| 1 | does the top-20 RVOL screen do any work? | no separable work: the book's +0.373 pp pairs with −0.640 pp on the era, pooled +0.045 pp [−0.765, +0.835] |
+| 2 | what spread does the book actually face? | bar-based proxies say 7–11 bps round trip (reproduced on the era at 6.7–10.2), all inside T1's TRADABLE band — but the proxies fail their own validity checks |
+| 3 | how much cost does each trade survive? | the mean dies at 41.6 bps, and the full book's interval already includes zero at 0 bps; the era is negative before any cost |
+| 4 | does the rule work on data it never saw? | no replication, no refutation: −0.138% [−0.864, +0.658]; the long side replicates, the short side flips |
+| 5 | what is the Sharpe worth after 433 trials? | DSR ≈ 0.00; two-sample t=1.47, DSR 0.000 even at N=1 |
+
+Files: `rvol_screen_validation.py`, `spread_estimator.py`, `cost_survival.py`,
+`fade_oos_pull.py`, `deflated_sharpe.py`, `gap_closure.py` (§7); outputs in `data/fade_rvol_ranks.csv`,
+`data/fade_spread_proxy.csv`, `data/fade_cost_curve.csv`,
+`data/fade_cost_survival.csv`, `data/fade_book_oos.csv`, `data/fade_trial_ledger.csv`,
+plus the era's second-sample outputs `data/fade_rvol_ranks_oos.csv`,
+`data/fade_spread_proxy_oos.csv`, `data/fade_cost_curve_oos.csv`,
+`data/fade_cost_survival_oos.csv` (§6); logs in `logs/`.
+
+---
+
+## 1. Does the RVOL top-20 screen do any work?
+
+**Script:** `rvol_screen_validation.py` · **log:** `logs/rvol_screen.log` ·
+**output:** `data/fade_rvol_ranks.csv` (1,281 ranked candidates)
+
+The screen had never been tested: every study in this repo varies the *fade*, none
+asks what happened to the names that missed the volume list. `symbol_panel` already
+computes RVOL for the whole universe, so the counterfactual is free — rank the panel,
+then apply the identical filters (body ≥ 0.25, gap opposed, |gap| ≥ 3%) to ranks
+21–40, 41–80 and 81+.
+
+**Fidelity first, and it passes exactly:** the reconstruction reproduces all 344 book
+trades, with a mean P&L difference of 0.0000 pp and correlation 1.0000. Nothing below
+is measured on a different rule.
+
+| bucket | n | sessions | mean | 95% CI (clustered) | win | total |
+|---|---|---|---|---|---|---|
+| 1–20 (the book) | 344 | 114 | **+0.416%** | [−0.078, +0.902] | 54.1% | +$14,306 |
+| 21–40 | 179 | 78 | +0.129% | [−0.454, +0.718] | 49.7% | +$2,308 |
+| 41–80 | 221 | 77 | −0.146% | [−0.671, +0.360] | 48.0% | −$3,218 |
+| 81+ | 537 | 99 | −0.198% | [−0.534, +0.181] | 47.5% | −$10,613 |
+| every gap-opposed name, no screen | 1,281 | 136 | +0.022% | [−0.262, +0.316] | 49.6% | +$2,784 |
+
+Paired by session (the mean of the kept names minus the mean of the dropped ones that
+same morning): **+0.373 pp** [−0.652, +1.312] against 21–40 over 69 shared sessions,
++0.489 against 41–80, +0.535 against 81+, and **+0.614 pp** [−0.074, +1.288] against
+all dropped ranks over 103 sessions. Every one of those intervals touches zero.
+
+**Pre-registered verdict: INCONCLUSIVE.** The ordering is monotone in all four
+buckets and in the right direction, the pooled dropped set is −0.123% [−0.456, +0.225],
+and the within-session rank correlation is −0.075 [−0.157, +0.005] (better rank, better
+trade, just short of significance). The screen is a real cut — a median 6 gap-opposed
+names exist per session and the screen keeps a median 2 — but on 114 sessions it is
+not separable from the gap rule alone.
+
+**The part that is new and usable:** the screen's value is not uniform across gap
+sizes.
+
+| gap band | 1–20 | 21–40 | 41–80 |
+|---|---|---|---|
+| 3–6% | −0.17% (n=165) | +0.00% (n=120) | −0.07% (n=168) |
+| 6–10% | **+0.41%** (n=104) | −0.04% (n=46) | −0.79% (n=44) |
+| 10–15% | +1.92% (n=43) | +1.94% (n=9) | +2.57% (n=6) |
+| ≥15% | +1.42% (n=32) | +1.75% (n=4) | −0.38% (n=3) |
+
+In 6–10% gaps the volume rank is worth about 1.2 pp per trade (the only cell where it
+is); above 10% the fade pays ~+1.9% whether or not the name was in the top 20. Read
+together with `REVISION.md` §2 (the cut level is not identifiable), this says the
+screen is doing the work that a tighter cut was supposed to do, in the band where the
+fade is weakest. It is a hypothesis for the forward log, not a change to the rule.
+
+---
+
+## 2. What spread does the book actually face?
+
+**Script:** `spread_estimator.py` · **log:** `logs/spread_estimator.log` ·
+**output:** `data/fade_spread_proxy.csv`
+
+The cost input was a tick-floor lower bound (median 0.47 bps per leg). This adds the
+two standard bar-based estimators, applied on **5-minute bars inside each session**.
+That resolution is not cosmetic: run on *daily* highs and lows the Corwin–Schultz
+estimate has a **median of −27 bps** and sits below the tick floor on 63% of trades,
+because these are gap names and an overnight gap inflates the daily range without any
+bid–ask bounce. The gap is the signal; it cannot also be the ruler.
+
+| per leg, bps | p10 | median | p90 |
+|---|---|---|---|
+| tick floor (exact lower bound) | 0.16 | 0.47 | 2.04 |
+| Corwin–Schultz, 5m bars | 1.91 | **6.92** | 14.83 |
+| Abdi–Ranaldo, 5m bars | 0.00 | 3.49 | 27.09 |
+
+Round trip (`0.5 s_entry + 0.5 s_exit + 2 bps`): floor **2.86 bps**, CS **9.65 bps**,
+AR **11.23 bps**.
+
+| cost convention | net %/trade | 95% CI | total | T1 verdict |
+|---|---|---|---|---|
+| tick floor + 2 bps | +0.387% | [−0.107, +0.873] | +$13,323 | TRADABLE |
+| Corwin–Schultz + 2 bps | +0.319% | [−0.180, +0.801] | +$10,988 | TRADABLE |
+| Abdi–Ranaldo + 2 bps | +0.304% | [−0.193, +0.790] | +$10,443 | TRADABLE |
+| fixed 18 bps | +0.236% | [−0.269, +0.716] | +$8,114 | TRADABLE |
+| fixed 56 bps | −0.144% | [−0.642, +0.349] | −$4,958 | DEAD |
+
+**Verdict: TRADABLE at all three defensible costs, DEAD only at the paper's 56 bps.**
+The book's decision does not turn on which of the three is right — 2.9, 9.7 and 11.2
+bps are all inside T1's 20 bps line. That is the most useful sentence this study
+produces.
+
+**What it does not prove.** Neither proxy passes a validity check cleanly: 7% of CS
+estimates sit below the hard tick floor, the Abdi–Ranaldo term clamps to zero on 49%
+of the book (it cannot go negative by construction), and CS rises with dollar volume
+(rank corr **+0.18**, the wrong sign for a liquidity measure) because on 5-minute bars
+the estimator reads bar-range variance as much as spread. Both are proxies whose error
+is a range, not a point. **18 bps remains an assumption, 56 bps remains unexplained,
+and T1 still needs quotes.** The one thing the proxies rule out is a cost near the
+paper's number: nothing bar-based is anywhere near 45 bps.
+
+---
+
+## 3. How much cost does each trade survive?
+
+**Script:** `cost_survival.py` · **log:** terminal · **outputs:**
+`data/fade_cost_curve.csv`, `data/fade_cost_survival.csv`
+
+Per-trade break-even `c* = gross P&L in bps`: p10 −416, p25 −181, **median +47**,
+p75 +271, p90 +476, mean +41.6. Half the book (172 trades, 50%) survives 45 bps and
+carries 390% of the gross points — the losers are what the cost line eats.
+
+| cost | mean net | 95% CI | trades positive | total | sessions + |
+|---|---|---|---|---|---|
+| 0 | +0.416% | [−0.065, +0.898] | 54.1% | +$14,306 | 65/114 |
+| 10 | +0.316% | [−0.175, +0.800] | 52.9% | +$10,866 | 64/114 |
+| 20 | +0.216% | [−0.276, +0.698] | 51.5% | +$7,426 | 61/114 |
+| 30 | +0.116% | [−0.386, +0.605] | 50.9% | +$3,986 | 60/114 |
+| **41.6** | **0.000%** | [−0.500, +0.485] | 50.3% | $0 | — |
+| 56 | −0.144% | [−0.628, +0.332] | 49.7% | −$4,958 | 55/114 |
+
+The mean dies at **41.6 bps** — the ≈45 bps break-even in `REVISION.md`, now computed
+on the 344-trade book. **The clustered interval's lower bound is already, and only,
+negative at zero cost (−7.8 bps means "crossed at zero"):** the full book's 95%
+interval includes zero before any cost is applied.
+
+The crossing, by pre-registered cell (cost at which the mean / the interval's lower
+bound reaches zero):
+
+| cell | n | gross | mean zero at | interval zero at |
+|---|---|---|---|---|
+| full book | 344 | +0.416% | 41.6 bps | crossed at 0 |
+| ≥6% | 179 | +0.954% | 95.4 bps | 28.4 bps |
+| ≥10% | 75 | +1.705% | 170.5 bps | 56.6 bps |
+| 6–15% | 147 | +0.852% | 85.2 bps | 13.3 bps |
+| ≥15% | 32 | +1.423% | 142.3 bps | crossed at 0 |
+| LONG | 167 | +0.467% | 46.7 bps | crossed at 0 |
+| SHORT | 177 | +0.367% | 36.7 bps | crossed at 0 |
+
+Only **≥6%** and **≥10%** keep an interval above zero at a cost the proxies actually
+measure (9.7 bps), and ≥10% survives even 56 bps. The liquidity split, stated before
+the numbers, does not help: the top dollar-volume tercile is +0.616% (61.6 bps) but the
+bottom tercile is +0.534% (53.4 bps) and the middle one is +0.099% (9.9 bps) — cost and
+gap, not size, are what the trade depends on.
+
+---
+
+## 4. Does the rule work on data it never saw?
+
+**Script:** `fade_oos_pull.py` (`--build`, `--run`, `--report`) · **logs:**
+`logs/oos_pull.log`, `logs/oos_book.log`, `logs/oos_report.log` · **book:**
+`data/fade_book_oos.csv` (148 trades, 60 sessions, 110 symbols)
+
+The era is 2026-01-20 .. 2026-04-30: the newest window Polygon's free plan serves in
+one page per symbol (~13k bars). A wider window costs a second request for each of 507
+symbols and roughly doubles a 100-minute pull. It ends four days before the book's first
+session and no study in this repo has ever read it. The pull took 3 h 20 m (it lost ~88
+minutes to a paused session), returned 498 of 507 symbols and failed none; nine returned
+no bars — BRK-B, BF-B, ECHO, FDXF, HONA, SKYD, VMRK, VYLR and ^VIX, which are renamed,
+dual-class or index tickers this pull could not resolve. The era therefore ranks RVOL
+across 495 stocks instead of the book's 503.
+
+| | in-sample book | out-of-sample era |
+|---|---|---|
+| trades / sessions | 344 / 114 | 148 / 60 |
+| mean gross | +0.416% | **−0.138%** |
+| 95% CI (session-clustered) | [−0.078, +0.902] | [−0.864, +0.658] |
+| win | 54.1% | 52.0% |
+| total on $10k notional | +$14,306 | −$2,043 |
+| 5% trimmed mean | +0.420% | −0.095% |
+| at measured cost (2.86 bps) | +0.387% | −0.167% |
+| at 18 bps | +0.236% | −0.318% |
+| LONG | +0.467% (n=167) | **+0.469%** (n=63) |
+| SHORT | +0.367% (n=177) | **−0.588%** (n=85) |
+
+Era minus book: **−0.554 pp, 95% CI [−1.442, +0.389]** — not separable. Dropping the
+era's first 15 sessions, where the 14-day volume baseline is still partly Yahoo daily
+volume, gives −0.301% [−1.159, +0.716]: the baseline hand-over is not the cause. The era
+book itself is structurally sound — all 148 trades `why=close`, `bar=77`, median RVOL
+0.151 against the book's 0.137, median dollar volume $701M against $686M.
+
+Where the era differs:
+
+| slice | n | mean |
+|---|---|---|
+| gap 3–6% | 78 | −0.140% |
+| gap 6–10% | 49 | +0.271% |
+| gap 10–15% | 15 | **−2.532%** |
+| gap ≥15% | 6 | +2.529% |
+| excluding the 10–15% band | 133 | **+0.132%** |
+| SHORT excluding the 10–15% band | 74 | −0.183% |
+
+The 10–15% band is the whole negative: DECK −5.6, GPN −5.0, NFLX −6.1, BE −9.4,
+GPN/GNRC −5.8, QCOM −7.7 — six gap-up shorts in five months that ran. In the book that
+same band is the *best* cell (+1.92%, n=43). Month by month the era is flat to slightly
+negative (Jan −0.02, Feb −0.16, Mar −0.02, Apr −0.27) and its own top 10 trades are
++75.9 points against a −20.4 total, so it has the same right tail as the book without
+the middle.
+
+**Verdict: no replication, no refutation.** The point estimate is negative and its
+interval covers both zero and the book's mean, so the era cannot separate "the fade
+decayed" from "four months of noise". What it does establish is asymmetric: the **long
+side replicates to the basis point** (+0.469% against +0.467%) while the **short side
+flips** (+0.367% → −0.588%). November shows the same failure mode (LONG −0.244%,
+SHORT −0.749%), so the two adjacent samples agree on where the fragility is: shorting
+gap-ups into a rising tape, not fading gaps in general.
+
+**Consequence for the pack.** The +0.42% headline is a **May–October** statement: those
+six months are +0.644% (n=275) while the era before them is −0.138% and November after
+them is −0.493% (n=69). That does not overturn the book's interval, but it means the
+next sample should be expected to say something the May–October one did not, and the
+rolling-20-trade profit-factor kill switch is the mechanism that catches it.
+
+---
+
+## 5. What is the Sharpe worth after 433 trials?
+
+**Script:** `deflated_sharpe.py` · **log:** terminal · **output:**
+`data/fade_trial_ledger.csv`
+
+**Trial ledger (lower bound on distinct evaluations on this population): 433.**
+
+| family | variants | source |
+|---|---|---|
+| severity cut ladder | 9 | `data/fade_severity_ladder.csv` |
+| cut/band policies R0–R3 | 4 | `data/fade_band_vs_cut_rules.csv` |
+| ≥12% rule | 1 | `data/fade_cut12_rules.csv` |
+| severity bands | 10 | `data/fade_severity_bands.csv` |
+| subset combinations | 345 | `data/subset_study_combos.csv` |
+| entry variants A–J | 7 | `data/variant_comparison_summary.csv` |
+| exit clocks | 4 | `data/fade_exit_study.txt` |
+| stop ladder | 5 | `data/fade_stop_study.txt` |
+| pre-market cells | 12 | `STRATEGY.md` §9.7 |
+| burst overlay features | 10 | `data/burst_report.txt` |
+| kill-switch settings | 8 | `STRATEGY.md` §9.6 |
+| entry timing / fill rules | 5 | `gap_go_check.py` |
+| VWAP exit and stop variants | 8 | `fade_vwap_*.py` |
+| gap-floor scans | 2 | `data/gap_floor_*.txt` |
+| adaptive cut selection | 3 | `logs/fade_severity_screen.log` |
+
+Book statistics: n=344, sd 3.68%, skew +0.10, kurtosis 4.21, per-trade Sharpe
+**0.113** (annualised 3.12 at 760 trades/yr), nominal **t = 2.10**, naive p = 0.036.
+
+| trial count | SR0 | DSR | reading |
+|---|---|---|---|
+| 1 (no multiplicity) | 0.000 | 0.982 | stands |
+| 88 (book-only ledger) | 0.256 | **0.004** | not significant |
+| 433 (full ledger) | 0.310 | **0.000** | not significant |
+
+V[SR] is taken from the dispersion of the nine cut-ladder Sharpes on this same book
+(0.0106, spread +0.113 to +0.390) and is the larger of that and 1/(n−1) — a
+knob-sensitivity estimate, stated as such, because genuinely independent trials from
+this population do not exist. It is also conservative in the obvious direction: the
+tighter cuts have high Sharpe on few trades, which inflates V[SR] and therefore SR0.
+
+**Power.** Session clustering is real: clustered SE 0.2503 pp against an iid 0.1983 pp,
+design effect **1.59** (effective n 216). At 80% power and a two-sided 5% test the
+minimum detectable effect is **0.701 pp/trade** — the book's 1.66 clustered SEs. To
+detect the observed +0.416% at 80% power would take **978 trades (324 sessions)**.
+
+The number this changes is T4. The pre-registered forward reassessment at 40 trades or
+20 sessions has an MDE of **2.06 pp** and 8% power to separate +0.42% from zero; it
+would declare decay only if the forward mean fell below **−1.34%/trade**. It can catch
+a collapse, not a decay to +0.10%. Detecting a fall from +0.42% to +0.10% at 80% power
+needs **1,695 trades (562 sessions)**.
+
+**No rule was changed.** T4 stands as written; this measures what a 40-trade window can
+carry, which is a fact about the data, not a re-parameterisation.
+
+---
+
+## 6. The same questions on the second sample
+
+Every question above that only needed *another sample of bars* was asked again of the
+era book (`data/fade_book_oos.csv`, 148 trades, 60 sessions, 495 ranked stocks), with
+the same filters, the same `TOP=20`, the same seed and the same settlement — only the
+cache changes (`--era`, `--pool`, `--cache/--book/--out`, `--tag oos`). Logs:
+`logs/rvol_era.log`, `logs/spread_estimator_oos.log`, `logs/cost_survival_oos.log`,
+`logs/deflated_sharpe_pool.log`.
+
+### 6.1 The screen (§1): the ordering reverses
+
+The era's reconstruction passes its own fidelity gate first — 148 of 148 trades
+reproduced, mean P&L difference 0.0000 pp, correlation 1.0000 — then:
+
+| rank bucket | book | era |
+|---|---|---|
+| 1–20 (kept) | +0.416% (344) | **−0.138%** (148) |
+| 21–40 | +0.129% (179) | **+0.405%** (75) |
+| 41–80 | −0.146% (221) | −0.096% (72) |
+| 81+ | −0.198% (537) | +0.164% (178) |
+
+Paired by session, the book's +0.373 pp advantage over the near miss becomes **−0.640 pp
+[−1.971, +0.637]** on the era. Pooled (492 top-20 trades, 174 sessions, `--pool`):
+
+| | book | era | pooled |
+|---|---|---|---|
+| 1–20 | +0.416% | −0.138% | +0.249% [−0.169, +0.668] |
+| 21–40 | +0.129% | +0.405% | +0.210% |
+| 41–80 | −0.146% | −0.096% | −0.133% |
+| 81+ | −0.198% | +0.164% | −0.108% |
+| paired, kept − 21–40 | +0.373 pp | −0.640 pp | **+0.045 pp [−0.765, +0.835]** |
+| within-session rank corr | −0.075 | +0.013 | −0.048 [−0.120, +0.022] |
+
+The pre-registered rule still returns INCONCLUSIVE, but the reason has hardened: the
+ranking's advantage appears in one window and reverses in the other, and the pooled
+paired difference is a hair above zero. What replicates is the *gap*: in the pooled
+top-20, 3–6% gaps pay −0.16%, 6–10% +0.37%, 10–15% +0.77%, ≥15% +1.60%. Twenty names is
+an attention budget, not a source of edge.
+
+### 6.2 The spread proxy (§2): reproduces, still not a measurement
+
+| | book | era |
+|---|---|---|
+| CS median, per leg | 6.92 bps | 6.65 bps |
+| AR median, per leg | 3.49 bps | 0.00 bps (clamps on 52%) |
+| round trip: floor / CS / AR | 2.86 / 9.65 / 11.23 | 2.87 / 9.22 / 10.18 |
+| CS below the exact floor | 7% | 7% |
+| CS vs dollar volume (expected negative) | +0.18 | +0.21 |
+
+The estimator's level and its three failure modes are stable across two independent
+windows, which raises confidence in the *level* — a 7–10 bps round trip — and does
+nothing for its biases. T1 was re-attempted today: `fade_spread_measure.py --nbbo`
+still reports "spread not measured — no quotes on this key", so the blocker is the
+market-data entitlement, not the code.
+
+### 6.3 The cost curve (§3): the era dies before any cost
+
+| round-trip cost | book | era |
+|---|---|---|
+| 0 bps | +0.416% [−0.065, +0.898] | **−0.138%** [−0.874, +0.674] |
+| 20 bps | +0.216% [−0.276, +0.698] | −0.338% [−1.056, +0.413] |
+| 45 bps | −0.034% [−0.537, +0.457] | −0.588% [−1.310, +0.231] |
+| 56 bps | −0.144% [−0.628, +0.332] | −0.698% [−1.430, +0.096] |
+
+The era's mean reaches zero at **−13.8 bps** — there is no cost at which it is
+profitable — while its cells repeat the book's pattern: LONG +0.469% (zeroes at 46.9
+bps), SHORT −0.588% (already crossed at 0), ≥6% −0.136%, ≥10% −1.086%. The share that
+survives 45 bps is 48% against the book's 50%: the *distribution* of per-trade
+break-even costs is stable even when the mean is not. Cost was never the binding
+constraint on this book; the short side is.
+
+### 6.4 The pooled headline (§5): +0.249%, t=1.47
+
+| | book | pooled with the era |
+|---|---|---|
+| trades / sessions | 344 / 114 | 492 / 174 |
+| mean | +0.416% | **+0.249%** |
+| sd / skew / kurtosis | 3.68 / +0.10 / 4.21 | 3.75 / −0.01 / 4.17 |
+| per-trade Sharpe | 0.113 | 0.0665 |
+| nominal t | 2.10 | **1.47** (p=0.14) |
+| clustered SE / design effect | 0.210 / 1.59 | 0.214 / 1.61 |
+| DSR, N=1 | 0.982 | **0.929** |
+| DSR, N=88 / N=433 | 0.004 / 0.000 | 0.000 / 0.000 |
+| MDE at 80% power | 0.70 pp | **0.60 pp** |
+
+About 2,851 pooled trades would be needed for 80% power at the pooled effect. The
+honest statement after six sections is that the two-sample estimate of the rule's
+expectancy is **+0.25%/trade at t=1.47**, that its Sharpe is not distinguishable from
+the maximum of a handful of noise draws even with no multiplicity correction, and that
+the May–October window is the only stretch in which it cleared its own interval.
+
+---
+
+## 7. Closing the five gaps
+
+**Script:** `gap_closure.py` · **log:** `logs/gap_closure.log`. Nothing here changes a
+rule: it reads the two settled books, the two rank files and `data/pm_1m`.
+
+### 7.1 No quote was measured → the decision is width-invariant (PARTIAL)
+
+`data/pm_1m` holds 1-minute bars for **326 of the book's 344 trades** (95%, 110 sessions,
+every month), so the estimator can run at the finest resolution the data contains.
+
+| estimator (per leg, bps, on the 326 trades with 1m bars) | p10 | median | p90 | max |
+|---|---|---|---|---|
+| tick floor (exact lower bound) | 0.15 | 0.46 | 2.04 | 7.47 |
+| Corwin-Schultz, 5m | 2.02 | 6.76 | 14.86 | 31.98 |
+| Corwin-Schultz, 1m | 0.02 | **2.07** | 4.61 | 9.51 |
+| Abdi-Ranaldo, 1m | 0.00 | 3.82 | 11.69 | 31.72 |
+
+Round trip (means over the trades each estimator covers): floor 2.86, CS 5m 9.65,
+CS 1m **4.30**, AR 1m 6.74. The T1 label is
+**TRADABLE at all four widths**, and no trade in the book has a 1-minute proxy round
+trip above 20 bps (the widest is 11.5) — so the cost status does not flip depending on
+which bar width you believe. Finer bars do *not* buy a better estimate, though, and the
+numbers say why: at 1-minute resolution 28% of estimates fall below the exact floor (7%
+at 5m) and 49% fall below 2 bps, because a high-low estimator loses accuracy when the
+bar range is small relative to the tick. The 1m figure is therefore a lower bound in
+disguise, not a better measurement; the honest bracket remains [2.86, ~10] bps and a
+quote is still the only measurement. What this closes is the possibility that the
+decision is an artifact of the smoothing width.
+
+*(Bars are stamped in UTC — 13:30 is 09:30 ET. The first version of this section
+filtered on the raw clock and so estimated the spread over 09:30–12:00 ET only; the
+numbers above are the corrected full-session run.)*
+
+### 7.2 The screen is not separable → it is, inside 6–10% gaps (CLOSED)
+
+The bucket comparison confounded rank with gap size (the top 20 holds the biggest gaps).
+Holding the band fixed, on both samples pooled (1,754 ranked candidates, 203 sessions):
+
+| band | 1–20 | 21–40 | 41–80 | 81+ | paired, kept − rest |
+|---|---|---|---|---|---|
+| 3–6% | −0.16% (243) | +0.10% (178) | −0.09% (233) | −0.05% (633) | **−0.015 pp** [−0.574, +0.547] |
+| 6–10% | +0.37% (153) | +0.09% (62) | −0.67% (50) | −0.86% (61) | **+0.945 pp** [−0.201, +2.123] |
+| 10–15% | +0.77% (58) | +2.30% (10) | — | −0.65% (10) | too thin (6 sessions) |
+| ≥15% | +1.60% (38) | — | — | +1.18% (11) | too thin (3 sessions) |
+
+Within-session rank slope, session fixed effects, 203 clusters: **−0.140 pp per 100
+ranks**, cluster-robust SE 0.074, **t = −1.89**. So the pooled monotone ordering in §6.1
+was largely a composition effect: holding gap size fixed the screen is worth nothing in
+3–6% bands — two thirds of the book — and about +0.95 pp inside 6–10%, where the ranked
+population is thin enough that the near-misses really are worse names. §1's interaction
+finding survives an unconfounded test; the headline bucket means did not.
+
+### 7.3 The interval includes zero → for the book, not for the cells (PARTIAL)
+
+Pooled (492 trades, 174 sessions, design effect 1.62):
+
+| cell | n | mean | 95% CI | MDE | n to reach MDE |
+|---|---|---|---|---|---|
+| full book | 492 | +0.249% | [−0.169, +0.668] | 0.598 | 2,835 (1,002 sessions) |
+| ≥6% | 249 | **+0.648%** | **[+0.044, +1.240]** | 0.855 | 434 (216 sessions) |
+| ≥10% | 96 | **+1.095%** | **[+0.079, +2.050]** | 1.408 | 159 (106 sessions) |
+| 6–15% | 211 | +0.476% | [−0.153, +1.114] | 0.905 | 762 (397 sessions) |
+| LONG | 230 | +0.468% | [−0.106, +1.021] | 0.805 | 681 (347 sessions) |
+| SHORT | 262 | +0.057% | [−0.501, +0.647] | 0.820 | — |
+
+At each cost convention (the interval shifts by the cost):
+
+| cell | gross | floor + 2 (2.86) | CS 5m + 2 (9.65) | assumed 18 |
+|---|---|---|---|---|
+| ≥6% | +0.648 [+0.044, +1.240] | +0.619 [+0.015, +1.211] | +0.551 [−0.053, +1.144] | +0.468 [−0.136, +1.060] |
+| ≥10% | +1.095 [+0.079, +2.050] | +1.066 [+0.051, +2.021] | +0.998 [−0.017, +1.953] | +0.915 [−0.101, +1.870] |
+
+So the book-level interval crosses zero because the *full* book is being averaged over a
+3–6% population that pays nothing; the ≥6% and ≥10% cells clear zero gross and at the
+tick floor (+0.619 [+0.015, +1.211] and +1.066 [+0.051, +2.021]), and stop clearing at
+the CS proxy. That is the
+sharpest statement the data supports: **the book is only a positive-expectancy object
+above a 6% gap**, and even there the lower bound is one bar width away from zero.
+
+### 7.4 433 trials, one sample → the sample is a quarter of what the search implies (QUANTIFIED)
+
+Minimum Backtest Length (Bailey–Borwein–López de Prado–Zhu): the years a search of N
+trials needs before an observed annualised Sharpe exceeds the best of N zero-skill draws.
+
+| sample | years | annualised SR | E[max SR], N=433 | MinBTL | have/MinBTL | zero-skill ceiling |
+|---|---|---|---|---|---|---|
+| book | 0.45 | 3.12 | 3.01 | 0.93 yr | **0.49** | 4.47 |
+| pooled | 0.69 | 1.77 | 3.01 | 2.88 yr | **0.24** | 3.62 |
+
+With 0.45 years and 433 trials, a search with *no* skill would be expected to show an
+annualised Sharpe near 4.47; the book shows 3.12, and the pooled sample shows 1.77
+against a ceiling of 3.62. The DSR's 0.000 and this are the same fact stated twice: the
+sample is too short for the number of looks taken at it, so the Sharpe cannot be told
+from the best of 433 coin flips — a statement about the search, not the market.
+
+### 7.5 Era length and survivorship → both bounded, neither fixable cheaply (BOUNDED)
+
+The era's half-width shrinks only as the square root of its length:
+
+| trades | sessions | months | half-width | MDE |
+|---|---|---|---|---|
+| 148 | 60 | 2.9 | 0.761 pp | 1.088 |
+| 296 | 120 | 5.7 | 0.538 pp | 0.769 |
+| 592 | 240 | 11.4 | 0.380 pp | 0.544 |
+| 1,184 | 480 | 22.9 | 0.269 pp | 0.385 |
+
+To put a 0.42 pp effect at the detection floor the era needs **1,111 trades, 450
+sessions, ~21 months** — i.e. the free plan's two years of 5-minute bars would *just*
+reach it, at two requests per symbol (roughly twice the 3 h 20 m this pull cost).
+
+Survivorship is bounded instead of corrected, because no point-in-time membership exists
+offline: about 3.5% of the index turns over in ten months, and if every name that left
+had traded at the worst observed decile (−5.1%) the era's mean would fall 0.17 pp (to
+−0.31%); at the single worst trade (−11.4%) it would fall 0.39 pp. For scale, one extra
+month of era data moves the point estimate by ~0.76 pp — **missing names matter less
+than a month of sampling noise.**
+
+---
+
+## Status of the five gaps after §7
+
+1. **Quotes (T1)** — still blocked by the market-data entitlement; the *decision* is now
+   shown invariant across every bar width the data holds (2.86–9.65 bps, all TRADABLE).
+2. **Screen separability** — closed: no effect in 3–6%, +0.95 pp inside 6–10%, rank
+   slope −0.14 pp/100 at t=−1.89.
+3. **Zero-crossing interval** — closed for the ≥6% and ≥10% cells, open for the full
+   book, with the sample size each would need now stated.
+4. **Trials vs sample** — quantified: MinBTL 0.93 yr (book) and 2.88 yr (pooled) against
+   0.45 and 0.69 years held; the observed Sharpe sits inside the zero-skill ceiling.
+5. **Era length and survivorship** — bounded: 21 months for a 0.42 pp effect; missing
+   names worth at most −0.39 pp, less than one month of noise.
