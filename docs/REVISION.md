@@ -2,8 +2,10 @@
 
 **Date:** 2026-11-21
 **Status:** revision of the research programme, not of any study. No study script, log or
-CSV was touched to produce this file, and **no reported number in this repo changes.**
-Every figure below is quoted from an existing output, named in the sources table in §6.
+CSV was touched to produce this file. Every figure below is quoted from an existing output,
+named in the sources table in §6. Where the first draft of this file misquoted one, the
+value the output actually carries is restored and the line is marked *(corrected
+2026-12-01)*.
 **Book:** `data/fade_book_ext.csv` — 326 trades, 110 sessions, 193 symbols,
 2026-05-04 .. 2026-11-18, $10,000 notional, exit at the close (326/326 `why=close`,
 `bar=77`).
@@ -110,8 +112,11 @@ and the only remaining question that can change the decision is execution cost.*
    index during the window are absent — a survivorship bias of unknown size, never
    quantified.
 7. **Independence.** On the 65-trade ≥10% cell the clustered SE is 0.678 against an iid
-   0.552: design effect 1.23, effective n ≈ 43. Every interval quoted on a screen is
-   already corrected for this; nothing else in the book is.
+   0.552: the ratio of the two standard errors is 1.23, so the design effect — the variance
+   ratio — is (0.678 / 0.552)² = 1.51, and 65 / 1.51 ≈ 43 is the effective n. Every interval
+   quoted on a screen is already corrected for this; nothing else in the book is.
+   *(Corrected 2026-12-01: the run log prints "design effect 1.23", but 1.23 is the SE
+   ratio; the design effect is 1.51.)*
 
 ---
 
@@ -217,7 +222,7 @@ is not re-run with a different seed, window or threshold.
 | test window +0.654% [+0.04, +1.25] | `logs/fade_band_vs_cut.log` (test window, R0) |
 | cut ladder, 6% p_adj 0.040, 10% p_adj 0.128, 12% p_adj 0.454 | `logs/fade_severity_screen.log` (S1) |
 | within/between-session ρ | `logs/fade_severity_screen.log` (S3) |
-| design effect 1.23, effective n 43, top-5 = 51%, one session = 25% | `logs/fade_severity_screen.log` (S5) |
+| SE ratio 1.23, design effect 1.51, effective n 43, top-5 = 51%, one session = 25% | `logs/fade_severity_screen.log` (S5); the `design` column of `data/fade_severity_ladder.csv` also holds the SE ratio (1.2282), not the design effect |
 | halves +1.774 / +1.272 | `logs/fade_severity_screen.log` (S6) |
 | adaptive +1.861% vs fixed 10% +2.025% | `logs/fade_severity_screen.log` (S7) |
 | band R2 − R1 −1.232 pp, halves −2.237 / −0.097, ≥12% slice +2.258% | `logs/fade_band_vs_cut.log` |
