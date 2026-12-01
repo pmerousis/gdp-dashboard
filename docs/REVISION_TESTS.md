@@ -3,7 +3,8 @@
 **Date:** 2026-11-29
 **Book:** `data/fade_book_ext.csv` — 344 trades, 114 sessions, 196 symbols,
 2026-05-04 .. 2026-11-24, $10,000 notional, gross **+0.416%/trade**.
-**Script:** `revision_tests.py` · **log:** `logs/revision_tests.log` · **book untouched**
+**Script:** `revision_tests.py` · **logs:** `logs/revision_tests_full.log` (all four
+tests), `logs/revision_tests.log` (the T4-only rerun) · **book untouched**
 
 `docs/REVISION.md` §4 fixes four tests and their decision rules. This file reports each
 one against the rule as written. No threshold, cut, filter or seed was changed, and no
