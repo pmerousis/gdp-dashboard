@@ -177,8 +177,11 @@ that test.
 - **Data:** the 326 trades, from `data/pm_5m` (the 09:30 bar is there). Compare the
   recorded `price` (09:35 bar close, exact 326/326) against (a) the 09:35–09:40 VWAP and
   (b) the 09:40 bar's open.
-- **Statistic:** per-trade drag in percentage points, `(price − fill)/price × 100`,
-  session-clustered 95% interval on the mean; then the book re-run at each fill.
+- **Statistic:** per-trade drag in percentage points,
+  `(fill − price) / price × 100 × sign` with `sign` = +1 LONG / −1 SHORT, so a positive drag
+  is an adverse fill; session-clustered 95% interval on the mean; then the book re-run at
+  each fill. *(Corrected 2026-12-01: the draft's `(price − fill)/price × 100` had the sign
+  reversed against `revision_tests.py` and omitted the side sign.)*
 - **Decision rule:**
   - **PASS** — mean drag ≤ 5 bps: keep market orders at 09:35:05–09:35:30 as written.
   - **CONDITIONAL** — drag in (5, 15] bps: entries must be limit orders at or better than
@@ -189,6 +192,9 @@ that test.
 - **Secondary, pre-registered:** report the same drag for the 50 ≥10% test-window trades
   separately. If the drag on that subset is more than 2× the book's, the screen's
   advantage is partly an artefact of entering the widest-spread names.
+  *(Run note: the tracked log reports the full-book ≥10% cell instead — n = 65, drag +25.1
+  bps against the book's +10.6, ratio 2.36, so the 2× trigger fires. The 50-trade
+  test-window figure is in no tracked output.)*
 
 ### T3 — The traded policy at measured cost. *Turns the book into a rule.*
 
