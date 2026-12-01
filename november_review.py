@@ -323,6 +323,48 @@ def cls(x: float) -> str:
     return "pos" if x > 0 else ("neg" if x < 0 else "")
 
 
+def spark(points: list[float], label: str) -> str:
+    """The month's running total, drawn as the same area fill as the daily pages."""
+    if len(points) < 2:
+        return ""
+    w, h, pad = 1180, 170, 34
+    lo, hi = min(min(points), 0.0), max(max(points), 0.0)
+    if hi == lo:
+        hi, lo = lo + 1.0, lo - 1.0
+    span = hi - lo
+    lo -= span * 0.06
+    hi += span * 0.06
+    def x(i: int) -> float:
+        return pad + i * (w - 2 * pad) / (len(points) - 1)
+    def y(v: float) -> float:
+        return h - pad - (v - lo) * (h - 2 * pad) / (hi - lo)
+    pts = [(x(i), y(v)) for i, v in enumerate(points)]
+    line = " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
+    uid = "m" + str(abs(hash(label)) % 10 ** 8)
+    area = (f"M {pts[0][0]:.1f},{y(0):.1f} L "
+            + " L ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
+            + f" L {pts[-1][0]:.1f},{y(0):.1f} Z")
+    grid = "".join(
+        f'<line x1="{pad}" y1="{y(lo + f * (hi - lo)):.1f}" x2="{w-pad}" '
+        f'y2="{y(lo + f * (hi - lo)):.1f}" stroke="#1a212c" stroke-width="1"/>'
+        for f in (0.0, 0.5, 1.0))
+    zero = (f'<line x1="{pad}" y1="{y(0):.1f}" x2="{w-pad}" y2="{y(0):.1f}" '
+            'stroke="#3a4452" stroke-dasharray="3 5"/>')
+    last = pts[-1]
+    return (f'<svg viewBox="0 0 {w} {h}" role="img" '
+            f'aria-label="{label} cumulative net">'
+            f'<defs><linearGradient id="{uid}" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" stop-color="#4f8cff" stop-opacity="0.42"/>'
+            f'<stop offset="1" stop-color="#4f8cff" stop-opacity="0"/>'
+            f'</linearGradient></defs>{grid}{zero}'
+            f'<path d="{area}" fill="url(#{uid})"/>'
+            f'<polyline fill="none" stroke="#63a4ff" stroke-width="2.2" '
+            f'stroke-linejoin="round" points="{line}"/>'
+            f'<circle cx="{last[0]:.1f}" cy="{last[1]:.1f}" r="4" fill="#080a0e" '
+            f'stroke="#63a4ff" stroke-width="2"/>'
+            f'<text x="{pad}" y="{h-10}" font-size="11" fill="#7c8798">{hi:+,.0f}</text></svg>')
+
+
 def main() -> int:
     full = build()
     nov = in_november(full)
@@ -518,29 +560,54 @@ def main() -> int:
 
     h = ["""<!doctype html><html><head><meta charset="utf-8"><title>November review</title>
 <style>
-body{font:13px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#16181d}
-.wrap{max-width:1200px;margin:0 auto;padding:26px 22px 60px}
-h1{font-size:22px;margin:0 0 4px} h2{font-size:15px;margin:30px 0 8px;padding-bottom:5px;border-bottom:2px solid #dcdfe6}
-.sub{color:#5b6270;margin:0 0 18px}
-table{border-collapse:collapse;width:100%;background:#fff;margin:8px 0 6px}
-th,td{padding:4px 8px;border-bottom:1px solid #e6e8ee;text-align:left;white-space:nowrap}
-th{background:#eef1f5;font-size:11px;text-transform:uppercase;letter-spacing:.03em;font-weight:600}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.pos{color:#0a7d3f} .neg{color:#b8232f}
-.card{background:#fff;border:1px solid #e0e3ea;border-radius:8px;padding:12px 15px;margin:12px 0}
-.card h3{margin:0 0 2px;font-size:14px}
-.tot{font-size:12px;color:#5b6270;margin-bottom:6px}
-.strat{margin:9px 0 0;font-size:12px;font-weight:600;color:#3c4250}
+body{font:13.5px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;
+  background:#080a0e;color:#e8ecf3;
+  background-image:radial-gradient(900px 520px at 12% -10%,rgba(79,140,255,.17),transparent 62%),
+    radial-gradient(760px 420px at 100% 0%,rgba(34,211,238,.10),transparent 58%);
+  background-attachment:fixed}
+.wrap{max-width:1200px;margin:0 auto;padding:30px 24px 72px}
+h1{font-size:31px;line-height:1.12;letter-spacing:-.02em;font-weight:750;margin:0 0 10px;
+  background:linear-gradient(100deg,#ffffff,#a8c8ff 55%,#5be3ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8b97aa;
+  margin:36px 0 10px;padding:0;border:0}
+.sub{color:#98a3b6;margin:0 0 22px;max-width:82ch}
+a{color:#7fb0ff;text-decoration:none} a:hover{text-decoration:underline}
+table{border-collapse:separate;border-spacing:0;width:100%;background:#0f131a;
+  border:1px solid #1c2431;border-radius:14px;overflow:hidden;margin:12px 0 6px}
+th{background:#111722;color:#8592a6;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;padding:10px 12px;text-align:left;
+  border-bottom:1px solid #1c2431;font-weight:600}
+td{padding:10px 12px;border-bottom:1px solid #161d27;text-align:left;white-space:nowrap}
+tr:last-child td{border-bottom:0} tr:hover td{background:#131a24}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.pos{color:#37e08b} .neg{color:#ff6b7d}
+.card{position:relative;background:linear-gradient(180deg,#10151d,#0c1016);
+  border:1px solid #1c2431;border-radius:16px;padding:14px 18px;margin:14px 0;
+  box-shadow:0 16px 36px rgba(0,0,0,.42)}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  border-radius:16px 16px 0 0;
+  background:linear-gradient(90deg,#4f8cff,#22d3ee 45%,rgba(34,211,238,0) 88%)}
+.card h3{margin:0 0 6px;font-size:15px}
+.tot{font-size:12.5px;color:#9aa6b8;margin-bottom:4px}
+.strat{margin:10px 0 0;font-size:12px;font-weight:600;color:#b9c6da}
 .none{color:#8a91a0;font-size:12px;font-style:italic;margin:8px 0}
-.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.02em}
-.badge.keep{background:#dff3e6;color:#0a6b37} .badge.watch{background:#fdf0d3;color:#8a5a06}
-.badge.drop{background:#fbe1e3;color:#a01a26} .badge.insufficient{background:#e9ecf1;color:#4a5262}
-.note{background:#fff;border-left:3px solid #b9c0cc;padding:10px 14px;margin:14px 0;color:#3c4250}
-.note b{color:#16181d}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10.5px;
+  font-weight:700;letter-spacing:.05em}
+.badge.keep{background:rgba(55,224,139,.18);color:#5cf0a4;border:1px solid rgba(55,224,139,.34)}
+.badge.watch{background:rgba(250,204,21,.14);color:#f2cf63;border:1px solid rgba(250,204,21,.3)}
+.badge.drop{background:rgba(255,107,125,.14);color:#ff8c99;border:1px solid rgba(255,107,125,.32)}
+.badge.insufficient{background:#171d27;color:#9aa6b8;border:1px solid #242d3a}
+.note{background:#0f141c;border:1px solid #1c2431;border-left:3px solid #4f8cff;
+  border-radius:10px;padding:12px 15px;margin:16px 0;color:#aab4c4}
+.note b{color:#e8ecf3}
 ul{margin:6px 0 0 18px;padding:0} li{margin:3px 0}
 .matrix td.c{font-variant-numeric:tabular-nums}
-.gap{background:#fbf4f4}
-.live{background:#f2f7fd}
+.gap{background:#0d1219;border-left:3px solid #2a323f}
+.live{background:#0c1520;border-left:3px solid #22d3ee}
+svg{display:block;width:100%;height:auto;margin-top:10px}
+ol{margin:6px 0 0 18px;padding:0}
 </style></head><body><div class="wrap">""",
          "<h1>November 2026 &mdash; every book, every session</h1>",
          f"<p class='sub'>Bars run to <b>{LAST_DATA} {edge}</b>. All {len(covered)} November "
@@ -560,6 +627,14 @@ ul{margin:6px 0 0 18px;padding:0} li{margin:3px 0}
              f"sessions were net negative for the desk. Bars now run to {LAST_DATA} ({edge}), "
              f"so every November weekday is settled and no part of the month is a mark."
              f"</div>")
+    curve, prev = [], 0.0
+    for v in d.groupby("session").usd.sum().sort_index():
+        prev += float(v)
+        curve.append(prev)
+    h.append("<div class='card'><h3>The desk, running through the month</h3>"
+             "<div class='tot'>sum of every covered session's four-book net at 18 bps, "
+             "$10,000 per trade &middot; a running sum, not an account equity"
+             f"</div>{spark(curve, 'desk')}</div>")
 
     h.append("<h2>The month against each book's own record</h2><table><tr><th>book</th>"
              "<th class='n'>sessions</th><th class='n'>trades</th><th class='n'>net $</th>"

@@ -226,19 +226,54 @@ def main() -> int:
 
     h = ["""<!doctype html><html><head><meta charset="utf-8"><title>Daily panel</title>
 <style>
-body{font:13px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;margin:24px;background:#fafafa;color:#16181d}
-h1{font-size:20px;margin:0 0 4px} h2{font-size:15px;margin:28px 0 6px;padding-bottom:4px;border-bottom:2px solid #d8dbe2}
-.sub{color:#5b6270;margin-bottom:18px}
-table{border-collapse:collapse;width:100%;margin:6px 0 14px;background:#fff}
-th,td{padding:3px 7px;border-bottom:1px solid #e6e8ee;text-align:left;white-space:nowrap}
-th{background:#f0f2f6;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.pos{color:#0a7d3f} .neg{color:#b8232f}
-.card{background:#fff;border:1px solid #e0e3ea;border-radius:8px;padding:10px 14px;margin:14px 0}
-.card h3{margin:0 0 2px;font-size:14px}
-.daytot{font-size:12px;color:#5b6270;margin-bottom:6px}
-.strat{font-weight:600;font-size:12px;margin:10px 0 2px;color:#3c4250}
-.cover td{font-size:12px}
+body{font:13.5px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;
+  background:#080a0e;color:#e8ecf3;
+  background-image:radial-gradient(900px 520px at 12% -10%,rgba(79,140,255,.17),transparent 62%),
+    radial-gradient(760px 420px at 100% 0%,rgba(34,211,238,.10),transparent 58%);
+  background-attachment:fixed}
+.wrap{max-width:1200px;margin:0 auto;padding:30px 24px 72px}
+h1{font-size:31px;line-height:1.12;letter-spacing:-.02em;font-weight:750;margin:0 0 10px;
+  background:linear-gradient(100deg,#ffffff,#a8c8ff 55%,#5be3ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8b97aa;
+  margin:36px 0 10px;padding:0;border:0}
+.sub{color:#98a3b6;margin:0 0 22px;max-width:82ch}
+a{color:#7fb0ff;text-decoration:none} a:hover{text-decoration:underline}
+table{border-collapse:separate;border-spacing:0;width:100%;background:#0f131a;
+  border:1px solid #1c2431;border-radius:14px;overflow:hidden;margin:12px 0 6px}
+th{background:#111722;color:#8592a6;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;padding:10px 12px;text-align:left;
+  border-bottom:1px solid #1c2431;font-weight:600}
+td{padding:10px 12px;border-bottom:1px solid #161d27;text-align:left;white-space:nowrap}
+tr:last-child td{border-bottom:0} tr:hover td{background:#131a24}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.pos{color:#37e08b} .neg{color:#ff6b7d}
+.card{position:relative;background:linear-gradient(180deg,#10151d,#0c1016);
+  border:1px solid #1c2431;border-radius:16px;padding:14px 18px;margin:14px 0;
+  box-shadow:0 16px 36px rgba(0,0,0,.42)}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  border-radius:16px 16px 0 0;
+  background:linear-gradient(90deg,#4f8cff,#22d3ee 45%,rgba(34,211,238,0) 88%)}
+.card h3{margin:0 0 6px;font-size:15px}
+.tot{font-size:12.5px;color:#9aa6b8;margin-bottom:4px}
+.strat{margin:10px 0 0;font-size:12px;font-weight:600;color:#b9c6da}
+.none{color:#8a91a0;font-size:12px;font-style:italic;margin:8px 0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10.5px;
+  font-weight:700;letter-spacing:.05em}
+.badge.keep{background:rgba(55,224,139,.18);color:#5cf0a4;border:1px solid rgba(55,224,139,.34)}
+.badge.watch{background:rgba(250,204,21,.14);color:#f2cf63;border:1px solid rgba(250,204,21,.3)}
+.badge.drop{background:rgba(255,107,125,.14);color:#ff8c99;border:1px solid rgba(255,107,125,.32)}
+.badge.insufficient{background:#171d27;color:#9aa6b8;border:1px solid #242d3a}
+.note{background:#0f141c;border:1px solid #1c2431;border-left:3px solid #4f8cff;
+  border-radius:10px;padding:12px 15px;margin:16px 0;color:#aab4c4}
+.note b{color:#e8ecf3}
+ul{margin:6px 0 0 18px;padding:0} li{margin:3px 0}
+.matrix td.c{font-variant-numeric:tabular-nums}
+.gap{background:#0d1219;border-left:3px solid #2a323f}
+.live{background:#0c1520;border-left:3px solid #22d3ee}
+svg{display:block;width:100%;height:auto;margin-top:10px}
+ol{margin:6px 0 0 18px;padding:0}
 </style></head><body>
 <h1>Daily panel &mdash; every monitored strategy</h1>
 <div class="sub">18 bps round trip, $10,000 per trade. Multi-day positions are shown on the
