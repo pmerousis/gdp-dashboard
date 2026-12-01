@@ -1,0 +1,96 @@
+panel: 55 rows from pm_volume_features.csv
+
+matched 55/55 trades (18 sessions, 51 symbols)
+
+=== positive control: does pm_rvol track activity we already know? ===
+  pm_rvol vs bar_pct         rank corr +0.01
+  pm_rvol vs open_range_pct  rank corr +0.38
+  pm_rvol vs gap_pct         rank corr +0.07
+  pm_rvol vs rvol            rank corr +0.57
+
+=== trade level: winners vs losers ===
+feature        winners     losers  spearman
+pm_rvol         176.90      61.67     +0.05
+pm_share          0.04       0.05     -0.15
+pm_dollar   141772044.24 291693471.00     -0.09
+pm_vol       604030.25 1779389.80     -0.21
+pm_trades     11404.31   30916.63     -0.17
+pm_at_edge        0.75       0.72     +0.01
+
+=== fade P&L by pm_rvol tercile ===
+                     n  mean_pnl  win_pct
++0.95..+1216.52     19      1.30    63.16
++1216.52..+2432.09  18      0.96    77.78
++2432.09..+3647.65  18      0.93    55.56
+
+=== fade P&L by pm_share tercile ===
+               n  mean_pnl  win_pct
++0.00..+0.04  19      1.74    78.95
++0.04..+0.08  18      1.21    66.67
++0.08..+0.12  18      0.21    50.00
+
+=== session level: losing days vs winning days ===
+      pm_rvol  pm_share  fade
+kind                         
+loss    20.12      0.03 -1.33
+win     74.44      0.04  1.51
+
+session corr, fade P&L vs median pm_rvol: +0.06
+
+=== does pm_share add anything beyond rvol and gap size? ===
+  pnl ~ rvol   (n=55, R2=0.000)
+    const               +1.041  se  0.549  t +1.90
+    rvol                +0.096  se  1.322  t +0.07
+  pnl ~ rvol + pm_share   (n=55, R2=0.022)
+    const               +1.696  se  0.816  t +2.08
+    rvol                +0.621  se  1.406  t +0.44
+    pm_share           -16.963  se 15.661  t -1.08
+  pnl ~ rvol + gap_pct + pm_share   (n=55, R2=0.027)
+    const               +1.557  se  0.866  t +1.80
+    rvol                +0.959  se  1.564  t +0.61
+    gap_pct             -0.026  se  0.051  t -0.51
+    pm_share           -16.703  se 15.782  t -1.06
+  pnl ~ rvol + gap_pct + pm_vol   (n=55, R2=0.056)
+    const               +1.141  se  0.615  t +1.86
+    rvol                +1.224  se  1.541  t +0.79
+    gap_pct             -0.045  se  0.052  t -0.87
+    pm_vol              -0.000  se  0.000  t -1.65
+
+=== filters, with session-clustered CIs ===
+  cut busiest pre-market tercile (pm_rvol > 55.64):
+    cut:  n=18, mean +0.93%, win 56%
+    kept: n=37, mean +1.13%, win 70%
+    delta +0.07%/trade 90% CI [-0.54, +0.59]  |  total +58.7 -> +42.0
+  cut quietest pre-market tercile (pm_share < 0.03):
+    cut:  n=18, mean +1.85%, win 83%
+    kept: n=37, mean +0.69%, win 57%
+    delta -0.38%/trade 90% CI [-0.90, +0.02]  |  total +58.7 -> +25.4
+  cut highest pre-market volume tercile (pm_vol > 666602.31):
+    cut:  n=18, mean +0.05%, win 44%
+    kept: n=37, mean +1.56%, win 76%
+    delta +0.49%/trade 90% CI [+0.08, +0.84]  |  total +58.7 -> +57.8
+
+=== rank correlations with P&L, session-clustered CIs ===
+  pm_rvol     +0.05  90% CI [-0.24, +0.36]
+  pm_share    -0.15  90% CI [-0.37, +0.05]
+  pm_dollar   -0.09  90% CI [-0.32, +0.16]
+  pm_vol      -0.21  90% CI [-0.38, -0.02]
+  pm_trades   -0.17  90% CI [-0.40, +0.09]
+  pm_at_edge  +0.01  90% CI [-0.16, +0.17]
+
+=== the three losing sessions ===
+            n  fade  pm_rvol  pm_share      pm_vol  pm_at_edge
+session                                                       
+2026-10-05  2 -0.39    55.75      0.05  3233726.45        0.76
+2026-10-09  1 -1.93    46.69      0.02  3387659.34        0.79
+2026-10-12  1 -1.11     7.13      0.08   291730.79        0.78
+2026-10-13  2 -1.35   147.65      0.06   623289.38        0.93
+2026-10-14  1 -2.40     0.95      0.07   489434.88        0.85
+2026-10-16  1 -1.66     2.96      0.04  1459531.09        0.93
+2026-10-20  1 -1.46   258.17      0.07  1457057.06        0.88
+2026-10-21  2 -1.16    45.71      0.07  5888819.72        0.78
+2026-10-22  1 -0.71     3.12      0.06  2690616.94        0.06
+2026-10-23  1 -1.72    21.83      0.04   128594.07        1.00
+2026-10-28  2 -7.22    40.42      0.06   921482.84        0.71
+2026-10-29  1 -1.71   143.98      0.06   552875.46        0.60
+2026-10-30  3 -2.21    31.98      0.03   666602.31        0.85
