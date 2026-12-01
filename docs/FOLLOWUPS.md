@@ -197,6 +197,11 @@ across 495 stocks instead of the book's 503.
 | LONG | +0.467% (n=167) | **+0.469%** (n=63) |
 | SHORT | +0.367% (n=177) | **−0.588%** (n=85) |
 
+The era interval quoted here is the one `cost_survival.py` writes to
+`data/fade_cost_curve_oos.csv` (seed 20261128). `logs/oos_report.log` prints the same
+quantity as [−0.864, +0.658] from that script's own bootstrap — same trades, different
+draw sequence — which is where the older interval in circulation came from.
+
 Era minus book: **−0.554 pp, 95% CI [−1.442, +0.389]** — not separable. Dropping the
 era's first 15 sessions, where the 14-day volume baseline is still partly Yahoo daily
 volume, gives −0.301% [−1.159, +0.716]: the baseline hand-over is not the cause. The era
