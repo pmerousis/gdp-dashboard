@@ -1,0 +1,107 @@
+>=12% CUT vs >=10% CUT -- pre-registered out-of-sample comparison
+book 326 trades / 110 sessions / 193 symbols, 2026-05-04 .. 2026-11-18
+measured cost: mean 2.86 bps round trip (tick floor + 2 bps commission), p10 2.15, p90 4.04; the 18 bps assumption would add 0.151 pp to every trade
+test window: sessions 31-110 (2026-06-24 onward), 80 sessions, 235 trades
+candidates: R1 |gap| >= 10 (50 test trades), R4 |gap| >= 12 (30 test trades)
+primary: R4 minus R1, per-trade, clustered by session; decision DR1-DR3
+
+FULL BOOK  (net of measured cost, mean 2.93 bps round trip; 95% interval over sessions)
+  rule             n traded   gross%  cost    net%     95% interval  $/trade  $/traded  $/window  win%
+  R0 no screen   326    110   +0.450  2.86  +0.421   [-0.08,+0.93]       42       125       125    54
+  R1 >=10%        65     45   +1.753  2.94  +1.724   [+0.47,+2.92]      172       249       102    65
+  R4 >=12%        40     34   +1.816  2.99  +1.786   [+0.13,+3.54]      179       210        65    62
+  'traded' = sessions the rule puts on; $/traded divides by those, $/window by all 110 sessions.
+
+TEST WINDOW  (net of measured cost, mean 2.96 bps round trip; 95% interval over sessions)
+  rule             n traded   gross%  cost    net%     95% interval  $/trade  $/traded  $/window  win%
+  R0 no screen   235     80   +0.683  2.86  +0.654   [+0.04,+1.25]       65       192       192    58
+  R1 >=10%        50     31   +2.205  2.99  +2.175   [+0.68,+3.60]      218       351       136    68
+  R4 >=12%        30     24   +2.289  3.05  +2.258   [+0.24,+4.32]      226       282        85    67
+  'traded' = sessions the rule puts on; $/traded divides by those, $/window by all 80 sessions.
+
+PAIRED DIFFERENCES IN PER-TRADE MEAN  (a minus b, same sessions, measured cost)
+  window a            b                diff      95% interval      p  n_a  n_b
+  full   R4 >=12%     R1 >=10%       +0.062   [-0.79,+0.99]  0.880   40   65
+  full   R4 >=12%     R0 no screen   +1.364   [-0.13,+2.89]  0.074   40  326
+  full   R1 >=10%     R0 no screen   +1.302   [+0.24,+2.34]  0.018   65  326
+  test   R4 >=12%     R1 >=10%       +0.083   [-1.01,+1.26]  0.893   30   50
+  test   R4 >=12%     R0 no screen   +1.604   [-0.17,+3.44]  0.077   30  235
+  test   R1 >=10%     R0 no screen   +1.521   [+0.23,+2.77]  0.021   50  235
+
+SLICE IDENTITY  (R4 - R1 = share of 10-12% x (mean >=12% - mean 10-12%))
+  slice       n  sess     net%      95% interval
+  10-12%     20    16   +2.050   [-0.01,+3.85]
+  >=12%      30    24   +2.258   [+0.28,+4.36]
+  10-12% is 40% of the 50 kept trades in the window, so the raw slice gap +0.209 pp
+  reaches the rule level as +0.083 pp, and a 1 pp slice gap is only +0.40 pp of R4 - R1.
+
+STABILITY OF THE PRIMARY DIFFERENCE  (R4 minus R1, test-window halves)
+  half     book n_R4 n_R1     R4%     R1%    diff
+  first     108   17   27  +2.636  +3.030  -0.394
+  second    127   13   23  +1.765  +1.172  +0.593
+  each half is ~117 trades, so a sign test on halves is weak here; it is
+  reported because it was pre-registered, not because it settles anything.
+
+WALK-FORWARD  (choice made on prior sessions only, >= 25 kept trades of history; same window and cost)
+  R1 >=10%  eligible as a history-only choice on  63 of 80 sessions, from 2026-07-27
+  R4 >=12%  eligible as a history-only choice on  56 of 80 sessions, from 2026-08-07
+  R4 >=12% with a 10-trade history bar: eligible on  80 sessions, from 2026-06-24
+
+P6  wf {R1,R4}
+  rule chosen on 63 sessions: R1 >=10% x56, R4 >=12% x7
+  traded 38 trades in 24 sessions;  net +1.870% per trade  [-0.02,+3.69]  $7,105
+  per traded session +296;  per session of the 80-session window +89
+
+P6b wf {R1,R4} 10-history
+  rule chosen on 80 sessions: R1 >=10% x67, R4 >=12% x13
+  traded 44 trades in 30 sessions;  net +1.946% per trade  [+0.28,+3.57]  $8,562
+  per traded session +285;  per session of the 80-session window +107
+
+P7  wf five-rule menu
+  rule chosen on 80 sessions: R1 >=10% x56, R3 >=6% x14, R4 >=12% x7, R2 6-12% x3
+  traded 55 trades in 35 sessions;  net +1.871% per trade  [+0.51,+3.25]  $10,292
+  per traded session +294;  per session of the 80-session window +129
+
+P8  wf threshold grid (12% included)
+  rule chosen on 80 sessions: ge10 x56, ge6 x17, ge12 x7
+  traded 58 trades in 36 sessions;  net +2.012% per trade  [+0.66,+3.32]  $11,669
+  per traded session +324;  per session of the 80-session window +146
+
+TEST-WINDOW SCOREBOARD  (net of measured cost)
+  policy                         trades  sess    net%     95% interval   $ total  $/traded  $/window
+  fixed R0 no screen                235    80  +0.654   [+0.04,+1.25]    15,369       192       192
+  fixed R1 >=10%                     50    31  +2.175   [+0.68,+3.60]    10,875       351       136
+  fixed R4 >=12%                     30    24  +2.258   [+0.24,+4.32]     6,775       282        85
+  P6  wf {R1,R4}                     38    24  +1.870   [-0.02,+3.69]     7,105       296        89
+  P6b wf {R1,R4} 10-history          44    30  +1.946   [+0.28,+3.57]     8,562       285       107
+  P7  wf five-rule menu              55    35  +1.871   [+0.51,+3.25]    10,292       294       129
+  P8  wf threshold grid (12% included)     58    36  +2.012   [+0.66,+3.32]    11,669       324       146
+
+DECISION RULE ON THE >= 12% CUT
+  DR1 diff > 0 and interval excludes zero:   +0.083 pp [-1.01,+1.26]  p 0.893   FAIL
+  DR2 same sign in both test halves:         -0.394 / +0.593 pp          FAIL
+  DR3 walk-forward {R1,R4} >= fixed R1:   +1.870% vs +2.175%/trade   FAIL
+  the >=12% cut is the better screen out of sample: NO -- R1 >=10% stands
+
+WHAT THE CUT DOES TO THE BOOK
+  R0 no screen 235 trades  +0.654%/trade  $15,369  (80 sessions, 2.86 bps cost)
+  R1 >=10%      50 trades  +2.175%/trade  $10,875  (31 sessions, 2.99 bps cost)
+  R4 >=12%      30 trades  +2.258%/trade  $6,775  (24 sessions, 3.05 bps cost)
+  R4 puts on 30 of R1's 50 trades and trades 24 of R1's 31 sessions, so it is a much
+  smaller book: $6,775 best-case dollars vs $10,875 for R1 at $10,000/trade.
+  per-rule measured cost 2.99 vs 3.05 bps: cost cannot be driving the ranking.
+  the slice gap it rests on is +0.21 pp (>=12% +2.26 vs 10-12% +2.05), diluted to +0.08 pp at the
+  rule level, with only 30 and 20 trades in the two slices. On this book the two cuts are not
+  separable, and the interval covers zero in both directions -- which is not evidence that >=12% is worse, only that the
+  data cannot tell them apart.
+  note on P8: the threshold grid already contains 12%, so its chooser is the second
+  out-of-sample read on this cut: it picked 12% on 7 of 80 chooser sessions.
+  P6b (10-trade history bar, not part of the decision rule): +1.946%/trade on 44 trades, picked 12% on 13 of 80 sessions.
+  limitation: this is the third cut (10%, 6%, 12%) tested on one 110-session book and
+  12% was nominated from a slice of the test window. DR1-DR3 guard against a lucky
+  interval and against a chooser that cannot find the cut, not against having mined
+  the same sample three times.
+
+-> data/fade_cut12_rules.csv  (6 rows)
+-> data/fade_cut12_diffs.csv  (6 rows)
+-> data/fade_cut12_walkforward.csv  (4 rows)
