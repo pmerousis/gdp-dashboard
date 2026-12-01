@@ -6,9 +6,12 @@ CSV was touched to produce this file. Every figure below is quoted from an exist
 named in the sources table in §6. Where the first draft of this file misquoted one, the
 value the output actually carries is restored and the line is marked *(corrected
 2026-12-01)*.
-**Book:** `data/fade_book_ext.csv` — 326 trades, 110 sessions, 193 symbols,
-2026-05-04 .. 2026-11-18, $10,000 notional, exit at the close (326/326 `why=close`,
-`bar=77`).
+**Book:** `data/fade_book_ext.csv` cut at `session <= 2026-11-18` — 326 trades, 110
+sessions, 193 symbols, 2026-05-04 .. 2026-11-18, $10,000 notional, exit at the close
+(326/326 `why=close`, `bar=77`). *(Corrected 2026-12-01: the file now holds 344 trades /
+114 sessions / 196 symbols through 2026-11-24. Every figure below is the 326-trade slice
+this revision was written on; the later 18 trades appear only in the T1–T3 reruns noted in
+§4.)*
 **Scope:** the gap-fade book only. The burst/momentum work is out of scope except where
 it was proposed as a filter or overlay for this book.
 
@@ -40,9 +43,13 @@ and the only remaining question that can change the decision is execution cost.*
 
 1. **The fade as direction and entry.** Gap-opposed 09:35 bar, close entry, close exit,
    top-20 RVOL. It is the only book here with positive expectancy that survives cost, a
-   5% trim (+0.487%, 95% CI [+0.10, +0.85], t = 2.53 on the 300-trade book), both sides
-   on the same read (LONG +0.49 [−0.16, +1.11], SHORT +0.53 [−0.19, +1.30], difference
-   +0.04 [−0.94, +1.01]), and leave-one-month-out (+0.28% to +0.67%).
+   5% trim (+0.442%, 95% CI [+0.13, +0.75], t = 2.80 on the 326-trade book), both sides
+   positive (LONG +0.587 [0.05, +1.13] on 161 trades, SHORT +0.316 [−0.26, +0.89] on 165,
+   difference +0.271 [−0.52, +1.06]), and leave-one-month-out (+0.232% to +0.644%).
+   *(Corrected 2026-12-01: every figure in the first draft of this item was the 300-trade
+   book quoted in `STRATEGY.md` §9.9, not the 326 the rest of this file uses. On the 326
+   trades the two sides keep the same sign but neither is separable from zero once sessions
+   are clustered: LONG [−0.04, +1.16], SHORT [−0.45, +1.11], difference [−0.73, +1.20].)*
 2. **The measured-cost correction.** Keep permanently and quote both numbers: the floor
    as the base case, 18 bps as the stress case. Do **not** present the floor as a measured
    spread — it is an exact lower bound and nothing more.
@@ -60,8 +67,8 @@ and the only remaining question that can change the decision is execution cost.*
    and costs 0.02 pp (+0.19% vs +0.21% no-stop). Keep it because the worst trade is
    −10.25% and the desk needs the drawdown bound, but record it as insurance, not edge.
 6. **The audit chain** (`LOGIC_AND_FINDINGS.md` §3): gap quoted at the 09:30 open, `price`
-   is the 09:30–09:35 bar's closing print (exact 312/312), range denominator is the bar's
-   open (exact 312/312), and the range describes the pre-entry bar only. This is the part
+   is the 09:30–09:35 bar's closing print (exact 326/326), range denominator is the bar's
+   open (exact 326/326), and the range describes the pre-entry bar only. This is the part
    of the work that will still be right in a year.
 
 ---
@@ -77,7 +84,7 @@ and the only remaining question that can change the decision is execution cost.*
 | **All pre-market inputs** | On the extended book: `pm_vol` +0.05, `pm_rvol` +0.09, `pm_share` +0.09, `pm_dollar` +0.07, `pm_trades` +0.04. The one cell excluding zero (`pm_at_edge`, −0.15) is an artefact — it is 1.0 for all but one trade. The 55-trade "drop the busiest third" result (+0.49 pp) does not replicate. |
 | **Burst/momentum overlay on the fade, and the burst long book** | No fade feature correlates beyond an absolute rank correlation of 0.24 and no cell clears zero; the long book is +0.11%/trade for ~4× the capital, PF 1.11, and goes negative near 30 bps round trip. |
 | **SPY/index kill-switch as edge** | Best setting adds +0.086%/trade, 90% CI [−0.018, +0.277], 8 trades improved and 7 hurt; it missed 2026-10-28 entirely. Keep only as a stated disaster brake. |
-| **The 21-session discovery numbers** (Tier A +1.56%, PF 2.51, 65% win, the 0.70 and 0.25 thresholds as "findings") | Superseded by the 110-session book. Keep solely as provenance for why those thresholds exist. |
+| **The 21-session discovery numbers** (Tier A +1.56%, 60% win, n=15; PF 2.51 and 65.5% win, which are the 55-trade table in `STRATEGY.md` §7; the 0.70 and 0.25 thresholds as "findings") | Superseded by the 110-session book. *(Corrected 2026-12-01: the first draft fused two cells — Tier A is 15 trades at +1.56% and 60% win, while PF 2.51 and 65.5% win belong to the 55-trade sample.)* Keep solely as provenance for why those thresholds exist. |
 | **Any further refinement of the cut** | 10%, 6%, 12% and the 6–12% band are four passes over one 110-session book. A fifth is mining. The cut question is closed in the negative: no screen tighter than roughly 6–10% is separable from the rest. |
 
 ---
@@ -89,9 +96,12 @@ and the only remaining question that can change the decision is execution cost.*
 1. **Real quoted spreads.** `POLYGON_API_KEY` has no quotes entitlement (`Unknown API
    Key`, 401/404 on `/v3/quotes`), and `data/` contains no quotes. The cost input is a
    lower bound, and the paper's premise is a spread we cannot check.
-2. **A second, forward sample.** The book ends 2026-11-18. November is −0.95% and −$6,219;
-   we have no data after it and no ability to manufacture the out-of-sample evidence the
-   screen still lacks.
+2. **A second, forward sample.** This 326-trade book ends 2026-11-18; November in it is
+   −0.60% and −$3,036 on 51 trades. *(Corrected 2026-12-01: the draft's −0.95% and −$6,219
+   are the 300-trade book's November, and $6,219 appears in no output; the 326 slice's
+   November is 51 trades, mean −0.5953%, total −$3,036.)* The file has since grown to
+   2026-11-24 and T4's forward log holds 29 trades over six sessions, but neither is the
+   independent out-of-sample evidence the screen still lacks.
 
 **Missing and obtainable from data already on disk**
 
@@ -127,6 +137,12 @@ decision rule written before the result is seen. **The rules below are fixed; do
 them after a result.** Any test that returns "inconclusive" is reported as inconclusive and
 is not re-run with a different seed, window or threshold.
 
+*Run note (2026-12-01):* the tracked reruns in `logs/revision_tests_full.log` use the
+344-trade book as it stood on 2026-11-24, while the sample sizes written into T1–T3 are the
+ones fixed when the rules were set. The statistics, thresholds and decision rules are
+unchanged; where a rerun's count differs from the pre-registered count it is noted under
+that test.
+
 ### T1 — Real round-trip cost (NBBO). *Blocking; decides tradability.*
 
 - **Data:** Polygon `/v3/quotes` at 09:35:00 and 15:59:00 ET for the 326 (symbol, session)
@@ -152,7 +168,7 @@ is not re-run with a different seed, window or threshold.
 ### T2 — Executable entry. *Can halve the edge without touching the signal.*
 
 - **Data:** the 326 trades, from `data/pm_5m` (the 09:30 bar is there). Compare the
-  recorded `price` (09:35 bar close, exact 312/312) against (a) the 09:35–09:40 VWAP and
+  recorded `price` (09:35 bar close, exact 326/326) against (a) the 09:35–09:40 VWAP and
   (b) the 09:40 bar's open.
 - **Statistic:** per-trade drag in percentage points, `(price − fill)/price × 100`,
   session-clustered 95% interval on the mean; then the book re-run at each fill.
@@ -230,8 +246,8 @@ is not re-run with a different seed, window or threshold.
 | 10% x56, 12% x7, 6% x17 in 80 chooser sessions | `logs/fade_band_vs_cut.log` (P4) / `logs/fade_cut12_vs_cut10.log` (P8) |
 | exit ladder, peak timing, give-back | `data/fade_exit_study.txt` |
 | stop ladder 1.0× vs 1.5×, 84 stops (27%) | `data/fade_stop_study.txt` |
-| trim +0.487% t=2.53, drop-best-20 −0.132%, worst −10.25% | `data/fade_stress.txt`; trim as quoted in `STRATEGY.md` §9 item 9 |
-| both sides, leave-one-month-out, MRVL concentration | `data/fade_stress.txt`, `STRATEGY.md` §9 item 9 |
+| trim +0.442% t=2.80, both sides, leave-one-month-out, November | recomputed from `data/fade_book_ext.csv` at `session <= 2026-11-18` (symmetric 5% trim = 16 dropped from each tail, n = 294); iid t intervals, session-clustered where stated |
+| drop-best-20 −0.132%, worst −10.25%, MRVL concentration | `data/fade_stress.txt` (312-trade run; its trim is +0.374%, t=1.95) |
 | pre-market nulls, `pm_at_edge` artefact | `data/pm_ext_report.txt` |
 | burst nulls, long book +0.11% | `data/burst_report.txt`, `data/burst_book.txt` |
 | SPY kill-switch +0.086% [−0.018, +0.277] | `STRATEGY.md` §9 item 6 |
