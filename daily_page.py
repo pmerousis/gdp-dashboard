@@ -378,25 +378,47 @@ def index_html(sessions: list[str], book: dict, latest: str, today: str,
                      f'until the post-open run fills it.</div>')
 
     end = book[sessions[-1]]
-    both = end["fade"]["net_floor"] + end["burst"]["net_floor"]
+    f, b = end["fade"], end["burst"]
+    both = f["net_floor"] + b["net_floor"]
+    n_all = f["trades"] + b["trades"]
+    fmean = f["net_floor"] / f["trades"] if f["trades"] else 0.0
+    bmean = b["net_floor"] / b["trades"] if b["trades"] else 0.0
+    tmean = both / n_all if n_all else 0.0
+    fstress = f["net_stress"] / f["trades"] if f["trades"] else 0.0
+    bstress = b["net_stress"] / b["trades"] if b["trades"] else 0.0
     def cls(v: float) -> str:
         return "pos" if v >= 0 else "neg"
     parts.append(
         '<div class="hero">'
-        f'<div class="hero-cell"><div class="k">GAP-BAND FADE</div>'
-        f'<div class="v {cls(end["fade"]["net_floor"])}">{pct(end["fade"]["net_floor"])}</div>'
-        f'<div class="s">{end["fade"]["trades"]} trades · net at the 2.86 bps floor</div></div>'
-        f'<div class="hero-cell"><div class="k">MOMENTUM BURST</div>'
-        f'<div class="v {cls(end["burst"]["net_floor"])}">{pct(end["burst"]["net_floor"])}</div>'
-        f'<div class="s">{end["burst"]["trades"]} trades · net at the 2.86 bps floor</div></div>'
-        f'<div class="hero-cell"><div class="k">Both, summed</div>'
-        f'<div class="v {cls(both)}">{pct(both)}</div>'
-        f'<div class="s">to {sessions[-1]} · not an account equity</div></div></div>')
+        f'<div class="hero-cell"><div class="k">GAP-BAND FADE · per trade</div>'
+        f'<div class="v {cls(fmean)}">{fmean:+.2f}%</div>'
+        f'<div class="s">net at the 2.86 bps floor · {f["trades"]} trades · '
+        f'{pct(f["net_floor"])} summed</div></div>'
+        f'<div class="hero-cell"><div class="k">MOMENTUM BURST · per trade</div>'
+        f'<div class="v {cls(bmean)}">{bmean:+.2f}%</div>'
+        f'<div class="s">net at the 2.86 bps floor · {b["trades"]} trades · '
+        f'{pct(b["net_floor"])} summed</div></div>'
+        f'<div class="hero-cell"><div class="k">Both books · per trade</div>'
+        f'<div class="v {cls(tmean)}">{tmean:+.2f}%</div>'
+        f'<div class="s">{n_all} trades · {pct(both)} summed to {sessions[-1]}</div></div>'
+        '</div>')
+    parts.append(
+        "<div class='note'><b>What the percentages are.</b> Each trade is a $10,000 clip and "
+        "the running totals add its return: they are not an account, compound nothing, and "
+        "carry no portfolio caps, borrow or gap-through slippage. Per trade at the 2.86 bps "
+        f"floor the fade is {fmean:+.2f}% and burst {bmean:+.2f}%; at the 18 bps stress cost "
+        f"they are {fstress:+.2f}% and {bstress:+.2f}%. The fade's pre-registered cost test "
+        "returns <b>DEAD</b> — on the full book the session-clustered 95% interval includes "
+        "zero before any spread is charged (<code>docs/REVISION_TESTS.md</code> T1) — so the "
+        "running total records what the trades did, not an edge the book has shown. The burst "
+        "book wins 39% of trades and its long book goes negative near a 30 bps round trip."
+        "</div>")
     parts.append('<h2>Progress</h2><div class="scroll"><table>')
-    parts.append('<tr><th>session</th><th class="n">fade picks</th>'
-                 '<th class="n">fade net @2.86</th><th class="n">burst picks</th>'
-                 '<th class="n">burst net @2.86</th><th class="n">both, to date</th>'
-                 '<th>page</th></tr>')
+    parts.append('<tr><th>session</th><th class="n">fade trades to date</th>'
+                 '<th class="n">fade net to date @2.86</th>'
+                 '<th class="n">burst trades to date</th>'
+                 '<th class="n">burst net to date @2.86</th>'
+                 '<th class="n">both, to date</th><th>page</th></tr>')
     for s in reversed(sessions):
         st = book[s]
         both = st["fade"]["net_floor"] + st["burst"]["net_floor"]
