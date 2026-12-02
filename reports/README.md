@@ -43,3 +43,18 @@ sessions first, run the existing pipeline (it needs pandas) before the page:
 
 Those steps are the unchanged forward-log pipeline from `docs/REVISION.md` T4;
 `daily_page.py` only renders what they wrote.
+
+## Desk review — `desk.html`
+
+`desk_panel.py` writes `desk.html`, a one-page quant review of the kept set:
+the per-trade record, the gap/RVOL cells, the burst month decomposition, the
+execution and capacity numbers, the four pre-registered verdicts, and a ranked
+follow-up agenda with pass/fail gates.
+
+    python3 desk_panel.py
+
+It is stdlib-only and re-derives its own statistics from the stored trade files
+(session-clustered bootstrap, 10,000 draws, seed 20261202) so the page cannot
+drift from the data. It changes no rule, cut, cost convention or pre-registered
+threshold: it reviews the record and proposes tests, it does not promote either
+book to a live rule. Re-run it after a forward session is logged.
