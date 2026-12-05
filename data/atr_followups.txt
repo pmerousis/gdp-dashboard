@@ -1,0 +1,58 @@
+ATR trend book: committed decision and the four pre-registered follow-ups
+decision: SCRAP as a standalone mechanical book; KEEP as a documented null;
+          do not tune the thresholds after the primary result.
+nothing edited: atr_book.py's pre-registered config is untouched; this is a
+new file with its own cells, written down before the run and reported as-is.
+window 2026-05-04..2026-11-24; 18 bps round trip; $10k flat; ATR 6/1.5x; signal-close entry; flip-red close exit;
+max hold 60; kill switch rolling-20 PF < 1.0 (already TRIGGERED).
+
+book                                  n sess     mean  95% CI                   med      win PF   total$      DD      avg cap  RoC   Sharpe
+broad S&P 500 (primary, as run)          2906  141   -0.52% [ -1.26, +0.16]  med  -2.07% win 37.1% PF 0.89  $ -150614  DD $-204707  cap $ 2541k  RoC   -5.9%  Sh -2.09
+kill switch: min rolling-20 PF 0.00 (TRIGGERED = the book
+was already stopped by its own rule before these follow-ups were run).
+
+=== T1 curated universe: signal-day top rank of 126-session total return ===
+top decile (primary screen)               301  101   -2.94% [ -4.77, -1.17]  med  -3.97% win 31.2% PF 0.53  $  -88513  DD $ -89398  cap $  229k  RoC  -38.6%  Sh -3.91
+   signals allowed 768 of 10008; names traded 109
+top quintile (secondary screen)           594  127   -2.00% [ -3.08, -0.91]  med  -3.19% win 33.0% PF 0.59  $ -118530  DD $-127618  cap $  472k  RoC  -25.1%  Sh -3.42
+   signals allowed 1523 of 10008; names traded 214
+curation is the article's own premise: high-momentum names only. If the
+book is salvageable, it has to show up on the right of the broad row.
+
+=== T2 earnings blackout (proxy only: no earnings calendar on disk) ===
+skip >=7% move day or prior 3            2517  140   -0.04% [ -0.74, +0.63]  med  -1.78% win 38.3% PF 1.05  $   -9638  DD $-132160  cap $ 2251k  RoC   -0.4%  Sh -0.01
+   proxy blocks 1104 of 10008 raw signals. It is a
+   news-jump proxy, NOT the article's 'no entries near earnings' rule, and it
+   cannot be read as a test of that rule.
+
+=== T3 parameter grid: what was already run (verbatim from atr_book.txt) ===
+=== 4. ATR period x multiplier (close/close, mean net % / n) ===
+period               1.5             2.0             2.5
+2          -0.41% (2915)   -0.11% (1952)   +0.36% (1438)
+6          -0.52% (2906)   -0.39% (1918)   +0.03% (1360)
+
+promotion gate, fixed before this rerun: CI lower bound > 0 and PF >= 1.1.
+best stored cell rerun: p2 x2.5          1438  138   +0.36% [ -0.77, +1.49]  med  -1.87% win 41.1% PF 1.14  $  +51090  DD $-168867  cap $ 2297k  RoC   +2.2%  Sh 0.72
+the gate asks a book with a positive CI, not a cell that happens to be
+non-negative in the grid; tuning after the primary is not a rescue.
+
+=== T4 ATR trailing stop as an EXIT on the momentum-burst entries ===
+signals: young TI65 + 4% breakout, next-open entry; 390 trades, 2026-05-04..2026-11-24
+burst control (hold 5, stop 5%)           390  104   +0.02% [ -1.14, +1.28]  med  -2.30% win 37.7% PF 1.07  $    +588  DD $ -39161  cap $  106k  RoC   +0.6%  Sh -1.80
+overlay (hold 5, early ATR flip-red)      390  104   +0.32% [ -0.84, +1.52]  med  -0.76% win 42.6% PF 1.19  $  +12312  DD $ -28780  cap $  122k  RoC  +10.1%  Sh -1.45
+pure ATR exit (flip-red, max 60)          390  104   -0.56% [ -1.89, +0.90]  med  -3.55% win 30.3% PF 0.90  $  -21742  DD $ -29494  cap $  291k  RoC   -7.5%  Sh 0.29
+   exits control {'time': 219, 'stop': 143, 'gap_stop': 28}
+   exits overlay  {'time': 282, 'atr_flip': 108}  median hold 4
+   exits pure ATR {'atr_flip': 372, 'time': 18}  median hold 8
+paired per trade, overlay minus control  +0.30%  95% CI [-0.12,+0.68]
+paired per trade, pure ATR minus control -0.57%  95% CI [-1.72,+0.55]
+all three arms share the same entries; only the exit differs, so the
+paired difference is the overlay's whole effect.
+
+verdict: broad, curated decile, curated quintile, news-jump proxy and the
+best grid cell all fail the same promotion gate; the bulk of the evidence
+is a null, the kill switch fired on the primary, and the overlay is
+reported in T4 rather than tuned into a new configuration.
+sources: data/atr_book.txt (primary + grid), data/burst_book_trades.csv
+(burst control), data/cache_ext daily bars; survivorship in the universe
+still flatters long results, and costs are the repo's 18 bps stress case.

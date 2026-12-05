@@ -1,0 +1,62 @@
+window 2026-05-04..2026-11-24 (entry date must fall inside)
+cost model: 8 bps slip + 1 bp commission per side = 18 bps round trip; intraday stops pay 10 bps more
+pre-registered: ATR period 6, mult 1.5x, max hold 60 sessions
+entry: signal-day close  |  exit: close of flip-to-red day
+universe: today's S&P 500 list from data/cache_ext (survivorship bias noted)
+
+daily panel: 502 symbols, 2024-11-04..2026-11-24
+long flips (raw): 10008 across 502 symbols
+
+=== 1. primary configuration (close entry, close exit) ===
+book                                        n sess     mean  95% CI                   med      win PF   total$      DD      avg cap  RoC   Sharpe
+ATR trend, p6 x1.5, close/close          2906  141   -0.52% [ -1.26, +0.16]  med  -2.07% win 37.1% PF 0.89  $ -150614  DD $-204707  cap $ 2541k  RoC   -5.9%  Sh -2.09
+stops/exits: {'flip_red': 2786, 'time': 120}
+hold distribution: median 9, max 60
+kill switch: min rolling-20 PF = 0.00  (TRIGGERED)
+
+=== 2. entry mode (same exits) ===
+entry=close                              2906  141   -0.52% [ -1.25, +0.20]  med  -2.07% win 37.1% PF 0.89  $ -150614  DD $-204707  cap $ 2541k  RoC   -5.9%  Sh -2.09
+entry=nextopen                           2877  141   -0.59% [ -1.31, +0.10]  med  -2.24% win 35.8% PF 0.87  $ -168991  DD $-232129  cap $ 2426k  RoC   -7.0%  Sh -1.30
+
+=== 3. exit mode (close entry) ===
+exit=close                               2906  141   -0.52% [ -1.28, +0.19]  med  -2.07% win 37.1% PF 0.89  $ -150614  DD $-204707  cap $ 2541k  RoC   -5.9%  Sh -2.09
+   exits: {'flip_red': 2786, 'time': 120}
+exit=intraday                            2906  141   -0.98% [ -1.64, -0.36]  med  -2.34% win 33.3% PF 0.73  $ -283731  DD $-284553  cap $ 1912k  RoC  -14.8%  Sh -5.60
+   exits: {'flip_red': 1438, 'stop': 1230, 'gap_stop': 169, 'time': 69}
+
+=== 4. ATR period x multiplier (close/close, mean net % / n) ===
+period               1.5             2.0             2.5
+2          -0.41% (2915)   -0.11% (1952)   +0.36% (1438)
+6          -0.52% (2906)   -0.39% (1918)   +0.03% (1360)
+
+=== 5. uptrend filter (ti65 >= 1.05 on signal day) ===
+uptrend_filter=False                     2906  141   -0.52% [ -1.29, +0.21]  med  -2.07% win 37.1% PF 0.89  $ -150614  DD $-204707  cap $ 2541k  RoC   -5.9%  Sh -2.09
+uptrend_filter=True                       589  115   -1.85% [ -2.94, -0.84]  med  -2.62% win 32.8% PF 0.57  $ -108953  DD $-112306  cap $  479k  RoC  -22.8%  Sh -4.17
+
+=== 6. against burst and fade, same sessions, same 18 bps ===
+book                                        n sess     mean  95% CI                   med      win PF   total$      DD      avg cap  RoC   Sharpe
+ATR trend (net)                          2906  141   -0.52% [ -1.26, +0.17]  med  -2.07% win 37.1% PF 0.89  $ -150614  DD $-204707  cap $ 2541k  RoC   -5.9%  Sh -2.09
+burst young TI65 (net, as reported)       390  104   +0.02% [ -1.19, +1.27]  med  -2.30% win 37.7% PF 1.07  $    +588  DD $ -39161  cap $  106k  RoC   +0.6%  Sh -1.80
+gap-band fade (gross, as reported)        344  114   +0.42% [ -0.10, +0.91]  med  +0.47% win 54.1% PF 1.53  $  +14306  DD $  -6381  cap $   26k  RoC  +54.8%  Sh 1.85
+gap-band fade (net 18 bps)                344  114   +0.24% [ -0.26, +0.71]  med  +0.29% win 52.0% PF 1.34  $   +8114  DD $  -6939  cap $   26k  RoC  +31.1%  Sh 0.92
+
+=== 7. is the ATR book just its tail? ===
+total -1506.1% on one $10k slot; top 5 trades -31% of it, top 10 -45%
+drop best 1   mean  -0.58%  (n=2905, win 37%)
+drop best 5   mean  -0.68%  (n=2901, win 37%)
+drop best 10  mean  -0.75%  (n=2896, win 37%)
+drop best 20  mean  -0.87%  (n=2886, win 37%)
+sessions with positive realised P&L: 35% of 141; worst session -310.9%
+
+=== 8. risk-based sizing (article's method, indicative only) ===
+article: estimated risk = (entry - green line) x 1.2-1.5; position = capital / risk%;
+capital at risk per trade = 1% of account. On this book the median green-line
+distance is reported below; a full risk-based book would resize each trade and
+is not the primary (flat $10k) book above.
+median hold 9 sessions; mean hold 11.5
+
+notes: entries are the signal-day close (article's preferred entry);
+universe is today's S&P 500 (survivorship inflates long results);
+no earnings calendar available, so the article's 'exit before earnings' rule
+is NOT applied - a limitation, not a tested edge;
+cost is the repo's 18 bps stress case, not a measured spread.
