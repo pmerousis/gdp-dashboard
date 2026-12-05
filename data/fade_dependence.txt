@@ -1,0 +1,35 @@
+The ruler: do consecutive sessions depend on each other?
+==============================================================================
+fade book 344 trades over 114 sessions
+bootstrap 10000 draws, seed 20261205; block lengths (1, 5, 10); stationary p=1/5
+Rules were written before the run: RULER HOLDS if inflation < 1.25 and
+|ACF(1)| < 0.20 and Ljung-Box p > 0.10; RULER WIDENS if inflation
+>= 1.25 or Ljung-Box p <= 0.05; else INCONCLUSIVE.
+
+fade (gap fade, close exit): 114 sessions, mean +0.359%/session, sd 2.750
+  SE: iid 0.2576 | NW(lag 4) 0.2762 | MB b=1 0.2587 | b=5 0.2781 | b=10 0.2766 | SB 0.2804
+  inflation MB5/MB1 1.075 | SE ratio SB/iid 1.088
+  ACF lag1 +0.081 lag2 -0.046 lag3 +0.099 | Ljung-Box Q 2.22, p 0.818
+  cost        net mean         95% CI (b=5 sessions)
+  gross        +0.416%   [ -0.102,  +0.945]
+  18 bps       +0.236%   [ -0.290,  +0.758]
+  floor        +0.387%   [ -0.126,  +0.917]
+
+ATR trend book (by exit_date; gross, no cost model)
+  : 141 sessions, mean -1.461%/session, sd 4.379
+  SE: iid 0.3688 | NW(lag 4) 0.5594 | MB b=1 0.3662 | b=5 0.4934 | b=10 0.5087 | SB 0.5609
+  inflation MB5/MB1 1.347 | SE ratio SB/iid 1.521
+  ACF lag1 +0.400 lag2 +0.373 lag3 +0.194 | Ljung-Box Q 55.70, p 0.000
+
+burst book (by exit_date; gross, no cost model)
+  : 111 sessions, mean -0.448%/session, sd 5.725
+  SE: iid 0.5434 | NW(lag 4) 0.6870 | MB b=1 0.5471 | b=5 0.6894 | b=10 0.7465 | SB 0.6995
+  inflation MB5/MB1 1.260 | SE ratio SB/iid 1.287
+  ACF lag1 +0.235 lag2 +0.066 lag3 +0.114 | Ljung-Box Q 11.51, p 0.042
+
+VERDICT (fade book only):
+  RULER HOLDS -- session outcomes are close to independent at these block lengths; the published session-clustered intervals stand
+  gross    +0.416% [-0.102, +0.945] spans zero
+  18 bps   +0.236% [-0.290, +0.758] spans zero
+  floor    +0.387% [-0.126, +0.917] spans zero
+

@@ -1,0 +1,27 @@
+Baltussen et al. (2021): the paper's rule on the universe we own
+==============================================================================
+Rule: first half hour (09:30-10:00) predicts last half hour (15:30-16:00).
+Pooled and per-name series from data/cache_ext 5-minute bars; SPY is the
+paper's market level. Bootstrap 10000 draws, seed 20261205, cost 18 bps.
+Rules were written before the run; no threshold was moved afterwards.
+
+panel: 70866 symbol-sessions, 503 symbols, 142 sessions
+  mean r_first +0.0252% | mean r_last -0.0100% | corr +0.0220
+
+P -- the paper, as published (SPY, session level)
+  n 142 sessions | b1 (r_first) -0.0115 SE 0.0508 NW t (lag 4) -0.23
+  b2 (r_prev) +0.0189 t +0.23 | b3 (overnight) -0.0355 t -1.45
+  T rule: gross -0.0019% [-0.0280, +0.0255] | hit 47.9%
+  T rule: net 18 bps -0.1819% [-0.2086, -0.1550] | floor -0.0305% [-0.0570, -0.0035]
+  break-even cost -0.2 bps round trip
+
+S -- scale: the same relation across the universe (no separate verdict)
+  pooled 70866 symbol-sessions, 142 session clusters | b1 +0.0087 SE 0.0069 t +1.27
+  per-name b1: 501 names, median +0.0090, 58.5% positive, 38 with t > 2
+
+Secondary, pre-registered, no verdict: the same rule per name.
+  pooled, 18 bps: -0.1726% [-0.1850, -0.1600]
+
+VERDICT:
+  NO REPLICATION -- b1 is not positive with a NW t above 2 on SPY.
+  One trial in the ledger; not folded into the 433 already booked.
