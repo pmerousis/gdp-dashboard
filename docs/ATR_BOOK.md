@@ -89,9 +89,10 @@ zero. Letting the ATR stop run the trade (pure arm) loses.
 ## Verdict
 
 Consistent across every cell: the broad book, both curated screens, the
-news-jump proxy, every grid cell and both longer-horizon arms show no edge; only
-the 5-session hold with an early ATR-flip cut is non-negative and still spans
-zero. The article's edge is discretionary selection (fundamentals, catalysts,
+news-jump proxy and the pure-ATR arm are negative, so no edge is demonstrated
+there. Every non-negative cell — the p2 × 2.5 grid cell, the burst control and the
+5-session hold with an early ATR-flip cut — either fails the fixed gate or has a
+95% CI spanning zero. The article's edge is discretionary selection (fundamentals, catalysts,
 relative strength, earnings timing) with the ATR stop as a risk overlay — the
 mechanical standalone version of it is a null in this tape, and the one curated
 version we can test (momentum rank) is the worst. Hence: scrap, keep the

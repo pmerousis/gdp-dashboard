@@ -51,7 +51,7 @@ import pandas as pd
 import atr_book
 import burst_book
 from atr_book import (COST, MAX_HOLD, PRIMARY_MULT, PRIMARY_PERIOD, build_panel,
-                      cluster_ci, fmt, rolling_pf_min, run_book, trailing_stop)
+                      fmt, rolling_pf_min, run_book, trailing_stop)
 from burst_scan import build_panel as burst_panel, signals as burst_signals
 
 ROOT = Path(__file__).resolve().parent
