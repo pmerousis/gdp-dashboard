@@ -96,6 +96,7 @@ from fade_common import DATA, clustered, load_5m, read_book, session
 SEED = 20261205
 DRAWS = 10_000
 COST_FLOOR = 0.0286          # measured tick-floor round trip, 2.86 bps in pp
+BANDS = [(3, 6, "3-6%"), (6, 10, "6-10%"), (10, 1e9, ">=10%")]   # pre-registered
 
 
 def say(s: str = "") -> None:
@@ -306,8 +307,7 @@ def main(argv: list[str] | None = None) -> int:
             f"{mp*100:5.1f}% [{ml*100:5.1f}, {mh*100:5.1f}]")
     add("")
     add("  by gap band (|gap|):")
-    bands = [(3, 6, "3-6%"), (6, 10, "6-10%"), (10, 1e9, ">=10%")]
-    for a, b, label in bands:
+    for a, b, label in BANDS:
         sub = frame[(frame.gap_pct.abs() >= a) & (frame.gap_pct.abs() < b)]
         if len(sub) < 15:
             add(f"    {label:6s} n={len(sub):3d} -- too few, not reported")

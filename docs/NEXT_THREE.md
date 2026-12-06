@@ -23,7 +23,8 @@ Files: `fade_airlock.py`, `fade_dependence.py`, `momentum_universe.py`; outputs
 
 ## 1. The airlock — what the five minutes before our entry own
 
-**Script:** `fade_airlock.py` · **output:** `data/fade_airlock.txt`
+**Script:** `fade_airlock.py` · **output:** `data/fade_airlock.txt` ·
+**concentration:** `fade_concentration.py` → `data/fade_concentration.txt`
 
 Every earlier entry study re-prices a fill *inside* 09:35–09:40
 (`fade_entry_fills.py`, `fade_vwap_1m.py`, `t2_limit_fills.py`) and every path
@@ -72,13 +73,23 @@ the same on both sides, LONG 83.2% [68.3, 107.9] and SHORT 85.5% [66.1, 121.4],
 and so is the median trade: 46.5% [37.0, 56.5] and 41.8% [36.4, 45.9]. By gap band
 the aggregate falls with size — 3–6% **109.0%** [82.8, 162.3], 6–10% 83.3% [64.6,
 121.7], ≥10% 63.3% [50.6, 82.9] — while the median trade barely moves: 45.0%
-[40.3, 52.2], 42.9% [33.3, 52.3], 35.1% [32.7, 47.5]. The 109% is a cell-total
-share of a band whose reversals are unevenly sized, not the reading a typical
-3–6% trade gets: trade-weighted, the same band sits at 45.0%, and no cell's median
-reaches 0.50. That split (aggregate falling with size, median flat) is a
-hypothesis for the forward log, not a change to any rule; the cell medians draw
-from their own seed, so the shares and intervals beside them are unchanged from
-the 2026-12-06 output.
+[40.3, 52.2], 42.9% [33.3, 52.3], 35.1% [32.7, 47.5]. The 109% is a cell total,
+not the reading a typical 3–6% trade gets: trade-weighted the band sits at 45.0%,
+and no cell's median reaches 0.50.
+
+**Where the 109% comes from — no threshold involved.** Not from a few names: the
+five largest airlock legs carry 10.4% of that band's summed airlock, dropping them
+moves the share *up* to 115.0% (drop one: 109.8%), and 43 of 165 trades are needed
+to carry half of it. Concentration is mild in every band — top-five legs 10.4% /
+12.8% / 16.6% — so the aggregate is a broad total, not two or three events. What
+puts it past 100% is the denominator: 40 of the band's 165 trades reversed
+negatively and take 105.8 pp off `sum(airlock + rest)`, leaving the band's summed
+rest leg at −27.7 pp, so the numerator is larger than the total it is a share of.
+The per-trade share is wide in both directions (p10 −79.6%, p90 +258.0%) and 38 of
+165 trades sit at or above 1.0. That the aggregate falls with size while the
+median stays flat remains a hypothesis for the forward log, not a change to any
+rule; the cell medians draw from their own seed, so the shares and intervals
+beside them are unchanged from the 2026-12-06 output.
 
 **What it changes for the desk.** The two literatures are not one trade on one
 horizon: the paper's rule earns the first 27.3% of the gap, the desk earns the
@@ -227,6 +238,7 @@ multiple-testing accounting without a pre-registered trial count.
 | 344 trades / 114 sessions / 196 symbols, `pnl` gross | `data/fade_book_ext.csv` |
 | airlock legs, exact first-bar close and rest == pnl | `python3 fade_airlock.py`; `data/fade_airlock.txt` |
 | 84.4% aggregate share, 43.2% median per-trade share, 32.4% / 27.3% / 5.1% gap shares, band table with per-cell medians | `data/fade_airlock.txt`; `data/challenge_three.txt` |
+| band concentration: top-five legs 10.4% / 12.8% / 16.6% of summed airlock, 3–6% summed rest −27.7 pp | `data/fade_concentration.txt` |
 | fade inflation 1.075, ATR 1.347, burst 1.288, Ljung-Box p | `data/fade_dependence.txt` |
 | all three fade intervals span zero | `data/fade_dependence.txt` |
 | T1's two-part rule, "TRADABLE at all three costs" | `REVISION.md` §4 T1 and `FOLLOWUPS.md` §2 |
