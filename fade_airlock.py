@@ -42,15 +42,15 @@ answer different questions and only the first was pre-registered:
 Both are *aggregate* shares: numerator and denominator are summed over all
 trades, so a trade with a large reversal counts for more than one with a small
 reversal. They describe the book's total, not the typical trade. The median
-per-trade share, `median(airlock / (airlock + rest))`, is published beside every
-headline and every secondary cell below -- including the LONG/SHORT split and
-each gap band, where an aggregate share of 109% is the easiest to misread as a
+per-trade share, `median(airlock / (airlock + rest))`, is published beside
+every headline and every secondary cell below -- each side and each gap band,
+where an aggregate share can exceed 100% and is the easiest to misread as a
 per-trade one -- for exactly that reason (43.2% on the current book), and no
-label here is quoted without the weighting it was measured on.
+label here is quoted without that weighting.
 
 The pre-registered decision rules are written on `share_before`, on the
 session-clustered bootstrap (10,000 draws, seed 20261205, resampling sessions).
-Every cell below is the aggregate share:
+Every rule below is written on the aggregate share:
 
   AUCTION-ONLY IN AGGREGATE
                     share >= 0.80  -- summed over the book, at least 80% of the
@@ -288,21 +288,19 @@ def main(argv: list[str] | None = None) -> int:
     add("")
 
     add("Secondary, pre-registered, no verdict:")
-    add("  share = summed over the cell's trades (a cell-total share); median "
-        "trade = median(airlock/(airlock+rest))")
-    add("  the two differ by the same weighting as the headline: read a share "
-        "above 100% as a total, never as the typical trade")
-    # The cell medians draw from their own stream: sharing `rng` here would move
-    # every aggregate interval printed after the first new draw, the same
-    # stream-position effect docs/NEXT_THREE.md §2 records for burst.
-    sub_rng = np.random.default_rng(SEED + 1)
+    add("  share = summed over the cell's trades; median trade = "
+        "median(airlock/(airlock+rest))")
+    add("  so a share above 100% is a cell total, not what the typical trade got")
+    # Own stream: sharing `rng` here would shift every aggregate interval drawn
+    # after it (the stream-position effect docs/NEXT_THREE.md §2 records).
+    med_rng = np.random.default_rng(SEED + 1)
     for side in ("LONG", "SHORT"):
         sub = frame[frame.side == side]
         if len(sub) < 20:
             add(f"  {side:5s} n={len(sub)} -- too few, not reported")
             continue
         p, l, h = share_ci(sub, rng)
-        mp, ml, mh = median_ci(sub, sub_rng)
+        mp, ml, mh = median_ci(sub, med_rng)
         add(f"  {side:5s} n={len(sub):3d} sessions {sub.session.nunique():3d} "
             f"share {p*100:5.1f}% [{l*100:5.1f}, {h*100:5.1f}] | median trade "
             f"{mp*100:5.1f}% [{ml*100:5.1f}, {mh*100:5.1f}]")
@@ -315,7 +313,7 @@ def main(argv: list[str] | None = None) -> int:
             add(f"    {label:6s} n={len(sub):3d} -- too few, not reported")
             continue
         p, l, h = share_ci(sub, rng)
-        mp, ml, mh = median_ci(sub, sub_rng)
+        mp, ml, mh = median_ci(sub, med_rng)
         add(f"    {label:6s} n={len(sub):3d} share {p*100:5.1f}% "
             f"[{l*100:5.1f}, {h*100:5.1f}] | median trade {mp*100:5.1f}% "
             f"[{ml*100:5.1f}, {mh*100:5.1f}] | gap reversed at all "

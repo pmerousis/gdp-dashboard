@@ -30,8 +30,8 @@ VERDICT: AUCTION-ONLY IN AGGREGATE -- by summed legs, at least 80% of the revers
   rest    +0.416% [-0.086, +0.898] spans zero
 
 Secondary, pre-registered, no verdict:
-  share = summed over the cell's trades (a cell-total share); median trade = median(airlock/(airlock+rest))
-  the two differ by the same weighting as the headline: read a share above 100% as a total, never as the typical trade
+  share = summed over the cell's trades; median trade = median(airlock/(airlock+rest))
+  so a share above 100% is a cell total, not what the typical trade got
   LONG  n=167 sessions  81 share  83.2% [ 68.3, 107.9] | median trade  46.5% [ 37.0,  56.5]
   SHORT n=177 sessions  81 share  85.5% [ 66.1, 121.4] | median trade  41.8% [ 36.4,  45.9]
 
