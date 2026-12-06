@@ -21,11 +21,19 @@ ATR trend book (by exit_date; gross, no cost model)
   inflation MB5/MB1 1.347 | SE ratio SB/iid 1.521
   ACF lag1 +0.400 lag2 +0.373 lag3 +0.194 | Ljung-Box Q 55.70, p 0.000
 
+  RE-QUOTED, ATR trend book: the published session-clustered intervals are too narrow (inflation 1.35); stationary bootstrap on the same per-session statistic, mean block 5 sessions, 10000 draws, seed 20261205:
+    per-session mean -1.461%  [-2.639, -0.466]  off zero
+    (these books have no per-trade cost model, so no cost line is re-quoted for them)
+
 burst book (by exit_date; gross, no cost model)
   : 111 sessions, mean -0.448%/session, sd 5.725
-  SE: iid 0.5434 | NW(lag 4) 0.6870 | MB b=1 0.5471 | b=5 0.6894 | b=10 0.7465 | SB 0.6995
-  inflation MB5/MB1 1.260 | SE ratio SB/iid 1.287
+  SE: iid 0.5434 | NW(lag 4) 0.6870 | MB b=1 0.5400 | b=5 0.6954 | b=10 0.7618 | SB 0.7066
+  inflation MB5/MB1 1.288 | SE ratio SB/iid 1.300
   ACF lag1 +0.235 lag2 +0.066 lag3 +0.114 | Ljung-Box Q 11.51, p 0.042
+
+  RE-QUOTED, burst book: the published session-clustered intervals are too narrow (inflation 1.29); stationary bootstrap on the same per-session statistic, mean block 5 sessions, 10000 draws, seed 20261205:
+    per-session mean -0.448%  [-1.739, +1.021]  spans zero
+    (these books have no per-trade cost model, so no cost line is re-quoted for them)
 
 VERDICT (fade book only):
   RULER HOLDS -- session outcomes are close to independent at these block lengths; the published session-clustered intervals stand

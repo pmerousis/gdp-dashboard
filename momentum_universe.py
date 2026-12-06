@@ -82,7 +82,12 @@ def say(s: str = "") -> None:
 def sessions_from(path: Path) -> pd.DataFrame:
     """Per-session r_first / r_last / overnight for one cached 5-minute file."""
     raw = json.loads(path.read_text())
-    t = pd.to_datetime(raw["t"], unit="s", utc=True).tz_convert(NY)
+    # The same detection fade_common._frame uses: a cache may hold seconds or
+    # milliseconds, and reading milliseconds as seconds would move every session
+    # into the far future and silently drop it.
+    stamp = pd.Series(raw["t"], dtype="float")
+    unit = "s" if float(stamp.max()) < 1e11 else "ms"
+    t = pd.to_datetime(stamp, unit=unit, utc=True).dt.tz_convert(NY)
     df = pd.DataFrame({"t": t, "o": raw["o"], "c": raw["c"]})
     df = df.dropna(subset=["o", "c"])
     df["day"] = df.t.dt.date

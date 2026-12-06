@@ -1,0 +1,27 @@
+Challenge the three changes -- checks fixed before the run
+==============================================================================
+seed 20261206; no threshold, cut, cost convention or verdict is changed
+
+C1 airlock -- is 'AUCTION ONLY' an estimator artefact?
+  equal-trade mean share          84.4%  (the label)
+  median per-trade share          43.2%
+  sum share, all events          84.4%
+  sum share, 10-15% band out     91.6%  (43 trades removed)
+  the label does not depend on the estimator or on that band
+
+C2 ruler -- is RULER HOLDS one session or one block choice?
+  published, 1/5/10 blocks    infl 1.09 | ACF1 +0.08 | Ljung-Box p 0.818
+  largest |session mean| out   infl 1.11 | ACF1 +0.06 | Ljung-Box p 0.770  (dropped 2026-11-19, -10.547%)
+  block length 2 (single)    SE 0.2705
+  block length 4 (single)    SE 0.2756
+  block length 8 (single)    SE 0.2808
+  published threshold: infl < 1.25, |ACF1| < 0.20, p > 0.10; the verdict stands as published and is not re-cut here
+
+C3 momentum -- is NO REPLICATION a handful of sessions?
+  published SPY            b1 -0.0115  NW t -0.23  n 142
+  odd sessions             b1 +0.0922  NW t +1.39  n 71
+  even sessions            b1 -0.1436  NW t -3.11  n 71
+  leave-one-month-out      b1 [-0.0551, +0.0188] | NW t [-1.21, +0.32] over 7 months
+  months with b1 < 0       5/7
+  halves that would reverse the verdict: 0/2; the published verdict is not changed by this check
+

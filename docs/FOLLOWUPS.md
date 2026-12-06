@@ -114,6 +114,14 @@ The book's decision does not turn on which of the three is right — 2.9, 9.7 an
 bps are all inside T1's 20 bps line. That is the most useful sentence this study
 produces.
 
+**T1's interval half is not met (carried 2026-12-06).** The decision rule in
+`REVISION.md` §4 T1 requires *both* a mean round trip ≤ 20 bps **and** the full
+book's session-clustered 95% interval to exclude zero at the measured cost. The book's
+interval at the floor is [−0.107, +0.873] and includes zero, so the TRADABLE labels
+above are the cost-band half of the rule, not the whole rule. No size follows from
+them; the interval fix was first recorded in `NEXT_THREE.md` §2 and is only now
+written back here.
+
 **What it does not prove.** Neither proxy passes a validity check cleanly: 7% of CS
 estimates sit below the hard tick floor, the Abdi–Ranaldo term clamps to zero on 49%
 of the book (it cannot go negative by construction), and CS rises with dollar volume

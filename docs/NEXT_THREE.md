@@ -119,7 +119,8 @@ holds for this book. T1's decision rule is satisfied only when *both* halves hol
 — mean cost ≤ 20 bps **and** the full book's clustered interval excludes zero —
 so the interval half is **not met**, and the "TRADABLE at all three costs" line in
 `docs/FOLLOWUPS.md` §2 is the cost-band half of the rule, not the whole rule.
-This file records that; it does not edit that document.
+This file recorded that on 2026-12-05; the fix was carried into `FOLLOWUPS.md` §2 and
+`REVISION.md` §4 T1 on 2026-12-06, with the rule itself unchanged.
 
 ---
 

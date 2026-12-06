@@ -171,6 +171,10 @@ that test.
 - **Secondary, pre-registered:** if `c` > 60 bps on more than 10% of trades, those names
   are removed by a **liquidity screen stated in advance** (not by their P&L), and the book
   is reported both ways.
+- *Note carried 2026-12-06:* the interval half of the rule above is **not met** at measured
+  cost. The full book's session-clustered 95% interval at the floor is [−0.107, +0.873]; it
+  includes zero at every cost convention, so the TRADABLE labels in `FOLLOWUPS.md` §2 are
+  the cost-band half of this rule only. The rule itself is unchanged.
 
 ### T2 — Executable entry. *Can halve the edge without touching the signal.*
 

@@ -38,10 +38,12 @@ answer different questions and only the first was pre-registered:
 The pre-registered decision rules are written on `share_before`, on the
 session-clustered bootstrap (10,000 draws, seed 20261205, resampling sessions):
 
-  AUCTION ONLY      share >= 0.80  -- the reversal is complete by 09:35, so the
-                                    paper's rule and ours are the same trade
-                                    and our entry time, not the day, is the
-                                    whole result.
+  AUCTION ONLY      share >= 0.80  -- at least 80% of the reversal that
+                                    occurred is behind us at 09:35. This is a
+                                    share of the reversal, not a claim that it
+                                    is complete; the paper's overnight rule
+                                    and ours are complements. Label only: no
+                                    threshold changed.
   AIRLOCK DOMINANT  0.50 <= share < 0.80 and airlock's 95% CI excludes zero --
                                     half or more of the reversal that does
                                     occur is behind us at entry; the desk
@@ -194,8 +196,11 @@ def main(argv: list[str] | None = None) -> int:
     add("")
 
     point, lo, hi = share_ci(frame, rng)
-    add(f"capture share (airlock / airlock+rest): {point*100:.1f}% "
-        f"[{lo*100:.1f}, {hi*100:.1f}] -- of the reversal that occurred")
+    add(f"share of the reversal that occurred (airlock / airlock+rest): "
+        f"{point*100:.1f}% [{lo*100:.1f}, {hi*100:.1f}]")
+    add(f"  it is not a capture share of the gap: the gap line above is the "
+        f"denominator's source, and a name whose gap never reverses adds "
+        f"nothing to this share")
     per_trade = frame.airlock / (frame.airlock + frame.rest)
     good = per_trade.replace([np.inf, -np.inf], np.nan).dropna()
     add(f"per-trade share: median {good.median()*100:.1f}% | "
@@ -207,8 +212,10 @@ def main(argv: list[str] | None = None) -> int:
 
     # Pre-registered verdict, in the order the rules were written.
     ci_off = lo > 0 or hi < 0
-    air_m, air_lo, air_hi = clustered(frame.airlock, frame.session, rng)
-    rest_m, rest_lo, rest_hi = clustered(frame.rest, frame.session, rng)
+    air_m, air_lo, air_hi = clustered(frame.airlock, frame.session, rng,
+                                      draws=DRAWS)
+    rest_m, rest_lo, rest_hi = clustered(frame.rest, frame.session, rng,
+                                         draws=DRAWS)
     air_off = air_lo > 0 or air_hi < 0
     rest_off = rest_lo > 0 or rest_hi < 0
     if point >= 0.80:

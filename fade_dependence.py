@@ -154,6 +154,35 @@ def rows_for(book: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
     return d, d.groupby("session").pnl.mean().sort_index()
 
 
+def sb_mean_ci(vals: np.ndarray,
+               rng: np.random.Generator) -> tuple[float, float, float]:
+    """Mean per-session % and its 95%% interval, stationary bootstrap.
+
+    The re-quote the RULER WIDENS cell asks for: the session is the block,
+    drawn with geometric runs of mean `FLOOR_BLOCK` sessions (Politis-Romano),
+    on the same per-session statistic the published intervals quote. Nothing
+    is interpolated and no cost is applied, because these books have no
+    per-trade cost model to apply one to.
+    """
+    n = len(vals)
+    point = float(vals.mean())
+    if n < 2:
+        return point, float("nan"), float("nan")
+    p = 1 / FLOOR_BLOCK
+    out = np.empty(DRAWS)
+    for i in range(DRAWS):
+        idx = np.empty(n, dtype=int)
+        idx[0] = rng.integers(0, n)
+        for j in range(1, n):
+            if rng.random() < p:
+                idx[j] = rng.integers(0, n)
+            else:
+                idx[j] = (idx[j - 1] + 1) % n
+        out[i] = vals[idx].mean()
+    lo, hi = np.percentile(out, [2.5, 97.5])
+    return point, float(lo), float(hi)
+
+
 def boot_ci(trades: pd.DataFrame, cost: float, b: int,
             rng: np.random.Generator) -> tuple[float, float, float]:
     """Mean net % and 95%% interval, resampling runs of `b` sessions.
@@ -249,7 +278,25 @@ def main(argv: list[str] | None = None) -> int:
             continue
         ser = series(t, col)
         add(f"{name} (by {col}; gross, no cost model)")
-        report("  ", ser, None, rng, add)
+        stats = report("  ", ser, None, rng, add)
+
+        # Re-quote: the pre-registered RULER WIDENS cell says every interval
+        # quoted with the session-clustered bootstrap must be re-quoted with the
+        # stationary bootstrap. No threshold or verdict is changed here; the
+        # published inflation and p are repeated above, and the replacement
+        # intervals are printed below.
+        if stats["infl"] >= 1.25 or stats["p"] <= 0.05:
+            svals = ser.to_numpy(float)
+            m, lo, hi = sb_mean_ci(svals, rng)
+            add(f"  RE-QUOTED, {name}: the published session-clustered "
+                f"intervals are too narrow (inflation {stats['infl']:.2f}); "
+                f"stationary bootstrap on the same per-session statistic, mean "
+                f"block {FLOOR_BLOCK} sessions, {DRAWS} draws, seed {SEED}:")
+            add(f"    per-session mean {m:+.3f}%  [{lo:+.3f}, {hi:+.3f}]  "
+                f"{'off zero' if lo > 0 or hi < 0 else 'spans zero'}")
+            add(f"    (these books have no per-trade cost model, so no cost "
+                f"line is re-quoted for them)")
+            add("")
 
     add("VERDICT (fade book only):")
     infl, p, a1 = st["infl"], st["p"], st["a1"]
