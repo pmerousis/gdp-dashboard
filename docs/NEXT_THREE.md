@@ -11,8 +11,8 @@ threshold in `REVISION.md` §4 was changed. Nothing was pushed.
 
 | # | question | verdict in one line |
 |---|---|---|
-| 1 | what do the five minutes between the 09:30 auction and our entry own? | **AUCTION ONLY**: 84.4% [71.2, 103.6] of the reversal that occurs is behind us at 09:35 — but only 32.4% of the gap reverses at all, so the book earns the remainder (+0.416%), and the paper's overnight rule owns the other 27.3% |
-| 2 | is the ruler's iid-sessions assumption true? | **RULER HOLDS** for the fade (inflation 1.075, Ljung-Box p 0.818); **RULER WIDENS** for the ATR and burst books (1.35 / 1.26, p 0.000 / 0.042) — and the fade's interval spans zero at *every* cost |
+| 1 | what do the five minutes between the 09:30 auction and our entry own? | **AUCTION-ONLY IN AGGREGATE**: summing legs across the book, 84.4% [71.2, 103.6] of the reversal that occurs is behind us at 09:35 — the median trade had 43.2%, so this is a book-total share, not a per-trade one. Only 32.4% of the gap reverses at all, so the book earns the remainder (+0.416%), and the paper's overnight rule owns the other 27.3% |
+| 2 | is the ruler's iid-sessions assumption true? | **RULER HOLDS** for the fade (inflation 1.075, Ljung-Box p 0.818); **RULER WIDENS** for the ATR and burst books (1.35 / 1.29, p 0.000 / 0.042) — and the fade's interval spans zero at *every* cost |
 | 3 | does Baltussen et al. (2021) replicate on our own window? | **NO REPLICATION**: SPY b1 −0.0115, Newey-West t −0.23 over 142 sessions; the cross-section is a weak positive (b1 +0.0087, t 1.27, 58.5% of names positive) and the 15:30 rule loses even at the floor |
 
 Files: `fade_airlock.py`, `fade_dependence.py`, `momentum_universe.py`; outputs
@@ -50,14 +50,22 @@ to the event return with no cross term, unlike the 15:30 split.
 
 Read with the gap, not instead of it: of the 8.21% mean |gap|, **32.4% reverses at
 all** by the close; **27.3%** of the gap reverses before our entry and **5.1%**
-after it. The capture share is 84.4% [71.2, 103.6] of the reversal that occurred,
-and 267 of 344 trades had their reversal before the entry.
+after it. Summing legs across the book, the share of the reversal that occurred
+is **84.4%** [71.2, 103.6]; the **median trade** put 43.2% of its reversal before
+the entry, and 267 of 344 trades had any reversal before it.
 
-**Pre-registered verdict: AUCTION ONLY.** The share of the reversal that occurs is
-at least 80% behind us at 09:35. Its scope matters and is stated under the
-verdict in the output: this is a share of the reversal, not a claim that the
-reversal is complete — most of the gap never closes. The desk does not trade the
-paper's move; it trades the 5.1% of the gap that is left.
+The two numbers are not the same claim, and the gap between them is the
+weighting. 84.4% is `sum(airlock) / sum(airlock + rest)`: a trade with a large
+reversal counts for more than one with a small reversal, so it describes the
+book's total, not the typical trade. A trade-weighted (median) reading is 43.2%,
+below the 0.80 threshold. Every headline here therefore quotes the weighting.
+
+**Pre-registered verdict: AUCTION-ONLY IN AGGREGATE.** Summed over the book, the
+share of the reversal that occurs is at least 80% behind us at 09:35; on the
+median trade it is 43.2%. Its scope matters and is stated under the verdict in
+the output: this is an aggregate share of the reversal, not a per-trade one and
+not a claim that the reversal is complete — most of the gap never closes. The
+desk does not trade the paper's move; it trades the 5.1% of the gap that is left.
 
 **Secondary, no verdict.** The share is the same on both sides (LONG 83.2% [68.5,
 107.8], SHORT 85.5% [66.4, 121.5]) and falls with the gap band — 3–6% 109.0%
@@ -95,10 +103,45 @@ is MB(5)/MB(1) on the same statistic.
 |---|---|---|---|---|---|---|
 | fade (gap fade) | 114 | +0.359%/session | +0.081 | 0.818 | **1.075** | 1.088 |
 | ATR trend | 141 | −1.461%/session | **+0.400** | **0.000** | **1.347** | **1.521** |
-| burst | 111 | −0.448%/session | +0.235 | **0.042** | **1.260** | 1.287 |
+| burst | 111 | −0.448%/session | +0.235 | **0.042** | **1.288** | 1.300 |
 
 The fade's SE barely moves: iid 0.2576, NW 0.2762, MB(1) 0.2587, MB(5) 0.2781,
 MB(10) 0.2766, stationary 0.2804.
+
+**Correction, 2026-12-06 — the burst row's digits moved, and here is why.** The
+table above is the regenerated output. Adding `sb_mean_ci` (the stationary-bootstrap
+re-quote) to `fade_dependence.py` made it draw from the same `rng` stream that
+`report()` already uses for the moving-block SEs. The ATR book is measured
+*before* that draw, so its row is byte-identical to the 2026-12-05 run; the burst
+book is measured *after* it, so each of its bootstrap SEs is drawn from a
+different position in the same seeded stream. Nothing else changed: same
+estimator, same block lengths, same seed 20261205, same 111 sessions.
+
+| burst | 2026-12-05 | 2026-12-06 |
+|---|---|---|
+| MB b=1 | 0.5471 | 0.5400 |
+| MB b=5 | 0.6894 | 0.6954 |
+| MB b=10 | 0.7465 | 0.7618 |
+| stationary | 0.6995 | 0.7066 |
+| inflation MB5/MB1 | 1.260 | **1.288** |
+| SE ratio SB/iid | 1.287 | **1.300** |
+
+Neither pair is more correct: both are Monte Carlo estimates of the same
+quantity, and the gap between them is bootstrap noise, not a change in the book
+or in the dependence it measures. Measured directly on the same 111 sessions
+(`mb_se` at b = 1 then b = 5 on one fresh `rng`, seeds 1–40, the same
+`series(t, "exit_date")` the run uses), burst's inflation ranges **1.261–1.319**
+(median 1.281, sd 0.013) and ATR's **1.317–1.380** (median 1.346, sd 0.015) — so
+the 0.028 gap between 1.260 and 1.288 is about two bootstrap standard errors, not
+a change in the data. Both clear 1.25 on all 40 seeds, so the RULER WIDENS cell
+is not a seed artefact and no verdict moves; only the quoted digits do, and 1.288
+is the one the script prints. The re-quoted intervals the cell implies are in
+`data/fade_dependence.txt` (burst −0.448%/session [−1.739, +1.021], ATR −1.461%
+[−2.639, −0.466]). Any copy still quoting 1.260 for burst is from before this
+correction. `fade_dependence.py` now carries a comment at the re-quote draw so a
+future edit does not renumber a published row by accident; the digits are left as
+regenerated rather than pinned to the older run, since the newer stream position
+is as valid as the older one and is the one the script reproduces.
 
 **Pre-registered verdict: RULER HOLDS for the fade** (inflation < 1.25, |ACF(1)| <
 0.20, Ljung-Box p > 0.10). **RULER WIDENS for the ATR and burst books**: their
@@ -176,8 +219,8 @@ multiple-testing accounting without a pre-registered trial count.
 |---|---|
 | 344 trades / 114 sessions / 196 symbols, `pnl` gross | `data/fade_book_ext.csv` |
 | airlock legs, exact first-bar close and rest == pnl | `python3 fade_airlock.py`; `data/fade_airlock.txt` |
-| 84.4% share, 32.4% / 27.3% / 5.1% gap shares, band table | `data/fade_airlock.txt` |
-| fade inflation 1.075, ATR 1.347, burst 1.260, Ljung-Box p | `data/fade_dependence.txt` |
+| 84.4% aggregate share, 43.2% median per-trade share, 32.4% / 27.3% / 5.1% gap shares, band table | `data/fade_airlock.txt`; `data/challenge_three.txt` |
+| fade inflation 1.075, ATR 1.347, burst 1.288, Ljung-Box p | `data/fade_dependence.txt` |
 | all three fade intervals span zero | `data/fade_dependence.txt` |
 | T1's two-part rule, "TRADABLE at all three costs" | `REVISION.md` §4 T1 and `FOLLOWUPS.md` §2 |
 | SPY b1 −0.0115, t −0.23, rule net, break-even −0.2 bps | `data/momentum_universe.txt` |

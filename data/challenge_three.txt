@@ -2,12 +2,13 @@ Challenge the three changes -- checks fixed before the run
 ==============================================================================
 seed 20261206; no threshold, cut, cost convention or verdict is changed
 
-C1 airlock -- is 'AUCTION ONLY' an estimator artefact?
-  equal-trade mean share          84.4%  (the label)
+C1 airlock -- does the aggregate label survive a different weighting?
+  aggregate share (the label)     84.4%  sum(airlock)/sum(airlock+rest), 344 trades
   median per-trade share          43.2%
-  sum share, all events          84.4%
-  sum share, 10-15% band out     91.6%  (43 trades removed)
-  the label does not depend on the estimator or on that band
+  sum share, 10-15% band out      91.6%  (43 trades removed)
+  the aggregate label does not depend on that band;
+  it does depend on the weighting: the median trade is 43.2%, below 0.80. The label is an
+  aggregate statement, quoted with its weighting and never per trade.
 
 C2 ruler -- is RULER HOLDS one session or one block choice?
   published, 1/5/10 blocks    infl 1.09 | ACF1 +0.08 | Ljung-Box p 0.818

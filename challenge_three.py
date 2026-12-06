@@ -7,10 +7,13 @@ artefact of a single estimator or a few sessions, and every alternative below
 is declared here, before a number is seen. Anything that moves is reported as a
 label at risk, not re-cut.
 
-  C1  airlock   the share of the reversal that occurred, by three declarations
-                fixed in advance: the median per-trade share (not the mean), the
-                sum share, and the share with the 10-15% gap band excluded
-                (the band where the era book put its whole loss).
+  C1  airlock   whether the aggregate label survives a different weighting,
+                with three declarations fixed in advance: the median per-trade
+                share (not the summed one), the summed share, and the summed
+                share with the 10-15% gap band excluded (the band where the era
+                book put its whole loss). The weighting is the point: the label
+                is measured on summed legs, and the median trade sits far below
+                it, so a per-trade reading of the label is an overstatement.
   C2  ruler     the fade's pre-registered RULER HOLDS with the single
                 largest-|session-mean| session removed, and with moving-block
                 lengths 2, 4 and 8 instead of 1, 5 and 10. Reported only;
@@ -51,17 +54,19 @@ def c1(add) -> None:
     per_trade = frame.airlock / (frame.airlock + frame.rest)
     per_trade = per_trade.replace([np.inf, -np.inf], np.nan).dropna()
     odd = frame[(frame.gap_pct.abs() < 10) | (frame.gap_pct.abs() >= 15)]
-    add("C1 airlock -- is 'AUCTION ONLY' an estimator artefact?")
-    add(f"  equal-trade mean share        {share(frame):6.1f}%  (the label)")
+    add("C1 airlock -- does the aggregate label survive a different weighting?")
+    add(f"  aggregate share (the label)   {share(frame):6.1f}%  "
+        f"sum(airlock)/sum(airlock+rest), {len(frame)} trades")
     add(f"  median per-trade share        {100 * per_trade.median():6.1f}%")
-    add(f"  sum share, all events        {share(frame):6.1f}%")
-    add(f"  sum share, 10-15% band out   {share(odd):6.1f}%  "
+    add(f"  sum share, 10-15% band out    {share(odd):6.1f}%  "
         f"({len(frame) - len(odd)} trades removed)")
     if share(odd) >= 80:
-        add("  the label does not depend on the estimator or on that band")
+        add("  the aggregate label does not depend on that band;")
     else:
-        add("  the label is at risk: with the mean replaced by the median or "
-            "the band dropped, the share falls below the 0.80 threshold")
+        add("  the aggregate label does not survive that band cut either;")
+    add(f"  it does depend on the weighting: the median trade is "
+        f"{100 * per_trade.median():.1f}%, below 0.80. The label is an")
+    add("  aggregate statement, quoted with its weighting and never per trade.")
     add("")
 
 

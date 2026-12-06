@@ -286,6 +286,11 @@ def main(argv: list[str] | None = None) -> int:
         # published inflation and p are repeated above, and the replacement
         # intervals are printed below.
         if stats["infl"] >= 1.25 or stats["p"] <= 0.05:
+            # This draw advances `rng`, so a book measured after it gets its
+            # bootstrap SEs from a later position in the seeded stream than it
+            # did before the re-quote existed. Same estimator, same seed, same
+            # sessions: only the Monte Carlo digits move (burst 1.260 -> 1.288
+            # on 2026-12-06), which docs/NEXT_THREE.md §2 records.
             svals = ser.to_numpy(float)
             m, lo, hi = sb_mean_ci(svals, rng)
             add(f"  RE-QUOTED, {name}: the published session-clustered "

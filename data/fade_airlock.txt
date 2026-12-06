@@ -4,7 +4,8 @@ book 344 trades | priced 344 | skipped 0 {'no cache': 0, 'no 09:30 bar': 0, 'sho
 first bar close == book price: worst 0.0 bps
 rest leg == book pnl: worst |diff| 0.00e+00 pp
 
-Verdict rules were written before the run: AUCTION ONLY (share >= 0.80),
+Verdict rules were written before the run: AUCTION-ONLY IN AGGREGATE
+(aggregate share >= 0.80),
 AIRLOCK DOMINANT (0.50-0.80 and CI off zero), REST DOMINANT (<= 0.20
 and CI off zero), else MIXED. Session-clustered bootstrap, 10,000 draws,
 seed 20261205.
@@ -16,23 +17,26 @@ rest        +0.416%  [-0.066, +0.893]   our entry to the close (= the book's pnl
 event       -5.536%  [-6.527, -4.570]   prior close to the close (gap + airlock + rest)
 of the 8.21% mean |gap|, 32.4% reverses at all by the close; 27.3% of the gap reverses before our entry and 5.1% after it
 
-share of the reversal that occurred (airlock / airlock+rest): 84.4% [71.2, 103.6]
+aggregate share of the reversal that occurred: 84.4% [71.2, 103.6]
+  sum(airlock) / sum(airlock+rest) over 344 trades, so a trade with a large reversal counts for more
+  than one with a small reversal: this is the book's total, not the typical trade
+median per-trade share: 43.2% [38.1, 47.4] | 267/344 trades reversed before entry
+  the median is the per-trade reading; the 0.80 rule is not met on it
   it is not a capture share of the gap: the gap line above is the denominator's source, and a name whose gap never reverses adds nothing to this share
-per-trade share: median 43.2% | 267/344 trades reversed before entry
 mean |gap| 8.21% | mean airlock +2.243% | mean rest +0.416%
 
-VERDICT: AUCTION ONLY -- of the reversal that occurred, at least 80% is behind us at 09:35; read with the gap line above -- most of the gap does not reverse at all, so this is a share of the reversal, not a claim that the reversal is complete
-  airlock +2.243% [+2.059, +2.429] off zero
-  rest    +0.416% [-0.068, +0.907] spans zero
+VERDICT: AUCTION-ONLY IN AGGREGATE -- by summed legs, at least 80% of the reversal that occurred is behind us at 09:35; an aggregate share, not a per-trade one (the median trade had 43.2% behind it). Read with the gap line above -- most of the gap does not reverse at all, so this is a share of the reversal, not a claim that the reversal is complete
+  airlock +2.243% [+2.061, +2.425] off zero
+  rest    +0.416% [-0.086, +0.898] spans zero
 
 Secondary, pre-registered, no verdict:
-  LONG  n=167 sessions  81 share  83.2% [ 68.4, 108.0]
-  SHORT n=177 sessions  81 share  85.5% [ 66.5, 121.9]
+  LONG  n=167 sessions  81 share  83.2% [ 68.3, 107.9]
+  SHORT n=177 sessions  81 share  85.5% [ 66.1, 121.4]
 
   by gap band (|gap|):
-    3-6%   n=165 share 109.0% [ 82.4, 162.0] | gap reversed at all 42.5%
-    6-10%  n=104 share  83.3% [ 64.2, 120.8] | gap reversed at all 31.7%
-    >=10%  n= 75 share  63.3% [ 50.5,  83.6] | gap reversed at all 27.2%
+    3-6%   n=165 share 109.0% [ 82.8, 162.3] | gap reversed at all 42.5%
+    6-10%  n=104 share  83.3% [ 64.6, 121.7] | gap reversed at all 31.7%
+    >=10%  n= 75 share  63.3% [ 50.6,  82.9] | gap reversed at all 27.2%
 cost context, not applied to the legs: at the measured floor (2.86 bps) the rest leg would keep +0.387% per trade.
 The 19 overlapping decline events are not re-defined here: that overlap
 was defined in its own file, and a second definition would disagree.

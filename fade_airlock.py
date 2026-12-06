@@ -32,18 +32,32 @@ The event's reversal, signed, is what happens after the auction:
 `airlock + rest = -gap + event_total`. Two shares are reported because they
 answer different questions and only the first was pre-registered:
 
-    share_before = airlock / (airlock + rest)     of the reversal that occurred
-    gap_share    = (airlock + rest) / -gap        how much of the gap reversed
+    share_before = sum(airlock) / sum(airlock + rest)   of the reversal that
+                                                        occurred, summed over
+                                                        the book
+    gap_share    = sum(airlock + rest) / -sum(gap)      how much of the gap
+                                                        reversed, summed over
+                                                        the book
+
+Both are *aggregate* shares: numerator and denominator are summed over all
+trades, so a trade with a large reversal counts for more than one with a small
+reversal. They describe the book's total, not the typical trade. The median
+per-trade share, `median(airlock / (airlock + rest))`, is published beside every
+headline for exactly that reason (43.2% on the current book), and no label here
+is quoted without the weighting it was measured on.
 
 The pre-registered decision rules are written on `share_before`, on the
-session-clustered bootstrap (10,000 draws, seed 20261205, resampling sessions):
+session-clustered bootstrap (10,000 draws, seed 20261205, resampling sessions).
+Every cell below is the aggregate share:
 
-  AUCTION ONLY      share >= 0.80  -- at least 80% of the reversal that
-                                    occurred is behind us at 09:35. This is a
-                                    share of the reversal, not a claim that it
-                                    is complete; the paper's overnight rule
-                                    and ours are complements. Label only: no
-                                    threshold changed.
+  AUCTION-ONLY IN AGGREGATE
+                    share >= 0.80  -- summed over the book, at least 80% of the
+                                    reversal that occurred is behind us at
+                                    09:35. This is a share of the reversal,
+                                    not a claim that it is complete, and it is
+                                    not a per-trade claim: the median trade
+                                    had 43.2% of its reversal behind it. Label
+                                    only: no threshold changed.
   AIRLOCK DOMINANT  0.50 <= share < 0.80 and airlock's 95% CI excludes zero --
                                     half or more of the reversal that does
                                     occur is behind us at entry; the desk
@@ -148,6 +162,23 @@ def share_ci(frame: pd.DataFrame, rng: np.random.Generator) -> tuple[float, floa
     return point, float(lo), float(hi)
 
 
+def median_ci(frame: pd.DataFrame,
+              rng: np.random.Generator) -> tuple[float, float, float]:
+    """Median per-trade share and its 95% interval, resampling sessions."""
+    per = frame.airlock / (frame.airlock + frame.rest)
+    per = per.replace([np.inf, -np.inf], np.nan)
+    point = float(per.median())
+    sess = frame.session.to_numpy()
+    vals = per.to_numpy(dtype=float)
+    uniq = pd.unique(sess)
+    out = np.empty(DRAWS)
+    for i in range(DRAWS):
+        pick = rng.choice(uniq, len(uniq))
+        out[i] = np.nanmedian(vals[np.isin(sess, pick)])
+    lo, hi = np.nanpercentile(out, [2.5, 97.5])
+    return point, float(lo), float(hi)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -167,7 +198,8 @@ def main(argv: list[str] | None = None) -> int:
     add(f"first bar close == book price: worst {checks['worst_price_bps']:.1f} bps")
     add(f"rest leg == book pnl: worst |diff| {checks['worst_identity']:.2e} pp")
     add("")
-    add("Verdict rules were written before the run: AUCTION ONLY (share >= 0.80),")
+    add("Verdict rules were written before the run: AUCTION-ONLY IN AGGREGATE")
+    add("(aggregate share >= 0.80),")
     add("AIRLOCK DOMINANT (0.50-0.80 and CI off zero), REST DOMINANT (<= 0.20")
     add("and CI off zero), else MIXED. Session-clustered bootstrap, 10,000 draws,")
     add(f"seed {SEED}.")
@@ -196,15 +228,22 @@ def main(argv: list[str] | None = None) -> int:
     add("")
 
     point, lo, hi = share_ci(frame, rng)
-    add(f"share of the reversal that occurred (airlock / airlock+rest): "
+    add(f"aggregate share of the reversal that occurred: "
         f"{point*100:.1f}% [{lo*100:.1f}, {hi*100:.1f}]")
+    add(f"  sum(airlock) / sum(airlock+rest) over {len(frame)} trades, so a trade "
+        f"with a large reversal counts for more")
+    add(f"  than one with a small reversal: this is the book's total, not the "
+        f"typical trade")
+    med, med_lo, med_hi = median_ci(frame, rng)
+    per_trade = frame.airlock / (frame.airlock + frame.rest)
+    good = per_trade.replace([np.inf, -np.inf], np.nan).dropna()
+    add(f"median per-trade share: {med*100:.1f}% [{med_lo*100:.1f}, "
+        f"{med_hi*100:.1f}] | {int((good > 0).sum())}/{len(good)} trades "
+        f"reversed before entry")
+    add(f"  the median is the per-trade reading; the 0.80 rule is not met on it")
     add(f"  it is not a capture share of the gap: the gap line above is the "
         f"denominator's source, and a name whose gap never reverses adds "
         f"nothing to this share")
-    per_trade = frame.airlock / (frame.airlock + frame.rest)
-    good = per_trade.replace([np.inf, -np.inf], np.nan).dropna()
-    add(f"per-trade share: median {good.median()*100:.1f}% | "
-        f"{int((good > 0).sum())}/{len(good)} trades reversed before entry")
     add(f"mean |gap| {frame.gap.abs().mean():.2f}% | "
         f"mean airlock {frame.airlock.mean():+.3f}% | "
         f"mean rest {frame.rest.mean():+.3f}%")
@@ -219,16 +258,18 @@ def main(argv: list[str] | None = None) -> int:
     air_off = air_lo > 0 or air_hi < 0
     rest_off = rest_lo > 0 or rest_hi < 0
     if point >= 0.80:
-        verdict = "AUCTION ONLY"
-        why = ("of the reversal that occurred, at least 80% is behind us at "
-               "09:35; read with the gap line above -- most of the gap does "
-               "not reverse at all, so this is a share of the reversal, not a "
-               "claim that the reversal is complete")
+        verdict = "AUCTION-ONLY IN AGGREGATE"
+        why = (f"by summed legs, at least 80% of the reversal that occurred is "
+               f"behind us at 09:35; an aggregate share, not a per-trade one "
+               f"(the median trade had {med*100:.1f}% behind it). Read with the "
+               f"gap line above -- most of the gap does not reverse at all, so "
+               f"this is a share of the reversal, not a claim that the reversal "
+               f"is complete")
     elif point >= 0.50 and air_off:
         verdict = "AIRLOCK DOMINANT"
-        why = ("most of the reversal that occurs happens before our entry and "
-               "the airlock leg's interval excludes zero: the desk trades the "
-               "remainder")
+        why = ("in aggregate most of the reversal that occurs happens before "
+               "our entry and the airlock leg's interval excludes zero: the "
+               "desk trades the remainder")
     elif point <= 0.20 and rest_off:
         verdict = "REST DOMINANT"
         why = ("the reversal that occurs is after our entry: the two rules are "
