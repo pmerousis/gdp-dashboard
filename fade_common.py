@@ -70,8 +70,9 @@ def load_1m(symbol: str) -> pd.DataFrame:
     return _cached(CACHE_1M / f"{symbol.replace('^', '_')}.json")
 
 
-def read_book() -> pd.DataFrame:
-    b = pd.read_csv(BOOK)
+def read_book(path: Path = BOOK) -> pd.DataFrame:
+    """A trade book, session parsed to a date; the extended book by default."""
+    b = pd.read_csv(path)
     b["session"] = pd.to_datetime(b.session).dt.date
     return b
 
