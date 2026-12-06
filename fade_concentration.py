@@ -20,31 +20,38 @@ import argparse
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 from fade_airlock import BANDS, legs
 from fade_common import DATA, read_book
 
 QS = (10, 25, 50, 75, 90)
 TOPS = (1, 3, 5, 10)
+MIN_N = 15      # fade_airlock's floor for a cell: below it a band is not reported
 
 
-def ratio(frame) -> float:
-    """The cell's aggregate share: summed airlock over summed reversal."""
+def ratio(frame: pd.DataFrame) -> float:
+    """The cell's aggregate share -- summed airlock over summed reversal.
+
+    The only place this formula is written; the block below reports the two sums
+    and calls this for the share itself, rather than repeating the division.
+    """
     num = float(frame.airlock.sum())
     den = float((frame.airlock + frame.rest).sum())
     return num / den if den else float("nan")
 
 
-def block(add, label: str, frame) -> None:
-    if len(frame) < 5:
-        add(f"{label}: n={len(frame)} -- too few, not reported")
+def block(add, label: str, frame: pd.DataFrame) -> None:
+    if len(frame) < MIN_N:
+        add(f"{label}: n={len(frame)} -- below {MIN_N}, not reported")
         return
     rev = frame.airlock + frame.rest
+    agg = ratio(frame)
+    num, den = float(frame.airlock.sum()), float(rev.sum())
     s = (frame.airlock / rev).replace([np.inf, -np.inf], np.nan).dropna()
     s = s.to_numpy(dtype=float)
-    num, den = float(frame.airlock.sum()), float(rev.sum())
     add(f"{label}  n={len(frame):3d} sessions {frame.session.nunique():3d}  "
-        f"aggregate {ratio(frame)*100:6.1f}%  median {np.median(s)*100:5.1f}%  "
+        f"aggregate {agg*100:6.1f}%  median {np.median(s)*100:5.1f}%  "
         f"sum(airlock) {num:+7.1f} pp  sum(airlock+rest) {den:+7.1f} pp")
     add("  per-trade share  " + " ".join(
         f"p{q:02d} {np.percentile(s, q)*100:+6.1f}" for q in QS)
