@@ -67,11 +67,18 @@ the output: this is an aggregate share of the reversal, not a per-trade one and
 not a claim that the reversal is complete — most of the gap never closes. The
 desk does not trade the paper's move; it trades the 5.1% of the gap that is left.
 
-**Secondary, no verdict.** The share is the same on both sides (LONG 83.2% [68.5,
-107.8], SHORT 85.5% [66.4, 121.5]) and falls with the gap band — 3–6% 109.0%
-[82.8, 162.0], 6–10% 83.3% [64.5, 121.9], ≥10% 63.3% [50.4, 83.5], where 27.2%
-of the gap reverses at all. That ordering is a hypothesis for the forward log, not
-a change to any rule.
+**Secondary, no verdict — and both readings on every cell.** The aggregate share is
+the same on both sides, LONG 83.2% [68.3, 107.9] and SHORT 85.5% [66.1, 121.4],
+and so is the median trade: 46.5% [37.0, 56.5] and 41.8% [36.4, 45.9]. By gap band
+the aggregate falls with size — 3–6% **109.0%** [82.8, 162.3], 6–10% 83.3% [64.6,
+121.7], ≥10% 63.3% [50.6, 82.9] — while the median trade barely moves: 45.0%
+[40.3, 52.2], 42.9% [33.3, 52.3], 35.1% [32.7, 47.5]. The 109% is a cell-total
+share of a band whose reversals are unevenly sized, not the reading a typical
+3–6% trade gets: trade-weighted, the same band sits at 45.0%, and no cell's median
+reaches 0.50. That split (aggregate falling with size, median flat) is a
+hypothesis for the forward log, not a change to any rule; the cell medians draw
+from their own seed, so the shares and intervals beside them are unchanged from
+the 2026-12-06 output.
 
 **What it changes for the desk.** The two literatures are not one trade on one
 horizon: the paper's rule earns the first 27.3% of the gap, the desk earns the
@@ -219,7 +226,7 @@ multiple-testing accounting without a pre-registered trial count.
 |---|---|
 | 344 trades / 114 sessions / 196 symbols, `pnl` gross | `data/fade_book_ext.csv` |
 | airlock legs, exact first-bar close and rest == pnl | `python3 fade_airlock.py`; `data/fade_airlock.txt` |
-| 84.4% aggregate share, 43.2% median per-trade share, 32.4% / 27.3% / 5.1% gap shares, band table | `data/fade_airlock.txt`; `data/challenge_three.txt` |
+| 84.4% aggregate share, 43.2% median per-trade share, 32.4% / 27.3% / 5.1% gap shares, band table with per-cell medians | `data/fade_airlock.txt`; `data/challenge_three.txt` |
 | fade inflation 1.075, ATR 1.347, burst 1.288, Ljung-Box p | `data/fade_dependence.txt` |
 | all three fade intervals span zero | `data/fade_dependence.txt` |
 | T1's two-part rule, "TRADABLE at all three costs" | `REVISION.md` §4 T1 and `FOLLOWUPS.md` §2 |

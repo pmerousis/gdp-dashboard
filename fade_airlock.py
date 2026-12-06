@@ -43,8 +43,10 @@ Both are *aggregate* shares: numerator and denominator are summed over all
 trades, so a trade with a large reversal counts for more than one with a small
 reversal. They describe the book's total, not the typical trade. The median
 per-trade share, `median(airlock / (airlock + rest))`, is published beside every
-headline for exactly that reason (43.2% on the current book), and no label here
-is quoted without the weighting it was measured on.
+headline and every secondary cell below -- including the LONG/SHORT split and
+each gap band, where an aggregate share of 109% is the easiest to misread as a
+per-trade one -- for exactly that reason (43.2% on the current book), and no
+label here is quoted without the weighting it was measured on.
 
 The pre-registered decision rules are written on `share_before`, on the
 session-clustered bootstrap (10,000 draws, seed 20261205, resampling sessions).
@@ -286,14 +288,24 @@ def main(argv: list[str] | None = None) -> int:
     add("")
 
     add("Secondary, pre-registered, no verdict:")
+    add("  share = summed over the cell's trades (a cell-total share); median "
+        "trade = median(airlock/(airlock+rest))")
+    add("  the two differ by the same weighting as the headline: read a share "
+        "above 100% as a total, never as the typical trade")
+    # The cell medians draw from their own stream: sharing `rng` here would move
+    # every aggregate interval printed after the first new draw, the same
+    # stream-position effect docs/NEXT_THREE.md §2 records for burst.
+    sub_rng = np.random.default_rng(SEED + 1)
     for side in ("LONG", "SHORT"):
         sub = frame[frame.side == side]
         if len(sub) < 20:
             add(f"  {side:5s} n={len(sub)} -- too few, not reported")
             continue
         p, l, h = share_ci(sub, rng)
+        mp, ml, mh = median_ci(sub, sub_rng)
         add(f"  {side:5s} n={len(sub):3d} sessions {sub.session.nunique():3d} "
-            f"share {p*100:5.1f}% [{l*100:5.1f}, {h*100:5.1f}]")
+            f"share {p*100:5.1f}% [{l*100:5.1f}, {h*100:5.1f}] | median trade "
+            f"{mp*100:5.1f}% [{ml*100:5.1f}, {mh*100:5.1f}]")
     add("")
     add("  by gap band (|gap|):")
     bands = [(3, 6, "3-6%"), (6, 10, "6-10%"), (10, 1e9, ">=10%")]
@@ -303,8 +315,10 @@ def main(argv: list[str] | None = None) -> int:
             add(f"    {label:6s} n={len(sub):3d} -- too few, not reported")
             continue
         p, l, h = share_ci(sub, rng)
+        mp, ml, mh = median_ci(sub, sub_rng)
         add(f"    {label:6s} n={len(sub):3d} share {p*100:5.1f}% "
-            f"[{l*100:5.1f}, {h*100:5.1f}] | gap reversed at all "
+            f"[{l*100:5.1f}, {h*100:5.1f}] | median trade {mp*100:5.1f}% "
+            f"[{ml*100:5.1f}, {mh*100:5.1f}] | gap reversed at all "
             f"{(sub.airlock + sub.rest).sum() / -sub.gap.sum() * 100:.1f}%")
     add(f"cost context, not applied to the legs: at the measured floor "
         f"({COST_FLOOR * 100:.2f} bps) the rest leg would keep "
