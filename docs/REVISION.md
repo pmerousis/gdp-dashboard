@@ -37,6 +37,23 @@ Read the headline as: **the fade is a real, small, cost-surviving effect on 110 
 the screen on gap severity is real in direction and not separable into a specific cut;
 and the only remaining question that can change the decision is execution cost.**
 
+**Where the interval clears zero, carried 2026-12-11.** On the pooled book (492 trades,
+174 sessions — this book plus the era of `FOLLOWUPS.md` §4) the full-book mean is
++0.249% with a session-clustered 95% interval of [−0.169, +0.668], which includes zero.
+The only pre-registered cells whose interval clears zero are **≥6%** and **≥10%**:
+
+| cell | n | gross | at the tick floor (2.86 bps) | at the CS 5m proxy (9.65 bps) |
+|---|---|---|---|---|
+| full book | 492 | +0.249% [−0.169, +0.668] | — | — |
+| ≥6% | 249 | **+0.648% [+0.044, +1.240]** | +0.619% [+0.015, +1.211] | +0.551% [−0.053, +1.144] |
+| ≥10% | 96 | **+1.095% [+0.079, +2.050]** | +1.066% [+0.051, +2.021] | +0.998% [−0.017, +1.953] |
+
+So the book is a positive-expectancy object only above a 6% gap, and even there the
+lower bound is one bar width from zero. The full-book interval crosses zero because it
+averages in a 3–6% population that pays nothing. Source: `FOLLOWUPS.md` §7.3. No rule,
+threshold or book was changed to write this paragraph; it states the §7.3 result in the
+file the decision is read from.
+
 ---
 
 ## 1. What we keep
@@ -50,6 +67,8 @@ and the only remaining question that can change the decision is execution cost.*
    book quoted in `STRATEGY.md` §9.9, not the 326 the rest of this file uses. On the 326
    trades the two sides keep the same sign but neither is separable from zero once sessions
    are clustered: LONG [−0.04, +1.16], SHORT [−0.45, +1.11], difference [−0.73, +1.20].)*
+   *(Carried 2026-12-11: on the pooled sample the full-book interval includes zero; see
+   the ≥6% / ≥10% cells in §0. The direction and entry are kept; the size claim is not.)*
 2. **The measured-cost correction.** Keep permanently and quote both numbers: the floor
    as the base case, 18 bps as the stress case. Do **not** present the floor as a measured
    spread — it is an exact lower bound and nothing more.
@@ -60,6 +79,8 @@ and the only remaining question that can change the decision is execution cost.*
    specific cut.* The clean evidence for the segment is the **within-session** rank
    correlation (ρ +0.246, [+0.091, +0.391]); the between-session ρ is −0.002
    ([−0.190, +0.186]), so the screen is not just "busy sessions with big gaps".
+   *(Carried 2026-12-11: this is also the only region whose pooled interval clears zero
+   gross and at the tick floor — see §0 and `FOLLOWUPS.md` §7.3.)*
 4. **Close exit.** 10:00 captures 96% of the move but is −0.02 pp against holding; 11:00
    −0.12, 12:00 −0.19, 14:00 −0.14. Nothing beats the close on this book. Stop testing
    exit clocks.
@@ -270,6 +291,7 @@ that test.
 | SPY kill-switch +0.086% [−0.018, +0.277] | `STRATEGY.md` §9 item 6 |
 | stop-at-extreme on 55 trades: 14 fills, −0.46% | `STRATEGY.md` §3 (`gap_go_check.py`) |
 | quotes entitlement failure, `HTTP 404: quotes are not on this key's plan` | `logs/fade_spread_measure.log` |
+| pooled full book +0.249% [−0.169, +0.668]; ≥6% +0.648% [+0.044, +1.240]; ≥10% +1.095% [+0.079, +2.050]; cell intervals at 2.86 / 9.65 bps | `docs/FOLLOWUPS.md` §7.3 and `logs/gap_closure.log` |
 
 Scripts that would be run, unchanged in logic: `fade_spread_measure.py --nbbo` (T1),
 `fade_severity_screen.py` / `fade_cut12_vs_cut10.py` (reported, not re-fitted). T2 and T3

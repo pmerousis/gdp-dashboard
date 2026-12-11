@@ -533,7 +533,8 @@ than a month of sampling noise.**
 2. **Screen separability** — closed: no effect in 3–6%, +0.95 pp inside 6–10%, rank
    slope −0.14 pp/100 at t=−1.89.
 3. **Zero-crossing interval** — closed for the ≥6% and ≥10% cells, open for the full
-   book, with the sample size each would need now stated.
+   book, with the sample size each would need now stated. Carried into `REVISION.md` §0,
+   §1 and §6 on 2026-12-11, with no rule changed.
 4. **Trials vs sample** — quantified: MinBTL 0.93 yr (book) and 2.88 yr (pooled) against
    0.45 and 0.69 years held; the observed Sharpe sits inside the zero-skill ceiling.
 5. **Era length and survivorship** — bounded: 21 months for a 0.42 pp effect; missing

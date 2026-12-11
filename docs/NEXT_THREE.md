@@ -254,6 +254,8 @@ multiple-testing accounting without a pre-registered trial count.
 | SPY b1 −0.0115, t −0.23, rule net, break-even −0.2 bps | `data/momentum_universe.txt` |
 | pooled b1 +0.0087, t 1.27, 58.5% of names positive | `data/momentum_universe.txt` |
 | 70,866 symbol-sessions, 503 symbols, 142 sessions | `data/cache_ext/5m_*.json` |
+| five-gap closure: 1m proxy widths, within-band screen, cell intervals, MinBTL, era length, survivorship bound | `docs/FOLLOWUPS.md` §7; `logs/gap_closure.log` |
+| pooled full book +0.249% [−0.169, +0.668], ≥6% +0.648% [+0.044, +1.240], ≥10% +1.095% [+0.079, +2.050] | `docs/FOLLOWUPS.md` §7.3 |
 
 ## 5. What this file does not do
 
@@ -261,8 +263,10 @@ multiple-testing accounting without a pre-registered trial count.
   cells are still legs of our trades and the market-level test is not a cell in it.
   Adding one would change the page's cell count and its "2 of 21" line, which is a
   decision for the page's owner, not a side effect of a study.
-- It does not edit `REVISION.md` or `FOLLOWUPS.md`; the correction in §2 is
-  recorded here and has to be carried into those documents deliberately.
+- It does not otherwise edit `REVISION.md` or `FOLLOWUPS.md`. The §2 correction was
+  carried into `FOLLOWUPS.md` §2 and `REVISION.md` §4 T1 on 2026-12-06, and §7.3's cell
+  intervals were carried into `REVISION.md` §0, §1 and §6 on 2026-12-11; nothing else in
+  those files is changed here.
 - It does not re-define the 19 overlapping decline events, fetch new data, or
   change any scanner, settler, filter or pre-registered threshold.
 - It does not push.
