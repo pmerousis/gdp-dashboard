@@ -34,3 +34,5 @@ VERDICT: done
 KEY: the saved secret does not look like an API key (142 chars, starts 'ht', contains a URL separator).
 No request was sent; save the bare key in Settings -> Secrets.
    VERDICT: KEY - plan state unreadable, so quotes and era stay open.
+# run 5  2026-12-13T19:28:57Z  argv=[]  key_present=False
+POLYGON_API_KEY is not set; nothing to probe
