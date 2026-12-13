@@ -16,3 +16,21 @@ VERDICT: done
 KEY: the saved secret does not look like an API key (142 chars, starts 'ht', contains a URL separator).
 No request was sent; save the bare key in Settings -> Secrets.
    VERDICT: KEY - plan state unreadable, so quotes and era stay open.
+# run 3  2026-12-13T19:26:56Z  argv=['--allow-url-key']  key_present=True
+KEY: the saved secret does not look like an API key (142 chars, starts 'ht', contains a URL separator).
+--allow-url-key: sending the read-only probes anyway, to record what the server says about this value. The value itself is not printed.
+Q1 /v3/quotes AAPL 2026-11-24 09:35 ET  -> HTTP 404
+   body: {"error":"Unknown API Key","request_id":"e7d62ce7f544dcf2547ac1833e1adf74","status":"ERROR"}
+   VERDICT: BLOCKED - quotes are still not on this key's plan.
+E1 earliest session the plan serves (AAPL, 5-minute):
+   2024-12-16: HTTP 401 {"status":"ERROR","request_id":"b37e980adef2257abe1b61d6a81fd5c1","error":"Unkno
+   2025-03-03: HTTP 401 {"status":"ERROR","request_id":"bc2b8eb5ccbfc2cead5770c1520dec30","error":"Unkno
+   2025-06-02: HTTP 401 {"status":"ERROR","request_id":"3b095be583703bcfd4f3edab69a3d4d8","error":"Unkno
+   2025-09-02: HTTP 401 {"status":"ERROR","request_id":"113aab7154034a2d2a6fff4df2885b9a","error":"Unkno
+   2026-01-20: HTTP 401 {"status":"ERROR","request_id":"38cfb1da74cfc13695191b8a886853ec","error":"Unkno
+   VERDICT: no candidate session served bars; era cannot be extended.
+VERDICT: done
+# run 4  2026-12-13T19:27:56Z  argv=[]  key_present=True
+KEY: the saved secret does not look like an API key (142 chars, starts 'ht', contains a URL separator).
+No request was sent; save the bare key in Settings -> Secrets.
+   VERDICT: KEY - plan state unreadable, so quotes and era stay open.

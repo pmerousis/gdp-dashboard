@@ -26,6 +26,16 @@ Decision rules, written before the run (2026-12-13):
   E2  cost. era_months / 3.4 months-per-window, against the 100 min the tracked
       2026-01-20..2026-05-01 pull cost. Printed, not acted on.
 
+Exit codes, so an automated caller can tell a blocked probe from a clean one:
+
+  0  every probe answered: quotes UNBLOCKED, and the era REACHES or is SHORT.
+  1  a probe recorded BLOCKED: quotes 404 or an unknown reply, or no candidate
+     session served bars.
+  2  POLYGON_API_KEY is not set; nothing was sent.
+  3  a probe recorded KEY, or the secret is URL-shaped and was not sent.
+
+  If one run holds both a BLOCKED and a KEY result, the exit code is 3.
+
 Every run is appended to `logs/gap_inputs_probe.log`, with a run header that carries
 '# run N  <UTC timestamp>  argv=...'. This is the file docs/FOLLOWUPS.md §7.1 cites as
 evidence, so the run must write its own output, not be copied by hand. The log never
@@ -126,7 +136,8 @@ def get(url: str) -> tuple[int, dict | str]:
         return e.code, body
 
 
-def probe_quotes(k: str) -> None:
+def probe_quotes(k: str) -> str:
+    """Ask for quotes. Returns UNBLOCKED, BLOCKED or KEY."""
     t = datetime.combine(BOOK_LAST, dtime(9, 35, 0), NY)
     lo = int(t.timestamp() * 1000) - 10_000
     hi = int(t.timestamp() * 1000) + 10_000
@@ -139,15 +150,18 @@ def probe_quotes(k: str) -> None:
         n = len(body.get("results") or [])
         print(f"   results={n}  status={body.get('status')}")
         print("   VERDICT: UNBLOCKED - quotes are served; T1 can be measured.")
-    elif code == 404:
+        return "UNBLOCKED"
+    if code == 404:
         print(f"   body: {str(body)[:160]}")
         print("   VERDICT: BLOCKED - quotes are still not on this key's plan.")
-    elif code in (401, 403):
+        return "BLOCKED"
+    if code in (401, 403):
         print(f"   body: {str(body)[:160]}")
         print("   VERDICT: KEY - the request was refused before the plan was read.")
-    else:
-        print(f"   body: {str(body)[:160]}")
-        print("   VERDICT: BLOCKED (unknown response).")
+        return "KEY"
+    print(f"   body: {str(body)[:160]}")
+    print("   VERDICT: BLOCKED (unknown response).")
+    return "BLOCKED"
 
 
 def bars_5m(k: str, day: str) -> int:
@@ -167,7 +181,8 @@ def bars_5m(k: str, day: str) -> int:
     return out
 
 
-def probe_era(k: str) -> None:
+def probe_era(k: str) -> str:
+    """Ask how far back bars go. Returns OK, or BLOCKED if no session served."""
     print("E1 earliest session the plan serves (AAPL, 5-minute):")
     earliest = None
     for day in ("2024-12-16", "2025-03-03", "2025-06-02",
@@ -177,7 +192,7 @@ def probe_era(k: str) -> None:
             earliest = day
     if earliest is None:
         print("   VERDICT: no candidate session served bars; era cannot be extended.")
-        return
+        return "BLOCKED"
     months = (BOOK_FIRST - date.fromisoformat(earliest)).days / 30.44
     print(f"   era start {earliest}: {months:.1f} months before the book's "
           f"{BOOK_FIRST}")
@@ -190,6 +205,7 @@ def probe_era(k: str) -> None:
     print(f"E2 cost: {windows:.1f} windows of ~{WINDOW_MONTHS} m, "
           f"~{windows * WINDOW_MINUTES:.0f} min each window's pull, "
           f"~{windows * WINDOW_MINUTES / 60:.1f} h total.")
+    return "OK"
 
 
 def main() -> int:
@@ -201,9 +217,13 @@ def main() -> int:
         return 2
     if not check_key(k, allow_url="--allow-url-key" in argv):
         return 3
-    probe_quotes(k)
-    probe_era(k)
+    quotes = probe_quotes(k)
+    era = probe_era(k)
     print("VERDICT: done")
+    if "KEY" in (quotes, era):
+        return 3
+    if "BLOCKED" in (quotes, era):
+        return 1
     return 0
 
 
