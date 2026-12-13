@@ -1,0 +1,4 @@
+session,symbol,side,tier,gap_pct,entry,stop,risk_pct,shares,notional,risk_dollars,sector,close_pos,body_frac,bar_pct
+2026-10-23,CCI,SHORT,A,15.46,89.81,91.45,1.83,304,27302.24,498.56,Real Estate,0.48,0.35,-1.33
+2026-10-23,AMT,SHORT,A,10.55,196.54,202.5,3.04,83,16312.82,494.68,Real Estate,0.59,0.42,-2.08
+2026-10-23,SBAC,SHORT,B,9.91,191.74,196.84,2.66,98,18790.52,499.8,Real Estate,0.76,0.64,-2.2

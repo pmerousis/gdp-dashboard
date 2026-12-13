@@ -1,0 +1,18 @@
+NVDA  2026-11-12   prev close 173.85 (2026-11-11)  open 151.00  close 166.04  high 167.14  low 148.80
+volume 619.0M vs prior 218.4M | pre-market bars 66, 90.61M shares
+
+--- fade book (gap-band fade) ---
+gap -13.14%   opening bar 09:30-09:35 151.00->156.26 (+3.48%) = LONG
+|gap| >= 3%        : yes
+bar against the gap : yes
+rvol (opening bar / 14d mean volume) : 0.51x
+=> would be a LONG fade candidate; top-20 rvol membership undetermined without the full-universe pull
+
+--- burst book (young TI65 + 4% breakout) ---
+close-to-close -4.49%  (>= +4%: no)
+volume above prior session: yes
+TI65 0.828 (>= 1.05: no)   TI65 25 sessions ago 1.076 (< 1.05: no)
+=> no burst signal
+
+--- ORB book ---
+no generator in the repo; cannot be evaluated

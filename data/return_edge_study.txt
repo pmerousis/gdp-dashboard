@@ -1,0 +1,41 @@
+book: 312 trades, 106 sessions (0 dropped)
+pre-registered: PRIMARY e>=0.2, delta=0, close exit. Secondary: e>=0.3; delta=0.25xADR; 10:00 exit. 4 tests, |t| threshold 2.50.
+
+validation: delta=0 ignoring e -> n=264, net +0.20% [-0.25, +0.63]  (entry_study's variant C was n=264, +0.20%)
+            same subset at the 09:35 entry: +0.87%
+
+--- pre-registered cells (paired against the 09:35 entry on the same trades) ---
+  PRIMARY e>=0.2, delta=0, close         n=109  net +0.27% [-0.49, +1.02] t=+0.71  vs 09:35 -1.20pp [-1.34, -1.06] t=-16.58  fail
+  e>=0.3, delta=0, close                 n= 61  net +0.35% [-0.67, +1.38] t=+0.66  vs 09:35 -1.52pp [-1.72, -1.33] t=-15.18  fail
+  e>=0.2, delta=0.25xADR, close          n=135  net +0.24% [-0.52, +1.03] t=+0.61  vs 09:35 -0.37pp [-0.46, -0.27] t=-7.42  fail
+  e>=0.2, delta=0, 10:00 (n by clock)    n= 89  net +0.26% [-0.27, +0.80] t=+0.96  vs 09:35 -1.16pp [-1.94, -0.36] t=-2.89  fail
+
+--- the primary cell in detail ---
+  e >= 0.2: 145 trades; 109 returned to the edge, 36 never did; 167 excluded by condition 1
+  the ones condition 2 removes would have made -3.13% at the 09:35 entry (8% winners)
+  the ones condition 1 removes made +0.11%
+  entry price vs the 09:35 print: +1.196% worse on average
+  entry time: median 09:40, quartiles 09:35 / 09:45
+  win 48.6%, median -0.02%, total +2,973 $
+  book-wide if adopted: +10 $ per book trade vs +21 $ for trading all of them
+  share of the book's gross P&L retained: 45% from 35% of the trades
+
+--- sensitivity, not tests (read as shape only) ---
+  e>=0.00: n=264  net +0.20% [-0.25, +0.64]  vs 09:35 -0.67pp [-0.77, -0.58]
+  e>=0.10: n=168  net +0.30% [-0.32, +0.88]  vs 09:35 -0.96pp [-1.07, -0.85]
+  e>=0.20: n=109  net +0.27% [-0.50, +1.03]  vs 09:35 -1.20pp [-1.34, -1.05]
+  e>=0.30: n= 61  net +0.35% [-0.62, +1.42]  vs 09:35 -1.52pp [-1.72, -1.31]
+  e>=0.40: n= 34  net +0.58% [-0.68, +1.90]  vs 09:35 -1.56pp [-1.82, -1.30]
+  condition 1 alone, at the 09:35 entry (no waiting):
+    e>=0.10: n=212  +0.33% [-0.33, +0.99]  (all trades +0.21%)
+    e>=0.20: n=145  +0.33% [-0.51, +1.20]  (all trades +0.21%)
+    e>=0.30: n= 85  +0.53% [-0.50, +1.61]  (all trades +0.21%)
+
+--- by side, primary cell ---
+  LONG  n= 48  net +0.29% [-0.70, +1.24]  vs 09:35 -1.24pp [-1.42, -1.08]
+  SHORT n= 61  net +0.26% [-0.74, +1.26]  vs 09:35 -1.16pp [-1.36, -0.97]
+
+--- multiplicity ledger ---
+  pre-registered cells tested: 4; threshold |t| >= 2.50
+  conditioning searches this hypothesis already survived: the extreme-close study (19 cells) plus this one
+  sessions: 106, trades: 312 -- one regime, in-sample

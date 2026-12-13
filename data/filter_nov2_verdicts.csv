@@ -1,0 +1,21 @@
+symbol,side,move_pct,ADX14 < 20 (range),ADX14 >= 25,ADR14 >= 3%,EMA20 aligned,breadth 55% aligned,RVOL >= 2 (scanner threshold),opening bar >= 1%,gap aligned with side
+VLTO,SHORT,-2.84,drop,keep,drop,drop,drop,drop,drop,drop
+RDDT,LONG,-2.72,keep,drop,keep,drop,keep,drop,keep,keep
+COIN,LONG,-2.6,drop,drop,keep,drop,keep,drop,drop,drop
+VRTX,LONG,-2.06,keep,drop,drop,keep,keep,drop,drop,keep
+HST,LONG,-1.01,drop,keep,drop,keep,keep,drop,keep,keep
+ISRG,LONG,-0.73,keep,drop,keep,keep,keep,drop,drop,keep
+MAA,SHORT,-0.51,drop,drop,drop,keep,drop,drop,drop,drop
+GRMN,SHORT,0.28,keep,drop,keep,keep,drop,drop,drop,drop
+ORLY,LONG,0.72,drop,keep,drop,keep,keep,drop,keep,keep
+MAR,SHORT,1.02,drop,keep,drop,drop,drop,drop,keep,drop
+ECHO,SHORT,1.16,keep,drop,keep,drop,drop,drop,keep,drop
+DLR,SHORT,1.35,drop,drop,drop,drop,drop,drop,drop,keep
+REGN,LONG,1.52,drop,keep,drop,keep,keep,drop,keep,drop
+EL,SHORT,3.37,drop,keep,keep,drop,drop,drop,keep,drop
+IDXX,LONG,4.46,drop,keep,drop,keep,keep,drop,keep,keep
+ORCL,SHORT,4.51,keep,drop,keep,keep,drop,drop,drop,keep
+COHR,SHORT,5.58,drop,keep,keep,keep,drop,drop,keep,drop
+INTC,SHORT,6.55,drop,keep,keep,keep,drop,drop,keep,keep
+MRVL,SHORT,8.72,keep,drop,keep,keep,drop,drop,keep,keep
+LITE,SHORT,9.96,keep,drop,keep,keep,drop,drop,keep,keep

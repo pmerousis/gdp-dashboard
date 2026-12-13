@@ -1,0 +1,39 @@
+trades: 312
+sanity: no-target close + cost vs book pnl max 0.00pp, exact 312/312
+
+rule                          net%         95% CI (net)   win%   med%  total net $  hold min  target hit
+hold to close                 0.21       [-0.31, +0.74]   51.9   0.23        6,538       385           -
+hold to 10:00                 0.19       [-0.15, +0.54]   55.8   0.19        6,064        25           -
+target +1.0%, close           0.01       [-0.28, +0.25]   80.4   0.82          176        91         80%
+target +1.0%, 10:00           0.06       [-0.16, +0.26]   71.5   0.82        1,736        11         68%
+target +1.5%, close           0.07       [-0.24, +0.37]   72.4   1.32        2,234       136         71%
+target +1.5%, 10:00           0.11       [-0.13, +0.34]   63.5   1.32        3,453        15         52%
+target +2.0%, close           0.13       [-0.22, +0.48]   64.7   1.82        3,911       188         60%
+target +2.0%, 10:00           0.16       [-0.10, +0.42]   59.9   0.45        5,138        18         38%
+trail 1.0x range, close      -0.13       [-0.50, +0.27]   40.1  -0.49       -3,905       202          0%
+trail 1.0x range, 10:00      -0.09       [-0.38, +0.20]   46.8  -0.13       -2,935        21          0%
+
+paired against holding to the close (net, session-clustered):
+  target +1.0%, close        -0.20pp  [-0.58, +0.19]
+  target +1.0%, 10:00        -0.15pp  [-0.58, +0.29]
+  target +1.5%, close        -0.14pp  [-0.51, +0.23]
+  target +1.5%, 10:00        -0.10pp  [-0.53, +0.32]
+  target +2.0%, close        -0.08pp  [-0.43, +0.26]
+  target +2.0%, 10:00        -0.04pp  [-0.45, +0.39]
+  trail 1.0x range, close    -0.33pp  [-0.71, +0.02]
+  trail 1.0x range, 10:00    -0.30pp  [-0.72, +0.14]
+
+how much of the available move the targets keep:
+  +1.0% target: hit by 249 of 312 (80%), mean exit +0.01% net; missed trades averaged -3.21%
+  +1.5% target: hit by 221 of 312 (71%), mean exit +0.07% net; missed trades averaged -2.96%
+  +2.0% target: hit by 186 of 312 (60%), mean exit +0.13% net; missed trades averaged -2.38%
+  mean MFE available: +3.00%  median +2.49%
+
+targets that fill before 10:00:
+  +1.0%: 68% of all trades fill by 10:00, out of 80% that ever fill
+  +1.5%: 52% of all trades fill by 10:00, out of 71% that ever fill
+  +2.0%: 38% of all trades fill by 10:00, out of 60% that ever fill
+
+by side, +1.5% target with 10:00 clock (net):
+  LONG  target +0.11% [-0.18, +0.38]   hold +0.30% [-0.30, +0.88]
+  SHORT target +0.12% [-0.31, +0.51]   hold +0.13% [-0.65, +0.96]

@@ -1,0 +1,43 @@
+gap-opposed picks in the pool: 802 over 134 sessions (2026-05-04..2026-11-11), net of 0.18%
+
+ floor  trades  sess  gross%    net%         95% CI (net)   win%   med%  total net $
+     3     312   106    0.39    0.21       [-0.33, +0.72]   51.9   0.23        6,538
+     5     199    84    0.71    0.53       [-0.11, +1.17]   52.3   0.24       10,591
+     8     100    59    0.99    0.81       [-0.18, +1.90]   53.0   0.63        8,122
+    12      39    33    1.70    1.52       [-0.12, +3.32]   61.5   1.16        5,935
+
+versus the 3% fade (paired, sessions in both):
+     5% minus 3%: +0.39%/trade  95% CI [+0.10, +0.73]  on 84 shared sessions
+     8% minus 3%: +0.69%/trade  95% CI [+0.09, +1.28]  on 59 shared sessions
+    12% minus 3%: +1.22%/trade  95% CI [+0.10, +2.36]  on 33 shared sessions
+
+where the edge sits -- disjoint gap bands (net%):
+      3-5%  n=113  net -0.36%  CI [-1.14, +0.40]  win  51%  total net $-4,052
+      5-8%  n= 99  net +0.25%  CI [-0.44, +0.93]  win  52%  total net $2,469
+     8-12%  n= 61  net +0.36%  CI [-0.53, +1.30]  win  48%  total net $2,187
+     >=12%  n= 39  net +1.52%  CI [-0.10, +3.30]  win  62%  total net $5,935
+
+side split (net%):
+  all gaps >=3%  LONG n=149 +0.30%   SHORT n=163 +0.13%
+  >=8%           LONG n=46 +1.23%   SHORT n=54 +0.46%
+  >=12%          LONG n=18 +1.18%   SHORT n=21 +1.81%
+
+monthly net% per trade (3% vs 8% vs 12%):
+           3%         8%        12%     
+         mean size  mean size  mean size
+month                                   
+2026-05 -0.49   48 -1.32   12 -0.33    7
+2026-06  0.35   51  1.36   24  2.96    6
+2026-07  0.67   49  1.36   18  2.33    8
+2026-08  0.31   46  1.18   14  2.12    5
+2026-09  0.48   26  3.46    7  2.77    3
+2026-10  1.34   55  1.48   12  1.57    6
+2026-11 -1.68   37 -1.43   13 -0.78    4
+
+concentration of the filtered edge:
+  >= 5%: 199 trades, total net +105.9pp ($10,591); top 10 trades +90.7pp = 86% of it; drop them and the mean turns +0.08%
+          worst session -15.0pp ($-1,498)
+  >= 8%: 100 trades, total net +81.2pp ($8,122); top 10 trades +87.1pp = 107% of it; drop them and the mean turns -0.06%
+          worst session -12.0pp ($-1,197)
+  >=12%: 39 trades, total net +59.3pp ($5,935); top 10 trades +76.6pp = 129% of it; drop them and the mean turns -0.59%
+          worst session -8.5pp ($-847)

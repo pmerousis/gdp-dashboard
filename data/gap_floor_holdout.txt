@@ -1,0 +1,20 @@
+802 gap-opposed picks over 134 sessions (2026-05-04..2026-11-11), net of 0.18%
+
+half             book  trades  sess    net%               95% CI   win%  total net $
+earlier half       3%     167    55    0.37       [-0.41, +1.10]   50.3        6,096
+earlier half       5%     105    43    0.78       [-0.13, +1.70]   52.4        8,240
+later half         3%     145    51    0.03       [-0.66, +0.69]   53.8          443
+later half         5%      94    41    0.25       [-0.55, +1.16]   52.1        2,350
+
+paired 5% minus 3% within each half:
+  earlier half   +0.52%/trade  95% CI [+0.16, +0.90]  on 43 shared sessions
+  later half     +0.27%/trade  95% CI [-0.21, +0.82]  on 41 shared sessions
+
+full sample, for reference:
+  both halves    +0.39%/trade  95% CI [+0.10, +0.74]  on 84 shared sessions
+
+500 random 50/50 session splits:
+  mean improvement per half: +0.31% / +0.34%
+  halves where 5% beat 3%: 95% and 98%
+  splits where it won on both sides: 464/500 (93%); lost on both: 0/500
+  median improvement: +0.32% / +0.33%

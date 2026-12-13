@@ -1,0 +1,551 @@
+NOVEMBER 2026 REVIEW - every monitored book, every session
+18 bps round trip, $10,000 per trade; bars to 2026-11-18 close
+settled sessions: 13 of 13 (Mon 02 Nov to Wed 18 Nov); every November weekday is settled
+month across all four books: -20,111 on 431 trades; worst single trade NKE orb Tue 17 Nov -1,161
+
+book                  sess trades    net $  per trade  win% up/dn    best    worst  record  rec/trade  verdict
+GAP-BAND FADE           12     51   -3,954     -0.78%  45.1 5/7   2,141   -2,311     326      0.27%  KEEP, WATCH
+OPENING-RANGE BIAS      13    181   -1,950     -0.11%  47.5 5/8   2,346   -1,536    2016     -0.06%  DROP
+TOP-20 DOJI             13    149      -58     -0.00%  49.0 6/7   2,346   -1,636    1629     -0.10%  DROP
+MOMENTUM BURST           9     50  -14,149     -2.83%  18.0 4/5     343  -12,752     387      0.06%  KEEP, WATCH
+
+verdict rule: <10 November trades = insufficient; drop only if the month and the book's own record both lose money; a month-only loss is kept and watched.
+
+COVERAGE - trades / net $ per book per session   (n/s = not scanned)
+session                fade          orb        top20        burst          day
+Mon 02 Nov          2  +177   19  +2,135   17  +2,346      3  +323       +4,981
+Tue 03 Nov          4  +543      11  +49     10  +160      6  +207         +959
+Wed 04 Nov          2  -979   16  -1,536   13  -1,636    no signal       -4,152
+Thu 05 Nov        5  -1,193   14  +2,346   12  +2,264  25  -12,752       -9,335
+Fri 06 Nov         10  -971     13  -879      9  -165       1  +99       -1,916
+Mon 09 Nov        5  -2,311     13  -971     10  -840      1  +343       -3,780
+Tue 10 Nov           4  +13   13  -1,396   11  -1,629    9  -1,768       -4,780
+Wed 11 Nov        5  -1,498   12  -1,397   10  -1,611    no signal       -4,506
+Thu 12 Nov        8  +2,141   14  +1,937   12  +2,161      1  -293       +5,947
+Fri 13 Nov        no signal     13  -187     10  +182    no signal           -5
+Mon 16 Nov          2  -209   15  -1,055     11  -694      1  -242       -2,200
+Tue 17 Nov           2  -80   13  -1,533   11  -1,283       3  -65       -2,961
+Wed 18 Nov          2  +412     15  +537     13  +687    no signal       +1,636
+
+========================================================================================================
+Mon 02 Nov   41 trades, +4,981
+  GAP-BAND FADE          2 trades  day    +177  cum     +177  win 100%
+    ECHO   SHORT    99.39 ->    98.26  gross  +1.13%  net  +0.95%      +95  gap 4.3%
+    MAR    SHORT   420.60 ->   416.41  gross  +1.00%  net  +0.82%      +82  gap 6.3%
+  OPENING-RANGE BIAS    19 trades  day  +2,135  cum   +2,135  win  63%
+    LITE   SHORT   752.99 ->   684.22  gross  +9.13%  net  +8.95%     +895  bias stop
+    MRVL   SHORT   185.96 ->   171.35  gross  +7.85%  net  +7.67%     +767  bias stop
+    INTC   SHORT    63.76 ->    59.95  gross  +5.98%  net  +5.80%     +580  bias stop
+    IDXX   LONG    647.28 ->   671.84  gross  +3.79%  net  +3.61%     +361  bias stop
+    ORCL   SHORT   123.81 ->   119.12  gross  +3.78%  net  +3.60%     +360  bias stop
+    PLTR   SHORT   183.34 ->   178.62  gross  +2.57%  net  +2.39%     +239  bias stop
+    EL     SHORT   107.57 ->   104.99  gross  +2.40%  net  +2.22%     +222  bias stop
+    MAR    SHORT   420.60 ->   416.41  gross  +1.00%  net  +0.82%      +82  bias stop
+    VZ     LONG     44.77 ->    45.08  gross  +0.69%  net  +0.51%      +51  bias stop
+    ECHO   SHORT    98.66 ->    98.26  gross  +0.40%  net  +0.22%      +22  bias stop
+    REGN   LONG    959.00 ->   961.43  gross  +0.25%  net  +0.07%       +7  bias stop
+    XEL    LONG     79.16 ->    79.34  gross  +0.23%  net  +0.05%       +5  bias stop
+    ABBV   SHORT   288.59 ->   288.88  gross  -0.10%  net  -0.28%      -28  bias stop
+    AMZN   LONG    246.40 ->   245.81  gross  -0.24%  net  -0.42%      -42  bias stop
+    LLY    SHORT  1388.00 ->  1411.20  gross  -1.67%  net  -1.85%     -185  bias stop
+    GOOG   LONG    283.79 ->   278.05  gross  -2.02%  net  -2.20%     -220  bias stop
+    GOOGL  LONG    285.50 ->   279.03  gross  -2.27%  net  -2.45%     -245  bias stop
+    GEV    LONG    893.00 ->   862.68  gross  -3.40%  net  -3.58%     -358  bias stop
+    RDDT   LONG     94.40 ->    90.98  gross  -3.62%  net  -3.80%     -380  bias stop
+  TOP-20 DOJI           17 trades  day  +2,346  cum   +2,346  win  71%
+    LITE   SHORT   752.97 ->   684.22  gross  +9.13%  net  +8.95%     +895  bias stop
+    MRVL   SHORT   185.95 ->   171.35  gross  +7.85%  net  +7.67%     +767  bias stop
+    INTC   SHORT    63.76 ->    59.95  gross  +5.98%  net  +5.80%     +580  bias stop
+    IDXX   LONG    647.31 ->   671.84  gross  +3.79%  net  +3.61%     +361  bias stop
+    ORCL   SHORT   123.80 ->   119.12  gross  +3.78%  net  +3.60%     +360  bias stop
+    PLTR   SHORT   183.33 ->   178.62  gross  +2.57%  net  +2.39%     +239  bias stop
+    EL     SHORT   107.57 ->   104.99  gross  +2.40%  net  +2.22%     +222  bias stop
+    MAR    SHORT   420.62 ->   416.41  gross  +1.00%  net  +0.82%      +82  bias stop
+    VZ     LONG     44.77 ->    45.08  gross  +0.69%  net  +0.51%      +51  bias stop
+    ECHO   SHORT    98.65 ->    98.26  gross  +0.40%  net  +0.22%      +22  bias stop
+    REGN   LONG    959.03 ->   961.43  gross  +0.25%  net  +0.07%       +7  bias stop
+    XEL    LONG     79.16 ->    79.34  gross  +0.23%  net  +0.05%       +5  bias stop
+    AMZN   LONG    246.40 ->   245.81  gross  -0.24%  net  -0.42%      -42  bias stop
+    GOOG   LONG    283.78 ->   278.05  gross  -2.02%  net  -2.20%     -220  bias stop
+    GOOGL  LONG    285.51 ->   279.03  gross  -2.27%  net  -2.45%     -245  bias stop
+    GEV    LONG    893.04 ->   862.68  gross  -3.40%  net  -3.58%     -358  bias stop
+    RDDT   LONG     94.40 ->    90.98  gross  -3.62%  net  -3.80%     -380  bias stop
+  MOMENTUM BURST         3 trades  day    +323  cum     +323  win  67%
+    CBOE   LONG    336.15 ->           gross  +5.02%  net  +4.84%     +484  hold 5 · time
+    VLTO   LONG    112.76 ->           gross  +3.85%  net  +3.67%     +367  hold 5 · time
+    LYB    LONG     66.11 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+
+========================================================================================================
+Tue 03 Nov   31 trades, +959
+  GAP-BAND FADE          4 trades  day    +543  cum     +720  win  75%
+    ZBRA   LONG    316.00 ->   329.08  gross  +4.14%  net  +3.96%     +396  gap -13.7%
+    PLTR   LONG    170.25 ->   175.41  gross  +3.03%  net  +2.85%     +285  gap -5.8%
+    AAPL   LONG    327.76 ->   331.72  gross  +1.21%  net  +1.03%     +103  gap -4.0%
+    KDP    LONG     35.51 ->    34.72  gross  -2.22%  net  -2.40%     -240  gap -4.4%
+  OPENING-RANGE BIAS    11 trades  day     +49  cum   +2,184  win  55%
+    APTV   SHORT    44.00 ->    41.35  gross  +6.02%  net  +5.84%     +584  bias stop
+    PLTR   LONG    170.90 ->   175.41  gross  +2.64%  net  +2.46%     +246  bias stop
+    ORCL   LONG    123.18 ->   126.22  gross  +2.47%  net  +2.29%     +229  bias stop
+    ZBRA   LONG    322.00 ->   329.08  gross  +2.20%  net  +2.02%     +202  bias stop
+    FIS    SHORT    39.81 ->    38.98  gross  +2.10%  net  +1.92%     +192  bias stop
+    ANET   LONG    168.97 ->   169.90  gross  +0.55%  net  +0.37%      +37  bias stop
+    AAPL   LONG    331.25 ->   331.72  gross  +0.14%  net  -0.04%       -4  bias stop
+    HSIC   LONG     83.15 ->    82.37  gross  -0.94%  net  -1.12%     -112  bias stop
+    LITE   LONG    691.00 ->   680.00  gross  -1.59%  net  -1.77%     -177  bias stop
+    RVTY   LONG    170.00 ->   163.82  gross  -3.64%  net  -3.82%     -382  bias stop
+    IT     SHORT   190.05 ->   204.28  gross  -7.49%  net  -7.67%     -767  bias stop
+  TOP-20 DOJI           10 trades  day    +160  cum   +2,506  win  60%
+    APTV   SHORT    44.00 ->    41.35  gross  +6.02%  net  +5.84%     +584  bias stop
+    PLTR   LONG    170.90 ->   175.41  gross  +2.64%  net  +2.46%     +246  bias stop
+    ORCL   LONG    123.18 ->   126.22  gross  +2.47%  net  +2.29%     +229  bias stop
+    ZBRA   LONG    322.00 ->   329.08  gross  +2.20%  net  +2.02%     +202  bias stop
+    FIS    SHORT    39.81 ->    38.98  gross  +2.10%  net  +1.92%     +192  bias stop
+    ANET   LONG    168.97 ->   169.90  gross  +0.55%  net  +0.37%      +37  bias stop
+    AAPL   LONG    331.26 ->   331.72  gross  +0.14%  net  -0.04%       -4  bias stop
+    LITE   LONG    690.99 ->   680.00  gross  -1.59%  net  -1.77%     -177  bias stop
+    RVTY   LONG    170.01 ->   163.82  gross  -3.64%  net  -3.82%     -382  bias stop
+    IT     SHORT   190.05 ->   204.28  gross  -7.49%  net  -7.67%     -767  bias stop
+  MOMENTUM BURST         6 trades  day    +207  cum     +530  win  33%
+    STZ    LONG    138.75 ->           gross  +4.90%  net  +4.72%     +472  hold 5 · time
+    CCL    LONG     30.30 ->           gross  +1.70%  net  +1.52%     +152  hold 5 · time
+    ZTS    LONG     82.29 ->           gross  +0.04%  net  -0.14%      -14  hold 5 · time
+    MAR    LONG    417.40 ->           gross  -0.06%  net  -0.24%      -24  hold 5 · time
+    EFX    LONG    189.05 ->           gross  -0.34%  net  -0.52%      -52  hold 5 · time
+    FDS    LONG    337.00 ->           gross  -3.08%  net  -3.26%     -326  hold 5 · time
+
+========================================================================================================
+Wed 04 Nov   31 trades, -4,152
+  GAP-BAND FADE          2 trades  day    -979  cum     -259  win   0%
+    MMM    SHORT   188.85 ->   193.99  gross  -2.72%  net  -2.90%     -290  gap 8.8%
+    FIS    LONG     31.91 ->    29.77  gross  -6.71%  net  -6.89%     -689  gap -21.5%
+  OPENING-RANGE BIAS    16 trades  day  -1,536  cum     +648  win  50%
+    VST    SHORT   125.00 ->   120.26  gross  +3.79%  net  +3.61%     +361  bias stop
+    MSFT   LONG    548.00 ->   555.99  gross  +1.46%  net  +1.28%     +128  bias stop
+    GEV    SHORT   843.48 ->   832.77  gross  +1.27%  net  +1.09%     +109  bias stop
+    DDOG   SHORT   191.14 ->   188.72  gross  +1.27%  net  +1.09%     +109  bias stop
+    NEE    LONG     87.80 ->    88.44  gross  +0.73%  net  +0.55%      +55  bias stop
+    XYZ    LONG     87.10 ->    87.57  gross  +0.54%  net  +0.36%      +36  bias stop
+    DIS    LONG    118.44 ->   118.96  gross  +0.44%  net  +0.26%      +26  bias stop
+    BKNG   LONG    170.35 ->   170.91  gross  +0.33%  net  +0.15%      +15  bias stop
+    GWW    LONG   1510.94 ->  1490.90  gross  -1.33%  net  -1.51%     -151  bias stop
+    AMZN   LONG    269.98 ->   266.14  gross  -1.42%  net  -1.60%     -160  bias stop
+    SRE    SHORT    81.61 ->    82.95  gross  -1.65%  net  -1.83%     -183  bias stop
+    CVS    SHORT    78.50 ->    79.99  gross  -1.90%  net  -2.08%     -208  bias stop
+    STZ    LONG    148.40 ->   145.47  gross  -1.97%  net  -2.15%     -215  bias stop
+    SO     SHORT    90.83 ->    93.13  gross  -2.53%  net  -2.71%     -271  bias stop
+    ANET   LONG    184.07 ->   178.60  gross  -2.97%  net  -3.15%     -315  bias stop
+    FSLR   LONG    212.65 ->   194.51  gross  -8.53%  net  -8.71%     -871  bias stop
+  TOP-20 DOJI           13 trades  day  -1,636  cum     +870  win  46%
+    MSFT   LONG    547.99 ->   555.99  gross  +1.46%  net  +1.28%     +128  bias stop
+    GEV    SHORT   843.49 ->   832.77  gross  +1.27%  net  +1.09%     +109  bias stop
+    DDOG   SHORT   191.15 ->   188.72  gross  +1.27%  net  +1.09%     +109  bias stop
+    XYZ    LONG     87.10 ->    87.57  gross  +0.54%  net  +0.36%      +36  bias stop
+    DIS    LONG    118.44 ->   118.96  gross  +0.44%  net  +0.26%      +26  bias stop
+    BKNG   LONG    170.35 ->   170.91  gross  +0.33%  net  +0.15%      +15  bias stop
+    GWW    LONG   1511.00 ->  1490.90  gross  -1.33%  net  -1.51%     -151  bias stop
+    AMZN   LONG    269.97 ->   266.14  gross  -1.42%  net  -1.60%     -160  bias stop
+    SRE    SHORT    81.60 ->    82.95  gross  -1.65%  net  -1.83%     -183  bias stop
+    CVS    SHORT    78.50 ->    79.99  gross  -1.90%  net  -2.08%     -208  bias stop
+    STZ    LONG    148.39 ->   145.47  gross  -1.97%  net  -2.15%     -215  bias stop
+    SO     SHORT    90.83 ->    93.13  gross  -2.53%  net  -2.71%     -271  bias stop
+    FSLR   LONG    212.65 ->   194.51  gross  -8.53%  net  -8.71%     -871  bias stop
+  MOMENTUM BURST        no trade (scanned)
+
+========================================================================================================
+Thu 05 Nov   56 trades, -9,335
+  GAP-BAND FADE          5 trades  day  -1,193  cum   -1,452  win  40%
+    PH     SHORT   951.17 ->   892.65  gross  +6.15%  net  +5.97%     +597  gap 6.5%
+    QCOM   LONG    154.60 ->   156.89  gross  +1.47%  net  +1.29%     +129  gap -13.6%
+    CSCO   LONG    101.33 ->    95.77  gross  -5.49%  net  -5.67%     -567  gap -3.3%
+    GEV    LONG    820.00 ->   770.82  gross  -6.00%  net  -6.18%     -618  gap -3.9%
+    ZTS    LONG     88.50 ->    82.16  gross  -7.17%  net  -7.35%     -735  gap -4.9%
+  OPENING-RANGE BIAS    14 trades  day  +2,346  cum   +2,994  win  50%
+    AMD    SHORT   440.70 ->   402.51  gross  +8.67%  net  +8.49%     +849  bias stop
+    DELL   SHORT   342.86 ->   316.72  gross  +7.62%  net  +7.44%     +744  bias stop
+    VRT    SHORT   188.42 ->   176.68  gross  +6.23%  net  +6.05%     +605  bias stop
+    PH     SHORT   947.52 ->   892.65  gross  +5.79%  net  +5.61%     +561  bias stop
+    FIX    SHORT  1015.51 ->   964.32  gross  +5.04%  net  +4.86%     +486  bias stop
+    DASH   SHORT   183.50 ->   179.86  gross  +1.98%  net  +1.80%     +180  bias stop
+    FSLR   SHORT   198.20 ->   195.77  gross  +1.23%  net  +1.05%     +105  bias stop
+    EXPE   SHORT   272.37 ->   272.34  gross  +0.01%  net  -0.17%      -17  bias stop
+    APP    LONG    356.56 ->   356.36  gross  -0.06%  net  -0.24%      -24  bias stop
+    QCOM   LONG    157.50 ->   156.88  gross  -0.39%  net  -0.57%      -57  bias stop
+    NSC    SHORT   325.71 ->   329.14  gross  -1.05%  net  -1.23%     -123  bias stop
+    TTWO   LONG    216.90 ->   213.31  gross  -1.66%  net  -1.84%     -184  bias stop
+    NRG    LONG     83.00 ->    80.57  gross  -2.93%  net  -3.11%     -311  bias stop
+    MSI    LONG    540.88 ->   516.49  gross  -4.51%  net  -4.69%     -469  bias stop
+  TOP-20 DOJI           12 trades  day  +2,264  cum   +3,134  win  50%
+    AMD    SHORT   440.72 ->   402.51  gross  +8.67%  net  +8.49%     +849  bias stop
+    DELL   SHORT   342.84 ->   316.72  gross  +7.62%  net  +7.44%     +744  bias stop
+    VRT    SHORT   188.42 ->   176.68  gross  +6.23%  net  +6.05%     +605  bias stop
+    PH     SHORT   947.51 ->   892.65  gross  +5.79%  net  +5.61%     +561  bias stop
+    FIX    SHORT  1015.50 ->   964.32  gross  +5.04%  net  +4.86%     +486  bias stop
+    DASH   SHORT   183.49 ->   179.86  gross  +1.98%  net  +1.80%     +180  bias stop
+    EXPE   SHORT   272.37 ->   272.34  gross  +0.01%  net  -0.17%      -17  bias stop
+    QCOM   LONG    157.50 ->   156.89  gross  -0.39%  net  -0.57%      -57  bias stop
+    NSC    SHORT   325.72 ->   329.14  gross  -1.05%  net  -1.23%     -123  bias stop
+    TTWO   LONG    216.91 ->   213.31  gross  -1.66%  net  -1.84%     -184  bias stop
+    NRG    LONG     83.00 ->    80.57  gross  -2.93%  net  -3.11%     -311  bias stop
+    MSI    LONG    540.88 ->   516.49  gross  -4.51%  net  -4.69%     -469  bias stop
+  MOMENTUM BURST        25 trades  day -12,752  cum  -12,223  win   0%
+    MCK    LONG   1085.84 ->           gross  -0.53%  net  -0.71%      -71  hold 5 · time
+    SWK    LONG    118.08 ->           gross  -2.07%  net  -2.25%     -225  hold 5 · time
+    AJG    LONG    289.00 ->           gross  -2.43%  net  -2.61%     -261  hold 5 · time
+    WSM    LONG    270.92 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    UPS    LONG    114.10 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    AOS    LONG     67.28 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    CCI    LONG     93.39 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    CCL    LONG     31.25 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    CDW    LONG    170.79 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    STZ    LONG    146.84 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    RMD    LONG    245.29 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    GDDY   LONG    119.71 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    EBAY   LONG    126.90 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    RCL    LONG    334.02 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    IDXX   LONG    702.00 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    PPG    LONG    128.00 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    PODD   LONG    167.33 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    VMC    LONG    299.55 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    RL     LONG    400.50 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+    MDT    LONG    106.05 ->           gross  -5.04%  net  -5.32%     -532  hold 5 · gap_stop
+    GEHC   LONG     86.25 ->           gross  -5.26%  net  -5.54%     -554  hold 5 · gap_stop
+    MSCI   LONG    680.00 ->           gross  -5.59%  net  -5.87%     -587  hold 5 · gap_stop
+    MAS    LONG     87.24 ->           gross  -6.10%  net  -6.38%     -638  hold 5 · gap_stop
+    DLTR   LONG    144.57 ->           gross  -6.89%  net  -7.17%     -717  hold 5 · gap_stop
+    ZTS    LONG     84.87 ->           gross  -6.92%  net  -7.20%     -720  hold 5 · gap_stop
+
+========================================================================================================
+Fri 06 Nov   33 trades, -1,916
+  GAP-BAND FADE         10 trades  day    -971  cum   -2,423  win  30%
+    AVGO   SHORT   304.33 ->   293.09  gross  +3.69%  net  +3.51%     +351  gap 6.8%
+    DELL   SHORT   339.97 ->   328.58  gross  +3.35%  net  +3.17%     +317  gap 9.3%
+    MNST   LONG     45.42 ->    45.69  gross  +0.59%  net  +0.41%      +41  gap -7.9%
+    CAT    SHORT   558.55 ->   558.62  gross  -0.01%  net  -0.19%      -19  gap 3.3%
+    CHTR   LONG    118.99 ->   118.03  gross  -0.81%  net  -0.99%      -99  gap -8.0%
+    ABNB   SHORT   187.59 ->   190.02  gross  -1.29%  net  -1.47%     -147  gap 13.0%
+    SMCI   SHORT    28.39 ->    28.76  gross  -1.30%  net  -1.48%     -148  gap 6.4%
+    ANET   SHORT   167.34 ->   170.75  gross  -2.04%  net  -2.22%     -222  gap 8.5%
+    AMD    SHORT   434.77 ->   449.03  gross  -3.28%  net  -3.46%     -346  gap 10.4%
+    COHR   SHORT   180.50 ->   192.81  gross  -6.82%  net  -7.00%     -700  gap 11.7%
+  OPENING-RANGE BIAS    13 trades  day    -879  cum   +2,115  win  23%
+    MCHP   SHORT    60.76 ->    58.34  gross  +3.97%  net  +3.79%     +379  bias stop
+    AVGO   SHORT   302.88 ->   293.09  gross  +3.23%  net  +3.05%     +305  bias stop
+    KO     LONG     94.08 ->    95.68  gross  +1.70%  net  +1.52%     +152  bias stop
+    CAT    SHORT   557.95 ->   558.62  gross  -0.12%  net  -0.30%      -30  bias stop
+    AKAM   SHORT    82.62 ->    82.94  gross  -0.39%  net  -0.57%      -57  bias stop
+    MNST   LONG     46.00 ->    45.69  gross  -0.67%  net  -0.85%      -85  bias stop
+    HUBB   SHORT   425.62 ->   429.45  gross  -0.90%  net  -1.08%     -108  bias stop
+    AXON   SHORT   310.01 ->   312.88  gross  -0.93%  net  -1.11%     -111  bias stop
+    WMT    SHORT   123.45 ->   125.46  gross  -1.63%  net  -1.81%     -181  bias stop
+    ANET   SHORT   167.22 ->   170.75  gross  -2.11%  net  -2.29%     -229  bias stop
+    CHTR   LONG    120.68 ->   118.03  gross  -2.20%  net  -2.38%     -238  bias stop
+    ABNB   SHORT   184.66 ->   190.02  gross  -2.90%  net  -3.08%     -308  bias stop
+    NVDA   LONG    193.47 ->   186.68  gross  -3.51%  net  -3.69%     -369  bias stop
+  TOP-20 DOJI            9 trades  day    -165  cum   +2,969  win  33%
+    MCHP   SHORT    60.75 ->    58.34  gross  +3.97%  net  +3.79%     +379  bias stop
+    AVGO   SHORT   302.87 ->   293.09  gross  +3.23%  net  +3.05%     +305  bias stop
+    KO     LONG     94.08 ->    95.68  gross  +1.70%  net  +1.52%     +152  bias stop
+    CAT    SHORT   557.95 ->   558.62  gross  -0.12%  net  -0.30%      -30  bias stop
+    MNST   LONG     46.00 ->    45.69  gross  -0.67%  net  -0.85%      -85  bias stop
+    AXON   SHORT   310.00 ->   312.88  gross  -0.93%  net  -1.11%     -111  bias stop
+    ANET   SHORT   167.22 ->   170.75  gross  -2.11%  net  -2.29%     -229  bias stop
+    CHTR   LONG    120.69 ->   118.03  gross  -2.20%  net  -2.38%     -238  bias stop
+    ABNB   SHORT   184.66 ->   190.02  gross  -2.90%  net  -3.08%     -308  bias stop
+  MOMENTUM BURST         1 trades  day     +99  cum  -12,124  win 100%
+    VRSK   LONG    203.93 ->           gross  +1.17%  net  +0.99%      +99  hold 5 · time
+
+========================================================================================================
+Mon 09 Nov   29 trades, -3,780
+  GAP-BAND FADE          5 trades  day  -2,311  cum   -4,735  win  20%
+    NVDA   LONG    174.60 ->   178.60  gross  +2.29%  net  +2.11%     +211  gap -7.3%
+    AKAM   LONG     81.11 ->    80.30  gross  -1.00%  net  -1.18%     -118  gap -5.1%
+    NRG    SHORT    92.11 ->    97.47  gross  -5.82%  net  -6.00%     -600  gap 5.9%
+    AMD    SHORT   470.33 ->   509.02  gross  -8.23%  net  -8.41%     -841  gap 5.4%
+    CEG    SHORT   252.22 ->   276.09  gross  -9.46%  net  -9.64%     -964  gap 4.3%
+  OPENING-RANGE BIAS    13 trades  day    -971  cum   +1,144  win  38%
+    AVGO   LONG    310.94 ->   319.48  gross  +2.75%  net  +2.57%     +257  bias stop
+    NVDA   LONG    175.22 ->   178.60  gross  +1.93%  net  +1.75%     +175  bias stop
+    JBHT   LONG    220.39 ->   224.23  gross  +1.74%  net  +1.56%     +156  bias stop
+    FSLR   SHORT   194.55 ->   191.59  gross  +1.52%  net  +1.34%     +134  bias stop
+    UAL    LONG    119.96 ->   120.44  gross  +0.40%  net  +0.22%      +22  bias stop
+    DAL    LONG     91.70 ->    91.81  gross  +0.11%  net  -0.07%       -7  bias stop
+    FERG   LONG    261.99 ->   259.79  gross  -0.84%  net  -1.02%     -102  bias stop
+    WMT    SHORT   124.29 ->   125.60  gross  -1.05%  net  -1.23%     -123  bias stop
+    AKAM   LONG     81.48 ->    80.30  gross  -1.45%  net  -1.63%     -163  bias stop
+    AMZN   LONG    273.64 ->   267.00  gross  -2.43%  net  -2.61%     -261  bias stop
+    GOOG   LONG    294.01 ->   286.03  gross  -2.71%  net  -2.89%     -289  bias stop
+    ABNB   LONG    196.86 ->   190.34  gross  -3.31%  net  -3.49%     -349  bias stop
+    HUM    LONG    440.99 ->   423.21  gross  -4.03%  net  -4.21%     -421  bias stop
+  TOP-20 DOJI           10 trades  day    -840  cum   +2,129  win  30%
+    AVGO   LONG    310.93 ->   319.48  gross  +2.75%  net  +2.57%     +257  bias stop
+    NVDA   LONG    175.22 ->   178.60  gross  +1.93%  net  +1.75%     +175  bias stop
+    UAL    LONG    119.96 ->   120.44  gross  +0.40%  net  +0.22%      +22  bias stop
+    DAL    LONG     91.70 ->    91.81  gross  +0.11%  net  -0.07%       -7  bias stop
+    FERG   LONG    261.99 ->   259.79  gross  -0.84%  net  -1.02%     -102  bias stop
+    WMT    SHORT   124.29 ->   125.60  gross  -1.05%  net  -1.23%     -123  bias stop
+    AKAM   LONG     81.48 ->    80.30  gross  -1.45%  net  -1.63%     -163  bias stop
+    AMZN   LONG    273.65 ->   267.00  gross  -2.43%  net  -2.61%     -261  bias stop
+    GOOG   LONG    294.00 ->   286.03  gross  -2.71%  net  -2.89%     -289  bias stop
+    ABNB   LONG    196.86 ->   190.34  gross  -3.31%  net  -3.49%     -349  bias stop
+  MOMENTUM BURST         1 trades  day    +343  cum  -11,781  win 100%
+    VTRS   LONG     20.11 ->           gross  +3.61%  net  +3.43%     +343  hold 5 · time
+
+========================================================================================================
+Tue 10 Nov   37 trades, -4,780
+  GAP-BAND FADE          4 trades  day     +13  cum   -4,721  win  75%
+    GEV    LONG    784.29 ->   796.69  gross  +1.58%  net  +1.40%     +140  gap -8.9%
+    CAT    LONG    576.68 ->   584.47  gross  +1.35%  net  +1.17%     +117  gap -4.9%
+    VRT    LONG    193.78 ->   194.19  gross  +0.21%  net  +0.03%       +3  gap -6.0%
+    COHR   LONG    219.76 ->   214.73  gross  -2.29%  net  -2.47%     -247  gap -4.5%
+  OPENING-RANGE BIAS    13 trades  day  -1,396  cum     -252  win  46%
+    AKAM   LONG     80.18 ->    83.82  gross  +4.54%  net  +4.36%     +436  bias stop
+    NVDA   SHORT   170.93 ->   168.78  gross  +1.25%  net  +1.07%     +107  bias stop
+    CAT    LONG    577.80 ->   584.47  gross  +1.15%  net  +0.97%      +97  bias stop
+    AMD    LONG    509.89 ->   515.49  gross  +1.10%  net  +0.92%      +92  bias stop
+    GEV    LONG    788.75 ->   796.69  gross  +1.01%  net  +0.83%      +83  bias stop
+    VRT    LONG    193.78 ->   194.19  gross  +0.21%  net  +0.03%       +3  bias stop
+    AIZ    SHORT   316.93 ->   322.19  gross  -1.66%  net  -1.84%     -184  bias stop
+    FTV    SHORT    66.61 ->    67.74  gross  -1.70%  net  -1.88%     -188  bias stop
+    NWS    SHORT    29.27 ->    29.82  gross  -1.86%  net  -2.04%     -204  bias stop
+    SKYD   SHORT     7.88 ->     8.04  gross  -2.03%  net  -2.21%     -221  bias stop
+    COHR   LONG    220.37 ->   214.73  gross  -2.56%  net  -2.74%     -274  bias stop
+    OXY    SHORT    54.20 ->    56.89  gross  -4.96%  net  -5.14%     -514  bias stop
+    DOW    SHORT    29.66 ->    31.48  gross  -6.12%  net  -6.30%     -630  bias stop
+  TOP-20 DOJI           11 trades  day  -1,629  cum     +500  win  45%
+    NVDA   SHORT   170.92 ->   168.78  gross  +1.25%  net  +1.07%     +107  bias stop
+    CAT    LONG    577.83 ->   584.47  gross  +1.15%  net  +0.97%      +97  bias stop
+    AMD    LONG    509.88 ->   515.49  gross  +1.10%  net  +0.92%      +92  bias stop
+    GEV    LONG    788.72 ->   796.69  gross  +1.01%  net  +0.83%      +83  bias stop
+    VRT    LONG    193.78 ->   194.19  gross  +0.21%  net  +0.03%       +3  bias stop
+    AIZ    SHORT   316.93 ->   322.19  gross  -1.66%  net  -1.84%     -184  bias stop
+    FTV    SHORT    66.61 ->    67.74  gross  -1.70%  net  -1.88%     -188  bias stop
+    SKYD   SHORT     7.88 ->     8.04  gross  -2.03%  net  -2.21%     -221  bias stop
+    COHR   LONG    220.37 ->   214.73  gross  -2.56%  net  -2.74%     -274  bias stop
+    OXY    SHORT    54.20 ->    56.89  gross  -4.96%  net  -5.14%     -514  bias stop
+    DOW    SHORT    29.66 ->    31.47  gross  -6.12%  net  -6.30%     -630  bias stop
+  MOMENTUM BURST         9 trades  day  -1,768  cum  -13,549  win  11%
+    CDW    LONG    164.70 ->           gross  +0.69%  net  +0.51%      +51  hold 5 · time
+    IDXX   LONG    700.00 ->           gross  +0.11%  net  -0.07%       -7  hold 5 · time
+    LUV    LONG     46.66 ->           gross  -0.45%  net  -0.63%      -63  hold 5 · time
+    MAS    LONG     85.14 ->           gross  -0.62%  net  -0.80%      -80  hold 5 · time
+    BBY    LONG    104.00 ->           gross  -0.63%  net  -0.81%      -81  hold 5 · time
+    DD     LONG    153.87 ->           gross  -2.57%  net  -2.75%     -275  hold 5 · time
+    IR     LONG     86.21 ->           gross  -3.20%  net  -3.38%     -338  hold 5 · time
+    EMR    LONG    167.86 ->           gross  -4.28%  net  -4.46%     -446  hold 5 · time
+    CCL    LONG     30.84 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+
+========================================================================================================
+Wed 11 Nov   27 trades, -4,506
+  GAP-BAND FADE          5 trades  day  -1,498  cum   -6,219  win   0%
+    COHR   SHORT   232.24 ->   234.61  gross  -1.02%  net  -1.20%     -120  gap 9.7%
+    LRCX   SHORT   232.40 ->   235.71  gross  -1.42%  net  -1.60%     -160  gap 6.3%
+    MRVL   SHORT   165.20 ->   168.74  gross  -2.14%  net  -2.32%     -232  gap 8.3%
+    AMD    SHORT   532.23 ->   552.96  gross  -3.89%  net  -4.07%     -407  gap 5.4%
+    MU     SHORT   768.97 ->   812.00  gross  -5.60%  net  -5.78%     -578  gap 7.2%
+  OPENING-RANGE BIAS    12 trades  day  -1,397  cum   -1,649  win  33%
+    BE     LONG    205.88 ->   209.53  gross  +1.77%  net  +1.59%     +159  bias stop
+    CBOE   LONG    365.00 ->   369.71  gross  +1.29%  net  +1.11%     +111  bias stop
+    DD     SHORT   157.56 ->   155.65  gross  +1.21%  net  +1.03%     +103  bias stop
+    RSG    LONG    248.59 ->   249.25  gross  +0.27%  net  +0.09%       +9  bias stop
+    COST   LONG   1090.83 ->  1087.52  gross  -0.30%  net  -0.48%      -48  bias stop
+    CSCO   LONG    101.40 ->   100.83  gross  -0.56%  net  -0.74%      -74  bias stop
+    NVDA   LONG    174.96 ->   173.85  gross  -0.63%  net  -0.81%      -81  bias stop
+    COHR   SHORT   231.79 ->   234.61  gross  -1.22%  net  -1.40%     -140  bias stop
+    LRCX   SHORT   231.91 ->   235.71  gross  -1.64%  net  -1.82%     -182  bias stop
+    MRVL   SHORT   165.11 ->   168.74  gross  -2.20%  net  -2.38%     -238  bias stop
+    AMD    SHORT   531.00 ->   552.96  gross  -4.14%  net  -4.32%     -432  bias stop
+    MU     SHORT   768.51 ->   812.00  gross  -5.66%  net  -5.84%     -584  bias stop
+  TOP-20 DOJI           10 trades  day  -1,611  cum   -1,111  win  20%
+    BE     LONG    205.89 ->   209.53  gross  +1.77%  net  +1.59%     +159  bias stop
+    RSG    LONG    248.58 ->   249.25  gross  +0.27%  net  +0.09%       +9  bias stop
+    COST   LONG   1090.79 ->  1087.52  gross  -0.30%  net  -0.48%      -48  bias stop
+    CSCO   LONG    101.40 ->   100.83  gross  -0.56%  net  -0.74%      -74  bias stop
+    NVDA   LONG    174.95 ->   173.85  gross  -0.63%  net  -0.81%      -81  bias stop
+    COHR   SHORT   231.78 ->   234.61  gross  -1.22%  net  -1.40%     -140  bias stop
+    LRCX   SHORT   231.91 ->   235.71  gross  -1.64%  net  -1.82%     -182  bias stop
+    MRVL   SHORT   165.11 ->   168.74  gross  -2.20%  net  -2.38%     -238  bias stop
+    AMD    SHORT   530.98 ->   552.96  gross  -4.14%  net  -4.32%     -432  bias stop
+    MU     SHORT   768.50 ->   812.00  gross  -5.66%  net  -5.84%     -584  bias stop
+  MOMENTUM BURST        no trade (scanned)
+
+========================================================================================================
+Thu 12 Nov   35 trades, +5,947
+  GAP-BAND FADE          8 trades  day  +2,141  cum   -4,078  win  88%
+    DELL   LONG    349.21 ->   371.35  gross  +6.34%  net  +6.16%     +616  gap -10.1%
+    NVDA   LONG    156.26 ->   166.04  gross  +6.26%  net  +6.08%     +608  gap -13.1%
+    SNDK   LONG    901.30 ->   937.14  gross  +3.98%  net  +3.80%     +380  gap -9.3%
+    COHR   LONG    223.63 ->   232.15  gross  +3.81%  net  +3.63%     +363  gap -8.8%
+    LITE   LONG    613.56 ->   624.47  gross  +1.78%  net  +1.60%     +160  gap -8.5%
+    BE     LONG    198.51 ->   201.96  gross  +1.74%  net  +1.56%     +156  gap -6.5%
+    APH    LONG     78.77 ->    79.68  gross  +1.16%  net  +0.98%      +98  gap -4.0%
+    SMCI   LONG     27.59 ->    26.98  gross  -2.21%  net  -2.39%     -239  gap -10.3%
+  OPENING-RANGE BIAS    14 trades  day  +1,937  cum     +288  win  71%
+    DELL   LONG    349.56 ->   371.35  gross  +6.23%  net  +6.05%     +605  bias stop
+    NVDA   LONG    156.33 ->   166.04  gross  +6.21%  net  +6.03%     +603  bias stop
+    SNDK   LONG    905.89 ->   937.14  gross  +3.45%  net  +3.27%     +327  bias stop
+    COHR   LONG    224.55 ->   232.15  gross  +3.38%  net  +3.20%     +320  bias stop
+    ETN    LONG    352.93 ->   359.09  gross  +1.75%  net  +1.57%     +157  bias stop
+    LITE   LONG    614.54 ->   624.47  gross  +1.62%  net  +1.44%     +144  bias stop
+    BE     LONG    199.39 ->   201.96  gross  +1.29%  net  +1.11%     +111  bias stop
+    APH    LONG     78.82 ->    79.68  gross  +1.09%  net  +0.91%      +91  bias stop
+    AVGO   LONG    361.88 ->   364.38  gross  +0.69%  net  +0.51%      +51  bias stop
+    GOOGL  LONG    296.85 ->   298.75  gross  +0.64%  net  +0.46%      +46  bias stop
+    JNJ    SHORT   283.49 ->   283.56  gross  -0.02%  net  -0.20%      -20  bias stop
+    XEL    SHORT    81.26 ->    81.50  gross  -0.30%  net  -0.48%      -48  bias stop
+    DIS    LONG    120.13 ->   118.24  gross  -1.57%  net  -1.75%     -175  bias stop
+    SMCI   LONG     27.69 ->    26.98  gross  -2.56%  net  -2.74%     -274  bias stop
+  TOP-20 DOJI           12 trades  day  +2,161  cum   +1,050  win  83%
+    DELL   LONG    349.57 ->   371.35  gross  +6.23%  net  +6.05%     +605  bias stop
+    NVDA   LONG    156.33 ->   166.04  gross  +6.21%  net  +6.03%     +603  bias stop
+    SNDK   LONG    905.89 ->   937.14  gross  +3.45%  net  +3.27%     +327  bias stop
+    COHR   LONG    224.56 ->   232.15  gross  +3.38%  net  +3.20%     +320  bias stop
+    ETN    LONG    352.91 ->   359.09  gross  +1.75%  net  +1.57%     +157  bias stop
+    LITE   LONG    614.51 ->   624.47  gross  +1.62%  net  +1.44%     +144  bias stop
+    BE     LONG    199.39 ->   201.96  gross  +1.29%  net  +1.11%     +111  bias stop
+    APH    LONG     78.82 ->    79.68  gross  +1.09%  net  +0.91%      +91  bias stop
+    AVGO   LONG    361.88 ->   364.38  gross  +0.69%  net  +0.51%      +51  bias stop
+    GOOGL  LONG    296.85 ->   298.75  gross  +0.64%  net  +0.46%      +46  bias stop
+    JNJ    SHORT   283.50 ->   283.56  gross  -0.02%  net  -0.20%      -20  bias stop
+    SMCI   LONG     27.69 ->    26.98  gross  -2.56%  net  -2.74%     -274  bias stop
+  MOMENTUM BURST         1 trades  day    -293  cum  -13,841  win   0%
+    REGN   LONG    972.30 ->           gross  -2.75%  net  -2.93%     -293  hold 5 · time
+
+========================================================================================================
+Fri 13 Nov   23 trades, -5
+  GAP-BAND FADE         no trade (scanned)
+  OPENING-RANGE BIAS    13 trades  day    -187  cum     +101  win  46%
+    CSCO   SHORT    98.95 ->    95.64  gross  +3.35%  net  +3.17%     +317  bias stop
+    WSM    LONG    248.26 ->   254.20  gross  +2.39%  net  +2.21%     +221  bias stop
+    TSLA   SHORT   396.40 ->   390.14  gross  +1.58%  net  +1.40%     +140  bias stop
+    NVDA   SHORT   165.38 ->   162.82  gross  +1.55%  net  +1.37%     +137  bias stop
+    KDP    LONG     36.19 ->    36.34  gross  +0.41%  net  +0.23%      +23  bias stop
+    PANW   SHORT   322.96 ->   322.10  gross  +0.27%  net  +0.09%       +9  bias stop
+    CRWD   SHORT   226.48 ->   226.61  gross  -0.06%  net  -0.24%      -24  bias stop
+    PLD    LONG    129.27 ->   128.73  gross  -0.42%  net  -0.60%      -60  bias stop
+    DPZ    SHORT   339.20 ->   341.84  gross  -0.78%  net  -0.96%      -96  bias stop
+    NFLX   LONG     62.95 ->    62.15  gross  -1.27%  net  -1.45%     -145  bias stop
+    CBOE   SHORT   370.35 ->   375.78  gross  -1.47%  net  -1.65%     -165  bias stop
+    COIN   LONG    129.56 ->   127.62  gross  -1.50%  net  -1.68%     -168  bias stop
+    SCHW   SHORT    89.77 ->    92.99  gross  -3.59%  net  -3.77%     -377  bias stop
+  TOP-20 DOJI           10 trades  day    +182  cum   +1,232  win  60%
+    CSCO   SHORT    98.95 ->    95.64  gross  +3.35%  net  +3.17%     +317  bias stop
+    WSM    LONG    248.27 ->   254.20  gross  +2.39%  net  +2.21%     +221  bias stop
+    TSLA   SHORT   396.40 ->   390.14  gross  +1.58%  net  +1.40%     +140  bias stop
+    NVDA   SHORT   165.38 ->   162.82  gross  +1.55%  net  +1.37%     +137  bias stop
+    KDP    LONG     36.19 ->    36.34  gross  +0.41%  net  +0.23%      +23  bias stop
+    PANW   SHORT   322.97 ->   322.10  gross  +0.27%  net  +0.09%       +9  bias stop
+    CRWD   SHORT   226.47 ->   226.61  gross  -0.06%  net  -0.24%      -24  bias stop
+    DPZ    SHORT   339.19 ->   341.84  gross  -0.78%  net  -0.96%      -96  bias stop
+    COIN   LONG    129.56 ->   127.62  gross  -1.50%  net  -1.68%     -168  bias stop
+    SCHW   SHORT    89.77 ->    92.99  gross  -3.59%  net  -3.77%     -377  bias stop
+  MOMENTUM BURST        no trade (scanned)
+
+========================================================================================================
+Mon 16 Nov   29 trades, -2,200
+  GAP-BAND FADE          2 trades  day    -209  cum   -4,287  win   0%
+    COIN   LONG    120.50 ->   119.83  gross  -0.55%  net  -0.73%      -73  gap -6.5%
+    AMD    LONG    510.35 ->   504.37  gross  -1.17%  net  -1.35%     -135  gap -5.7%
+  OPENING-RANGE BIAS    15 trades  day  -1,055  cum     -954  win  27%
+    TTWO   SHORT   225.05 ->   213.48  gross  +5.14%  net  +4.96%     +496  bias stop
+    NVDA   SHORT   158.16 ->   156.16  gross  +1.26%  net  +1.08%     +108  bias stop
+    TSN    LONG     63.20 ->    63.96  gross  +1.20%  net  +1.02%     +102  bias stop
+    OKE    SHORT    88.78 ->    88.11  gross  +0.75%  net  +0.57%      +57  bias stop
+    DIS    SHORT   118.78 ->   118.73  gross  +0.05%  net  -0.13%      -13  bias stop
+    PG     LONG    173.33 ->   173.15  gross  -0.10%  net  -0.28%      -28  bias stop
+    CL     LONG    101.15 ->   100.99  gross  -0.16%  net  -0.34%      -34  bias stop
+    FANG   SHORT   177.12 ->   177.47  gross  -0.20%  net  -0.38%      -38  bias stop
+    ERIE   LONG    280.00 ->   276.05  gross  -1.41%  net  -1.59%     -159  bias stop
+    COIN   LONG    121.80 ->   119.83  gross  -1.62%  net  -1.80%     -180  bias stop
+    AMD    LONG    514.31 ->   504.37  gross  -1.93%  net  -2.11%     -211  bias stop
+    ABBV   LONG    301.10 ->   294.59  gross  -2.16%  net  -2.34%     -234  bias stop
+    JNJ    LONG    290.08 ->   282.77  gross  -2.52%  net  -2.70%     -270  bias stop
+    LLY    LONG   1473.63 ->  1434.38  gross  -2.66%  net  -2.84%     -284  bias stop
+    GEV    LONG    791.23 ->   763.54  gross  -3.50%  net  -3.68%     -368  bias stop
+  TOP-20 DOJI           11 trades  day    -694  cum     +538  win  18%
+    TTWO   SHORT   225.05 ->   213.48  gross  +5.14%  net  +4.96%     +496  bias stop
+    TSN    LONG     63.20 ->    63.96  gross  +1.20%  net  +1.02%     +102  bias stop
+    DIS    SHORT   118.79 ->   118.73  gross  +0.05%  net  -0.13%      -13  bias stop
+    PG     LONG    173.32 ->   173.15  gross  -0.10%  net  -0.28%      -28  bias stop
+    CL     LONG    101.15 ->   100.99  gross  -0.16%  net  -0.34%      -34  bias stop
+    FANG   SHORT   177.12 ->   177.47  gross  -0.20%  net  -0.38%      -38  bias stop
+    COIN   LONG    121.80 ->   119.83  gross  -1.62%  net  -1.80%     -180  bias stop
+    AMD    LONG    514.30 ->   504.37  gross  -1.93%  net  -2.11%     -211  bias stop
+    ABBV   LONG    301.09 ->   294.59  gross  -2.16%  net  -2.34%     -234  bias stop
+    JNJ    LONG    290.08 ->   282.77  gross  -2.52%  net  -2.70%     -270  bias stop
+    LLY    LONG   1473.58 ->  1434.38  gross  -2.66%  net  -2.84%     -284  bias stop
+  MOMENTUM BURST         1 trades  day    -242  cum  -14,084  win   0%
+    STE    LONG    265.49 ->           gross  -2.24%  net  -2.42%     -242  hold 5 · time
+
+========================================================================================================
+Tue 17 Nov   29 trades, -2,961
+  GAP-BAND FADE          2 trades  day     -80  cum   -4,366  win   0%
+    COHR   SHORT   211.28 ->   210.99  gross  +0.14%  net  -0.04%       -4  gap 5.6%
+    HD     LONG    341.13 ->   339.17  gross  -0.57%  net  -0.75%      -75  gap -3.6%
+  OPENING-RANGE BIAS    13 trades  day  -1,533  cum   -2,487  win  46%
+    CRM    SHORT   205.60 ->   194.63  gross  +5.34%  net  +5.16%     +516  bias stop
+    BBY    SHORT   100.27 ->    98.44  gross  +1.83%  net  +1.65%     +165  bias stop
+    JPM    SHORT   332.43 ->   329.99  gross  +0.73%  net  +0.55%      +55  bias stop
+    MRNA   SHORT   208.05 ->   206.77  gross  +0.62%  net  +0.44%      +44  bias stop
+    UNH    SHORT   391.22 ->   389.75  gross  +0.38%  net  +0.20%      +20  bias stop
+    META   SHORT   619.81 ->   618.67  gross  +0.18%  net  +0.00%       +0  bias stop
+    COST   LONG   1120.28 ->  1110.12  gross  -0.91%  net  -1.09%     -109  bias stop
+    HD     LONG    342.86 ->   339.17  gross  -1.08%  net  -1.26%     -126  bias stop
+    CVS    SHORT    84.73 ->    85.81  gross  -1.27%  net  -1.45%     -145  bias stop
+    PEP    LONG    143.89 ->   142.04  gross  -1.29%  net  -1.47%     -147  bias stop
+    CCL    LONG     29.00 ->    28.17  gross  -2.86%  net  -3.04%     -304  bias stop
+    DIS    LONG    120.83 ->   116.94  gross  -3.22%  net  -3.40%     -340  bias stop
+    NKE    LONG     40.49 ->    35.86  gross -11.43%  net -11.61%   -1,161  bias stop
+  TOP-20 DOJI           11 trades  day  -1,283  cum     -745  win  36%
+    CRM    SHORT   205.61 ->   194.63  gross  +5.34%  net  +5.16%     +516  bias stop
+    BBY    SHORT   100.28 ->    98.44  gross  +1.83%  net  +1.65%     +165  bias stop
+    MRNA   SHORT   208.06 ->   206.77  gross  +0.62%  net  +0.44%      +44  bias stop
+    UNH    SHORT   391.24 ->   389.75  gross  +0.38%  net  +0.20%      +20  bias stop
+    META   SHORT   619.79 ->   618.67  gross  +0.18%  net  +0.00%       +0  bias stop
+    COST   LONG   1120.31 ->  1110.12  gross  -0.91%  net  -1.09%     -109  bias stop
+    HD     LONG    342.87 ->   339.17  gross  -1.08%  net  -1.26%     -126  bias stop
+    CVS    SHORT    84.73 ->    85.81  gross  -1.27%  net  -1.45%     -145  bias stop
+    PEP    LONG    143.90 ->   142.04  gross  -1.29%  net  -1.47%     -147  bias stop
+    DIS    LONG    120.83 ->   116.94  gross  -3.22%  net  -3.40%     -340  bias stop
+    NKE    LONG     40.49 ->    35.86  gross -11.43%  net -11.61%   -1,161  bias stop
+  MOMENTUM BURST         3 trades  day     -65  cum  -14,149  win  67%
+    TSCO   LONG     37.88 ->           gross  +3.02%  net  +2.84%     +284  hold 5 · time
+    TSN    LONG     63.01 ->           gross  +1.97%  net  +1.79%     +179  hold 5 · time
+    CNC    LONG     73.15 ->           gross  -5.00%  net  -5.28%     -528  hold 5 · stop
+
+========================================================================================================
+Wed 18 Nov   30 trades, +1,636
+  GAP-BAND FADE          2 trades  day    +412  cum   -3,954  win 100%
+    LOW    LONG    215.94 ->   222.79  gross  +3.17%  net  +2.99%     +299  gap -3.8%
+    TXT    SHORT    83.89 ->    82.79  gross  +1.31%  net  +1.13%     +113  gap 4.8%
+  OPENING-RANGE BIAS    15 trades  day    +537  cum   -1,950  win  60%
+    NVDA   SHORT   157.42 ->   150.86  gross  +4.17%  net  +3.99%     +399  bias stop
+    LOW    LONG    216.71 ->   222.79  gross  +2.81%  net  +2.63%     +263  bias stop
+    MKC    LONG     45.56 ->    46.33  gross  +1.68%  net  +1.50%     +150  bias stop
+    TJX    LONG    138.98 ->   140.29  gross  +0.94%  net  +0.76%      +76  bias stop
+    NEM    SHORT   105.50 ->   104.53  gross  +0.92%  net  +0.74%      +74  bias stop
+    P      SHORT   101.73 ->   100.96  gross  +0.76%  net  +0.58%      +58  bias stop
+    WELL   LONG    245.86 ->   247.25  gross  +0.56%  net  +0.38%      +38  bias stop
+    HD     LONG    335.82 ->   337.67  gross  +0.55%  net  +0.37%      +37  bias stop
+    TXT    SHORT    83.06 ->    82.79  gross  +0.33%  net  +0.15%      +15  bias stop
+    TGT    LONG    165.68 ->   165.96  gross  +0.17%  net  -0.01%       -1  bias stop
+    FCX    SHORT    51.44 ->    51.45  gross  -0.02%  net  -0.20%      -20  bias stop
+    CRM    SHORT   189.34 ->   190.43  gross  -0.57%  net  -0.75%      -75  bias stop
+    KO     LONG     98.67 ->    98.08  gross  -0.59%  net  -0.77%      -77  bias stop
+    COF    LONG    187.20 ->   184.24  gross  -1.58%  net  -1.76%     -176  bias stop
+    TTWO   LONG    221.00 ->   216.49  gross  -2.04%  net  -2.22%     -222  bias stop
+  TOP-20 DOJI           13 trades  day    +687  cum      -58  win  62%
+    NVDA   SHORT   157.42 ->   150.86  gross  +4.17%  net  +3.99%     +399  bias stop
+    LOW    LONG    216.70 ->   222.79  gross  +2.81%  net  +2.63%     +263  bias stop
+    MKC    LONG     45.56 ->    46.33  gross  +1.68%  net  +1.50%     +150  bias stop
+    TJX    LONG    138.98 ->   140.29  gross  +0.94%  net  +0.76%      +76  bias stop
+    P      SHORT   101.73 ->   100.96  gross  +0.76%  net  +0.58%      +58  bias stop
+    WELL   LONG    245.87 ->   247.25  gross  +0.56%  net  +0.38%      +38  bias stop
+    HD     LONG    335.82 ->   337.67  gross  +0.55%  net  +0.37%      +37  bias stop
+    TXT    SHORT    83.06 ->    82.79  gross  +0.33%  net  +0.15%      +15  bias stop
+    TGT    LONG    165.68 ->   165.96  gross  +0.17%  net  -0.01%       -1  bias stop
+    FCX    SHORT    51.44 ->    51.45  gross  -0.02%  net  -0.20%      -20  bias stop
+    CRM    SHORT   189.35 ->   190.43  gross  -0.57%  net  -0.75%      -75  bias stop
+    KO     LONG     98.67 ->    98.08  gross  -0.59%  net  -0.77%      -77  bias stop
+    COF    LONG    187.20 ->   184.24  gross  -1.58%  net  -1.76%     -176  bias stop
+  MOMENTUM BURST        no trade (scanned)
+

@@ -1,0 +1,60 @@
+book: 312 trades, 106 sessions (0 dropped)
+sanity: 09:35 entry + cost vs book pnl max 0.00pp, exact 312/312
+full book: +0.21% net  [-0.28, +0.74]  win 51.9%  n=312
+
+--- where the opening bar closed, in the fade direction ---
+  e = distance from the fade-side extreme as a fraction of the bar's range
+  overall: median 0.17, quartiles 0.07 / 0.32   at the extreme (e=0): 13 trades
+  closed in the top/bottom 10% of its range: 100 (32%)   top/bottom 20%: 167 (54%)
+  LONG  n=149  median e 0.16, e<=0.10: 32%, mean net +0.30%
+  SHORT n=163  median e 0.17, e<=0.10: 32%, mean net +0.13%
+  the trades variant C skipped (never came back to the range edge) were expected to sit high on e -- see the overlap block below
+
+--- FILTER AS ASKED: skip trades that closed at the fade-side extreme ---
+rule                        kept  skipped    net%         95% CI (net)   win%  skipped mean
+skip e <= 0.00               299       13    0.21       [-0.31, +0.75]   51.8         +0.23
+skip e <= 0.05               255       57    0.28       [-0.28, +0.84]   52.2         -0.09
+skip e <= 0.10               212      100    0.33       [-0.30, +1.01]   53.8         -0.05
+skip e <= 0.20               145      167    0.33       [-0.53, +1.19]   53.1         +0.11
+skip e <= 0.30                85      227    0.53       [-0.53, +1.64]   56.5         +0.09
+skip e <= 0.50                27      285    1.60       [-0.08, +3.44]   74.1         +0.08
+  (full book)                312        0    0.21       [-0.28, +0.74]   51.9
+
+--- COMPLEMENT: keep only the extreme-closers, which is what C refused ---
+rule                        kept  skipped    net%         95% CI (net)   win%  skipped mean
+keep e <= 0.00                13      299    0.23       [-1.45, +1.54]   53.8         +0.21
+keep e <= 0.05                57      255   -0.09       [-1.05, +0.86]   50.9         +0.28
+keep e <= 0.10               100      212   -0.05       [-0.88, +0.74]   48.0         +0.33
+keep e <= 0.20               167      145    0.11       [-0.45, +0.68]   50.9         +0.33
+keep e <= 0.30               227       85    0.09       [-0.41, +0.58]   50.2         +0.53
+
+--- simpler proxies ---
+  (a) large opening-bar move AGAINST the fade, absolute size
+rule                        kept    net%         95% CI (net)   win%  skipped mean
+skip |move| >= 2%            173    0.33       [-0.24, +0.93]   54.3         +0.05
+skip |move| >= 3%            240    0.28       [-0.27, +0.84]   52.5         -0.04
+skip |move| >= 4%            278    0.24       [-0.29, +0.76]   52.2         -0.00
+skip |move| >= 5%            291    0.17       [-0.38, +0.70]   51.5         +0.76
+  (b) wide opening range as a share of the daily range already used
+skip range >= 0.50x median    12   -1.16       [-2.72, +0.31]   33.3         +0.26
+skip range >= 0.75x median    74   -0.07       [-0.84, +0.71]   52.7         +0.30
+skip range >= 1.00x median   156    0.28       [-0.29, +0.88]   53.8         +0.14
+
+--- overlap with variant C's skipped set ---
+  C traded 264, skipped 48
+  e on C's skipped trades:   median 0.30 (quartiles 0.19 / 0.42)
+  e on C's traded trades:    median 0.15 (quartiles 0.06 / 0.28)
+  of the 48 C skipped, 44 have e > 0.10 (92%)
+  of the 100 with e <= 0.10, 4 were skipped by C
+  does e explain C's skipped trades? mean net% by e bucket
+    e bucket               C traded          C skipped
+    0.00-0.10        +0.21% (n= 83)     -6.46% (n=  4)
+    0.10-0.20        +0.86% (n= 59)     -3.40% (n=  8)
+    0.20-0.30        +0.96% (n= 48)     -3.68% (n= 12)
+    0.30-1.01        +1.87% (n= 61)     -2.85% (n= 24)
+
+--- verdict inputs ---
+  e <= 0.05: n= 57 -0.09% [-1.01, +0.89]   rest n=255 +0.28% [-0.30, +0.84]
+  e <= 0.10: n=100 -0.05% [-0.84, +0.73]   rest n=212 +0.33% [-0.32, +0.99]
+  e <= 0.20: n=167 +0.11% [-0.45, +0.69]   rest n=145 +0.33% [-0.51, +1.19]
+  full book +0.21% [-0.28, +0.74]

@@ -58,3 +58,45 @@ It is stdlib-only and re-derives its own statistics from the stored trade files
 drift from the data. It changes no rule, cut, cost convention or pre-registered
 threshold: it reviews the record and proposes tests, it does not promote either
 book to a live rule. Re-run it after a forward session is logged.
+
+## Follow-ups — `followups.html`
+
+`desk_followups.py` executes the desk review's F2–F10 agenda on the stored
+record and writes `followups.html`:
+
+    python3 desk_followups.py
+
+It answers the ≥6% cell's forward setup (F2, with `docs/PREREG_GE6.md` and
+`data/ge6_forward_log.csv`), the out-of-sample monotonicity test's readiness
+(F3), the RVOL-versus-gap model (F4), the beta- and sector-neutral hedge (F5),
+the queue-position half of the entry question (F6, blocked on quotes), the burst
+post-mortem and its VIX/trend regime split (F7), the square-root impact model at
+$100k and $1m (F8), the funded equity curve (F9), and the declared half-day
+rule (F10). Section 10 describes what the big May winners actually had in common.
+
+It is stdlib-only, reads only the trade files and the cached 1-day/5-minute bars,
+and writes `data/followups_*.csv`, `data/may_winners.csv` and
+`data/ge6_forward_log.csv`. It changes no scanner, settler, cut, cost convention
+or pre-registered threshold; the one rule change is the pre-registration itself.
+
+## Winners versus losers — `winners_losers.html`
+
+`wl_review.py` splits the 390-trade momentum-burst book into the 37 trades that
+made +10% or more gross and the 238 that did not, and measures every field at the
+signal close, before the next open's fill: ADR and its trend, the volume
+contraction before the break, EMA alignment, the news gap and freshness, and the
+signal day's volume spike.
+
+    python3 wl_review.py
+
+It writes `winners_losers.html` and `data/wl_trades.csv`, `wl_groups.csv`,
+`wl_quintiles.csv`, `wl_splits.csv`, `wl_months.csv`. Separation is the rank AUC
+of big winners against losers with a 2,000-draw session-clustered bootstrap, and
+every comparison is repeated inside May and outside it. It is descriptive and
+in-sample: nothing is promoted, and the page says so.
+
+The finding: only the pre-signal base separates, and in the quiet direction —
+3-day volume is 0.78× its 20-day base before a big winner against 0.94× before a
+loser (AUC 0.31, clustered [0.23, 0.41]; 0.32 inside May and 0.32 outside). ADR,
+EMA alignment, the overnight gap and the signal-day RVOL do not separate. PEAD is
+proxied by the gap because there is no earnings calendar on disk.

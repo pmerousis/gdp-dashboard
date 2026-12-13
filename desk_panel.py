@@ -287,7 +287,8 @@ def build() -> str:
     add(f"<style>{CSS}</style></head><body><div class='wrap'>")
 
     add("<div class='topbar'><span class='brand'>Desk review · kept strategies</span>")
-    add(f"<span>built {datetime.now():%Y-%m-%d %H:%M} · data to 2026-11-27 · "
+    data_to = max([t["session"] for t in fade] + [t["session"] for t in burst])
+    add(f"<span>built {datetime.now():%Y-%m-%d %H:%M} · data to {data_to} · "
         f"$10,000 per clip</span></div>")
     add("<h1>What the kept set actually earned, and what to test next</h1>")
     add("<p class='sub'>A quant review of the two books the November review kept. Every figure "
@@ -467,7 +468,7 @@ def build() -> str:
         ("T1", "real round-trip cost", "<span class='neg'>DEAD</span> — full-book interval includes zero at zero cost"),
         ("T2", "executable entry", "<span class='warn'>CONDITIONAL</span> at VWAP, FAIL one bar later"),
         ("T3", "traded policy at measured cost", "<span class='neg'>withdrawn</span> — interval misses zero by $11/session"),
-        ("T4", "forward log", "<span class='warn'>collecting</span> 29/40 trades · kill switch triggered"),
+        ("T4", "forward log", "<span class='warn'>collecting</span> 33/40 trades · kill switch triggered"),
     ]
     for a, b, c in tests:
         add(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>")
@@ -482,8 +483,8 @@ def build() -> str:
         f"<b>forward-only</b> log, the sessions after the book, is {fwd['n']} trades over "
         f"{fwd['sessions']} sessions at {pct(fwd['mean'], 2)}/trade and {fwd['win']:.0f}% win; "
         f"{len(fwd_ge6)} are the ≥6% cell and the rest are the 3–6% band the data says does not pay. "
-        f"T4's <b>merged</b> log — book tail plus forward, 29 trades over 6 sessions — reads "
-        f"−0.985%/trade with a rolling 20-trade profit factor of 0.54 and the kill switch triggered. "
+        f"T4's <b>merged</b> log — book tail plus forward, 33 trades over 9 sessions — reads "
+        f"−1.026%/trade with a rolling 20-trade profit factor of 0.62 and the kill switch triggered. "
         "A kill-switch reading on a mixed population is a stop on the log, not a verdict on the cell.</p>")
 
     # ------------------------------------------------ 6. gates

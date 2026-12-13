@@ -1,0 +1,60 @@
+book: 312 trades, 106 sessions, 2026-05-04..2026-11-11
+priced from data/pm_5m: 312 trades (0 dropped)
+
+=== audit: what is `price`? ===
+  price vs the 09:30 bar's CLOSE:      max diff 0.0000, exact within 1c on 312/312
+  price vs the 09:35 bar's OPEN:       max diff 7.0600, exact within 1c on 88/312
+  price inside the opening bar [l, h]: 312/312
+  opening bars with zero range: 0
+  book gap_pct vs (09:30 open / prior close - 1): max 0.0000pp, median 0.0000pp
+  book bar_pct vs (price / 09:30 open - 1):        max 0.0000pp, median 0.0000pp
+  book open_range_pct vs the opening bar's range under each denominator:
+    (h-l)/open         : max diff 0.0000pp, exact within 0.01pp on 312/312
+    (h-l)/close (price): max diff 0.7974pp, exact within 0.01pp on 8/312
+    (h-l)/mid          : max diff 0.4077pp, exact within 0.01pp on 70/312
+  look-ahead test -- open_range_pct vs the 09:35 bar's move (a lower bound on that bar's range): median 3.18% vs 0.67%, corr 0.23, identical within 0.01pp on 1/312
+
+=== entries: net of 18 bps, close exit ===
+entry                             n    net%         95% CI (net)   win%   med%  total net $
+A  09:35 print (book)           312    0.21       [-0.30, +0.74]   51.9   0.23        6,538
+B  09:40 close                  312    0.06       [-0.39, +0.52]   51.9   0.21        1,794
+C  stop through opening range   264    0.20       [-0.26, +0.64]   50.8   0.02        5,297
+
+=== paired ===
+  B - A (same 312 trades)                      n=312  -0.15pp  [-0.35, +0.04]
+  C - A (triggered subset, different price)    n=264  -0.67pp  [-0.77, -0.58]  *
+
+=== trigger diagnostics (variant C) ===
+  trades that never trigger: 48 (15%)
+  triggered 264: median at 09:35, quartiles 09:35 / 09:40
+  fill at the level 250, at the bar's open when it opened through 14
+  trigger distance from the 09:35 price: median +0.00% (quartiles -0.46 / +0.46)
+
+=== how much the five minutes cost or paid (B - A, per trade) ===
+  price move 09:35 -> 09:40, against the fade side: mean -0.153%, median -0.008%
+  the delay moved against us on 152 trades (49%), for us on 158
+
+=== by side ===
+  LONG: n=149   A +0.30% [-0.32, +0.90] (n=149)   B +0.28% [-0.27, +0.77] (n=149)   C +0.12% [-0.44, +0.65] (n=129)
+  SHORT: n=163   A +0.13% [-0.65, +0.93] (n=163)   B -0.14% [-0.82, +0.58] (n=163)   C +0.27% [-0.41, +1.00] (n=135)
+
+=== where variant C's P&L comes from: selection vs entry price ===
+  C skips 48 trades (15%). Under the book's entry those averaged -3.45% net (median -2.94%, 6% winners), so skipping them adds +0.53pp per book trade
+  on the 264 it keeps, it enters +0.675% worse on average than the 09:35 print (relative to the trade's side), which costs it 0.67pp per trade
+  the two effects nearly cancel: A on all trades +0.21%, C on its subset +0.20%
+  untriggered trades by side: SHORT 28, LONG 20
+
+=== paired, by side ===
+  LONG  B - A            n=149  -0.02pp  [-0.25, +0.20]
+  LONG  C - A (subset)   n=129  -0.68pp  [-0.79, -0.56]  *
+  SHORT B - A            n=163  -0.28pp  [-0.57, +0.02]
+  SHORT C - A (subset)   n=135  -0.67pp  [-0.81, -0.55]  *
+
+=== 10:00 exit instead of the close ===
+  A  09:35 print             n=312  +0.19%  [-0.13, +0.53]  win 55.8%
+  B  09:40 close             n=312  +0.04%  [-0.19, +0.28]  win 52.9%
+  C  opening-range stop      n=264  +0.16%  [-0.11, +0.44]  win 50.8%
+
+=== checks ===
+  A + 18 bps vs book pnl: max 0.00pp, exact 312/312
+  sides against the gap sign: 312/312 (1 means the trade always fades the gap)

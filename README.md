@@ -71,5 +71,5 @@ before this snapshot and passed.
 
 ## History
 
-Branch `freebuff/7d785f54fd1d983928886389`. Not pushed anywhere; `POLYGON_API_KEY` is read
-from the environment and is not present in any file here.
+Branch `freebuff/7d785f54fd1d983928886389`, pushed to the `pmerousis/gdp-dashboard` remote.
+`POLYGON_API_KEY` is read from the environment and is not present in any file here.

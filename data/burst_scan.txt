@@ -1,0 +1,45 @@
+daily panel: 231,720 symbol-days, 502 symbols, 2025-01-02..2026-11-09, 465 sessions
+decided at the close, entered at the next open, no costs, long-only, no stop; universe is today's S&P 500 (survivorship)
+
+=== how often each scan fires ===
+signal                                  events   days  per day
+4% breakout (C/C1>=4, V>V1)               6302    445     13.6
+4% breakout + TI65>=1.05                  2014    355      4.3
+4% breakout + close strength>=0.70        4879    431     10.5
+young TI65 + 4% breakout                   861    277      1.9
+EP: 9M shares + 4% day                    2921    427      6.3
+dollar breakout (C-O>=0.90, V>100k)      68212    463    146.7
+bullish combo (0.90,1M,range,TI)          7698    428     16.6
+ANTS: 3d range<=1.5%, day<=0.3%            120     88      0.3
+
+=== forward returns from the next open (raw / excess of the field) ===
+signal                                     n     d+1      5d     10d     ex5  95% CI ex5         maxg5   maxd5   >=8%
+ALL symbol-days                       229210  +0.03%  +0.32%  +0.67%  +0.00%  [-0.00,+0.00]    +3.67%  -3.41%     9%
+4% breakout (C/C1>=4, V>V1)             6097  +0.04%  +0.44%  +1.53%  -0.07%  [-0.46,+0.31]    +5.34%  -4.86%    20%
+4% breakout + TI65>=1.05                1969  +0.22%  +0.77%  +2.30%  +0.20%  [-0.44,+0.84]    +6.39%  -5.40%    27%
+4% breakout + close strength>=0.70      4725  -0.08%  +0.26%  +1.52%  -0.37%  [-0.82,+0.07]    +5.09%  -4.91%    18%
+young TI65 + 4% breakout                 826  +0.28%  +1.27%  +3.55%  +0.85%  [+0.17,+1.51]    +5.96%  -4.51%    24%
+EP: 9M shares + 4% day                  2851  +0.00%  +0.53%  +2.30%  +0.13%  [-0.37,+0.59]    +6.41%  -5.76%    27%
+dollar breakout (C-O>=0.90, V>100k)    67354  -0.04%  +0.20%  +0.63%  -0.01%  [-0.13,+0.11]    +3.76%  -3.71%    10%
+bullish combo (0.90,1M,range,TI)        7582  +0.02%  +0.54%  +1.05%  +0.36%  [-0.03,+0.87]    +4.32%  -3.89%    12%
+ANTS: 3d range<=1.5%, day<=0.3%          114  +0.02%  +0.02%  +0.05%  -0.25%  [-0.56,+0.05]    +0.33%  -0.28%     0%
+
+=== the 'burst lasts 3-5 days and pays 8-20%' claim ===
+4% breakout (C/C1>=4, V>V1): 5d mean +0.44%, median +0.25%; +8% touched 20%, +20% touched 2%, -5% touched first 36%
+4% breakout + TI65>=1.05: 5d mean +0.77%, median +0.57%; +8% touched 27%, +20% touched 4%, -5% touched first 41%
+EP: 9M shares + 4% day: 5d mean +0.53%, median +0.33%; +8% touched 27%, +20% touched 4%, -5% touched first 43%
+young TI65 + 4% breakout: 5d mean +1.27%, median +0.74%; +8% touched 24%, +20% touched 4%, -5% touched first 35%
+
+=== the 'up to 40% for lower-priced stocks' claim ===
+entry price       signals      5d     ex5   maxg5
+<$20                   19  +0.35%  -0.06%  +5.78%
+$20-50                188  +1.87%  +1.62%  +7.25%
+$50-150               634  +0.92%  +0.60%  +6.07%
+>=$150               1128  +0.50%  +0.15%  +6.43%
+
+=== by year: is this a 2025-26 bull artefact? ===
+2025:   695 signals, 5d  +0.98%, excess  +0.68%, all symbol-days 5d  +0.31% (250 entry dates)
+2026:  1274 signals, 5d  +0.65%, excess  +0.30%, all symbol-days 5d  +0.32% (214 entry dates)
+
+signals overlap heavily (a 4% day in a rally fires across many names), so
+event counts are not independent bets; intervals above resample entry dates.

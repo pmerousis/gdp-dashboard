@@ -1,0 +1,5 @@
+session,symbol,side,tier,gap_pct,entry,stop,risk_pct,shares,notional,risk_dollars,sector,close_pos,body_frac,bar_pct
+2026-11-09,NVDA,LONG,B,-7.29,174.6,170.24,2.5,114,19904.4,497.04,Information Technology,0.88,0.31,0.9
+2026-11-09,NRG,SHORT,A,5.9,92.11,94.67,2.78,195,17961.45,499.2,Utilities,0.58,0.31,-1.49
+2026-11-09,AMD,SHORT,B,5.42,470.42,478.68,1.76,60,28225.2,495.6,Information Technology,0.79,0.28,-0.63
+2026-11-09,CEG,SHORT,A,4.21,252.23,261.75,3.78,52,13115.96,495.04,Utilities,0.65,0.56,-3.16
