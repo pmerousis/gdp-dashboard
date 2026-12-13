@@ -441,12 +441,23 @@ filtered on the raw clock and so estimated the spread over 09:30–12:00 ET only
 numbers above are the corrected full-session run.)*
 
 **Re-test 2026-12-13 (`gap_inputs_probe.py`, `logs/gap_inputs_probe.log`).** Both external
-inputs were asked again. Run 1 (`--allow-url-key`) sent both probes: `/v3/quotes` returned
-HTTP 404 *"Unknown API Key"* and `/v2/aggs` returned HTTP 401 on all five candidate
-sessions. Run 2 refused before sending, because the value saved in `POLYGON_API_KEY` is
-URL-shaped (142 characters, starts `ht`), so it is a link or a saved page rather than a
-key and the plan's state cannot be read at all. The quotes gap and the era horizon therefore stay open, for a credential
-reason, not a data one: one bare key in Settings → Secrets is enough to answer both.
+inputs were asked again. Run 6 (`--allow-url-key`, seven candidate sessions) is the current
+build: `/v3/quotes` returned HTTP 404 *"Unknown API Key"* and `/v2/aggs` returned HTTP 401
+on all seven dates, so the run exits 1 (BLOCKED). Run 4 is the same secret refused before
+any request, and it exits 3 (KEY); run 5, with `POLYGON_API_KEY` unset, exits 2. The value
+saved in `POLYGON_API_KEY` is URL-shaped (142 characters, starts `ht`), so it is a link or
+a saved page rather than a key and the plan's state cannot be read at all. The quotes gap
+and the era horizon therefore stay open, for a credential reason, not a data one: one bare
+key in Settings → Secrets is enough to answer both.
+
+The exit codes are the caller's contract: **0** every probe answered (quotes UNBLOCKED,
+era REACHES or SHORT), **1** a probe recorded BLOCKED, **2** no key, **3** a probe
+recorded KEY or the secret is URL-shaped. A run with both a BLOCKED and a KEY result
+returns 3. The candidate dates now reach back to 2023-12-01: with the old four the oldest
+session was 2024-12-16, only 16.6 months before the book's 2026-05-04 start, so the
+REACHES branch could never fire. A stub server that serves bars for all seven dates gives
+era start 2023-12-01 (29.1 months), REACHES 21 m and exit 0.
+
 Every probe run appends its own header (`# run N`, UTC stamp, argv) and output to that
 log, and the secret is replaced by `<redacted>` before the write, so the file holds what
 this paragraph cites without holding the value.

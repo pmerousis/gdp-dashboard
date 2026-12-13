@@ -14,10 +14,13 @@ Decision rules, written before the run (2026-12-13):
                                       T1 stays blocked. Verdict BLOCKED.
         anything else              -> report the code and treat as BLOCKED (unknown).
 
-  E1  era horizon. GET 5-minute bars for AAPL on four candidate sessions, newest
-      first: 2026-01-20 (already pulled), 2025-09-02, 2025-03-03, 2024-12-16.
-      A session "serves" if it returns >= 60 RTH bars. The earliest serving date is
-      the era start. Then
+  E1  era horizon. GET 5-minute bars for AAPL on seven candidate sessions, oldest
+      first: 2023-12-01, 2024-06-03, 2024-12-16, 2025-03-03, 2025-06-02,
+      2025-09-02, 2026-01-20 (the last is already pulled). A session "serves" if it
+      returns >= 60 RTH bars. The earliest serving date is the era start. The two
+      oldest dates are there so the REACHES branch can fire at all: with only the
+      old four, the oldest session was 2024-12-16, 16.6 months back, so 21 months
+      could never be reported. Then
         era_months = (2026-05-04 - era_start) / 30.44
         E1 = REACHES 21 m if era_months >= 21, else SHORT by (21 - era_months).
       The second branch is the expected one: the plan serves two years of 5-minute
@@ -45,6 +48,9 @@ Usage:
     python3 gap_inputs_probe.py                    # normal run; refuses a URL-shaped key
     python3 gap_inputs_probe.py --allow-url-key    # ask anyway, to record what the
                                                    # server says about that value
+
+Exit codes: 0 clean, 1 a probe recorded BLOCKED, 2 no key, 3 a probe recorded
+KEY (or the secret is URL-shaped). Codes 1 and 3 win over 0; 3 wins over 1.
 """
 
 from __future__ import annotations
@@ -185,8 +191,8 @@ def probe_era(k: str) -> str:
     """Ask how far back bars go. Returns OK, or BLOCKED if no session served."""
     print("E1 earliest session the plan serves (AAPL, 5-minute):")
     earliest = None
-    for day in ("2024-12-16", "2025-03-03", "2025-06-02",
-                "2025-09-02", "2026-01-20"):
+    for day in ("2023-12-01", "2024-06-03", "2024-12-16", "2025-03-03",
+                "2025-06-02", "2025-09-02", "2026-01-20"):
         n = bars_5m(k, day)
         if n >= 60 and earliest is None:
             earliest = day
