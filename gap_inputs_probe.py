@@ -26,8 +26,15 @@ Decision rules, written before the run (2026-12-13):
   E2  cost. era_months / 3.4 months-per-window, against the 100 min the tracked
       2026-01-20..2026-05-01 pull cost. Printed, not acted on.
 
+Every run is appended to `logs/gap_inputs_probe.log`, with a run header that carries
+'# run N  <UTC timestamp>  argv=...'. This is the file docs/FOLLOWUPS.md §7.1 cites as
+evidence, so the run must write its own output, not be copied by hand. The log never
+contains the secret: the key value is replaced by `<redacted>` before any write.
+
 Usage:
-    python3 gap_inputs_probe.py
+    python3 gap_inputs_probe.py                    # normal run; refuses a URL-shaped key
+    python3 gap_inputs_probe.py --allow-url-key    # ask anyway, to record what the
+                                                   # server says about that value
 """
 
 from __future__ import annotations
@@ -45,6 +52,7 @@ from zoneinfo import ZoneInfo
 NY = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parent
 BASE = "https://api.polygon.io"
+LOG = ROOT / "logs" / "gap_inputs_probe.log"
 
 BOOK_LAST = date(2026, 11, 24)
 BOOK_FIRST = date(2026, 5, 4)
@@ -64,20 +72,60 @@ def spaced() -> None:
     _last[0] = time.time()
 
 
-def key() -> str:
+class Tee:
+    """Append everything printed to the run log, with the secret removed."""
+
+    def __init__(self, stream, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.stream = stream
+        self.fh = path.open("a", encoding="utf-8")
+        self.secret: str | None = None
+
+    def write(self, s: str) -> int:
+        if self.secret:
+            s = s.replace(self.secret, "<redacted>")
+        self.stream.write(s)
+        self.fh.write(s)
+        self.fh.flush()
+        return len(s)
+
+    def flush(self) -> None:
+        self.stream.flush()
+        self.fh.flush()
+
+
+def start_log(argv: list[str]) -> Tee:
+    '''Open the log and write this run's header. run_number counts past headers.'''
+    n = 1
+    if LOG.exists():
+        with LOG.open(encoding="utf-8") as fh:
+            n += sum(1 for line in fh if line.startswith("# run "))
+    tee = Tee(sys.stdout, LOG)
+    sys.stdout = tee
+    stamp = datetime.now(tz=NY).astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
+    print(f"# run {n}  {stamp}  argv={argv}  "
+          f"key_present={bool(os.environ.get('POLYGON_API_KEY') or os.environ.get('MASSIVE_API_KEY'))}")
+    return tee
+
+
+def key(allow_url: bool = False) -> str:
     k = os.environ.get("POLYGON_API_KEY") or os.environ.get("MASSIVE_API_KEY")
     if not k:
         print("POLYGON_API_KEY is not set; nothing to probe")
         raise SystemExit(2)
+    sys.stdout.secret = k
     # A key is one opaque token. A URL here is a saved-page or dashboard link, and
     # sending it can only return "Unknown API Key", so say so instead of spending
     # six requests on it. Only the shape is printed, never the value.
     if "://" in k or "/" in k or len(k) > 80:
         print(f"KEY: the saved secret does not look like an API key "
-              f"({len(k)} chars, starts {k[:2]!r}, contains a URL separator). "
-              f"No request was sent; save the bare key in Settings -> Secrets.")
-        print("   VERDICT: KEY - plan state unreadable, so quotes and era stay open.")
-        raise SystemExit(3)
+              f"({len(k)} chars, starts {k[:2]!r}, contains a URL separator).")
+        if not allow_url:
+            print("No request was sent; save the bare key in Settings -> Secrets.")
+            print("   VERDICT: KEY - plan state unreadable, so quotes and era stay open.")
+            raise SystemExit(3)
+        print("--allow-url-key: sending the read-only probes anyway, to record what "
+              "the server says about this value. The value itself is not printed.")
     return k
 
 
@@ -157,9 +205,12 @@ def probe_era(k: str) -> None:
 
 
 def main() -> int:
-    k = key()
+    argv = sys.argv[1:]
+    start_log(argv)
+    k = key(allow_url="--allow-url-key" in argv)
     probe_quotes(k)
     probe_era(k)
+    print("VERDICT: done")
     return 0
 
 

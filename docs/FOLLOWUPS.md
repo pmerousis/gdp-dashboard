@@ -441,11 +441,15 @@ filtered on the raw clock and so estimated the spread over 09:30–12:00 ET only
 numbers above are the corrected full-session run.)*
 
 **Re-test 2026-12-13 (`gap_inputs_probe.py`, `logs/gap_inputs_probe.log`).** Both external
-inputs were asked again. `/v3/quotes` and `/v2/aggs` were both refused with *"Unknown API
-Key"*, and the value saved in `POLYGON_API_KEY` is URL-shaped (142 characters, starts
-`ht`), so it is a link or a saved page rather than a key and the plan's state cannot be
-read at all. The quotes gap and the era horizon therefore stay open, for a credential
+inputs were asked again. Run 1 (`--allow-url-key`) sent both probes: `/v3/quotes` returned
+HTTP 404 *"Unknown API Key"* and `/v2/aggs` returned HTTP 401 on all five candidate
+sessions. Run 2 refused before sending, because the value saved in `POLYGON_API_KEY` is
+URL-shaped (142 characters, starts `ht`), so it is a link or a saved page rather than a
+key and the plan's state cannot be read at all. The quotes gap and the era horizon therefore stay open, for a credential
 reason, not a data one: one bare key in Settings → Secrets is enough to answer both.
+Every probe run appends its own header (`# run N`, UTC stamp, argv) and output to that
+log, and the secret is replaced by `<redacted>` before the write, so the file holds what
+this paragraph cites without holding the value.
 
 ### 7.2 The screen is not separable → it is, inside 6–10% gaps (CLOSED)
 
