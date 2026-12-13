@@ -202,9 +202,10 @@ def probe_era(k: str) -> str:
         print(f"   E1: SHORT by {TARGET_MONTHS - months:.1f} m - "
               f"{TARGET_MONTHS:.0f} m is not on this plan.")
     windows = months / WINDOW_MONTHS
-    print(f"E2 cost: {windows:.1f} windows of ~{WINDOW_MONTHS} m, "
-          f"~{windows * WINDOW_MINUTES:.0f} min each window's pull, "
-          f"~{windows * WINDOW_MINUTES / 60:.1f} h total.")
+    print(f"E2 cost: {windows:.1f} windows of ~{WINDOW_MONTHS} m at "
+          f"~{WINDOW_MINUTES:.0f} min per window, "
+          f"~{windows * WINDOW_MINUTES:.0f} min total "
+          f"(~{windows * WINDOW_MINUTES / 60:.1f} h).")
     return "OK"
 
 
