@@ -45,7 +45,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import date, datetime, time as dtime
+from datetime import date, datetime, time as dtime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -73,13 +73,12 @@ def spaced() -> None:
 
 
 class Tee:
-    """Append everything printed to the run log, with the secret removed."""
+    """Append stdout to the run log, with the secret replaced."""
 
-    def __init__(self, stream, path: Path) -> None:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        self.stream = stream
+    def __init__(self, path: Path, secret: str) -> None:
+        self.stream = sys.stdout
         self.fh = path.open("a", encoding="utf-8")
-        self.secret: str | None = None
+        self.secret = secret
 
     def write(self, s: str) -> int:
         if self.secret:
@@ -90,43 +89,32 @@ class Tee:
         return len(s)
 
     def flush(self) -> None:
-        self.stream.flush()
         self.fh.flush()
 
 
-def start_log(argv: list[str]) -> Tee:
-    '''Open the log and write this run's header. run_number counts past headers.'''
+def start_log(argv: list[str], secret: str) -> None:
+    """Send stdout to the log and write this run's header."""
     n = 1
     if LOG.exists():
         with LOG.open(encoding="utf-8") as fh:
             n += sum(1 for line in fh if line.startswith("# run "))
-    tee = Tee(sys.stdout, LOG)
-    sys.stdout = tee
-    stamp = datetime.now(tz=NY).astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
-    print(f"# run {n}  {stamp}  argv={argv}  "
-          f"key_present={bool(os.environ.get('POLYGON_API_KEY') or os.environ.get('MASSIVE_API_KEY'))}")
-    return tee
+    sys.stdout = Tee(LOG, secret)
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    print(f"# run {n}  {stamp}  argv={argv}  key_present={bool(secret)}")
 
 
-def key(allow_url: bool = False) -> str:
-    k = os.environ.get("POLYGON_API_KEY") or os.environ.get("MASSIVE_API_KEY")
-    if not k:
-        print("POLYGON_API_KEY is not set; nothing to probe")
-        raise SystemExit(2)
-    sys.stdout.secret = k
-    # A key is one opaque token. A URL here is a saved-page or dashboard link, and
-    # sending it can only return "Unknown API Key", so say so instead of spending
-    # six requests on it. Only the shape is printed, never the value.
+def check_key(k: str, allow_url: bool) -> bool:
+    """True if the value can be sent. A URL is a saved page, not a key."""
     if "://" in k or "/" in k or len(k) > 80:
         print(f"KEY: the saved secret does not look like an API key "
               f"({len(k)} chars, starts {k[:2]!r}, contains a URL separator).")
         if not allow_url:
             print("No request was sent; save the bare key in Settings -> Secrets.")
             print("   VERDICT: KEY - plan state unreadable, so quotes and era stay open.")
-            raise SystemExit(3)
+            return False
         print("--allow-url-key: sending the read-only probes anyway, to record what "
               "the server says about this value. The value itself is not printed.")
-    return k
+    return True
 
 
 def get(url: str) -> tuple[int, dict | str]:
@@ -206,8 +194,13 @@ def probe_era(k: str) -> None:
 
 def main() -> int:
     argv = sys.argv[1:]
-    start_log(argv)
-    k = key(allow_url="--allow-url-key" in argv)
+    k = os.environ.get("POLYGON_API_KEY") or os.environ.get("MASSIVE_API_KEY") or ""
+    start_log(argv, k)
+    if not k:
+        print("POLYGON_API_KEY is not set; nothing to probe")
+        return 2
+    if not check_key(k, allow_url="--allow-url-key" in argv):
+        return 3
     probe_quotes(k)
     probe_era(k)
     print("VERDICT: done")

@@ -1,18 +1,18 @@
-# run 1  2026-12-13T15:42:07Z  argv=['--allow-url-key']  key_present=True
+# run 1  2026-12-13T15:46:03Z  argv=['--allow-url-key']  key_present=True
 KEY: the saved secret does not look like an API key (142 chars, starts 'ht', contains a URL separator).
 --allow-url-key: sending the read-only probes anyway, to record what the server says about this value. The value itself is not printed.
 Q1 /v3/quotes AAPL 2026-11-24 09:35 ET  -> HTTP 404
-   body: {"error":"Unknown API Key","request_id":"7c86f8a6b2a169e7f327de0da4df8678","status":"ERROR"}
+   body: {"error":"Unknown API Key","request_id":"0f7d91960f40b34c5176c3e5c06a8d65","status":"ERROR"}
    VERDICT: BLOCKED - quotes are still not on this key's plan.
 E1 earliest session the plan serves (AAPL, 5-minute):
-   2024-12-16: HTTP 401 {"status":"ERROR","request_id":"5b9b6c627f1921f58138786d17dddff9","error":"Unkno
-   2025-03-03: HTTP 401 {"status":"ERROR","request_id":"a17c8a39d65ab787d252d0f4f765a85e","error":"Unkno
-   2025-06-02: HTTP 401 {"status":"ERROR","request_id":"fb49ff143b8809dc22fb8e92088611f7","error":"Unkno
-   2025-09-02: HTTP 401 {"status":"ERROR","request_id":"09cbea5ca3da817af550ff2622a476ca","error":"Unkno
-   2026-01-20: HTTP 401 {"status":"ERROR","request_id":"a8e3ebe3f6e16dfbf6c7639933454f4f","error":"Unkno
+   2024-12-16: HTTP 401 {"status":"ERROR","request_id":"9f4690a402b0403e910b814602f85b67","error":"Unkno
+   2025-03-03: HTTP 401 {"status":"ERROR","request_id":"7bfb19f2e533f9688e668bf17fc8d13b","error":"Unkno
+   2025-06-02: HTTP 401 {"status":"ERROR","request_id":"98d7ad5dbb3c33f68f0dff3ae773202d","error":"Unkno
+   2025-09-02: HTTP 401 {"status":"ERROR","request_id":"e9c2e491d2d1920164fed3e449972352","error":"Unkno
+   2026-01-20: HTTP 401 {"status":"ERROR","request_id":"bff726a8c5eedc9e9d9fa4f08caa1534","error":"Unkno
    VERDICT: no candidate session served bars; era cannot be extended.
 VERDICT: done
-# run 2  2026-12-13T15:43:07Z  argv=[]  key_present=True
+# run 2  2026-12-13T15:47:04Z  argv=[]  key_present=True
 KEY: the saved secret does not look like an API key (142 chars, starts 'ht', contains a URL separator).
 No request was sent; save the bare key in Settings -> Secrets.
    VERDICT: KEY - plan state unreadable, so quotes and era stay open.
