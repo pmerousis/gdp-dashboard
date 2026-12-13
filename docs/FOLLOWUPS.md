@@ -452,8 +452,8 @@ key in Settings → Secrets is enough to answer both.
 
 The exit codes are the caller's contract: **0** every probe answered (quotes UNBLOCKED,
 era REACHES or SHORT), **1** a probe recorded BLOCKED, **2** no key, **3** a probe
-recorded KEY or the secret is URL-shaped. A run with both a BLOCKED and a KEY result
-returns 3. The candidate dates now reach back to 2023-12-01: with the old four the oldest
+recorded KEY or the secret is URL-shaped, **64** a bad argument. A run with both a
+BLOCKED and a KEY result returns 3. The candidate dates now reach back to 2023-12-01: with the old four the oldest
 session was 2024-12-16, only 16.6 months before the book's 2026-05-04 start, so the
 REACHES branch could never fire. A stub server that serves bars for all seven dates gives
 era start 2023-12-01 (29.1 months), REACHES 21 m and exit 0.

@@ -17,10 +17,11 @@ Decision rules, written before the run (2026-12-13):
   E1  era horizon. GET 5-minute bars for AAPL on seven candidate sessions, oldest
       first: 2023-12-01, 2024-06-03, 2024-12-16, 2025-03-03, 2025-06-02,
       2025-09-02, 2026-01-20 (the last is already pulled). A session "serves" if it
-      returns >= 60 RTH bars. The earliest serving date is the era start. The two
-      oldest dates are there so the REACHES branch can fire at all: with only the
-      old four, the oldest session was 2024-12-16, 16.6 months back, so 21 months
-      could never be reported. Then
+      returns >= 60 RTH bars. The list is oldest first, so the scan stops at the
+      first date that serves: that is the era start, and the newer dates cannot
+      move it. The two oldest dates are there so the REACHES branch can fire at
+      all: with only the old four, the oldest session was 2024-12-16, 16.6 months
+      back, so 21 months could never be reported. Then
         era_months = (2026-05-04 - era_start) / 30.44
         E1 = REACHES 21 m if era_months >= 21, else SHORT by (21 - era_months).
       The second branch is the expected one: the plan serves two years of 5-minute
@@ -36,6 +37,7 @@ Exit codes, so an automated caller can tell a blocked probe from a clean one:
      session served bars.
   2  POLYGON_API_KEY is not set; nothing was sent.
   3  a probe recorded KEY, or the secret is URL-shaped and was not sent.
+ 64  a bad argument (usage error); nothing was sent.
 
   If one run holds both a BLOCKED and a KEY result, the exit code is 3.
 
@@ -48,9 +50,14 @@ Usage:
     python3 gap_inputs_probe.py                    # normal run; refuses a URL-shaped key
     python3 gap_inputs_probe.py --allow-url-key    # ask anyway, to record what the
                                                    # server says about that value
+    python3 gap_inputs_probe.py --base-url URL --log PATH
+                                                   # ask another server (a local stub)
+                                                   # and log there, so the tracked log
+                                                   # keeps real runs only
 
 Exit codes: 0 clean, 1 a probe recorded BLOCKED, 2 no key, 3 a probe recorded
-KEY (or the secret is URL-shaped). Codes 1 and 3 win over 0; 3 wins over 1.
+KEY (or the secret is URL-shaped), 64 a bad argument. Codes 1 and 3 win over 0;
+3 wins over 1.
 """
 
 from __future__ import annotations
@@ -125,7 +132,9 @@ def check_key(k: str, allow_url: bool) -> bool:
         print(f"KEY: the saved secret does not look like an API key "
               f"({len(k)} chars, starts {k[:2]!r}, contains a URL separator).")
         if not allow_url:
-            print("No request was sent; save the bare key in Settings -> Secrets.")
+            print("No request was sent. This value is a link or a saved page, not a key.")
+            print("Copy the bare key from the Polygon dashboard (API keys) and save it")
+            print("as POLYGON_API_KEY in Settings -> Project settings -> Secrets.")
             print("   VERDICT: KEY - plan state unreadable, so quotes and era stay open.")
             return False
         print("--allow-url-key: sending the read-only probes anyway, to record what "
@@ -194,8 +203,10 @@ def probe_era(k: str) -> str:
     for day in ("2023-12-01", "2024-06-03", "2024-12-16", "2025-03-03",
                 "2025-06-02", "2025-09-02", "2026-01-20"):
         n = bars_5m(k, day)
-        if n >= 60 and earliest is None:
+        if n >= 60:
             earliest = day
+            print("   stop: this is the oldest date that serves, so it is the era start")
+            break
     if earliest is None:
         print("   VERDICT: no candidate session served bars; era cannot be extended.")
         return "BLOCKED"
@@ -215,14 +226,41 @@ def probe_era(k: str) -> str:
     return "OK"
 
 
+def parse_args(argv: list[str]) -> tuple[str, Path, bool]:
+    """Return (base url, log path, allow_url_key)."""
+    base, log, allow_url = BASE, LOG, False
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--allow-url-key":
+            allow_url = True
+        elif a in ("--base-url", "--log"):
+            if i + 1 >= len(argv):
+                print(f"{a} needs a value", file=sys.stderr)
+                raise SystemExit(64)
+            v = argv[i + 1]
+            i += 1
+            if a == "--base-url":
+                base = v.rstrip("/")
+            else:
+                log = Path(v)
+        else:
+            print(f"unknown argument {a!r}", file=sys.stderr)
+            raise SystemExit(64)
+        i += 1
+    return base, log, allow_url
+
+
 def main() -> int:
+    global BASE, LOG
     argv = sys.argv[1:]
+    BASE, LOG, allow_url = parse_args(argv)
     k = os.environ.get("POLYGON_API_KEY") or os.environ.get("MASSIVE_API_KEY") or ""
     start_log(argv, k)
     if not k:
         print("POLYGON_API_KEY is not set; nothing to probe")
         return 2
-    if not check_key(k, allow_url="--allow-url-key" in argv):
+    if not check_key(k, allow_url=allow_url):
         return 3
     quotes = probe_quotes(k)
     era = probe_era(k)
