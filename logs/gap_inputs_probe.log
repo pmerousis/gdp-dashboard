@@ -1,0 +1,2 @@
+KEY: the saved secret does not look like an API key (142 chars, starts 'ht', contains a URL separator). No request was sent; save the bare key in Settings -> Secrets.
+   VERDICT: KEY - plan state unreadable, so quotes and era stay open.

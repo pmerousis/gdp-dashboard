@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Re-test the two external inputs that still block work: quotes and era length.
+
+Nothing here changes a rule, a threshold or a book. It sends a handful of read-only
+requests and prints what the plan actually serves.
+
+Decision rules, written before the run (2026-12-13):
+
+  Q1  quotes. One GET /v3/quotes for AAPL in a 20-second window around 09:35 ET on
+      the book's last session (2026-11-24).
+        HTTP 200 with >= 1 result  -> quotes are on the plan; T1 is runnable. UNBLOCKED.
+        HTTP 401/403               -> the key itself is refused. UNBLOCKED? no: KEY.
+        HTTP 404                   -> still "quotes are not on this key's plan".
+                                      T1 stays blocked. Verdict BLOCKED.
+        anything else              -> report the code and treat as BLOCKED (unknown).
+
+  E1  era horizon. GET 5-minute bars for AAPL on four candidate sessions, newest
+      first: 2026-01-20 (already pulled), 2025-09-02, 2025-03-03, 2024-12-16.
+      A session "serves" if it returns >= 60 RTH bars. The earliest serving date is
+      the era start. Then
+        era_months = (2026-05-04 - era_start) / 30.44
+        E1 = REACHES 21 m if era_months >= 21, else SHORT by (21 - era_months).
+      The second branch is the expected one: the plan serves two years of 5-minute
+      bars, and two years before 2026-12-13 is 2024-12-13.
+
+  E2  cost. era_months / 3.4 months-per-window, against the 100 min the tracked
+      2026-01-20..2026-05-01 pull cost. Printed, not acted on.
+
+Usage:
+    python3 gap_inputs_probe.py
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import date, datetime, time as dtime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+NY = ZoneInfo("America/New_York")
+ROOT = Path(__file__).resolve().parent
+BASE = "https://api.polygon.io"
+
+BOOK_LAST = date(2026, 11, 24)
+BOOK_FIRST = date(2026, 5, 4)
+TARGET_MONTHS = 21.0
+WINDOW_MONTHS = 3.4          # 2026-01-20..2026-05-01, one page per symbol
+WINDOW_MINUTES = 100.0       # what that window cost
+
+
+RPM = 5.0                    # the plan's request cap, so we do not get a 429
+_last = [0.0]
+
+
+def spaced() -> None:
+    wait = 60.0 / RPM - (time.time() - _last[0])
+    if wait > 0:
+        time.sleep(wait)
+    _last[0] = time.time()
+
+
+def key() -> str:
+    k = os.environ.get("POLYGON_API_KEY") or os.environ.get("MASSIVE_API_KEY")
+    if not k:
+        print("POLYGON_API_KEY is not set; nothing to probe")
+        raise SystemExit(2)
+    # A key is one opaque token. A URL here is a saved-page or dashboard link, and
+    # sending it can only return "Unknown API Key", so say so instead of spending
+    # six requests on it. Only the shape is printed, never the value.
+    if "://" in k or "/" in k or len(k) > 80:
+        print(f"KEY: the saved secret does not look like an API key "
+              f"({len(k)} chars, starts {k[:2]!r}, contains a URL separator). "
+              f"No request was sent; save the bare key in Settings -> Secrets.")
+        print("   VERDICT: KEY - plan state unreadable, so quotes and era stay open.")
+        raise SystemExit(3)
+    return k
+
+
+def get(url: str) -> tuple[int, dict | str]:
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return r.status, json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")[:200]
+        return e.code, body
+
+
+def probe_quotes(k: str) -> None:
+    t = datetime.combine(BOOK_LAST, dtime(9, 35, 0), NY)
+    lo = int(t.timestamp() * 1000) - 10_000
+    hi = int(t.timestamp() * 1000) + 10_000
+    url = (f"{BASE}/v3/quotes/AAPL?timestamp.gte={lo}&timestamp.lte={hi}"
+           f"&limit=10&apiKey={k}")
+    spaced()
+    code, body = get(url)
+    print(f"Q1 /v3/quotes AAPL {BOOK_LAST} 09:35 ET  -> HTTP {code}")
+    if code == 200 and isinstance(body, dict):
+        n = len(body.get("results") or [])
+        print(f"   results={n}  status={body.get('status')}")
+        print("   VERDICT: UNBLOCKED - quotes are served; T1 can be measured.")
+    elif code == 404:
+        print(f"   body: {str(body)[:160]}")
+        print("   VERDICT: BLOCKED - quotes are still not on this key's plan.")
+    elif code in (401, 403):
+        print(f"   body: {str(body)[:160]}")
+        print("   VERDICT: KEY - the request was refused before the plan was read.")
+    else:
+        print(f"   body: {str(body)[:160]}")
+        print("   VERDICT: BLOCKED (unknown response).")
+
+
+def bars_5m(k: str, day: str) -> int:
+    url = (f"{BASE}/v2/aggs/ticker/AAPL/range/5/minute/{day}/{day}"
+           f"?adjusted=true&limit=50000&apiKey={k}")
+    spaced()
+    code, body = get(url)
+    if code != 200 or not isinstance(body, dict):
+        print(f"   {day}: HTTP {code} {str(body)[:80]}")
+        return -1
+    out = 0
+    for b in body.get("results") or []:
+        hm = datetime.fromtimestamp(b["t"] / 1000, NY).time()
+        if dtime(9, 30) <= hm <= dtime(15, 55):
+            out += 1
+    print(f"   {day}: HTTP 200, {len(body.get('results') or [])} bars, {out} in RTH")
+    return out
+
+
+def probe_era(k: str) -> None:
+    print("E1 earliest session the plan serves (AAPL, 5-minute):")
+    earliest = None
+    for day in ("2024-12-16", "2025-03-03", "2025-06-02",
+                "2025-09-02", "2026-01-20"):
+        n = bars_5m(k, day)
+        if n >= 60 and earliest is None:
+            earliest = day
+    if earliest is None:
+        print("   VERDICT: no candidate session served bars; era cannot be extended.")
+        return
+    months = (BOOK_FIRST - date.fromisoformat(earliest)).days / 30.44
+    print(f"   era start {earliest}: {months:.1f} months before the book's "
+          f"{BOOK_FIRST}")
+    if months >= TARGET_MONTHS:
+        print(f"   E1: REACHES {TARGET_MONTHS:.0f} m.")
+    else:
+        print(f"   E1: SHORT by {TARGET_MONTHS - months:.1f} m - "
+              f"{TARGET_MONTHS:.0f} m is not on this plan.")
+    windows = months / WINDOW_MONTHS
+    print(f"E2 cost: {windows:.1f} windows of ~{WINDOW_MONTHS} m, "
+          f"~{windows * WINDOW_MINUTES:.0f} min each window's pull, "
+          f"~{windows * WINDOW_MINUTES / 60:.1f} h total.")
+
+
+def main() -> int:
+    k = key()
+    probe_quotes(k)
+    probe_era(k)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

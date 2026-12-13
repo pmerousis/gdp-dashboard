@@ -286,6 +286,15 @@ def build_cells() -> list[dict]:
                   "native": f"{pct(p2['mean'], 3)} pp difference on leg2",
                   "verdict": "rejected — opposite sign to the paper", "own": False,
                   "chart": False})
+    # The paper's own market-level regression, re-run on our window. No trade
+    # mean, so it is a row and not a bar: the coefficient is not a % per trade.
+    cells.append({"paper": "Baltussen et al. (2021)", "short": "BALT",
+                  "cell": "market level: SPY b1 on 142 sessions (the paper's rule)",
+                  "n": 0, "sessions": 142, "mean18": None, "lo18": None,
+                  "hi18": None,
+                  "native": "b1 −0.0115, Newey-West t −0.23 (lag 4)",
+                  "verdict": "null — the market-level coefficient does not replicate",
+                  "own": False, "chart": False})
 
     # Barbon & Drissi (2026): no test is possible on this desk's data.
     cells.append({"paper": "Barbon & Drissi (2026)", "short": "B+D",
@@ -526,7 +535,7 @@ def build() -> str:
         f"(already net of its own measured spread)</div></div>")
     add(f"<div class='card'><div class='k'>Paper-implied cells measured</div>"
         f"<div class='v'>{len(paper_cells)}</div>"
-        f"<div class='small muted'>ATR 4, Qullamaggie 5 (+1 not run), Baltussen 2, "
+        f"<div class='small muted'>ATR 4, Qullamaggie 5 (+1 not run), Baltussen 3, "
         f"Barbon 1, large-decline 11</div></div>")
     add(f"<div class='card'><div class='k'>Cells above zero, CI and gate</div>"
         f"<div class='v {'pos' if above else 'neg'}'>{len(above)} of {len(level_cells)}</div>"
@@ -702,9 +711,14 @@ def build() -> str:
 
     add("<h3>Baltussen, Da, Lammers &amp; Martens (2021), market intraday momentum "
         "<span class='badge open'>mechanism only</span></h3>")
-    add("<p>Well identified at the index level: the rest-of-day return predicts the "
-        "last 30 minutes (OOS R² 2.88%), the effect is transitory, and the authors "
-        "warn that transaction costs may consume their 6.86% a year. It supplies the "
+    add("<p>Well identified at the index level in the paper: the rest-of-day return "
+        "predicts the last 30 minutes (OOS R² 2.88%), the effect is transitory, and the "
+        "authors warn that transaction costs may consume their 6.86% a year. On our own "
+        "window the paper's own market-level regression is a null: SPY's first-half-hour "
+        "coefficient is −0.0115 with a Newey-West t of −0.23 over 142 sessions, the "
+        "cross-section is a weak positive (+0.0087, t 1.27, 58.5% of 501 names above "
+        "zero), and the 15:30 rule loses even at the tick floor (break-even −0.2 bps a "
+        "round trip). It supplies the "
         "mechanism for our close exit — closing hedging flow — and predicts that the "
         "last half hour is not a quiet free lunch. We pre-registered two tests: P1, "
         "does the leg earn anything at 15:30→close, is inconclusive (+0.069% gross, "

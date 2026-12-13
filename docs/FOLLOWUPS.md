@@ -440,6 +440,13 @@ decision is an artifact of the smoothing width.
 filtered on the raw clock and so estimated the spread over 09:30–12:00 ET only; the
 numbers above are the corrected full-session run.)*
 
+**Re-test 2026-12-13 (`gap_inputs_probe.py`, `logs/gap_inputs_probe.log`).** Both external
+inputs were asked again. `/v3/quotes` and `/v2/aggs` were both refused with *"Unknown API
+Key"*, and the value saved in `POLYGON_API_KEY` is URL-shaped (142 characters, starts
+`ht`), so it is a link or a saved page rather than a key and the plan's state cannot be
+read at all. The quotes gap and the era horizon therefore stay open, for a credential
+reason, not a data one: one bare key in Settings → Secrets is enough to answer both.
+
 ### 7.2 The screen is not separable → it is, inside 6–10% gaps (CLOSED)
 
 The bucket comparison confounded rank with gap size (the top 20 holds the biggest gaps).
