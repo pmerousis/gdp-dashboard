@@ -78,8 +78,11 @@ reason is written to this file's log. It is not re-cut and not re-bucketed.
 
 `data/ge6_forward_log.csv` — one row per forward ≥6% trade, written by
 `desk_followups.py` from `data/fade_book_fwd.csv`. Columns: session, symbol,
-side, gap_pct, rvol, price, dollar_vol, gross, net. It currently holds 5 trades
-(2026-11-25, 2026-11-27). The forward trades are built by `fade_book_ext.build`
+side, gap_pct, rvol, price, dollar_vol, gross, net. It held 5 trades
+(2026-11-25, 2026-11-27) when this document was written; as of 2026-12-13 it holds
+6 trades over 3 sessions, the sixth being NTAP on 2026-12-02 (gap 6.007%,
+net −2.83%). The row was added by `desk_followups.py`, not by hand, and no rule in
+this file is affected by the count. The forward trades are built by `fade_book_ext.build`
 on the pulled bars, so they are comparable to the book.
 
 ## 7. Session calendar (F10)
