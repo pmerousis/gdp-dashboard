@@ -5,6 +5,13 @@ It rebuilds `data/fade_book_ext.csv` from the working tree — the same
 `fade_book_ext.py` code and the `data/cache_ext` already on disk, no network — into
 a temporary file and compares it byte for byte with the committed book.
 
+The universe is pinned to the bundled snapshot `data/sp500_symbols.csv`. Without
+that pin, `entry_cost.build_candidates` calls `load_universe(None)`, which fetches
+the S&P 500 list live from Wikipedia: that list changed since the book was built
+(2026-12-13: live has OKTA, RKT, SN; the snapshot has AES, KVUE, TECH), one 2026-11-23
+pick moved and a 345th trade (GS) appeared. With the snapshot the rebuild is the
+committed book, md5 2a78c24339dcf52e3653b13451e69a7e.
+
 Decision rule, written before the first run (2026-12-13):
 
   md5 of the rebuilt file == md5 of data/fade_book_ext.csv  -> REPRODUCES, exit 0
@@ -49,10 +56,16 @@ def keys(path: Path) -> tuple[set[tuple[str, str]], int]:
 
 
 def main() -> int:
+    # Pin the universe to the bundled snapshot, then rebuild through the same build().
+    runner = (
+        "import sys, pandas as pd, entry_cost, top_volume, fade_book_ext as fb\n"
+        "snap = pd.read_csv(top_volume.FALLBACK_LIST).fillna(\"\").to_dict(\"records\")\n"
+        "entry_cost.load_universe = lambda path=None: snap\n"
+        "sys.exit(fb.build(None, sys.argv[1]))\n")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "book_repro.csv"
         res = subprocess.run(
-            [sys.executable, str(ROOT / "fade_book_ext.py"), "--out", str(out)],
+            [sys.executable, "-c", runner, str(out)],
             cwd=ROOT, capture_output=True, text=True)
         tail = (res.stdout + res.stderr).strip().splitlines()
         if res.returncode != 0 or not out.exists():
