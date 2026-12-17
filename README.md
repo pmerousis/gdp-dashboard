@@ -61,6 +61,15 @@ The rebuild check must reproduce all 344 trades column for column (max abs diffe
 ~9e-16 — floating-point summation order, not a logic difference). `nov_after25.sh` ran it
 before this snapshot and passed.
 
+**Open, found 2026-12-13:** `python3 repro_check.py` rebuilds the book from the working
+tree and compares it with the committed file. It exits 1: the rebuild has **345** trades
+(md5 `41bf65e1d1e063e1626182224b86d7e0`) and the committed book has 344. No trade is
+missing; the extra one is GS 2026-11-23, SHORT, net −0.71% at 18 bps. Every
+`data/cache_ext` file is older than the book, and the harvest's own candidate file
+(`data/nov_top20_candidates.csv`) has GS as a top-20 pick on 2026-11-20 but not on
+2026-11-23, so the difference starts in the pick, not in settling. Which file is the
+authority is not decided; see `docs/FOLLOWUPS.md` §7.6.
+
 ## Known artifacts in the data
 
 - **CRWD 2026-07-02 is a 4:1 split**, not a −75% gap — the only split-signature trade in

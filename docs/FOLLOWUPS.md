@@ -550,6 +550,36 @@ had traded at the worst observed decile (−5.1%) the era's mean would fall 0.17
 month of era data moves the point estimate by ~0.76 pp — **missing names matter less
 than a month of sampling noise.**
 
+### 7.6 The 344-trade book does not reproduce from the current tree (OPEN)
+
+`python3 repro_check.py` (added 2026-12-13) rebuilds `data/fade_book_ext.csv` with
+`fade_book_ext.py` from `data/cache_ext`, no network, about 5 minutes, and compares the
+two files byte for byte.
+
+| file | trades | md5 | mean `pnl` | total | win |
+|---|---|---|---|---|---|
+| committed `data/fade_book_ext.csv` | 344 | `2a78c24339dcf52e3653b13451e69a7e` | +0.4159% | +143.1% | 54.07% |
+| rebuilt from the working tree | 345 | `41bf65e1d1e063e1626182224b86d7e0` | +0.4152% | +143.2% | 54.20% |
+
+**The difference is one extra row, not a missing trade:** GS, 2026-11-23, SHORT, gap
+5.070%, rvol 0.0927, gross +0.165%, net −0.71% at 18 bps. Every other trade agrees.
+
+What is known about the cause:
+
+- No `data/cache_ext` file is newer than the book (0 of 1,009), so the cache was not
+  refreshed after the harvest. The book was written 2026-11-25 21:27.
+- The harvest's candidate list `data/nov_top20_candidates.csv` has GS as a top-20 pick
+  on 2026-11-20, not on 2026-11-23. So the split starts in the top-20 pick, not in the
+  settle step.
+- The engine files were first committed on 2026-11-26 (`8c9d9ee`), one day after the
+  book was built. A pick-rule difference before that date would not show in git.
+
+The cause is not pinned down. The effect on the headline is small (the mean moves
+0.0007 pp), but the count 344 and the md5 appear across the docs, and the reported
+trades would change to 345 if the rebuild were the authority. **Not changed here:** the
+committed book, the 344 count and every figure quoted on it are left as they are until
+the desk decides which file is the authority.
+
 ---
 
 ## Status of the five gaps after §7
