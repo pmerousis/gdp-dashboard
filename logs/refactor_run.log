@@ -1,0 +1,17 @@
+=== fade_exit_study
+  SHORT n=163  +0.13%  [-0.62, +0.95]  MFE +1.78  MAE -1.78
+
+-> /workspace/chats/7d785f54fd1d983928886389/data/fade_exit_study.txt
+=== fade_stop_study
+  SHORT stop +0.12% [-0.62, +0.92]   no stop +0.13% [-0.62, +0.95]
+
+-> /workspace/chats/7d785f54fd1d983928886389/data/fade_stop_study.txt
+=== fade_target_study
+  SHORT target +0.12% [-0.31, +0.51]   hold +0.13% [-0.65, +0.96]
+
+-> /workspace/chats/7d785f54fd1d983928886389/data/fade_target_study.txt
+=== fade_1min_study
+  (5-minute study: MFE mean +2.32%, MAE mean -2.22%; extremes cannot exceed the true ones, so differences here are the entry-bar convention, not resolution)
+
+-> /workspace/chats/7d785f54fd1d983928886389/data/fade_1min_study.txt
+ALLDONE

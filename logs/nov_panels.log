@@ -1,0 +1,122 @@
+November 2026 - fade vs burst, per session
+costs: 18 bps round trip (28 bps when a stop fills), $10,000 per trade; data ends 2026-11-09
+
+Mon 2 Nov 2026   (0 burst positions carried in)
+  FADE   2 trades  day     +177  cumulative      +177
+    ECHO   SHORT entry     99.39 exit     98.26  gross  +1.13% cost 18bp  net  +0.95%      +95
+    MAR    SHORT entry    420.60 exit    416.41  gross  +1.00% cost 18bp  net  +0.82%      +82
+  BURST  3 entries day     +323  cumulative      +323
+    CBOE   LONG  entry    336.15 exit    353.02  5/5 time     gross  +5.02% net  +4.84%     +484
+    VLTO   LONG  entry    112.76 exit    117.10  5/5 time     gross  +3.85% net  +3.67%     +367
+    LYB    LONG  entry     66.11 exit     62.80  3/5 stop     gross  -5.00% net  -5.28%     -528
+
+Tue 3 Nov 2026   (3 burst positions carried in)
+  FADE   4 trades  day     +543  cumulative      +720
+    ZBRA   LONG  entry    316.00 exit    329.08  gross  +4.14% cost 18bp  net  +3.96%     +396
+    PLTR   LONG  entry    170.25 exit    175.41  gross  +3.03% cost 18bp  net  +2.85%     +285
+    AAPL   LONG  entry    327.76 exit    331.72  gross  +1.21% cost 18bp  net  +1.03%     +103
+    KDP    LONG  entry     35.51 exit     34.72  gross  -2.22% cost 18bp  net  -2.40%     -240
+  BURST  6 entries day     +207  cumulative      +530
+    STZ    LONG  entry    138.75 exit    145.55  5/5 time     gross  +4.90% net  +4.72%     +472
+    CCL    LONG  entry     30.30 exit     30.82  5/5 time     gross  +1.70% net  +1.52%     +152
+    ZTS    LONG  entry     82.29 exit     82.32  5/5 time     gross  +0.04% net  -0.14%      -14
+    MAR    LONG  entry    417.40 exit    417.14  5/5 time     gross  -0.06% net  -0.24%      -24
+    EFX    LONG  entry    189.05 exit    188.40  5/5 time     gross  -0.34% net  -0.52%      -52
+    FDS    LONG  entry    337.00 exit    326.61  5/5 time     gross  -3.08% net  -3.26%     -326
+
+Wed 4 Nov 2026   (9 burst positions carried in)
+  FADE   2 trades  day     -979  cumulative      -259
+    MMM    SHORT entry    188.85 exit    193.99  gross  -2.72% cost 18bp  net  -2.90%     -290
+    FIS    LONG  entry     31.91 exit     29.77  gross  -6.71% cost 18bp  net  -6.89%     -689
+  BURST  0 entries day       +0  cumulative      +530
+
+Thu 5 Nov 2026   (8 burst positions carried in)
+  FADE   5 trades  day   -1,193  cumulative    -1,452
+    PH     SHORT entry    951.17 exit    892.65  gross  +6.15% cost 18bp  net  +5.97%     +597
+    QCOM   LONG  entry    154.60 exit    156.89  gross  +1.47% cost 18bp  net  +1.29%     +129
+    CSCO   LONG  entry    101.33 exit     95.77  gross  -5.49% cost 18bp  net  -5.67%     -567
+    GEV    LONG  entry    820.00 exit    770.82  gross  -6.00% cost 18bp  net  -6.18%     -618
+    ZTS    LONG  entry     88.50 exit     82.16  gross  -7.17% cost 18bp  net  -7.35%     -735
+  BURST 25 entries day  -12,752  cumulative   -12,223
+    MCK    LONG  entry  1,085.84 exit  1,080.13  5/5 time     gross  -0.53% net  -0.71%      -71
+    SWK    LONG  entry    118.08 exit    115.63  5/5 time     gross  -2.07% net  -2.25%     -225
+    AJG    LONG  entry    289.00 exit    281.97  5/5 time     gross  -2.43% net  -2.61%     -261
+    WSM    LONG  entry    270.92 exit    257.37  1/5 stop     gross  -5.00% net  -5.28%     -528
+    UPS    LONG  entry    114.10 exit    108.39  2/5 stop     gross  -5.00% net  -5.28%     -528
+    AOS    LONG  entry     67.28 exit     63.92  4/5 stop     gross  -5.00% net  -5.28%     -528
+    CCI    LONG  entry     93.39 exit     88.72  2/5 stop     gross  -5.00% net  -5.28%     -528
+    CCL    LONG  entry     31.25 exit     29.69  1/5 stop     gross  -5.00% net  -5.28%     -528
+    CDW    LONG  entry    170.79 exit    162.25  1/5 stop     gross  -5.00% net  -5.28%     -528
+    STZ    LONG  entry    146.84 exit    139.50  2/5 stop     gross  -5.00% net  -5.28%     -528
+    RMD    LONG  entry    245.29 exit    233.03  2/5 stop     gross  -5.00% net  -5.28%     -528
+    GDDY   LONG  entry    119.71 exit    113.72  3/5 stop     gross  -5.00% net  -5.28%     -528
+    EBAY   LONG  entry    126.90 exit    120.56  3/5 stop     gross  -5.00% net  -5.28%     -528
+    RCL    LONG  entry    334.02 exit    317.32  1/5 stop     gross  -5.00% net  -5.28%     -528
+    IDXX   LONG  entry    702.00 exit    666.90  1/5 stop     gross  -5.00% net  -5.28%     -528
+    PPG    LONG  entry    128.00 exit    121.60  1/5 stop     gross  -5.00% net  -5.28%     -528
+    PODD   LONG  entry    167.33 exit    158.96  1/5 stop     gross  -5.00% net  -5.28%     -528
+    VMC    LONG  entry    299.55 exit    284.57  1/5 stop     gross  -5.00% net  -5.28%     -528
+    RL     LONG  entry    400.50 exit    380.47  1/5 stop     gross  -5.00% net  -5.28%     -528
+    MDT    LONG  entry    106.05 exit    100.70  5/5 gap_stop gross  -5.04% net  -5.32%     -532
+    GEHC   LONG  entry     86.25 exit     81.71  2/5 gap_stop gross  -5.26% net  -5.54%     -554
+    MSCI   LONG  entry    680.00 exit    642.02  2/5 gap_stop gross  -5.59% net  -5.87%     -587
+    MAS    LONG  entry     87.24 exit     81.92  2/5 gap_stop gross  -6.10% net  -6.38%     -638
+    DLTR   LONG  entry    144.57 exit    134.62  2/5 gap_stop gross  -6.89% net  -7.17%     -717
+    ZTS    LONG  entry     84.87 exit     79.00  2/5 gap_stop gross  -6.92% net  -7.20%     -720
+
+Fri 6 Nov 2026   (24 burst positions carried in)
+  FADE  10 trades  day     -971  cumulative    -2,423
+    AVGO   SHORT entry    304.33 exit    293.09  gross  +3.69% cost 18bp  net  +3.51%     +351
+    DELL   SHORT entry    339.97 exit    328.58  gross  +3.35% cost 18bp  net  +3.17%     +317
+    MNST   LONG  entry     45.42 exit     45.69  gross  +0.59% cost 18bp  net  +0.41%      +41
+    CAT    SHORT entry    558.55 exit    558.62  gross  -0.01% cost 18bp  net  -0.19%      -19
+    CHTR   LONG  entry    118.99 exit    118.03  gross  -0.81% cost 18bp  net  -0.99%      -99
+    ABNB   SHORT entry    187.59 exit    190.02  gross  -1.29% cost 18bp  net  -1.47%     -147
+    SMCI   SHORT entry     28.39 exit     28.76  gross  -1.30% cost 18bp  net  -1.48%     -148
+    ANET   SHORT entry    167.34 exit    170.75  gross  -2.04% cost 18bp  net  -2.22%     -222
+    AMD    SHORT entry    434.77 exit    449.03  gross  -3.28% cost 18bp  net  -3.46%     -346
+    COHR   SHORT entry    180.50 exit    192.81  gross  -6.82% cost 18bp  net  -7.00%     -700
+  BURST  1 entries day      +83  cumulative   -12,140
+    VRSK   LONG  entry    203.93 exit    205.98  4/5 time     gross  +1.01% net  +0.83%      +83
+
+Mon 9 Nov 2026   (14 burst positions carried in)
+  FADE   5 trades  day   -2,311  cumulative    -4,735
+    NVDA   LONG  entry    174.60 exit    178.60  gross  +2.29% cost 18bp  net  +2.11%     +211
+    AKAM   LONG  entry     81.11 exit     80.30  gross  -1.00% cost 18bp  net  -1.18%     -118
+    NRG    SHORT entry     92.11 exit     97.47  gross  -5.82% cost 18bp  net  -6.00%     -600
+    AMD    SHORT entry    470.33 exit    509.02  gross  -8.23% cost 18bp  net  -8.41%     -841
+    CEG    SHORT entry    252.22 exit    276.09  gross  -9.46% cost 18bp  net  -9.64%     -964
+  BURST  1 entries day     +454  cumulative   -11,686
+    VTRS   LONG  entry     20.11 exit     21.06  3/5 time     gross  +4.72% net  +4.54%     +454
+
+Tue 10 Nov 2026   (7 burst positions carried in)
+  FADE   4 trades  day      +13  cumulative    -4,721
+    GEV    LONG  entry    784.29 exit    796.69  gross  +1.58% cost 18bp  net  +1.40%     +140
+    CAT    LONG  entry    576.68 exit    584.47  gross  +1.35% cost 18bp  net  +1.17%     +117
+    VRT    LONG  entry    193.78 exit    194.19  gross  +0.21% cost 18bp  net  +0.03%       +3
+    COHR   LONG  entry    219.76 exit    214.73  gross  -2.29% cost 18bp  net  -2.47%     -247
+  BURST  9 entries day     +323  cumulative   -11,363
+    CDW    LONG  entry    164.70 exit    173.09  2/5 time     gross  +5.09% net  +4.91%     +491
+    DD     LONG  entry    153.87 exit    155.65  2/5 time     gross  +1.16% net  +0.98%      +98
+    BBY    LONG  entry    104.00 exit    105.15  2/5 time     gross  +1.11% net  +0.93%      +93
+    IDXX   LONG  entry    700.00 exit    703.05  2/5 time     gross  +0.44% net  +0.26%      +26
+    MAS    LONG  entry     85.14 exit     84.93  2/5 time     gross  -0.25% net  -0.43%      -43
+    LUV    LONG  entry     46.66 exit     46.48  2/5 time     gross  -0.39% net  -0.57%      -57
+    EMR    LONG  entry    167.86 exit    167.05  2/5 time     gross  -0.48% net  -0.66%      -66
+    CCL    LONG  entry     30.84 exit     30.68  2/5 time     gross  -0.52% net  -0.70%      -70
+    IR     LONG  entry     86.21 exit     85.08  2/5 time     gross  -1.31% net  -1.49%     -149
+
+Wed 11 Nov 2026   (15 burst positions carried in)
+  FADE   5 trades  day   -1,498  cumulative    -6,219
+    COHR   SHORT entry    232.24 exit    234.61  gross  -1.02% cost 18bp  net  -1.20%     -120
+    LRCX   SHORT entry    232.40 exit    235.71  gross  -1.42% cost 18bp  net  -1.60%     -160
+    MRVL   SHORT entry    165.20 exit    168.74  gross  -2.14% cost 18bp  net  -2.32%     -232
+    AMD    SHORT entry    532.23 exit    552.96  gross  -3.89% cost 18bp  net  -4.07%     -407
+    MU     SHORT entry    768.97 exit    812.00  gross  -5.60% cost 18bp  net  -5.78%     -578
+  BURST  0 entries day       +0  cumulative   -11,363
+
+november total: fade -6,219 on 37 trades, burst -11,363 on 45 trades
+cumulative after 8 sessions: fade -6,219, burst -11,363
+
+wrote november_panels.html, november_panels.csv, november_panels.txt
+checks: 37 fade + 45 burst rows, exit prices positive on 82/82 rows

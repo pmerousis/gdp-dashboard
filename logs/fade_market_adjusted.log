@@ -1,0 +1,98 @@
+fade book: 326 trades, 110 sessions, 193 symbols, 2026-05-04 .. 2026-11-18
+adj_gap = gap_pct - spy_gap, both quoted at the 09:30 open; no input
+after 09:35:00 ET.  All costs below are the settled 18 bps round trip.
+
+SPY OVERNIGHT GAP  (09:30 open vs prior close, known at 09:35)
+  sessions 110   median |gap| 0.32%   p10 0.08%   p90 0.90%
+  SPY gap up 66 sessions, down 44 sessions
+  raw |gap|:      median 6.14%
+  adjusted |gap|: median 5.99%   (median reduction 0.16 pp)
+  trades whose gap has the index's sign: 199 of 326 (61%)
+  Spearman(raw |gap|, adjusted |gap|): 0.9823
+  trades whose gap *changes sign* once the index is removed: 0 (0.0%)
+  the reason is arithmetic: SPY's largest overnight gap in these 110
+  sessions is 1.42%, while the book's smallest raw gap
+  is 3.00% -- subtracting the index cannot move a trade
+  across the 3% threshold's sign, and it moves the magnitude by ~5%.
+
+INDEX-TREND SESSIONS  (SPY's open-to-close continues the gaps' direction)
+  headwind sessions 61 of 110;  losing sessions 47 of 110;  overlap 31
+                            n  mean pnl%  mean |gap|  mean |adj|  idx share  SPY day%
+  headwind                 61     +0.192        9.67        9.51       4.3%     -0.07
+  index with gaps=no       49     +0.814        6.85        6.67       6.2%     -0.05
+
+  on the headwind sessions the stock-specific (adjusted) gap is *larger*, not
+  smaller: 9.51% vs 6.67% on the rest. These are not sessions
+  whose gaps were mostly index beta; they are sessions that gapped harder
+  and kept going. That is why removing the index changes nothing.
+
+  but the labels are not the same thing: 31 of the 47 losing sessions
+  are headwind (66%), and 30 of the 61 headwind sessions still made money.
+  majority-vote label (share of trades agreeing with SPY's day > 0.5): 54 sessions, disagreement with the mean-gap label 9
+                          hw&lose  mean pnl%
+  mean-gap label               31     +0.192
+  majority-vote label          26     +0.356
+
+TRADE-LEVEL SEPARATION OF LOSERS  (AUC of pnl<0, n=326; 95% interval resamples the 110 sessions)
+  score                       AUC      95% interval      d  Spearman
+  raw |gap|                 0.486   [0.415,0.551]  -0.17     +0.13
+  adjusted |gap|            0.484   [0.415,0.551]  -0.17     +0.13
+  index |component|         0.495   [0.416,0.578]   0.01     -0.02
+
+  adjusted minus raw: dAUC -0.001   [-0.016,+0.014]
+
+SESSION-LEVEL SEPARATION  (n=110 sessions; target = session mean pnl<0)
+  score                       AUC      95% interval      d
+  raw |gap|                 0.497   [0.386,0.607]  -0.24
+  adjusted |gap|            0.502   [0.394,0.611]  -0.23
+  index |component|         0.509   [0.399,0.620]  -0.03
+
+  adjusted minus raw: dAUC +0.004   [-0.015,+0.023]
+
+SESSION-LEVEL, TARGET = HEADWIND  (does the gap score flag the index-trend sessions at 09:35?)
+  score                       AUC      95% interval      d
+  raw |gap|                 0.584   [0.479,0.687]   0.38
+  adjusted |gap|            0.575   [0.469,0.681]   0.38
+  index |component|         0.478   [0.368,0.588]  -0.03
+
+  adjusted minus raw: dAUC -0.009   [-0.031,+0.012]
+
+  same test on the majority-vote headwind label (54 sessions):
+  raw |gap|                 0.582   [0.469,0.683]   0.35
+  adjusted |gap|            0.571   [0.460,0.676]   0.34
+  index |component|         0.460   [0.349,0.572]  -0.07
+
+P&L BY QUINTILE OF EACH SCORE  (net of 18 bps; session-clustered 95% interval)
+  score            quintile    n  mean |gap|     net%      95% interval
+  raw                     1   66        3.56   -0.109   [-0.86,+0.58]
+  raw                     2   65        4.66   -0.456   [-1.45,+0.51]
+  raw                     3   65        6.17   +0.147   [-0.79,+1.07]
+  raw                     4   65        8.51   +0.201   [-0.76,+1.15]
+  raw                     5   65       16.54   +1.573   [+0.33,+2.79]
+  adjusted                1   66        3.33   -0.191   [-0.99,+0.52]
+  adjusted                2   65        4.56   -0.678   [-1.67,+0.38]
+  adjusted                3   65        6.10   +0.173   [-0.58,+0.86]
+  adjusted                4   65        8.25   +0.462   [-0.52,+1.37]
+  adjusted                5   65       16.35   +1.592   [+0.23,+2.91]
+
+RE-DEFINING THE EVENT ON THE ADJUSTED GAP  (|adj_gap| >= 3%)
+  the book can only be filtered, not extended: every trade here already
+  passed |gap_pct| >= 3, so 10 trades fall out and none
+  can be added. This is a screen, not a new book.
+  subset                        n     net%      95% interval   total $
+  all (|gap|>=3, as built)    326   +0.270   [-0.23,+0.76]     8,804
+  |adj|>=3 (kept)             316   +0.290   [-0.22,+0.81]     9,162
+  |adj|<3 (dropped)            10   -0.358   [-1.94,+0.95]      -358
+
+  where the drop happens, by raw gap bucket (only 3-4% can move):
+  raw gap       n  kept  drop  kept net% dropped net%
+  3-4%         60    50    10     +0.062       -0.358
+  4-6%        101   101     0     -0.569            -
+  6-8%         59    59     0     +0.778            -
+  8-10%        41    41     0     -0.053            -
+  10%+         65    65     0     +1.573            -
+  the screen removes only the weakest part of the 3-4% bucket; it cannot
+  touch the 4-6% bucket, which is the book's problem at -0.569%.
+
+-> data/fade_market_adj_book.csv  (326 rows)
+-> data/fade_market_adj_summary.csv

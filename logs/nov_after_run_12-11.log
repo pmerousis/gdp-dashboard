@@ -1,0 +1,73 @@
+=== 2026-11-12 12:11:08 waiting for pull pid=, rebuild end=2026-11-11 ===
+pm_5m: merged 503 files, 39171 new bars, 0 refused (would have lost bars)
+pm_hist: merged 420 files, 6826 new bars, 0 refused (would have lost bars)
+pm_5m: symbols by last bar date -> 2026-10-30:1, 2026-11-11:503
+=== 2026-11-12 12:11:08 rebuild cache_ext from merged bars ===
+cache_ext: 503 symbols written, 0 index files copied (506 daily caches seen)
+=== 2026-11-12 12:11:33 rebuild fade book to a temp path (end 2026-11-11) ===
+Universe: 503 S&P 500 constituents (Wikipedia)
+skipped: {'doji': 613}
+
+candidates 2067 -> fade trades 312 over 106 sessions, 190 symbols
+baseline P&L: +0.390%/trade (total +121.5%), win 53.8%
+by side: LONG n=149 +0.48%, SHORT n=163 +0.31%
+-> data/fade_book_ext_new.csv
+=== 2026-11-12 12:16:15 verify and install the fade book ===
+fade: pre=312 subset=312 matched=312 maxdiff=8.881784197001252e-16 new=312
+INSTALLED fade book: 312 trades, 106 sessions, last 2026-11-11
+=== 2026-11-12 12:16:15 rebuild burst book (end 2026-11-11) ===
+window 2026-05-04..2026-11-11 (signal session and entry must both fall inside)
+cost model: 8 bps slip + 1 bp commission per side = 18 bps round trip; stops pay 10 bps more
+pre-registered: hold 5 sessions, stop 5%
+universe: 502 S&P 500 names (today's list - survivorship)
+
+=== 1. primary configuration ===
+book                                  n sess     mean  95% CI                   med      win PF   total$      DD      avg cap  RoC   Sharpe
+young TI65 + 4%, hold 5, stop 5%    382   99   +0.14% [ -1.05, +1.49]  med  -2.00% win 39.3% PF 1.12  $   +5184  DD $ -34566  cap $  109k  RoC   +4.7%  Sh -1.24
+4% + TI65 (not young), same exits   826  122   -0.50% [ -1.49, +0.57]  med  -4.58% win 37.2% PF 0.90  $  -41003  DD $ -90598  cap $  228k  RoC  -18.0%  Sh -2.14
+(2 signals dropped for insufficient forward bars)
+
+=== 2. what the stop does (primary hold) ===
+no stop    n= 382 mean  +0.48%  stopped  0.0%  mean stopped   +nan%  mean time-exit  +0.48%  win 46.1%
+stop 3%    n= 382 mean  +0.21%  stopped 61.0%  mean stopped  -3.52%  mean time-exit  +6.06%  win 31.7%
+stop 5%    n= 382 mean  +0.14%  stopped 43.7%  mean stopped  -5.67%  mean time-exit  +4.65%  win 39.3%
+stop 8%    n= 382 mean  +0.31%  stopped 21.7%  mean stopped  -8.89%  mean time-exit  +2.86%  win 44.5%
+
+=== 3. holding-period x stop sensitivity (mean net % / n) ===
+hold             no stop                3%                5%                8%
+3           +0.11% (382)      -0.16% (382)      -0.30% (382)      +0.01% (382)
+5           +0.48% (382)      +0.21% (382)      +0.14% (382)      +0.31% (382)
+10          +0.28% (382)      -0.08% (382)      -0.38% (382)      -0.14% (382)
+
+=== 4. cost sensitivity, primary exits ===
+  0 bps round trip: mean  +0.32%  [ -0.89, +1.63]  total $ +12060  win 40.3%
+ 10 bps round trip: mean  +0.22%  [ -1.00, +1.48]  total $  +8240  win 40.1%
+ 18 bps round trip: mean  +0.14%  [ -1.13, +1.42]  total $  +5184  win 39.3%
+ 30 bps round trip: mean  +0.02%  [ -1.18, +1.30]  total $   +600  win 39.3%
+ 50 bps round trip: mean  -0.18%  [ -1.40, +1.16]  total $  -7040  win 38.0%
+
+=== 5. against the fade, same sessions, same 18 bps ===
+book                                  n sess     mean  95% CI                   med      win PF   total$      DD      avg cap  RoC   Sharpe
+young TI65 + 4% (net)               382   99   +0.14% [ -1.07, +1.43]  med  -2.00% win 39.3% PF 1.12  $   +5184  DD $ -34566  cap $  109k  RoC   +4.7%  Sh -1.24
+gap-band fade (gross, as reported)  312  106   +0.39% [ -0.12, +0.88]  med  +0.41% win 53.8% PF 1.50  $  +12154  DD $  -6381  cap $   25k  RoC  +47.9%  Sh 2.44
+gap-band fade (same 18 bps)         312  106   +0.21% [ -0.31, +0.74]  med  +0.23% win 51.9% PF 1.32  $   +6538  DD $  -6939  cap $   25k  RoC  +25.8%  Sh 1.46
+burst minus fade, per trade: -0.07%  95% CI [-1.37,+1.31]
+days held: burst 5 vs fade 1 - the RoC column is the fair comparison; the per-trade one flatters the fade.
+
+=== 6. is the burst book just its tail? ===
+total +51.8% on one $10k slot; top 5 trades 310% of it, top 10 543%
+drop best 1   mean  +0.03%  (n=381, win 39%)
+drop best 5   mean  -0.29%  (n=377, win 38%)
+drop best 10  mean  -0.62%  (n=372, win 38%)
+drop best 20  mean  -1.11%  (n=362, win 36%)
+sessions with positive realised P&L: 39% of 103; worst session -71.6%
+
+notes: entries are the next session's open (no intraday entry modelled),
+signals cluster on the same days, positions are $10k flat with no
+compounding, and today's S&P 500 membership flatters any long momentum book.
+burst: pre=382 settled=368 (edge 2026-11-11) matched=368 maxdiff=0.0 max|dentry_px|=0.0 new=382
+burst: 14 edge-marked holds may extend with the new session
+burst book kept: 382 rows, last entry 2026-11-10
+=== 2026-11-12 12:16:27 regenerate November panels ===
+panels regenerated: 8 day cards
+=== 2026-11-12 12:16:28 finished ===

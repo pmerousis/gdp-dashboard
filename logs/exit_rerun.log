@@ -1,0 +1,44 @@
+priced 312 of 312 book trades (0 without 09:30 bars)
+close exit vs book pnl: max 0.00pp, median 0.000pp, exact(<0.01) 312/312
+
+  exit  trades  gross%    net%         95% CI (net)   win%    med%  total net $
+ 10:00     312    0.37    0.19       [-0.13, +0.54]   55.8    0.19        6,064
+ 11:00     312    0.27    0.09       [-0.39, +0.55]   52.6    0.22        2,724
+ 12:00     312    0.20    0.02       [-0.45, +0.51]   51.6    0.11          691
+ 14:00     312    0.25    0.07       [-0.45, +0.58]   53.8    0.41        2,104
+ close     312    0.39    0.21       [-0.30, +0.74]   51.9    0.23        6,538
+
+fraction of the close-to-close move captured at each exit (gross, per trade):
+   10:00 +0.37%  =  96.1% of the close exit
+   11:00 +0.27%  =  68.6% of the close exit
+   12:00 +0.20%  =  51.9% of the close exit
+   14:00 +0.25%  =  63.5% of the close exit
+   close +0.39%  = 100.0% of the close exit
+
+paired, each exit minus holding to the close (net, session-clustered):
+   10:00 -0.02pp  95% CI [-0.38, +0.35]
+   11:00 -0.12pp  95% CI [-0.37, +0.12]
+   12:00 -0.19pp  95% CI [-0.39, +0.03]
+   14:00 -0.14pp  95% CI [-0.30, +0.01]
+
+MFE / MAE (gross %, favourable positive):
+  MFE  median +1.92  mean +2.32  p90 +5.58  max +19.07
+  MAE  median -1.83  mean -2.22  worst -13.64
+  realised (close) +0.41 median, +0.39 mean
+  give-back from MFE to the close: median +1.74pp, mean +1.94pp
+
+when does the MFE happen?
+  before 10:00:  30.4% of trades
+  before 10:30:  43.6% of trades
+  before 11:00:  49.0% of trades
+  before 12:00:  61.5% of trades
+  before 14:00:  75.3% of trades
+  median MFE clock 11:02
+  trades whose best price came before 11:00: n=153, mean MFE +1.18%, mean close +0.49%, mean 11:00 exit +0.41%
+  after 11:00: n=159, mean MFE +3.43%, mean close +0.29%, mean 11:00 exit +0.13%
+
+by side, close exit (net%):
+  LONG  n=149  +0.30%  [-0.31, +0.88]  MFE +2.92  MAE -2.31
+  SHORT n=163  +0.13%  [-0.62, +0.95]  MFE +1.78  MAE -2.14
+
+-> /workspace/chats/7d785f54fd1d983928886389/data/fade_exit_study.txt

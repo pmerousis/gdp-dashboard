@@ -1,0 +1,49 @@
+book: 344 trades, 114 sessions, 196 symbols; gross +0.416%/trade
+
+=== per-trade break-even cost (c* = gross P&L in bps) ===
+  p0=-1055  p10=-416  p25=-181  p50=+47  p75=+271  p90=+476  p100=+1624  mean=+41.6
+  trades that survive 20 bps: 177 of 344 (51%), carrying 391% of the gross points
+  trades that survive 45 bps: 172 of 344 (50%), carrying 390% of the gross points
+  trades that survive 56 bps: 171 of 344 (50%), carrying 389% of the gross points
+
+=== the book's cost-survival curve ===
+   cost  mean net             95% CI  trades+   $/trade    total $  sessions+
+      0    +0.416% [-0.065, +0.898]    54.1%       +42    +14,306    65/114
+      2    +0.396% [-0.102, +0.886]    53.5%       +40    +13,618    64/114
+      5    +0.366% [-0.135, +0.848]    53.2%       +37    +12,586    64/114
+     10    +0.316% [-0.175, +0.800]    52.9%       +32    +10,866    64/114
+     15    +0.266% [-0.236, +0.742]    52.6%       +27     +9,146    64/114
+     20    +0.216% [-0.276, +0.698]    51.5%       +22     +7,426    61/114
+     25    +0.166% [-0.333, +0.649]    51.2%       +17     +5,706    60/114
+     30    +0.116% [-0.386, +0.605]    50.9%       +12     +3,986    60/114
+     35    +0.066% [-0.430, +0.546]    50.6%        +7     +2,266    58/114
+     40    +0.016% [-0.490, +0.495]    50.3%        +2       +546    58/114
+     45    -0.034% [-0.537, +0.457]    50.0%        -3     -1,174    57/114
+     50    -0.084% [-0.573, +0.421]    50.0%        -8     -2,894    57/114
+     56    -0.144% [-0.628, +0.332]    49.7%       -14     -4,958    55/114
+     60    -0.184% [-0.697, +0.301]    49.1%       -18     -6,334    54/114
+     70    -0.284% [-0.787, +0.209]    48.0%       -28     -9,774    52/114
+     80    -0.384% [-0.887, +0.123]    46.2%       -38    -13,214    49/114
+
+  the mean net P&L reaches zero at 41.6 bps round trip
+  the clustered 95% interval's lower bound reaches zero at -7.8 bps
+  (REVISION.md T1: <=20 bps TRADABLE, 20-45 CONDITIONAL, >45 DEAD)
+
+=== the same crossing, by pre-registered cell ===
+  full book              n= 344 sess=114 gross +0.416%  mean-zero at  41.6 bps  interval-zero at  -7.8 bps  survives 20bps:   51%  45bps:   50%
+  >=6%                   n= 179 sess= 86 gross +0.954%  mean-zero at  95.4 bps  interval-zero at  28.4 bps  survives 20bps:   54%  45bps:   53%
+  >=10%                  n=  75 sess= 46 gross +1.705%  mean-zero at 170.5 bps  interval-zero at  56.6 bps  survives 20bps:   61%  45bps:   61%
+  6-15%                  n= 147 sess= 76 gross +0.852%  mean-zero at  85.2 bps  interval-zero at  13.3 bps  survives 20bps:   52%  45bps:   52%
+  >=15%                  n=  32 sess= 20 gross +1.423%  mean-zero at 142.3 bps  interval-zero at -38.0 bps  survives 20bps:   59%  45bps:   59%
+  LONG                   n= 167 sess= 81 gross +0.467%  mean-zero at  46.7 bps  interval-zero at -17.7 bps  survives 20bps:   52%  45bps:   49%
+  SHORT                  n= 177 sess= 81 gross +0.367%  mean-zero at  36.7 bps  interval-zero at -37.4 bps  survives 20bps:   51%  45bps:   51%
+
+=== a liquidity-first split (stated before the numbers, not a result) ===
+  dollar volume top 1/3  n= 115 sess= 55 gross +0.616%  mean-zero at  61.6 bps  interval-zero at -21.0 bps  survives 20bps:   50%  45bps:   49%
+  dollar volume mid 1/3  n= 115 sess= 71 gross +0.099%  mean-zero at   9.9 bps  interval-zero at -62.1 bps  survives 20bps:   49%  45bps:   49%
+  dollar volume bottom 1/3 n= 114 sess= 75 gross +0.534%  mean-zero at  53.4 bps  interval-zero at -21.8 bps  survives 20bps:   56%  45bps:   53%
+  the bottom third is where the widest quoted spreads live; a liquidity screen keeps the names, not the P&L, and must be judged on cost alone
+
+=== the trade-level file ===
+  -> data/fade_cost_survival.csv (344 rows)
+  -> data/fade_cost_curve.csv (16 cost points)

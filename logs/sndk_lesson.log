@@ -1,0 +1,47 @@
+/workspace/chats/7d785f54fd1d983928886389/sndk_lesson.py:68: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  day = datetime.utcfromtimestamp(t).date()
+daily bars merged: 506 symbols
+gap events (|gap| <= 60%): 259102
+
+gap-up >= +4%: 2957 events, >= +6%: 1225, gap-down <= -4%: 2565
+
+=== buy the gap at the open ===
+  gap-up, open -> close          n= 2957  mean=-0.533%  median=-0.552%  win=43.8%  t=-6.97
+  gap-up, close -> next close    n= 2957  mean=+0.592%  median=+0.192%  win=52.1%  t=+5.94
+  gap-up >=6%, open -> close     n= 1225  mean=-0.520%  median=-0.625%  win=43.8%  t=-3.91
+  gap-up >=6%, close -> next     n= 1225  mean=+0.404%  median=-0.029%  win=49.8%  t=+2.58
+  gap-down, open -> close        n= 2565  mean=-0.110%  median=-0.094%  win=49.3%  t=-1.16
+  gap-down, close -> next        n= 2565  mean=-0.415%  median=-0.125%  win=48.3%  t=-4.56
+
+=== fade the gap (the book's side, short a gap-up) ===
+  short gap-up >=6%, open->close n= 1225  mean=+0.462%  median=+0.568%  win=55.8%  t=+3.48
+  short gap-up >=6%, close->next n= 1225  mean=-0.461%  median=-0.029%  win=49.5%  t=-2.94
+
+=== gap-up >=6%, split by the close's direction ===
+  closed up, next-day continuation n=  537  mean=-0.037%  median=-0.258%  win=47.1%  t=-0.18
+  closed down, next-day continuation n=  688  mean=+0.748%  median=+0.241%  win=51.9%  t=+3.32
+
+=== buy after a big up day (the SNDK 11-27 shape) ===
+  after a +10% day, next day     n=  992  mean=-1.424%  median=-1.440%  win=38.4%  t=-7.83
+  ... up day on >=1.5x volume    n=  788  mean=-1.206%  median=-1.263%  win=40.6%  t=-6.42
+  ... up day on <1.5x volume     n=  157  mean=-1.903%  median=-1.895%  win=33.1%  t=-4.82
+
+=== the SNDK case ===
+  2026-11-17  o=  809.83 h=  821.46 l=  749.39 c=  797.62 v=  12.8m
+  2026-11-18  o=  805.87 h=  813.18 l=  753.83 c=  776.03 v=  11.6m
+  2026-11-19  o=  811.47 h=  846.76 l=  753.27 c=  754.99 v=  13.4m
+  2026-11-20  o=   89.98 h=   90.67 l=   78.25 c=   79.28 v= 110.7m
+  2026-11-23  o=   98.58 h=   99.07 l=   86.96 c=   87.38 v=  89.1m
+  2026-11-24  o=   82.72 h=   83.82 l=   74.83 c=   77.91 v=  83.7m
+  2026-11-25  o=   71.31 h=   73.77 l=   67.02 c=   73.55 v= 107.2m
+  2026-11-27  o=   79.92 h=   86.49 l=   77.10 c=   85.14 v=  82.6m
+  gap 2026-11-23   +24.35%  same -11.37%  next -10.84%
+  gap 2026-11-24    -5.34%  same -5.82%  next -5.60%
+  gap 2026-11-25    -8.46%  same +3.13%  next +15.77%
+
+=== the fade book's >=6% cell, from its own files ===
+  fade shorts, |gap| >= 6%       n=  179  mean=+0.925%  median=+0.843%  win=54.7%  t=+3.11
+  worst 5: -10.55%, -10.25%, -7.19%, -6.82%, -6.71%
+  best 5:  +8.56%, +9.90%, +9.91%, +12.51%, +16.24%
+  ... quiet base (RVOL < 0.2)    n=  107  mean=+0.511%  median=+0.170%  win=50.5%  t=+1.36
+  ... busy base (RVOL >= 0.2)    n=   72  mean=+1.541%  median=+1.906%  win=61.1%  t=+3.25

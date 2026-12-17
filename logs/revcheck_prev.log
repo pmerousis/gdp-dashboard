@@ -1,0 +1,72 @@
+book: 344 trades, 114 sessions (2026-05-04 .. 2026-11-24)
+=== T1 — real round-trip cost (NBBO) ===
+  quotes: still unavailable on this key (fade_spread_measure.py --nbbo
+  reports 'spread not measured'); the statistic below is the bar proxy,
+  and the decision is reported against the *interval* clause of T1's rule.
+
+  the interval clause, at every defensible cost (seed 20261123):
+  region     cost convention     mean c  net mean               95% CI  verdict
+  full book  floor + 2 bps         2.86    +0.387 [ -0.125,  +0.885]  DEAD (interval includes zero)
+  full book  CS 5m + 2 bps         9.65    +0.319 [ -0.192,  +0.816]  DEAD (interval includes zero)
+  full book  CS 1m + 2 bps         6.12    +0.355 [ -0.157,  +0.852]  DEAD (interval includes zero)
+  >=6%       floor + 2 bps         2.86    +0.925 [ +0.252,  +1.583]  TRADABLE
+  >=6%       CS 5m + 2 bps        11.11    +0.843 [ +0.169,  +1.502]  TRADABLE
+  >=6%       CS 1m + 2 bps         6.12    +0.893 [ +0.219,  +1.550]  TRADABLE
+
+  at zero cost the full book is +0.416% [-0.096, +0.913]
+  -> the interval already includes zero before any spread is charged, so
+     no admissible c can satisfy 'interval excludes zero'. T1's decision
+     rule therefore returns DEAD, and the missing quotes cannot change it.
+
+  for the record, the TRADABLE branch needed mean c <= 20 bps and an
+  interval above zero; the proxy mean is 9.65 bps ('TRADABLE' on cost)
+  and the interval is the reason it fails, not the cost.
+
+  secondary, pre-registered: names with c > 60 bps on more than 10% of trades
+    c_cs: 0.0% of trades above 60 bps -> liquidity screen not triggered
+    c_ar: 0.0% of trades above 60 bps -> liquidity screen not triggered
+
+=== T2 — executable entry ===
+  344 of 344 trades have a 09:30, 09:35 and 09:40 bar; 326 have a true 5m VWAP for 09:35-09:40 (the rest use the bar's typical price)
+  fill_vwap  n=326 drag +0.1065 pp (+10.6 bps) [-1.8, +23.3] bps  -> CONDITIONAL
+             book at that fill: +0.013% [-0.501, +0.510]
+  fill_940   n=344 drag +0.2163 pp (+21.6 bps) [+0.8, +41.8] bps  -> FAIL
+             book at that fill: -0.200% [-0.736, +0.322]
+
+  secondary, pre-registered: the >=10% trades against the book (VWAP fill)
+    book   n=326 drag +10.6 bps [-1.8, +23.3]
+    >=10%  n= 65 drag +25.1 bps [-4.7, +54.7]
+    ratio >=10% / book = 2.36 -> screen advantage is partly a wide-spread artefact
+
+=== T3 — the traded policy at measured cost ===
+  344 of 344 trades simulated; stops hit on 37% of them (the book's fixed-close policy had none)
+
+  equity $100,000, 0.5% risk per trade, caps 5 open / 6 a session / 2 a sector / 3.0% open risk
+      cost  borrow  trades  $/session                 95% CI   $/trade     maxDD  caps rm
+      2.86       0     280       +216 [      -11,      +473]       +88    -8,104     2.7%
+      2.86      50     280       +215 [      -12,      +472]       +88    -8,110     2.7%
+      2.86     200     280       +214 [      -13,      +471]       +87    -8,128     2.5%
+      9.65       0     280       +178 [      -49,      +434]       +73    -8,608    -1.4%
+      9.65      50     280       +178 [      -49,      +433]       +72    -8,614    -1.5%
+      9.65     200     280       +176 [      -51,      +432]       +72    -8,633    -1.7%
+      6.12       0     280       +198 [      -29,      +454]       +81    -8,346     1.0%
+      6.12      50     280       +197 [      -30,      +454]       +80    -8,352     0.9%
+      6.12     200     280       +196 [      -31,      +452]       +80    -8,370     0.7%
+
+  T3's three conditions:
+    (1) clustered interval on $/session excludes zero: FAIL ($216 [-11, 473])
+    (2) caps remove < 25% of P&L: PASS (2.7% removed)
+    (3) net positive with 200 bps annualised borrow: PASS ($214/session)
+    -> the policy fails (1) or (3): REVISION.md T3 withdraws the strategy
+
+=== T4 — forward log ===
+  + 11 trades from data/fade_book_fwd.csv (2026-11-25 .. 2026-11-27), built by forward_pull.py through the same pipeline
+  logged 29 trades over 6 sessions (2026-11-19 .. 2026-11-27) -> data/fade_forward.csv
+  the log starts at the revision date (2026-11-19), not at a fresh pull.
+  sessions after 2026-11-24 come from data/fade_book_fwd.csv
+  (data/pm_fwd/5m -> data/cache_fwd); fills and stops use the book's own
+  convention, so the two halves are comparable by construction.
+  rolling 20-trade profit factor: min 0.54; kill switch TRIGGERED
+  forward sample: 29 trades / 6 sessions, mean -0.985% [-4.063, +0.934]
+  reassessment at 40 trades or 20 sessions: 29/40 trades, 6/20 sessions -> collecting
+  decay cannot be declared yet; the interval above is not the trigger

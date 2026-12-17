@@ -1,0 +1,330 @@
+book: 300 trades over 104 sessions from data/fade_book_ext.csv
+window 2026-03-05 .. 2026-11-10, 190 symbols, 5 req/min
+  1/190 AAPL: 18782 bars, 131 days, 1 session(s) matched
+  2/190 ABNB: 11564 bars, 131 days, 1 session(s) matched
+  3/190 ACN: 12553 bars, 131 days, 1 session(s) matched
+  4/190 ADBE: 16467 bars, 131 days, 4 session(s) matched
+  5/190 ADI: 12821 bars, 131 days, 1 session(s) matched
+  6/190 AKAM: 12195 bars, 131 days, 2 session(s) matched
+  7/190 ALB: 12302 bars, 131 days, 2 session(s) matched
+  8/190 AMAT: 17681 bars, 131 days, 2 session(s) matched
+  9/190 AMCR: 10840 bars, 131 days, 1 session(s) matched
+  10/190 AMD: 18528 bars, 131 days, 3 session(s) matched
+  11/190 AME: 10317 bars, 131 days, 1 session(s) matched
+  12/190 AMGN: 11717 bars, 131 days, 1 session(s) matched
+  13/190 AMT: 10661 bars, 131 days, 1 session(s) matched
+  14/190 ANET: 14593 bars, 131 days, 2 session(s) matched
+  15/190 APA: 12197 bars, 131 days, 1 session(s) matched
+  16/190 APH: 12978 bars, 131 days, 1 session(s) matched
+  17/190 APP: 16212 bars, 131 days, 2 session(s) matched
+  18/190 AVGO: 18724 bars, 131 days, 3 session(s) matched
+  19/190 AXON: 11912 bars, 131 days, 2 session(s) matched
+  20/190 AXP: 12310 bars, 131 days, 1 session(s) matched
+  21/190 BAC: 15023 bars, 131 days, 1 session(s) matched
+  22/190 BDX: 10365 bars, 131 days, 1 session(s) matched
+  23/190 BE: 18120 bars, 131 days, 3 session(s) matched
+  24/190 BIIB: 10472 bars, 131 days, 1 session(s) matched
+  25/190 BSX: 13525 bars, 131 days, 2 session(s) matched
+  26/190 BX: 11718 bars, 131 days, 1 session(s) matched
+  27/190 CAT: 14232 bars, 131 days, 1 session(s) matched
+  28/190 CBOE: 10640 bars, 131 days, 1 session(s) matched
+  29/190 CCI: 10676 bars, 131 days, 1 session(s) matched
+  30/190 CCL: 15834 bars, 131 days, 2 session(s) matched
+  31/190 CDNS: 11983 bars, 131 days, 1 session(s) matched
+  32/190 CDW: 10575 bars, 131 days, 1 session(s) matched
+  33/190 CEG: 14968 bars, 131 days, 1 session(s) matched
+  34/190 CHTR: 11125 bars, 131 days, 3 session(s) matched
+  35/190 CIEN: 14602 bars, 131 days, 1 session(s) matched
+  36/190 CMCSA: 14120 bars, 131 days, 1 session(s) matched
+  37/190 CMI: 10946 bars, 131 days, 2 session(s) matched
+  38/190 COHR: 18128 bars, 131 days, 5 session(s) matched
+  39/190 COIN: 17691 bars, 131 days, 1 session(s) matched
+  40/190 COO: 10735 bars, 131 days, 1 session(s) matched
+  41/190 COP: 12239 bars, 131 days, 1 session(s) matched
+  42/190 COR: 10589 bars, 131 days, 1 session(s) matched
+  43/190 CPRT: 11834 bars, 131 days, 1 session(s) matched
+  44/190 CRM: 15934 bars, 132 days, 1 session(s) matched
+  45/190 CRWD: 16881 bars, 131 days, 4 session(s) matched
+  46/190 CSCO: 14828 bars, 131 days, 1 session(s) matched
+  47/190 CSGP: 11021 bars, 131 days, 2 session(s) matched
+  48/190 CVS: 11665 bars, 131 days, 1 session(s) matched
+  49/190 DASH: 11323 bars, 131 days, 2 session(s) matched
+  50/190 DDOG: 12957 bars, 131 days, 5 session(s) matched
+  51/190 DE: 10850 bars, 131 days, 1 session(s) matched
+  52/190 DELL: 16473 bars, 131 days, 1 session(s) matched
+  53/190 DGX: 10472 bars, 132 days, 1 session(s) matched
+  54/190 DHR: 10798 bars, 131 days, 1 session(s) matched
+  55/190 DIS: 13044 bars, 132 days, 1 session(s) matched
+  56/190 DLTR: 10748 bars, 131 days, 2 session(s) matched
+  57/190 DPZ: 10806 bars, 131 days, 2 session(s) matched
+  58/190 ECHO: 8703 bars, 96 days, 1 session(s) matched
+  59/190 EFX: 10431 bars, 131 days, 1 session(s) matched
+  60/190 EL: 11169 bars, 131 days, 1 session(s) matched
+  61/190 ETN: 12809 bars, 131 days, 1 session(s) matched
+  62/190 F: 16045 bars, 132 days, 1 session(s) matched
+  63/190 FAST: 10897 bars, 132 days, 1 session(s) matched
+  64/190 FCX: 15269 bars, 132 days, 1 session(s) matched
+  65/190 FDS: 10370 bars, 132 days, 1 session(s) matched
+  66/190 FDX: 11265 bars, 132 days, 1 session(s) matched
+  67/190 FICO: 11860 bars, 132 days, 2 session(s) matched
+  68/190 FIS: 11233 bars, 132 days, 1 session(s) matched
+  69/190 FISV: 12581 bars, 132 days, 1 session(s) matched
+  70/190 FIX: 12692 bars, 131 days, 1 session(s) matched
+  71/190 FLEX: 12202 bars, 132 days, 1 session(s) matched
+  72/190 FOX: 10583 bars, 132 days, 1 session(s) matched
+  73/190 FTNT: 12620 bars, 132 days, 2 session(s) matched
+  74/190 GEV: 15013 bars, 132 days, 2 session(s) matched
+  75/190 GILD: 11251 bars, 132 days, 1 session(s) matched
+  76/190 GIS: 12931 bars, 132 days, 1 session(s) matched
+  77/190 GLW: 17700 bars, 131 days, 3 session(s) matched
+  78/190 GM: 11862 bars, 132 days, 1 session(s) matched
+  79/190 GNRC: 11246 bars, 132 days, 3 session(s) matched
+  80/190 GPN: 10612 bars, 132 days, 1 session(s) matched
+  81/190 GS: 13199 bars, 132 days, 1 session(s) matched
+  82/190 HAS: 10626 bars, 132 days, 1 session(s) matched
+  83/190 HCA: 10826 bars, 132 days, 1 session(s) matched
+  84/190 HII: 10648 bars, 132 days, 1 session(s) matched
+  85/190 HONA: 8164 bars, 94 days, 1 session(s) matched
+  86/190 HOOD: 18518 bars, 132 days, 5 session(s) matched
+  87/190 HPE: 16600 bars, 132 days, 3 session(s) matched
+  88/190 HPQ: 13396 bars, 132 days, 2 session(s) matched
+  89/190 HRL: 11540 bars, 132 days, 1 session(s) matched
+  90/190 HST: 10610 bars, 132 days, 1 session(s) matched
+  91/190 HUBB: 10564 bars, 132 days, 1 session(s) matched
+  92/190 HUM: 10669 bars, 132 days, 2 session(s) matched
+  93/190 HWM: 11024 bars, 132 days, 1 session(s) matched
+  94/190 IBM: 15451 bars, 132 days, 4 session(s) matched
+  95/190 IFF: 10479 bars, 132 days, 1 session(s) matched
+  96/190 ILMN: 10873 bars, 132 days, 1 session(s) matched
+  97/190 INTC: 19008 bars, 132 days, 1 session(s) matched
+  98/190 INTU: 14711 bars, 132 days, 2 session(s) matched
+  99/190 ISRG: 12712 bars, 132 days, 1 session(s) matched
+  100/190 JBHT: 10413 bars, 132 days, 1 session(s) matched
+  101/190 JBL: 11625 bars, 132 days, 1 session(s) matched
+  102/190 KDP: 11597 bars, 132 days, 2 session(s) matched
+  103/190 KEYS: 11145 bars, 132 days, 1 session(s) matched
+  104/190 KHC: 13533 bars, 132 days, 1 session(s) matched
+  105/190 KKR: 10955 bars, 132 days, 1 session(s) matched
+  106/190 KLAC: 17786 bars, 132 days, 3 session(s) matched
+  107/190 KR: 11668 bars, 132 days, 1 session(s) matched
+  108/190 LEN: 11790 bars, 132 days, 1 session(s) matched
+  109/190 LH: 10669 bars, 132 days, 1 session(s) matched
+  110/190 LHX: 11344 bars, 132 days, 1 session(s) matched
+  111/190 LII: 10477 bars, 132 days, 1 session(s) matched
+  112/190 LITE: 18207 bars, 132 days, 6 session(s) matched
+  113/190 LRCX: 15821 bars, 132 days, 3 session(s) matched
+  114/190 LULU: 13567 bars, 132 days, 2 session(s) matched
+  115/190 LVS: 11058 bars, 132 days, 1 session(s) matched
+  116/190 MAR: 10973 bars, 132 days, 1 session(s) matched
+  117/190 META: 18736 bars, 132 days, 4 session(s) matched
+  118/190 MKC: 11017 bars, 132 days, 1 session(s) matched
+  119/190 MMM: 10988 bars, 132 days, 1 session(s) matched
+  120/190 MNST: 11442 bars, 132 days, 1 session(s) matched
+  121/190 MRNA: 16569 bars, 132 days, 1 session(s) matched
+  122/190 MRVL: 18897 bars, 132 days, 6 session(s) matched
+  123/190 MSFT: 18900 bars, 132 days, 1 session(s) matched
+  124/190 MU: 18864 bars, 131 days, 3 session(s) matched
+  125/190 NCLH: 15258 bars, 132 days, 2 session(s) matched
+  126/190 NEM: 14799 bars, 132 days, 3 session(s) matched
+  127/190 NFLX: 18542 bars, 132 days, 3 session(s) matched
+  128/190 NKE: 17920 bars, 132 days, 1 session(s) matched
+  129/190 NOW: 18296 bars, 132 days, 4 session(s) matched
+  130/190 NRG: 11141 bars, 132 days, 1 session(s) matched
+  131/190 NTAP: 11216 bars, 132 days, 1 session(s) matched
+  132/190 NVDA: 19008 bars, 132 days, 1 session(s) matched
+  133/190 NXPI: 11299 bars, 132 days, 1 session(s) matched
+  134/190 ODFL: 10483 bars, 132 days, 1 session(s) matched
+  135/190 ON: 14661 bars, 132 days, 1 session(s) matched
+  136/190 ORCL: 18835 bars, 132 days, 3 session(s) matched
+  137/190 ORLY: 10842 bars, 132 days, 1 session(s) matched
+  138/190 OXY: 15862 bars, 132 days, 1 session(s) matched
+  139/190 P: 12639 bars, 131 days, 2 session(s) matched
+  140/190 PANW: 14444 bars, 132 days, 1 session(s) matched
+  141/190 PG: 12721 bars, 132 days, 1 session(s) matched
+  142/190 PH: 10499 bars, 132 days, 1 session(s) matched
+  143/190 PLTR: 18735 bars, 132 days, 2 session(s) matched
+  144/190 PM: 11339 bars, 132 days, 1 session(s) matched
+  145/190 PNC: 10442 bars, 132 days, 1 session(s) matched
+  146/190 PNR: 10546 bars, 132 days, 1 session(s) matched
+  147/190 PODD: 10633 bars, 132 days, 1 session(s) matched
+  148/190 PPG: 10403 bars, 132 days, 1 session(s) matched
+  149/190 PTC: 10602 bars, 132 days, 2 session(s) matched
+  150/190 PYPL: 15336 bars, 132 days, 1 session(s) matched
+  151/190 Q: 11432 bars, 132 days, 1 session(s) matched
+  152/190 QCOM: 17220 bars, 132 days, 3 session(s) matched
+  153/190 RMD: 10496 bars, 132 days, 1 session(s) matched
+  154/190 ROK: 10699 bars, 132 days, 1 session(s) matched
+  155/190 ROL: 10950 bars, 132 days, 1 session(s) matched
+  156/190 ROST: 10713 bars, 132 days, 1 session(s) matched
+  157/190 SBAC: 10460 bars, 132 days, 1 session(s) matched
+  158/190 SHW: 10966 bars, 132 days, 1 session(s) matched
+  159/190 SJM: 10480 bars, 132 days, 1 session(s) matched
+  160/190 SMCI: 18828 bars, 132 days, 1 session(s) matched
+  161/190 SNA: 10287 bars, 132 days, 1 session(s) matched
+  162/190 SNDK: 18962 bars, 132 days, 2 session(s) matched
+  163/190 SNPS: 12621 bars, 132 days, 1 session(s) matched
+  164/190 SPGI: 11525 bars, 132 days, 1 session(s) matched
+  165/190 STLD: 10526 bars, 132 days, 2 session(s) matched
+  166/190 STX: 16731 bars, 132 days, 5 session(s) matched
+  167/190 SWKS: 11533 bars, 132 days, 1 session(s) matched
+  168/190 SYK: 11184 bars, 132 days, 1 session(s) matched
+  169/190 T: 15083 bars, 131 days, 2 session(s) matched
+  170/190 TDG: 10589 bars, 132 days, 2 session(s) matched
+  171/190 TER: 15047 bars, 132 days, 3 session(s) matched
+  172/190 TGT: 11633 bars, 132 days, 1 session(s) matched
+  173/190 TJX: 11320 bars, 132 days, 1 session(s) matched
+  174/190 TMO: 10925 bars, 132 days, 1 session(s) matched
+  175/190 TPR: 10766 bars, 132 days, 1 session(s) matched
+  176/190 TRV: 11131 bars, 132 days, 1 session(s) matched
+  177/190 TTWO: 12654 bars, 132 days, 1 session(s) matched
+  178/190 TWLO: 11522 bars, 132 days, 1 session(s) matched
+  179/190 TXN: 12490 bars, 132 days, 1 session(s) matched
+  180/190 UHS: 10391 bars, 132 days, 1 session(s) matched
+  181/190 UNH: 15233 bars, 132 days, 1 session(s) matched
+  182/190 VRT: 17461 bars, 132 days, 2 session(s) matched
+  183/190 VRTX: 10884 bars, 132 days, 1 session(s) matched
+  184/190 VST: 15289 bars, 132 days, 1 session(s) matched
+  185/190 WDAY: 12204 bars, 132 days, 2 session(s) matched
+  186/190 WDC: 18326 bars, 132 days, 6 session(s) matched
+  187/190 WFC: 12326 bars, 132 days, 2 session(s) matched
+  188/190 WST: 10131 bars, 132 days, 1 session(s) matched
+  189/190 ZBRA: 10414 bars, 132 days, 2 session(s) matched
+  190/190 ZTS: 12207 bars, 132 days, 2 session(s) matched
+panel: 300 rows -> pm_volume_features_ext.csv
+panel saved -> pm_volume_features_ext.csv
+
+matched 300/300 trades (104 sessions, 190 symbols)
+
+=== positive control: does pm_rvol track activity we already know? ===
+  pm_rvol vs bar_pct         rank corr +0.18
+  pm_rvol vs open_range_pct  rank corr +0.30
+  pm_rvol vs gap_pct         rank corr -0.09
+  pm_rvol vs rvol            rank corr +0.60
+
+=== trade level: winners vs losers ===
+feature        winners     losers  spearman
+pm_rvol          77.74      44.13     +0.09
+pm_share          0.04       0.04     +0.09
+pm_dollar   289313203.03 278872378.97     +0.07
+pm_vol      1326476.59 1135119.72     +0.05
+pm_trades     24533.96   22084.94     +0.04
+pm_at_edge       22.85       0.80     -0.15
+
+=== fade P&L by pm_rvol tercile ===
+                      n  mean_pnl  win_pct
++0.70..+920.18      100      0.16     54.0
++920.18..+1839.67   100      0.12     49.0
++1839.67..+2759.15  100      1.26     62.0
+
+=== fade P&L by pm_share tercile ===
+                n  mean_pnl  win_pct
++0.00..+0.07  100     -0.15     54.0
++0.07..+0.13  100      0.75     56.0
++0.13..+0.20  100      0.93     55.0
+
+=== session level: losing days vs winning days ===
+      pm_rvol  pm_share  fade
+kind                         
+loss    48.31      0.04 -1.83
+win     98.47      0.04  2.22
+
+session corr, fade P&L vs median pm_rvol: +0.06
+
+=== does pm_share add anything beyond rvol and gap size? ===
+  pnl ~ rvol   (n=300, R2=0.016)
+    const               -0.062  se  0.332  t -0.19
+    rvol                +3.072  se  1.385  t +2.22
+  pnl ~ rvol + pm_share   (n=300, R2=0.020)
+    const               -0.277  se  0.388  t -0.72
+    rvol                +2.603  se  1.452  t +1.79
+    pm_share            +6.993  se  6.523  t +1.07
+  pnl ~ rvol + gap_pct + pm_share   (n=300, R2=0.020)
+    const               -0.277  se  0.389  t -0.71
+    rvol                +2.603  se  1.455  t +1.79
+    gap_pct             -0.000  se  0.020  t -0.00
+    pm_share            +6.994  se  6.556  t +1.07
+  pnl ~ rvol + gap_pct + pm_vol   (n=300, R2=0.017)
+    const               -0.067  se  0.333  t -0.20
+    rvol                +2.868  se  1.450  t +1.98
+    gap_pct             +0.001  se  0.020  t +0.05
+    pm_vol              +0.000  se  0.000  t +0.49
+
+=== filters, with session-clustered CIs ===
+  cut busiest pre-market tercile (pm_rvol > 32.27):
+    cut:  n=100, mean +1.26%, win 62%
+    kept: n=200, mean +0.14%, win 52%
+    delta -0.37%/trade 90% CI [-0.64, -0.11]  |  total +153.5 -> +27.8
+  cut quietest pre-market tercile (pm_share < 0.02):
+    cut:  n=100, mean -0.15%, win 54%
+    kept: n=200, mean +0.84%, win 56%
+    delta +0.33%/trade 90% CI [+0.11, +0.54]  |  total +153.5 -> +168.2
+  cut highest pre-market volume tercile (pm_vol > 631063.01):
+    cut:  n=100, mean +0.76%, win 54%
+    kept: n=200, mean +0.39%, win 56%
+    delta -0.12%/trade 90% CI [-0.35, +0.10]  |  total +153.5 -> +77.9
+
+=== rank correlations with P&L, session-clustered CIs ===
+  pm_rvol     +0.09  90% CI [-0.03, +0.20]
+  pm_share    +0.09  90% CI [-0.00, +0.18]
+  pm_dollar   +0.07  90% CI [-0.03, +0.18]
+  pm_vol      +0.05  90% CI [-0.04, +0.14]
+  pm_trades   +0.04  90% CI [-0.05, +0.15]
+  pm_at_edge  -0.15  90% CI [-0.27, -0.03]
+
+=== confound check: is pm_vol just the share price? ===
+  rank corr pm_vol vs implied price: -0.20
+  rank corr pm_vol vs pm_dollar:     +0.87
+  rank corr price vs P&L:            +0.05  90% CI [-0.05, +0.17]
+  cutting the cheapest third of names: +0.09%/trade  90% CI [-0.15, +0.36]
+  pnl ~ log_vol + log_px   (n=300, R2=0.007)
+    const               -2.156  se  1.970  t -1.09
+    log_vol             +0.154  se  0.110  t +1.41
+    log_px              +0.141  se  0.218  t +0.65
+
+=== sessions with a negative mean fade P&L ===
+             n  fade  pm_rvol  pm_share       pm_vol  pm_at_edge
+session                                                         
+2026-05-05   4 -0.45    41.91      0.01     20204.18        0.90
+2026-05-06   4 -1.99    23.22      0.03    644992.33        0.77
+2026-05-07   6 -2.47    24.85      0.03    151945.37        0.96
+2026-05-08   2 -2.17    51.47      0.03    578212.48        0.67
+2026-05-13   4 -1.23     2.64      0.08    620594.59        0.81
+2026-05-20   3 -0.61    29.57      0.03    105962.32        0.88
+2026-05-22   2 -2.58    47.01      0.02    121331.44        0.87
+2026-05-26   1 -0.82     8.81      0.02     90836.61        0.83
+2026-05-28   2 -2.23    22.25      0.01    285899.08        0.88
+2026-05-29   2 -5.26    13.98      0.04   1768535.47        0.26
+2026-06-01   6 -3.44    12.27      0.07   2071235.14        0.39
+2026-06-08   6 -1.60     3.30      0.08   3570251.45        0.93
+2026-06-10   3 -0.48    29.73      0.01     27600.04        0.69
+2026-06-18   1 -3.14   162.01      0.07   2163536.49        0.96
+2026-06-24   1 -1.50     2.17      0.02    141589.45        1.01
+2026-07-01   5 -2.50     9.63      0.02    443371.14        0.88
+2026-07-06   1 -0.63     4.01      0.02     76518.73        0.72
+2026-07-15   1 -2.13   194.35      0.20  16549653.01        0.56
+2026-07-20   2 -0.70   126.46      0.03     89290.81        0.85
+2026-07-27   2 -3.47     2.10      0.01    322647.79        0.83
+2026-07-30   5 -1.66     6.56      0.03    562144.67        0.90
+2026-07-31   1 -0.70    13.70      0.02     81794.72        0.95
+2026-08-06   7 -0.45   108.69      0.06    849846.30        0.87
+2026-08-11   1 -5.76     4.85      0.01     49995.07        0.78
+2026-08-12   4 -3.16     3.75      0.05    574291.67        0.87
+2026-08-14   2 -2.69     4.92      0.09   1395901.64        0.86
+2026-08-17   1 -2.12    27.76      0.02     37336.19        0.88
+2026-08-18   1 -2.66     2.04      0.05    376885.24        0.84
+2026-08-19   2 -1.27   169.92      0.07    663551.92        0.81
+2026-08-20   3 -1.35     5.93      0.06   1329011.95        0.78
+2026-08-21   1 -0.05   100.46      0.02    116135.78        0.15
+2026-08-31   1 -1.92    18.72      0.00     23607.97        1.07
+2026-09-09   1 -1.50     6.24      0.08   2461916.51        0.93
+2026-09-14   4 -0.60     3.94      0.03    204428.22        0.98
+2026-09-22   3 -0.25    53.67      0.01     34288.12        0.64
+2026-09-25   2 -1.78    10.79      0.02     45940.96        0.91
+2026-09-30   2 -3.30    59.14      0.05   1051621.16        0.80
+2026-10-12   3 -0.03     5.85      0.03     67735.37        0.78
+2026-10-27   4 -0.05    12.71      0.00     14039.72        0.93
+2026-10-30   2 -0.15    53.52      0.03    398550.24        0.26
+2026-11-04   2 -4.72   595.81      0.05   1649265.16        0.99
+2026-11-05   5 -2.21     4.76      0.01    145396.28        0.96
+2026-11-06  10 -0.79     5.86      0.05    384381.56        0.87
+2026-11-09   2 -1.76    34.44      0.06  19045468.16        0.87

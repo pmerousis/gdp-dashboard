@@ -1,0 +1,18 @@
+Universe: 503 S&P 500 constituents (Wikipedia)
+cache: 502 symbols, 8 November sessions, 160 top-20 picks, 111 filled bias stops
+            picks  net_usd  avg_pct
+session                            
+2026-11-02     19  2135.45     1.12
+2026-11-03     11    48.54     0.04
+2026-11-04     16 -1536.21    -0.96
+2026-11-05     14  2346.17     1.68
+2026-11-06     13  -878.93    -0.68
+2026-11-09     13  -971.23    -0.75
+2026-11-10     13 -1396.25    -1.07
+2026-11-11     12 -1396.72    -1.16
+
+November ORB bias (Polygon cache): 111 trades, -0.15% net/trade, $-1,649, win 45.9%
+
+vintage overlap 2026-11-02: old book 17 trades +1.81% gross  |  Polygon 19 trades +1.30% gross  (different ranking, not a discrepancy)
+picks with no bias fill (no touch / no colour): 49
+-> data/orb_nov_ext.csv

@@ -1,0 +1,9 @@
+Universe: 503 S&P 500 constituents (Wikipedia)
+cache: 502 symbols, 139 sessions (2026-05-04 .. 2026-11-18), 2780 top-20 picks, 2016 filled bias stops
+record: 2016 trades, -0.06% net/trade, $-11,448, win 46.1%
+November slice: 181 trades, -0.11% net/trade, $-1,950
+November matches data/orb_nov_ext.csv row for row: True (181 vs 181 rows, 181 matched, 0 side differences, max pnl difference 8.9e-16)
+
+vintage overlap on 21 sessions (2026-10-05 .. 2026-11-02): Yahoo 305 trades -0.07% gross  |  Polygon 308 trades -0.01% gross (different ranking, not a discrepancy)
+picks with no bias fill (no touch / no colour): 764
+-> data/orb_record_ext.csv

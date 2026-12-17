@@ -1,0 +1,96 @@
+window 2026-08-06 .. 2026-11-03, 51 symbols, 5 req/min
+  1/51 ADBE: 9406 bars, 63 days, 1 session(s) matched
+  2/51 ALB: 6238 bars, 63 days, 1 session(s) matched
+  3/51 AMD: 11728 bars, 63 days, 1 session(s) matched
+  4/51 AMT: 5376 bars, 63 days, 1 session(s) matched
+  5/51 APH: 6830 bars, 63 days, 1 session(s) matched
+  6/51 AXP: 6803 bars, 63 days, 1 session(s) matched
+  7/51 BAC: 9155 bars, 63 days, 1 session(s) matched
+  8/51 BE: 11637 bars, 63 days, 1 session(s) matched
+  9/51 BIIB: 5132 bars, 63 days, 1 session(s) matched
+  10/51 CCI: 5526 bars, 63 days, 1 session(s) matched
+  11/51 CHRW: 5162 bars, 63 days, 1 session(s) matched
+  12/51 CIEN: 8359 bars, 63 days, 1 session(s) matched
+  13/51 DASH: 5793 bars, 63 days, 1 session(s) matched
+  14/51 DPZ: 5372 bars, 63 days, 1 session(s) matched
+  15/51 ECHO: 5855 bars, 63 days, 1 session(s) matched
+  16/51 FAST: 5453 bars, 63 days, 1 session(s) matched
+  17/51 FLEX: 6074 bars, 63 days, 1 session(s) matched
+  18/51 FOX: 5124 bars, 63 days, 1 session(s) matched
+  19/51 FTNT: 6591 bars, 63 days, 1 session(s) matched
+  20/51 GM: 6271 bars, 63 days, 1 session(s) matched
+  21/51 GS: 7337 bars, 63 days, 1 session(s) matched
+  22/51 HOOD: 11765 bars, 63 days, 1 session(s) matched
+  23/51 HPQ: 6943 bars, 63 days, 1 session(s) matched
+  24/51 HUM: 5245 bars, 63 days, 1 session(s) matched
+  25/51 IBM: 8202 bars, 63 days, 1 session(s) matched
+  26/51 INTC: 12049 bars, 63 days, 1 session(s) matched
+  27/51 ISRG: 6693 bars, 63 days, 1 session(s) matched
+  28/51 LVS: 5695 bars, 63 days, 1 session(s) matched
+  29/51 MAR: 5456 bars, 63 days, 1 session(s) matched
+  30/51 NFLX: 11733 bars, 63 days, 2 session(s) matched
+  31/51 NOW: 10918 bars, 63 days, 1 session(s) matched
+  32/51 NXPI: 5671 bars, 63 days, 1 session(s) matched
+  33/51 PM: 5625 bars, 63 days, 1 session(s) matched
+  34/51 PNC: 5105 bars, 63 days, 1 session(s) matched
+  35/51 PTC: 5187 bars, 63 days, 1 session(s) matched
+  36/51 ROL: 5561 bars, 63 days, 1 session(s) matched
+  37/51 SBAC: 5154 bars, 63 days, 1 session(s) matched
+  38/51 SHW: 5398 bars, 63 days, 1 session(s) matched
+  39/51 SNDK: 11986 bars, 63 days, 3 session(s) matched
+  40/51 STLD: 5201 bars, 63 days, 1 session(s) matched
+  41/51 STX: 9562 bars, 63 days, 1 session(s) matched
+  42/51 SYK: 5753 bars, 63 days, 1 session(s) matched
+  43/51 T: 8686 bars, 63 days, 2 session(s) matched
+  44/51 TMO: 5423 bars, 63 days, 1 session(s) matched
+  45/51 TRV: 5516 bars, 63 days, 1 session(s) matched
+  46/51 TSLA: 12049 bars, 63 days, 1 session(s) matched
+  47/51 UNH: 8651 bars, 63 days, 1 session(s) matched
+  48/51 VRT: 10608 bars, 63 days, 1 session(s) matched
+  49/51 VST: 9781 bars, 63 days, 1 session(s) matched
+  50/51 WDC: 11366 bars, 63 days, 1 session(s) matched
+  51/51 WFC: 6690 bars, 63 days, 1 session(s) matched
+panel: 55 rows -> pm_volume_features.csv
+
+matched 55/55 trades (18 sessions, 51 symbols)
+
+=== positive control: does pm_rvol track activity we already know? ===
+  pm_rvol vs bar_pct         rank corr +0.01
+  pm_rvol vs open_range_pct  rank corr +0.38
+  pm_rvol vs gap_pct         rank corr +0.07
+  pm_rvol vs rvol            rank corr +0.57
+
+=== trade level: winners vs losers ===
+feature        winners     losers  spearman
+pm_rvol         176.90      61.67     +0.05
+pm_share          0.04       0.05     -0.15
+pm_dollar   141772044.24 291693471.00     -0.09
+pm_vol       604030.25 1779389.80     -0.21
+pm_trades     11404.31   30916.63     -0.17
+pm_at_edge        0.75       0.72     +0.01
+
+=== fade P&L by pm_rvol tercile ===
+                     n  mean_pnl  win_pct
++0.95..+1216.52     19      1.30    63.16
++1216.52..+2432.09  18      0.96    77.78
++2432.09..+3647.65  18      0.93    55.56
+
+=== fade P&L by pm_share tercile ===
+               n  mean_pnl  win_pct
++0.00..+0.04  19      1.74    78.95
++0.04..+0.08  18      1.21    66.67
++0.08..+0.12  18      0.21    50.00
+
+=== session level: losing days vs winning days ===
+      pm_rvol  pm_share  fade
+kind                         
+loss    20.12      0.03 -1.33
+win     74.44      0.04  1.51
+
+session corr, fade P&L vs median pm_rvol: +0.06
+
+=== filter test: drop the busiest pre-market tercile ===
+  dropped (pm_rvol > 55.64x): n=18, mean +0.93%, win 56%
+  kept:                          n=37, mean +1.13%, win 70%
+  effect of the filter +0.07%/trade  90% CI [-0.54, +0.59]
+  total P&L +58.7 -> +42.0 on 37 trades

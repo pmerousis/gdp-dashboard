@@ -1,0 +1,79 @@
+Universe: 503 S&P 500 constituents (Wikipedia)
+507 symbols, 504 to fetch, window 2026-05-03..2026-11-10
+  10/504 A rth=10216 pre=278 elapsed=4m eta=184m
+  20/504 GOOGL rth=10218 pre=8614 elapsed=7m eta=174m
+  30/504 AWK rth=10218 pre=114 elapsed=11m eta=178m
+    HTTP 429; waiting 15s
+Universe: 503 S&P 500 constituents (Wikipedia)
+507 symbols, 467 to fetch, window 2026-05-03..2026-11-10
+  10/467 AIZ rth=9623 pre=44 elapsed=3m eta=141m
+  20/467 BAC rth=10218 pre=4805 elapsed=6m eta=142m
+  BRK-B: no bars returned
+  30/467 BNY rth=9204 pre=370 elapsed=9m eta=135m
+  BF-B: no bars returned
+  40/467 BXP rth=10214 pre=82 elapsed=13m eta=136m
+  50/467 CAT rth=10218 pre=4014 elapsed=16m eta=133m
+  60/467 CHTR rth=10218 pre=907 elapsed=19m eta=132m
+  70/467 C rth=10218 pre=2456 elapsed=23m eta=130m
+  80/467 CMCSA rth=10218 pre=3902 elapsed=27m eta=131m
+  90/467 CSGP rth=10218 pre=803 elapsed=31m eta=129m
+  100/467 DDOG rth=10218 pre=2739 elapsed=35m eta=127m
+  110/467 DG rth=10218 pre=772 elapsed=38m eta=124m
+  120/467 DD rth=10208 pre=230 elapsed=42m eta=121m
+  130/467 ETR rth=10218 pre=150 elapsed=45m eta=118m
+  140/467 P rth=10218 pre=2421 elapsed=49m eta=113m
+Universe: 503 S&P 500 constituents (Wikipedia)
+507 symbols, 507 to fetch, window 2026-05-04..2026-11-11
+Universe: 503 S&P 500 constituents (Wikipedia)
+507 symbols, 507 to fetch, window 2026-05-03..2026-11-11
+Universe: 503 S&P 500 constituents (Wikipedia)
+507 symbols, 329 to fetch, window 2026-05-03..2026-11-10
+  BRK-B: no bars returned
+  BF-B: no bars returned
+  10/329 FFIV rth=10292 pre=345 elapsed=3m eta=85m
+  20/329 FSLR rth=10296 pre=2077 elapsed=6m eta=92m
+  30/329 FCX rth=10296 pre=4973 elapsed=10m eta=96m
+  40/329 GM rth=10296 pre=1566 elapsed=13m eta=95m
+  50/329 HCA rth=10296 pre=530 elapsed=16m eta=91m
+  60/329 HST rth=10296 pre=314 elapsed=20m eta=89m
+  70/329 ITW rth=10296 pre=161 elapsed=23m eta=85m
+  80/329 INTU rth=10296 pre=4415 elapsed=26m eta=82m
+  90/329 JNJ rth=10296 pre=2162 elapsed=30m eta=78m
+Universe: 503 S&P 500 constituents (Wikipedia)
+507 symbols, 234 to fetch, window 2026-05-03..2026-11-10
+  BRK-B: no bars returned
+  BF-B: no bars returned
+  10/234 LRCX rth=10296 pre=5525 elapsed=3m eta=74m
+  20/234 LOW rth=10296 pre=935 elapsed=7m eta=70m
+  30/234 MAS rth=10296 pre=91 elapsed=10m eta=70m
+  40/234 MGM rth=10296 pre=933 elapsed=14m eta=69m
+Universe: 503 S&P 500 constituents (Wikipedia)
+507 symbols, 192 to fetch, window 2026-05-03..2026-11-10
+  BRK-B: no bars returned
+  BF-B: no bars returned
+  10/192 MSCI rth=10289 pre=230 elapsed=3m eta=53m
+  20/192 NDSN rth=10246 pre=84 elapsed=7m eta=58m
+  30/192 ORLY rth=10296 pre=546 elapsed=10m eta=55m
+  40/192 PKG rth=10123 pre=197 elapsed=14m eta=54m
+  50/192 PM rth=10296 pre=1043 elapsed=18m eta=52m
+  60/192 PRU rth=10296 pre=209 elapsed=21m eta=47m
+  70/192 RJF rth=10282 pre=76 elapsed=24m eta=42m
+    HTTP 429; waiting 15s
+  80/192 ROK rth=10295 pre=404 elapsed=27m eta=38m
+  90/192 SLB rth=10296 pre=1944 elapsed=31m eta=35m
+  100/192 SNA rth=10233 pre=54 elapsed=35m eta=32m
+  110/192 SMCI rth=10296 pre=8532 elapsed=38m eta=28m
+  120/192 TEL rth=10295 pre=256 elapsed=41m eta=25m
+  130/192 TSCO rth=10296 pre=1332 elapsed=45m eta=21m
+  140/192 UBER rth=10296 pre=6461 elapsed=49m eta=18m
+Universe: 503 S&P 500 constituents (Wikipedia)
+507 symbols, 45 to fetch, window 2026-05-03..2026-11-10
+  BRK-B: no bars returned
+  BF-B: no bars returned
+  10/45 VRT rth=10296 pre=7165 elapsed=3m eta=10m
+  20/45 WAB rth=10257 pre=77 elapsed=6m eta=7m
+  30/45 WY rth=10296 pre=717 elapsed=9m eta=5m
+  40/45 ZBH rth=10296 pre=177 elapsed=12m eta=2m
+  ^VIX: no bars returned
+done: 42 cached, 3 without RTH bars, 0 failed
+  no RTH bars: BRK-B, BF-B, ^VIX

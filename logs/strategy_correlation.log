@@ -1,0 +1,66 @@
+DAILY BOOK COVERAGE (panel rows, net of 18 bps)
+book                 sessions  trades       first        last      net $   avg/day    sd/day
+GAP-BAND FADE             110     326  2026-05-04  2026-11-18      8,804        80       814
+OPENING-RANGE BIAS        139    2016  2026-05-04  2026-11-18    -11,448       -82     1,302
+TOP-20 DOJI                13     149  2026-11-02  2026-11-18        -58        -4     1,489
+MOMENTUM BURST            102     387  2026-05-04  2026-11-17      2,398        24     2,440
+
+1. COMMON-SESSION CORRELATION  (Pearson r / Spearman rho)
+   dollars  = exposure-weighted daily P&L as booked
+   per trade = that day's mean net % per trade, so trade count is removed
+   pair                            n      r$      p     rho  r/trade      p
+     GAP-BAND x OPENING-RANGE  110    0.31***  0.001    0.35     0.30***  0.001
+     GAP-BAND x TOP-20         12    0.45     0.139    0.43     0.51*    0.087
+     GAP-BAND x MOMENTUM       84   -0.01     0.946   -0.10    -0.08     0.445
+   OPENING-RANGE x TOP-20         13    0.98***  0.000    0.96     0.98***  0.000
+   OPENING-RANGE x MOMENTUM      102   -0.11     0.269   -0.01     0.04     0.719
+       TOP-20 x MOMENTUM        9   -0.41     0.270    0.05    -0.41     0.268
+   * p<0.10  ** p<0.05  *** p<0.01
+
+2. WHEN ONE BOOK LOSES, WHAT DOES THE OTHER DO?
+   conditioned on days book A's net P&L is negative, over common sessions
+   A down -> B                         days  B mean $  B up%  uncond B up%   lift
+     GAP-BAND -> OPENING-RANGE       51      -489   35.3          48.2  -12.9
+   OPENING-RANGE -> GAP-BAND            57      -156   42.1          53.6  -11.5
+     GAP-BAND -> TOP-20               7      -566   14.3          41.7  -27.4
+       TOP-20 -> GAP-BAND             7      -862   14.3          41.7  -27.4
+     GAP-BAND -> MOMENTUM            42       201   57.1          51.2   +6.0
+     MOMENTUM -> GAP-BAND            41       191   56.1          50.0   +6.1
+   OPENING-RANGE -> TOP-20               8      -960   12.5          46.2  -33.7
+       TOP-20 -> OPENING-RANGE        7    -1,253    0.0          38.5  -38.5
+   OPENING-RANGE -> MOMENTUM            49       153   42.9          48.0   -5.2
+     MOMENTUM -> OPENING-RANGE       53       -31   47.2          52.0   -4.8
+       TOP-20 -> MOMENTUM             5      -327   40.0          44.4   -4.4
+     MOMENTUM -> TOP-20               5       164   40.0          44.4   -4.4
+
+3. SAME SYMBOL, SAME SESSION: ARE THE BOOKS ON OPPOSITE SIDES?
+   share of shared symbol-sessions where the two books take opposite sides
+   pair                            shared  opposite%  edge corr
+     GAP-BAND x OPENING-RANGE     257        0.0       0.98
+     GAP-BAND x TOP-20          37        0.0       0.98
+     GAP-BAND x MOMENTUM         6       50.0       0.95
+   OPENING-RANGE x TOP-20         149        0.0       1.00
+   OPENING-RANGE x MOMENTUM        55       50.9       0.43
+
+4. PORTFOLIO EFFECT (equal dollar weight per book, common sessions only)
+   sessions where all four books traded: 9
+   book                    sd/day   share of standalone sd
+   GAP-BAND FADE            1,239                     1.00
+   OPENING-RANGE BIAS       1,616                     1.00
+   TOP-20 DOJI              1,591                     1.00
+   MOMENTUM BURST           4,242                     1.00
+   sum of standalone sds: 8,687
+   sd of the equal-weight sum: 4,791   diversification ratio 1.81x
+   mean daily sum: -1,454   days up 33%   worst -9,335   best +5,947
+   correlation of each book with the sum: fade +0.71  orb +0.32  top20 +0.39  burst +0.65
+
+5. RED DAYS: is the loss broad or does one book carry it?
+   red sessions in the panel: 73
+   book                  days present  also red%  mean $ on red days
+   GAP-BAND FADE                   57         67                -262
+   OPENING-RANGE BIAS              73         81                -741
+   TOP-20 DOJI                      9         78                -601
+   MOMENTUM BURST                  54         76              -1,056
+
+   Sessions where at least one book was up while another was down:
+   75 of 139 (54%)

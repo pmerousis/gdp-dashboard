@@ -1,0 +1,7 @@
+Universe: 503 S&P 500 constituents (Wikipedia)
+skipped: {'doji': 604}
+
+candidates 2036 -> fade trades 300 over 104 sessions, 190 symbols
+baseline P&L: +0.512%/trade (total +153.5%), win 55.0%
+by side: LONG n=144 +0.49%, SHORT n=156 +0.53%
+-> data/fade_book_ext.csv

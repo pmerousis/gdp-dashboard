@@ -1,0 +1,26 @@
+reconciled fade   November net $-6,219 = daily_panel $-6,219
+reconciled top20  November net $-1,111 = daily_panel $-1,111
+reconciled burst  November net $-11,363 = daily_panel $-11,363
+NOVEMBER 2026 REVIEW - every monitored book, every session
+18 bps round trip, $10,000 per trade; price data ends 2026-11-11
+November sessions with data: 8 of 13; not yet in the cache: Thu 12 Nov, Fri 13 Nov, Mon 16 Nov, Tue 17 Nov, Wed 18 Nov
+month across all four books: -20,343 on 285 trades; worst single trade CEG fade Mon 09 Nov -964
+
+book                  sess trades    net $  per trade  win% up/dn    best    worst  record  rec/trade  verdict
+GAP-BAND FADE            8     37   -6,219     -1.68%  37.8 3/5     543   -2,311     312      0.21%  KEEP, WATCH
+OPENING-RANGE BIAS       8    111   -1,649     -0.15%  45.9 3/5   2,346   -1,536     305     -0.25%  DROP
+TOP-20 DOJI              8     92   -1,111     -0.12%  46.7 3/5   2,346   -1,636    1629     -0.10%  DROP
+MOMENTUM BURST           6     45  -11,363     -2.53%  22.2 5/1     454  -12,752     382      0.14%  KEEP, WATCH
+
+verdict rule: <10 November trades = insufficient; drop only if the month and the book's own record both lose money; a month-only loss is kept and watched.
+
+COVERAGE - trades / net $ per book per session   (n/s = not scanned)
+session                fade          orb        top20        burst          day
+Mon 02 Nov          2  +177   19  +2,135   17  +2,346      3  +323       +4,981
+Tue 03 Nov          4  +543      11  +49     10  +160      6  +207         +959
+Wed 04 Nov          2  -979   16  -1,536   13  -1,636    no signal       -4,152
+Thu 05 Nov        5  -1,193   14  +2,346   12  +2,264  25  -12,752       -9,335
+Fri 06 Nov         10  -971     13  -879      9  -165       1  +83       -1,933
+-> /workspace/chats/7d785f54fd1d983928886389/data/november_review.html
+-> /workspace/chats/7d785f54fd1d983928886389/data/november_review.txt
+-> /workspace/chats/7d785f54fd1d983928886389/data/november_review.csv

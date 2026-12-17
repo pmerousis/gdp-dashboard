@@ -1,0 +1,28 @@
+reconciliation window: 2026-11-18 (the panel's last session); burst compared on 47 rows closed by then, 3 still open at the edge and carried at the mark
+reconciled fade   November net $-3,954 = daily_panel $-3,954
+reconciled orb    November net $-1,950 = daily_panel $-1,950
+reconciled top20  November net $-58 = daily_panel $-58
+reconciled burst rows November net $-14,369 = daily_panel $-14,369
+NOVEMBER 2026 REVIEW - every monitored book, every session
+18 bps round trip, $10,000 per trade; bars to 2026-11-18 close
+settled sessions: 13 of 13 (Mon 02 Nov to Wed 18 Nov); every November weekday is settled
+month across all four books: -20,111 on 431 trades; worst single trade NKE orb Tue 17 Nov -1,161
+
+book                  sess trades    net $  per trade  win% up/dn    best    worst  record  rec/trade  verdict
+GAP-BAND FADE           12     51   -3,954     -0.78%  45.1 5/7   2,141   -2,311     326      0.27%  KEEP, WATCH
+OPENING-RANGE BIAS      13    181   -1,950     -0.11%  47.5 5/8   2,346   -1,536    2016     -0.06%  DROP
+TOP-20 DOJI             13    149      -58     -0.00%  49.0 6/7   2,346   -1,636    1629     -0.10%  DROP
+MOMENTUM BURST           9     50  -14,149     -2.83%  18.0 4/5     343  -12,752     387      0.06%  KEEP, WATCH
+
+verdict rule: <10 November trades = insufficient; drop only if the month and the book's own record both lose money; a month-only loss is kept and watched.
+
+COVERAGE - trades / net $ per book per session   (n/s = not scanned)
+session                fade          orb        top20        burst          day
+Mon 02 Nov          2  +177   19  +2,135   17  +2,346      3  +323       +4,981
+Tue 03 Nov          4  +543      11  +49     10  +160      6  +207         +959
+Wed 04 Nov          2  -979   16  -1,536   13  -1,636    no signal       -4,152
+Thu 05 Nov        5  -1,193   14  +2,346   12  +2,264  25  -12,752       -9,335
+Fri 06 Nov         10  -971     13  -879      9  -165       1  +99       -1,916
+-> /workspace/chats/7d785f54fd1d983928886389/data/november_review.html
+-> /workspace/chats/7d785f54fd1d983928886389/data/november_review.txt
+-> /workspace/chats/7d785f54fd1d983928886389/data/november_review.csv

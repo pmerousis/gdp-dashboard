@@ -1,0 +1,155 @@
+Universe: 503 S&P 500 constituents (Wikipedia)
+fetching 507 symbols 2026-11-11..2026-11-12 at 6 rpm into data/pm_new/5m
+507 symbols, 507 to fetch, window 2026-11-11..2026-11-12
+  10/507 A rth=78 pre=1 elapsed=2m eta=84m
+    HTTP 429; waiting 15s
+  20/507 GOOGL rth=78 pre=66 elapsed=4m eta=89m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  30/507 AWK rth=78 pre=0 elapsed=6m eta=90m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  40/507 AMAT rth=78 pre=62 elapsed=8m eta=89m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  50/507 ATO rth=78 pre=0 elapsed=10m eta=88m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  60/507 BDX rth=78 pre=3 elapsed=12m eta=87m
+  BRK-B: no bars returned
+    HTTP 429; waiting 15s
+  70/507 BA rth=78 pre=33 elapsed=14m eta=85m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  BF-B: no bars returned
+  80/507 CHRW rth=78 pre=0 elapsed=16m eta=84m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  90/507 CBOE rth=78 pre=6 elapsed=18m eta=82m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  100/507 CVX rth=78 pre=22 elapsed=20m eta=80m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  110/507 CFG rth=78 pre=0 elapsed=22m eta=78m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  120/507 FIX rth=78 pre=39 elapsed=24m eta=76m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  130/507 COST rth=78 pre=43 elapsed=26m eta=74m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  140/507 DVA rth=78 pre=1 elapsed=28m eta=73m
+    HTTP 429; waiting 15s
+  150/507 DLTR rth=78 pre=2 elapsed=30m eta=70m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  160/507 ETN rth=78 pre=28 elapsed=32m eta=69m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  170/507 EOG rth=78 pre=3 elapsed=34m eta=67m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  180/507 ES rth=78 pre=0 elapsed=36m eta=65m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  190/507 FAST rth=78 pre=6 elapsed=38m eta=63m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  200/507 FLEX rth=78 pre=29 elapsed=40m eta=61m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  210/507 GE rth=78 pre=15 elapsed=42m eta=59m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  220/507 GPN rth=78 pre=6 elapsed=44m eta=57m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  230/507 HSY rth=78 pre=2 elapsed=46m eta=55m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  240/507 HUBB rth=78 pre=1 elapsed=48m eta=53m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  250/507 IR rth=78 pre=1 elapsed=50m eta=51m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  260/507 INVH rth=78 pre=3 elapsed=52m eta=49m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  270/507 KDP rth=78 pre=10 elapsed=54m eta=47m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  280/507 LHX rth=78 pre=2 elapsed=56m eta=45m
+    HTTP 429; waiting 15s
+  290/507 LMT rth=78 pre=6 elapsed=58m eta=43m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  300/507 MLM rth=78 pre=0 elapsed=60m eta=41m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  310/507 MET rth=78 pre=0 elapsed=62m eta=39m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  320/507 MNST rth=78 pre=11 elapsed=64m eta=37m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  330/507 NWSA rth=78 pre=3 elapsed=66m eta=35m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  340/507 NRG rth=78 pre=21 elapsed=68m eta=33m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  350/507 ON rth=78 pre=29 elapsed=70m eta=31m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  360/507 PYPL rth=78 pre=31 elapsed=72m eta=29m
+    HTTP 429; waiting 15s
+  370/507 PPL rth=78 pre=2 elapsed=74m eta=27m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  380/507 Q rth=78 pre=7 elapsed=76m eta=25m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  390/507 RF rth=78 pre=1 elapsed=78m eta=23m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  400/507 RTX rth=78 pre=4 elapsed=80m eta=21m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  410/507 SPG rth=78 pre=0 elapsed=82m eta=19m
+    HTTP 429; waiting 15s
+  420/507 SBUX rth=78 pre=14 elapsed=84m eta=17m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  430/507 TROW rth=78 pre=1 elapsed=86m eta=15m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  440/507 TPL rth=78 pre=8 elapsed=88m eta=13m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  450/507 TFC rth=78 pre=2 elapsed=90m eta=11m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  460/507 UPS rth=78 pre=5 elapsed=92m eta=9m
+    HTTP 429; waiting 15s
+  470/507 VZ rth=78 pre=32 elapsed=94m eta=7m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  480/507 WRB rth=78 pre=0 elapsed=96m eta=5m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  490/507 WST rth=78 pre=1 elapsed=98m eta=3m
+    HTTP 429; waiting 15s
+    HTTP 429; waiting 15s
+  500/507 YUM rth=78 pre=1 elapsed=100m eta=1m
+    HTTP 429; waiting 15s
+  KVUE: no bars returned
+    HTTP 429; waiting 15s
+  ^VIX: no bars returned
+done: 503 cached, 4 without RTH bars, 0 failed
+  no RTH bars: BRK-B, BF-B, KVUE, ^VIX
+pm_5m: merged 503 files, 39171 new bars, 0 refused (would have lost bars)
+pm_hist: merged 420 files, 6826 new bars, 0 refused (would have lost bars)
+pm_5m: symbols by last bar date -> 2026-10-30:1, 2026-11-11:503
