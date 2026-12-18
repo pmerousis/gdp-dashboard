@@ -74,6 +74,13 @@ that day, is gone from the live list, so GS (rvol 0.0927) moves from rank 21 to 
 and enters the pick. Any rebuild compared against the committed book must use the
 snapshot. See `docs/FOLLOWUPS.md` §7.6.
 
+**Progress page.** `python3 progress_page.py` writes `reports/progress.html`: the
+record in three samples (book, era, forward to 2026-12-17), the gap cells, the
+forward gates, an honest review and the walkthrough ahead. The forward book is
+pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-18) and built
+with `forward_cache.py --build/--run`, which takes the daily volume baseline from
+the book's own feed so RVOL matches the book. See `reports/README.md`.
+
 ## Known artifacts in the data
 
 - **CRWD 2026-07-02 is a 4:1 split**, not a −75% gap — the only split-signature trade in

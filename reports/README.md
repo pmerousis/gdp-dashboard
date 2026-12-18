@@ -1,4 +1,20 @@
-# Daily page — the strategies we kept
+# Pages
+
+## Progress and the path ahead — `progress.html`
+
+`progress_page.py` writes `progress.html`, a one-page review of where the desk
+stands: the record in three samples (in-sample book, the older era, the forward
+book), the gap cells, the forward gates G2 / F3 / T1, an honest list of what
+holds and what does not, and the walkthrough ahead.
+
+    python3 progress_page.py
+
+It is stdlib-only, reads only the stored trade files (`fade_book_ext.csv`,
+`fade_book_oos.csv`, `fade_book_fwd.csv`, `ge6_forward_log.csv`,
+`fade_trial_ledger.csv`) and re-derives its numbers. It changes no rule or file.
+Exit codes: 0 page written, 2 an input is missing.
+
+## Daily page — the strategies we kept
 
 One HTML page per session for the two books the November review kept:
 **GAP-BAND FADE** and **MOMENTUM BURST** (both KEEP, WATCH in

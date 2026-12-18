@@ -85,6 +85,17 @@ net −2.83%). The row was added by `desk_followups.py`, not by hand, and no rul
 this file is affected by the count. The forward trades are built by `fade_book_ext.build`
 on the pulled bars, so they are comparable to the book.
 
+**Data correction, 2026-12-18.** The earlier forward pull (2026-11-25 .. 2026-12-02)
+had no daily volume rows for November, so the 14-day volume baseline, RVOL and the
+top-20 pick were mis-scaled (up to 18% on a spot check). The forward sessions were
+pulled again from 2026-11-25 through 2026-12-17 with the baseline taken from the
+book's own feed (`data/cache_ext`), and the book and this log were rebuilt
+(`forward_cache.py`, then `desk_followups.py`). The log now holds **12 trades over 8
+sessions** (2026-11-25 .. 2026-12-17), mean gross −0.46%: HPE 11-25, MRVL 11-27,
+SNDK 11-27, NTAP 12-02, VEEV 12-04, FFIV 12-07, VRT 12-07, SNPS 12-09, JBL 12-16,
+FDS 12-17, LEN 12-17, MRNA 12-17; the earlier 6-trade count is superseded. The
+gate in §3, the kill switch in §5 and the F3 rule in §4 are unchanged.
+
 ## 7. Session calendar (F10)
 
 Declared exchange early closes: **2026-11-27** (1 pm, day after Thanksgiving)

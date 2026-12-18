@@ -1,0 +1,8 @@
+cache_fwd: 502 symbols written, 0 without forward bars (502 seen)
+skipped: {'doji': 65}
+
+candidates 255 -> fade trades 35 over 14 sessions, 32 symbols
+baseline P&L: +0.088%/trade (total +3.1%), win 45.7%
+by side: LONG n=14 +1.46%, SHORT n=21 -0.83%
+-> /workspace/chats/7d785f54fd1d983928886389/data/fade_book_fwd.csv
+rc=0
