@@ -69,8 +69,10 @@ with the committed file byte for byte. It reproduces: 344 trades, md5
 **Pin the universe.** `entry_cost.build_candidates` calls `load_universe(None)`, which
 fetches the S&P 500 list live from Wikipedia when no path is given. That list changes:
 on 2026-12-13 it held OKTA, RKT and SN where the snapshot has AES, KVUE and TECH, which
-moved one 2026-11-23 pick and added a 345th trade (GS). Any rebuild compared against
-the committed book must use the snapshot. See `docs/FOLLOWUPS.md` §7.6.
+moved one 2026-11-23 pick and added a 345th trade (GS). TECH, rank 5 with rvol 0.1748
+that day, is gone from the live list, so GS (rvol 0.0927) moves from rank 21 to rank 20
+and enters the pick. Any rebuild compared against the committed book must use the
+snapshot. See `docs/FOLLOWUPS.md` §7.6.
 
 ## Known artifacts in the data
 

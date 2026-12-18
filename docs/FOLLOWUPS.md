@@ -575,10 +575,46 @@ does not. Which changed name frees the slot is not traced further.
 `2a78c24339dcf52e3653b13451e69a7e` — the committed book, byte for byte.
 `repro_check.py` now pins it, and its second run is REPRODUCES, exit 0.
 
+**Which name frees the slot (2026-12-13).** Ranks on 2026-11-23 from
+`data/cache_ext` (`rvol` = relative volume of the 09:30 bar):
+
+| rank | snapshot universe | rvol | live universe | rvol |
+|---|---|---|---|---|
+| 5 | TECH | 0.1748 | — | — |
+| 19 | TXN | 0.0946 | TXN | 0.0946 |
+| 20 | KO | 0.0932 | GS | 0.0927 |
+| 21 | GS | 0.0927 | TSLA | 0.0918 |
+
+TECH left the live list after the book was built (the live list has OKTA, RKT, SN
+instead of AES, KVUE, TECH; none of the three is in the top 24 that day). TECH was in
+the harvest's 2026-11-23 candidate list, so the harvest universe still had it. With TECH
+gone, every name below it moves up one place. GS moves from 21 to 20, enters the top-20
+pick, has a gap of +5.070% (over the 3% floor), is not a doji, and so becomes the 345th
+trade. TECH itself had a gap of +0.144% and does not trade in either build.
+
 **Consequence for any other rebuild:** without the pin the pick list is not
 reproducible, because the input list is live. The book was built on the snapshot and
 is unchanged and correct; a future rebuild compared with it must pass the snapshot, not
 `None`.
+
+**Other committed outputs that call `load_universe(None)`.** They share the same
+unpinned input and were built on the live list of their build day. The logs record only
+"Universe: 503 S&P 500 constituents (Wikipedia)", not the names, so their exact universe
+cannot be recovered:
+
+| script | committed output | built |
+|---|---|---|
+| `entry_cost.py` | `data/entry_cost_trades.csv` | 2026-11-30 17:32 |
+| `filter_research.py` | `data/filter_nov2_detail.csv`, `data/filter_rules_summary.csv` | 2026-11-03 06:13 |
+| `orb_entry_study.py` | `data/orb_entry_study.csv` | 2026-11-03 16:45 |
+| `orb_record_ext.py` | `data/orb_record_ext.csv` | 2026-11-25 21:34 |
+| `orb_nov_ext.py` | `data/orb_nov_ext.csv` | 2026-11-25 21:32 |
+| `vwap_stop_study.py` | `data/vwap_stop_study.csv` | 2026-11-06 17:19 |
+| `subset_study.py` | `data/subset_study_trades.csv` | 2026-11-07 08:23 |
+
+All were built between 2026-11-03 and 2026-11-30, before the December list change. None
+of them was re-run for this note, and none of the old files was changed. A rebuild of
+any of them that must match the committed file needs the same pin.
 
 ---
 
