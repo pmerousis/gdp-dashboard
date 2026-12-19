@@ -81,6 +81,15 @@ pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-18) and buil
 with `forward_cache.py --build/--run`, which takes the daily volume baseline from
 the book's own feed so RVOL matches the book. See `reports/README.md`.
 
+**Checks on the record.** `python3 progress_check.py` compares the figures on
+`reports/progress.html` with the stored CSVs and exits 1 if any figure is stale.
+`python3 ledger_check.py` checks the trial ledger against the prose that quotes its
+total (P4 of `docs/TRIAL_LEDGER_POLICY.md`) and traces each ledger row's source file.
+`python3 f3_isotonic.py` runs the one-shot F3 test of `docs/PREREG_GE6.md` §4 once
+the forward log reaches the G2 sample floor (40 trades over 20 sessions); before that
+it prints NOT RUNNABLE and exits 3. It writes `data/f3_isotonic.txt` once and locks
+that file against a second look. None of the three changes a rule, book or ledger.
+
 ## Known artifacts in the data
 
 - **CRWD 2026-07-02 is a 4:1 split**, not a −75% gap — the only split-signature trade in

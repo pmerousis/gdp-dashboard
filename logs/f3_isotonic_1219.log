@@ -1,0 +1,4 @@
+selfcheck monotone signal: PASS (expect PASS)
+selfcheck flat noise:      INCONCLUSIVE (expect INCONCLUSIVE or FAIL)
+SELFCHECK: PASS
+NOT RUNNABLE - forward log holds 35 trades over 14 sessions; the guard needs 40 trades over 20 sessions (G2 sample floor). No score was computed.

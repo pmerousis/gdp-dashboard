@@ -1,0 +1,27 @@
+source traceability (P1)
+  OK          9  severity cut ladder (3..20%)           data/fade_severity_ladder.csv
+  OK          4  cut/band policies R0-R3                data/fade_band_vs_cut_rules.csv
+  OK          1  >=12% rule                             data/fade_cut12_rules.csv
+  OK         10  severity bands                         data/fade_severity_bands.csv
+  OK        345  subset combinations                    data/subset_study_combos.csv
+  OK          7  entry variants A-J                     data/variant_comparison_summary.csv
+  OK          4  exit clocks                            data/fade_exit_study.txt
+  OK          5  stop ladder                            data/fade_stop_study.txt
+  OK         12  pre-market cells (volume, price, controls) docs/STRATEGY.md §9.7
+  OK         10  burst overlay features                 data/burst_report.txt
+  OK          8  index kill-switch settings             docs/STRATEGY.md §9.6
+  OK          5  entry timing / fill rules              gap_go_check.py, fade_entry_fills.csv
+  OK          8  VWAP exit and stop variants            fade_vwap_1m.py, fade_vwap_volume.py
+  OK          2  gap-floor scans                        data/gap_floor_scan.txt, data/gap_floor_holdout.txt
+  LOG-ONLY    3  adaptive cut selection                 logs/fade_severity_screen.log (S7)
+
+count check (P4): ledger total N = 433 over 13 citations
+  OTHER    docs/FOLLOWUPS.md:18  1  | | 5 | what is the Sharpe worth after 433 trials? | DSR ≈ 0.00; two-sample t=1.47, DSR 0.000 even at N=1 |
+  OTHER    docs/FOLLOWUPS.md:391  1  | | DSR, N=1 | 0.982 | **0.929** |
+  OTHER    docs/FOLLOWUPS.md:392  88  | | DSR, N=88 / N=433 | 0.004 / 0.000 | 0.000 / 0.000 |
+  NOTE     docs/TRIAL_LEDGER_POLICY.md:11  434  | (DSR ≈ 0.00 at N = 433) and MinBTL (434 trials, `docs/FOLLOWUPS.md` §7.4). That
+  OTHER    docs/TRIAL_LEDGER_POLICY.md:20  3  | log rather than a study file (`logs/fade_severity_screen.log`), so its 3 trials
+  OTHER    docs/TRIAL_LEDGER_POLICY.md:50  1  | `momentum_universe.py` as 1 trial (making it 434, and changing a published DSR) is
+  citations equal to N: 7; N+1: 1; smaller: 5; mismatch: 0
+
+VERDICT: PASS - no cited count exceeds N+1 and every ledger source path exists

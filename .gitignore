@@ -171,6 +171,7 @@ cython_debug/
 /data/pm_*/
 /data/backups/
 logs/*.pid
+logs/reports_server.log
 
 # Evidence logs are tracked; *.log above only catches stray output
 !/logs/*.log
