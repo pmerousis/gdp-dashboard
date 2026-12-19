@@ -75,7 +75,7 @@ and enters the pick. Any rebuild compared against the committed book must use th
 snapshot. See `docs/FOLLOWUPS.md` §7.6.
 
 **Progress page.** `python3 progress_page.py` writes `reports/progress.html`: the
-record in three samples (book, era, forward to 2026-12-17), the gap cells, the
+record in three samples (book, era, forward to 2026-12-18), the gap cells, the
 forward gates, an honest review and the walkthrough ahead. The forward book is
 pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-18) and built
 with `forward_cache.py --build/--run`, which takes the daily volume baseline from

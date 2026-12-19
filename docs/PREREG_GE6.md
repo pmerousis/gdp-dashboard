@@ -96,6 +96,13 @@ SNDK 11-27, NTAP 12-02, VEEV 12-04, FFIV 12-07, VRT 12-07, SNPS 12-09, JBL 12-16
 FDS 12-17, LEN 12-17, MRNA 12-17; the earlier 6-trade count is superseded. The
 gate in §3, the kill switch in §5 and the F3 rule in §4 are unchanged.
 
+**Refresh, 2026-12-19.** The window was pulled again through 2026-12-18 (end
+exclusive 2026-12-19) and the book and log rebuilt (`forward_cache.py`, then
+`desk_followups.py`). The log now holds **13 trades over 9 sessions**; the new
+row is DRI 2026-12-18 SHORT (gap 6.448%, gross −0.58%). The forward book holds
+36 trades over 15 sessions. The gate in §3, the kill switch in §5 and the F3
+rule in §4 are unchanged.
+
 ## 7. Session calendar (F10)
 
 Declared exchange early closes: **2026-11-27** (1 pm, day after Thanksgiving)

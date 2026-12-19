@@ -1,0 +1,9 @@
+file                             rows  sessions  last session  mtime (UTC)
+data/fade_book_ext.csv             344       114  2026-11-24    2026-11-25T21:27
+data/fade_book_fwd.csv              36        15  2026-12-18    2026-12-19T09:23
+data/ge6_forward_log.csv            13         9  2026-12-18    2026-12-19T09:23
+data/daily_panel.csv              3009       143  2026-11-24    2026-12-01T20:01
+
+G2 progress: 13 trades over 9 sessions of 40/20 needed (at the floor cost, per PREREG_GE6 §3).
+
+VERDICT: REBUILT - the ge6 log is not older than the forward book.
