@@ -1,0 +1,5 @@
+committed data/fade_book_fwd.csv : 36 trades, md5 c4cb55001d9511902f6157afc87fe937
+rebuilt from data/cache_fwd      : 36 trades, md5 c4cb55001d9511902f6157afc87fe937
+ge6 log: 13 rows, forward book >=6%: 13 rows; only in log: none; only in book: none; value mismatches: none
+
+VERDICT: REPRODUCES - forward book is byte-identical and the >=6% log matches it.

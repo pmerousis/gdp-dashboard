@@ -90,6 +90,15 @@ the forward log reaches the G2 sample floor (40 trades over 20 sessions); before
 it prints NOT RUNNABLE and exits 3. It writes `data/f3_isotonic.txt` once and locks
 that file against a second look. None of the three changes a rule, book or ledger.
 
+**Forward rebuild check and one-command refresh.** `python3 forward_repro_check.py`
+rebuilds `data/fade_book_fwd.csv` from `data/cache_fwd` with the pinned universe
+(~20 s) and checks that `data/ge6_forward_log.csv` holds exactly the ≥6% rows of
+the forward book. It reproduces: 36 trades, md5 `c4cb55001d9511902f6157afc87fe937`,
+13 log rows, exit 0. `python3 refresh_forward.py` runs the daily refresh in one
+command — fetch (unless `--no-fetch`), cache build, book, follow-ups, progress
+page, then `fwd_log_check`, `progress_check` and `ledger_check`. On 2026-12-19
+the `--no-fetch` run passed every step and changed no data file.
+
 ## Known artifacts in the data
 
 - **CRWD 2026-07-02 is a 4:1 split**, not a −75% gap — the only split-signature trade in
