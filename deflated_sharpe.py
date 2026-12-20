@@ -84,7 +84,7 @@ LEDGER = [
     ("entry timing / fill rules", 5, "gap_go_check.py, fade_entry_fills.csv"),
     ("VWAP exit and stop variants", 8, "fade_vwap_1m.py, fade_vwap_volume.py"),
     ("gap-floor scans", 2, "data/gap_floor_scan.txt, data/gap_floor_holdout.txt"),
-    ("adaptive cut selection", 3, "logs/fade_severity_screen.log (S7)"),
+    ("adaptive cut selection", 3, "fade_severity_screen.py (S7), fade_band_vs_cut.py"),
 ]
 
 

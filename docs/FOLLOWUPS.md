@@ -273,7 +273,7 @@ rolling-20-trade profit-factor kill switch is the mechanism that catches it.
 | entry timing / fill rules | 5 | `gap_go_check.py` |
 | VWAP exit and stop variants | 8 | `fade_vwap_*.py` |
 | gap-floor scans | 2 | `data/gap_floor_*.txt` |
-| adaptive cut selection | 3 | `logs/fade_severity_screen.log` |
+| adaptive cut selection | 3 | `fade_severity_screen.py` (S7), `fade_band_vs_cut.py` |
 
 Book statistics: n=344, sd 3.68%, skew +0.10, kurtosis 4.21, per-trade Sharpe
 **0.113** (annualised 3.12 at 760 trades/yr), nominal **t = 2.10**, naive p = 0.036.
