@@ -1,0 +1,29 @@
+5-minute cache and fade-book fault audit (2026-12-20)
+==============================================================================
+
+A. 5-minute last-bar close vs data/cache_ext daily close, fault dates
+  APH   dates  85  max |close ratio - 1| 0.00000  min bars/day 78  PASS
+  CRWD  dates  41  max |close ratio - 1| 0.00000  min bars/day 78  PASS
+  CVNA  dates   4  max |close ratio - 1| 0.00000  min bars/day 78  PASS
+  DD    dates  35  max |close ratio - 1| 0.00000  min bars/day 78  PASS
+  FDX   dates  19  max |close ratio - 1| 0.00000  min bars/day 78  PASS
+  HON   dates  38  max |close ratio - 1| 0.00000  min bars/day 78  PASS
+  KLAC  dates  28  max |close ratio - 1| 0.00000  min bars/day 78  PASS
+  MNST  dates  68  max |close ratio - 1| 0.00000  min bars/day 78  PASS
+  SPGI  dates  40  max |close ratio - 1| 0.00000  min bars/day 78  PASS
+
+B. fade-book rows for the nine names inside or on a fault boundary
+  CRWD  2026-05-27  interior            LONG  gap    -4.57%  pnl  -1.953%  ($-195 on $10k)
+  CRWD  2026-06-04  interior            LONG  gap    -9.79%  pnl  +4.785%  ($+478 on $10k)
+  CRWD  2026-07-02  boundary_reversion  LONG  gap   -75.24%  pnl  +0.519%  ($+52 on $10k)
+  FDX   2026-05-04  boundary_onset      SHORT gap   +19.63%  pnl  +3.804%  ($+380 on $10k)
+  boundary rows: [('CRWD', '2026-07-02'), ('FDX', '2026-05-04')]
+  interior rows: [('CRWD', '2026-05-27'), ('CRWD', '2026-06-04')]
+  -> expected four rows: PASS; boundary-day books sum +4.323% ($+432 on $10k); interior percentage returns unchanged
+  -> book is NOT edited; the boundary rows are a disclosure
+
+C. forward book rows for the nine names: 0 (expected 0)
+  -> forward window (from 2026-11-25) is after every fault window: PASS
+
+==============================================================================
+VERDICT: PASS - 5-minute feed carries the same nine-name fault; book touches 4 rows (2 boundary, 2 interior); forward book touches none

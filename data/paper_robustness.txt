@@ -1,0 +1,15 @@
+H1 / H2 robustness: lookback and factor choice (pre-registered 2026-12-20)
+panel 533 sessions 2024-11-04 .. 2026-12-18, 503 stocks; monthly 21/21 decile, 18 bps; seed 20261220
+
+[A: 120-session SPY factor] lookback 120, periods 19
+  residual:     net -0.131% gross +0.032% vol 12.48% Sharpe -0.13 mean |net beta| 0.309 mean net beta -0.016
+  conventional: net -1.196% gross -1.051% vol 15.85% Sharpe -0.91 mean |net beta| 0.404 mean net beta -0.117
+  paired residual - conventional: +1.065% 95% CI [+0.437%, +1.731%]
+
+[B: 60-session equal-weight factor] lookback 60, periods 22
+  residual:     net -0.571% gross -0.404% vol 12.59% Sharpe -0.52 mean |net beta| 0.180 mean net beta -0.066
+  conventional: net -0.293% gross -0.143% vol 16.33% Sharpe -0.22 mean |net beta| 0.271 mean net beta -0.128
+  paired residual - conventional: -0.279% 95% CI [-1.713%, +1.063%]
+
+H2 risk robustness: PASS (needs mean |net beta| lower and vol lower in BOTH alternatives)
+H1 robustness: CHANGED (needs CI including zero in BOTH alternatives)

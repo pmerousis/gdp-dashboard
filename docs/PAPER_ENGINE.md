@@ -110,6 +110,15 @@ first run. Summary:
   `python3 paper_data_check.py` now guards the fault (exit 0 on the documented
   state, exit 1 on a new or changed fault). Existing books were **not**
   changed.
+- **The 5-minute feed carries the same fault (checked 2026-12-20).**
+  `paper_5m_check.py` shows the last 5-minute bar close equals the
+  `cache_ext` daily close on every fault date for all nine names (78 bars per
+  date). The fade book touches four rows of these names: boundary rows FDX
+  2026-05-04 and CRWD 2026-07-02 have wrong overnight returns (CRWD 2026-07-02
+  is the already-disclosed 4:1 split); interior CRWD rows 2026-05-27 and
+  2026-06-04 sit in a constant-factor segment, so their percentage gaps and P&L
+  are unchanged. The forward book has zero rows on the nine names. No book was
+  edited; see §3.6.
 
 ---
 
@@ -253,6 +262,56 @@ Forward state at the same run (from the stored files):
 - The F3 gate (40 trades / 20 sessions) is not reached; T1 (real NBBO cost) is
   still blocked; the trial ledger stays at N = 433.
 
+### 3.5 H1/H2 robustness: lookback and factor choice
+
+Pre-registered 2026-12-20 (`paper_robustness.py`; raw output
+`data/paper_robustness.txt`; log `logs/paper_robustness_1220.log`). Same panel,
+monthly 21/21 decile, 18 bps, paired bootstrap seed 20261220. The equal-weight
+market factor is the daily mean return of the 503 stocks (SPY/QQQ excluded).
+
+| run | periods | strategy | net/period | gross/period | vol | Sharpe | mean \|net beta\| |
+|---|---:|---|---:|---:|---:|---:|---:|
+| A: 120-session lookback, SPY factor | 19 | residual | -0.131% | +0.032% | 12.48% | -0.13 | 0.309 |
+| | | conventional | -1.196% | -1.051% | 15.85% | -0.91 | 0.404 |
+| B: 60-session equal-weight factor | 22 | residual | -0.571% | -0.404% | 12.59% | -0.52 | 0.180 |
+| | | conventional | -0.293% | -0.143% | 16.33% | -0.22 | 0.271 |
+
+Paired residual minus conventional: A **+1.065%/month, 95% CI [+0.437%, +1.731%]**;
+B **-0.279%, 95% CI [-1.713%, +1.063%]**.
+
+- **H2 risk robustness: PASS.** Residual `mean |net beta|` and annualised vol
+  are lower than conventional in both alternatives (A 0.309 vs 0.404 and
+  12.48% vs 15.85%; B 0.180 vs 0.271 and 12.59% vs 16.33%). The direction of
+  the risk result does not depend on the 60-session window or SPY vs
+  equal-weight factor in these two runs.
+- **H1 robustness: CHANGED (pre-registered label).** The 120-session lookback
+  gives a paired difference CI above zero (+1.065%; residual loses much less
+  than conventional, -0.131% vs -1.196%). The 60-session equal-weight factor
+  gives a CI that includes zero (-0.279%). Residual still loses net at 18 bps
+  in both runs (-0.131% and -0.571%), so the primary H1 verdict (NOT SUPPORTED,
+  needs residual net > 0 and CI > 0) is unchanged. With 19-22 monthly periods
+  this is a window-sensitivity note, not support for H1.
+
+### 3.6 5-minute feed and fade-book exposure
+
+`paper_5m_check.py` (decision rule in its docstring; PASS, exit 0; log
+`logs/paper_5m_check_1220.log`):
+
+- **The 5-minute feed has the same fault.** For all nine names, the last
+  5-minute regular-hours bar close equals the `cache_ext` daily close on every
+  fault date (max |ratio - 1| = 0.00000; 78 bars per date). The earlier §4.4
+  statement that the 5-minute book feeds were unaffected was wrong and is
+  corrected here.
+- **Fade book touches four rows (not edited).** Boundary rows: FDX 2026-05-04
+  (SHORT, gap +19.63%, pnl +3.804%) and CRWD 2026-07-02 (already-disclosed
+  4:1 split, gap -75.24%, pnl +0.519%) have corrupt overnight returns; their
+  gross sum is +4.323% ($+432 on $10k). Interior rows: CRWD 2026-05-27
+  (LONG, gap -4.57%, pnl -1.953%) and CRWD 2026-06-04 (LONG, gap -9.79%, pnl
+  +4.785%) are inside a constant-factor segment, so percentage gaps and P&L
+  are valid.
+- **Forward book touches none.** Zero rows on the nine names; its window
+  starts 2026-11-25, after every fault window.
+
 ---
 
 ## 4. How the papers relate to and oppose our work
@@ -331,10 +390,12 @@ Forward state at the same run (from the stored files):
 3. If a longer daily S&P history is ever added (more than 2 years), rerun
    H1/H2; the current 22 monthly periods cannot settle the residual reversal
    claim. The data issue in `cache_ext`/`cache_fwd` daily bars should be fixed
-   at the source before extending the panel (it does not affect the 5-minute
-   book feeds). Guard done 2026-12-20: `python3 paper_data_check.py` exits 0 on
-   the documented nine-name state or on a clean cache and exits 1 on a new or
-   changed fault.
+   at the source before extending the panel. It affects the 5-minute feed too
+   (§3.6): the fade book has 2 boundary rows with corrupt overnight returns and
+   2 interior rows with valid percentage returns; the forward book has none.
+   Guard done 2026-12-20: `python3 paper_data_check.py` exits 0 on the
+   documented nine-name state or on a clean cache and exits 1 on a new or
+   changed fault; `python3 paper_5m_check.py` checks the 5-minute/book side.
 4. Do not add a per-name reversion-speed filter. If a TSI-like index rule is
    ever pursued, get the exact rules from the author first; our paper-style
    version does not support the claim.
@@ -357,6 +418,9 @@ been done for any paper result.
 ```bash
 python3 paper_engine.py --selfcheck       # PASS, exit 0
 python3 paper_backtests.py                # ~15 s, exit 0
+python3 paper_robustness.py               # ~10 s, exit 0
+python3 paper_data_check.py               # PASS, exit 0
+python3 paper_5m_check.py                 # PASS, exit 0
 ```
 
 Outputs:
@@ -365,7 +429,11 @@ Outputs:
 |---|---|
 | `paper_engine.py` | engine library and selfcheck |
 | `paper_backtests.py` | pre-registered tests and decision rules in the docstring |
+| `paper_robustness.py` | pre-registered H1/H2 robustness to 120-session lookback and equal-weight factor |
+| `paper_5m_check.py` | audit of the 5-minute cache and fade-book rows against the nine-name fault |
 | `data/paper_backtests.txt`, `logs/paper_backtests.log` | full result text |
+| `data/paper_robustness.txt`, `logs/paper_robustness_1220.log` | robustness result text |
+| `logs/paper_5m_check_1220.log` | 5-minute/book fault audit log |
 | `data/paper_backtests_periods.csv` | every monthly/weekly period for residual and conventional, decile and linear, 18 and 2.86 bps |
 | `data/paper_backtests_ou_daily.csv` | daily OU screen retention and tau panel |
 | `data/paper_backtests_tsi_grid.csv` | TSI threshold/hold/RSI sensitivity grid |
@@ -373,4 +441,6 @@ Outputs:
 
 Verdicts: H1 NOT SUPPORTED; H2 NOT SUPPORTED by the rule (risk direction
 matches); H3 ADOPT SCREEN for the engine variant (tiny gain in a losing book;
-no live change); H4 NOT SUPPORTED; H5 descriptive only.
+no live change); H4 NOT SUPPORTED; H5 descriptive only. Robustness: H2 risk
+result PASS in both alternatives; H1 robustness label CHANGED (120-session
+lookback CI > 0, equal-weight CI includes zero; residual net still negative).

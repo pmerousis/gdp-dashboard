@@ -97,7 +97,11 @@ the forward book. It reproduces: 36 trades, md5 `c4cb55001d9511902f6157afc87fe93
 13 log rows, exit 0. `python3 refresh_forward.py` runs the daily refresh in one
 command — fetch (unless `--no-fetch`), cache build, book, follow-ups, progress
 page, then `fwd_log_check`, `progress_check` and `ledger_check`. On 2026-12-19
-the `--no-fetch` run passed every step and changed no data file.
+the `--no-fetch` run passed every step and changed no data file. If a fetch is
+requested, a preflight checks the key's shape before any request and exits 3
+with nothing fetched when the key is missing or link-shaped (it never prints the
+key). On 2026-12-20 the saved secret is link-shaped (142 chars): save the bare
+key as `POLYGON_API_KEY` before using the fetch path.
 
 **Paper backtest engine.** `paper_engine.py` (library + `--selfcheck`) and
 `paper_backtests.py` (pre-registered tests) apply four mean-reversion papers
@@ -105,7 +109,12 @@ to the local daily panel and cross-check them with the fade book; full
 analysis in [docs/PAPER_ENGINE.md](docs/PAPER_ENGINE.md). The run is a study
 only: no rule, book, forward log or ledger row changes. `python3
 paper_data_check.py` guards the daily-cache fault below (exit 0 on the
-documented nine-name state or a clean cache; exit 1 on a new or changed fault). Headline results:
+documented nine-name state or a clean cache; exit 1 on a new or changed fault),
+and `paper_5m_check.py` audits the 5-minute feed and fade-book rows against the
+same fault (PASS). `paper_robustness.py` runs the pre-registered lookback/factor
+robustness check (H2 risk PASS in both; H1 robustness label CHANGED: 120-session
+lookback paired CI > 0 but residual net still negative; equal-weight CI includes
+zero). Headline results:
 residual vs conventional reversal not supported (22 monthly periods, both
 negative net), risk direction matches (vol 12.24% vs 16.36%, mean |net beta|
 0.245 vs 0.370), OU screen replication passes (98.68% bridge vs 77.97% random
@@ -122,6 +131,14 @@ fade book's gaps are idiosyncratic with a dynamic beta tilt on SPY gaps.
   `paper_engine.load_panel` avoids those segments (it uses `data/cache` plus a
   scaled tail) and `paper_data_check.py` guards the fault; old books, caches
   and logs were not edited.
+- **The 5-minute feed carries the same nine-name fault (checked 2026-12-20).**
+  `paper_5m_check.py` confirms 5-minute last-bar closes equal the `cache_ext`
+  daily closes on all fault dates. The fade book touches 4 rows on these names:
+  2 boundary rows have corrupt overnight returns (FDX 2026-05-04 +19.63% gap,
+  +3.80% pnl; CRWD 2026-07-02 already disclosed split, -75.24% gap, +0.52%
+  pnl; gross sum +4.32% / +$432 on $10k) and 2 interior CRWD rows
+  (2026-05-27, 2026-06-04) sit in a constant-factor segment, so percentage
+  returns are valid. The forward book touches none. Books are not edited.
 
 - **CRWD 2026-07-02 is a 4:1 split**, not a −75% gap — the only split-signature trade in
   the book (2,860 ORB rows are affected the same way). It is left in place and disclosed;

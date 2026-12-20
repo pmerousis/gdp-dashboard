@@ -234,10 +234,12 @@ def ar1_screen_stats(resid: np.ndarray) -> dict:
 
 
 def signal_at(panel: Panel, t: int, lookback: int, formation: int,
-              mode: str = "residual", screen: bool = False) -> dict:
+              mode: str = "residual", screen: bool = False,
+              factor: np.ndarray | pd.Series | None = None) -> dict:
     """Signal and betas at close of index t, using returns through t only."""
     R = panel.returns.to_numpy(float)
-    f = panel.factor.to_numpy(float)
+    f = (panel.factor.to_numpy(float) if factor is None
+         else np.asarray(factor, dtype=float))
     Y = R[t - lookback + 1:t + 1, :]
     fw = f[t - lookback + 1:t + 1]
     fit = fit_window(Y, fw)
@@ -344,9 +346,11 @@ def backtest_reversal(panel: Panel, mode: str = "residual", formation: int = 21,
                       hold: int = 21, lookback: int = LOOKBACK, cost_bps: float = 18.0,
                       weight: str = "decile", screen: bool = False,
                       top_frac: float = 0.10, min_names: int = 50,
-                      start: int | None = None) -> dict:
+                      start: int | None = None,
+                      factor: np.ndarray | pd.Series | None = None) -> dict:
     R = panel.returns.to_numpy(float)
-    f = panel.factor.to_numpy(float)
+    f = (panel.factor.to_numpy(float) if factor is None
+         else np.asarray(factor, dtype=float))
     T, N = R.shape
     dates = panel.dates
     t_start = lookback if start is None else max(start, lookback)
@@ -354,7 +358,7 @@ def backtest_reversal(panel: Panel, mode: str = "residual", formation: int = 21,
     daily = pd.Series(np.nan, index=dates, dtype=float)
     rows = []
     for t in range(t_start, T - hold, hold):
-        s = signal_at(panel, t, lookback, formation, mode=mode, screen=screen)
+        s = signal_at(panel, t, lookback, formation, mode=mode, screen=screen, factor=f)
         sig = s["signal"]
         beta = s["beta"]
         elig = np.isfinite(sig) & np.isfinite(beta)
@@ -405,7 +409,7 @@ def backtest_reversal(panel: Panel, mode: str = "residual", formation: int = 21,
     daily_net = daily.loc[periods["rebalance"].iloc[0] + pd.Timedelta(days=1):
                           periods["exit"].iloc[-1]].dropna()
     m = perf_metrics(daily_net)
-    fb = beta_on_factor(daily_net, panel.factor)
+    fb = beta_on_factor(daily_net, pd.Series(f, index=dates))
     net_beta = periods["net_beta"].to_numpy(float)
     prior_f = periods["prior_formation_factor_return"].to_numpy(float)
     corr_beta = float(np.corrcoef(net_beta, prior_f)[0, 1]) if len(periods) > 2 else float("nan")

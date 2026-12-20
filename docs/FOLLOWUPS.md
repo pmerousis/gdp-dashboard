@@ -622,6 +622,9 @@ any of them that must match the committed file needs the same pin.
 
 1. **Quotes (T1)** — still blocked by the market-data entitlement; the *decision* is now
    shown invariant across every bar width the data holds (2.86–9.65 bps, all TRADABLE).
+   Note 2026-12-20: `gap_inputs_probe.py` run 10 recorded `VERDICT: KEY` and sent no
+   request, because the saved secret is 142 characters and link-shaped (not a bare API
+   key). Save the bare key as `POLYGON_API_KEY`; T1 stays blocked until then.
 2. **Screen separability** — closed: no effect in 3–6%, +0.95 pp inside 6–10%, rank
    slope −0.14 pp/100 at t=−1.89.
 3. **Zero-crossing interval** — closed for the ≥6% and ≥10% cells, open for the full

@@ -23,12 +23,19 @@ Usage:
     python3 refresh_forward.py --no-fetch      # rebuild from cache and check
     python3 refresh_forward.py --end 2026-12-20 --rpm 5
 
-Exit codes: 0 all steps and checks passed; otherwise the first failing step's code.
+If a fetch is requested, a preflight checks the saved key's shape before any
+request: a missing key, or a value containing a URL separator or whitespace
+(or longer than 80 characters), stops with exit 3 and fetches nothing. The key
+value is never printed. `--no-fetch` does not need a key.
+
+Exit codes: 0 all steps and checks passed; 3 fetch requested but the saved key
+is missing or link-shaped (nothing fetched); otherwise the first failing step's code.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -42,6 +49,17 @@ def default_end() -> str:
     now = datetime.now(timezone.utc)
     day = now.date() + (timedelta(days=1) if now.hour >= 22 else timedelta(0))
     return day.isoformat()
+
+
+def key_shape_problem(key: str | None) -> str | None:
+    if not key:
+        return "POLYGON_API_KEY is not set"
+    if "://" in key or "/" in key or len(key) > 80 or any(c.isspace() for c in key):
+        return (f"the saved secret does not look like an API key ({len(key)} chars; "
+                "contains a URL separator or whitespace, or is too long). "
+                "Save the bare key in Settings -> Project settings -> Secrets as "
+                "POLYGON_API_KEY")
+    return None
 
 
 def run(label: str, cmd: list[str]) -> int:
@@ -60,6 +78,11 @@ def main(argv: list[str] | None = None) -> int:
     py = sys.executable
     steps: list[tuple[str, list[str]]] = []
     if not a.no_fetch:
+        key = os.environ.get("POLYGON_API_KEY") or os.environ.get("MASSIVE_API_KEY")
+        problem = key_shape_problem(key)
+        if problem:
+            print(f"\n== preflight: fetch NOT started - {problem}", flush=True)
+            return 3
         steps.append(("fetch", [py, "forward_pull.py", "--fetch", "--start", START,
                                 "--end", a.end or default_end(), "--rpm", a.rpm]))
     steps += [
