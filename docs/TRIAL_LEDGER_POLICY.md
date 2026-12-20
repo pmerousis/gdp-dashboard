@@ -16,9 +16,11 @@ already happened because of the gap:
    of the ledger on purpose, because folding it in after the fact would change the
    multiple-testing accounting without a pre-registered count
    (`docs/NEXT_THREE.md` §3).
-2. `adaptive cut selection` was booked in the ledger with a source that points at a
-   log rather than a study file (`logs/fade_severity_screen.log`), so its 3 trials
-   cannot be traced to code as easily as the other families.
+2. `adaptive cut selection` was booked in the ledger with a source that pointed at
+   a log rather than a study file (`logs/fade_severity_screen.log`). On 2026-12-20
+   the row was changed to cite `fade_severity_screen.py` (S7) and
+   `fade_band_vs_cut.py`, so its 3 trials now trace to code. The count did not
+   change.
 
 Both are honest choices taken one at a time. The risk is that the next study faces
 the same choice again, after its result is known, and that the direction of the
