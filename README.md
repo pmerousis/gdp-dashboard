@@ -99,7 +99,29 @@ command — fetch (unless `--no-fetch`), cache build, book, follow-ups, progress
 page, then `fwd_log_check`, `progress_check` and `ledger_check`. On 2026-12-19
 the `--no-fetch` run passed every step and changed no data file.
 
+**Paper backtest engine.** `paper_engine.py` (library + `--selfcheck`) and
+`paper_backtests.py` (pre-registered tests) apply four mean-reversion papers
+to the local daily panel and cross-check them with the fade book; full
+analysis in [docs/PAPER_ENGINE.md](docs/PAPER_ENGINE.md). The run is a study
+only: no rule, book, forward log or ledger row changes. `python3
+paper_data_check.py` guards the daily-cache fault below (exit 0 on the
+documented nine-name state or a clean cache; exit 1 on a new or changed fault). Headline results:
+residual vs conventional reversal not supported (22 monthly periods, both
+negative net), risk direction matches (vol 12.24% vs 16.36%, mean |net beta|
+0.245 vs 0.370), OU screen replication passes (98.68% bridge vs 77.97% random
+walk; real 99.01%), TSI base rule not supported (4-5 trades), and most of the
+fade book's gaps are idiosyncratic with a dynamic beta tilt on SPY gaps.
+
 ## Known artifacts in the data
+
+- **Daily `cache_ext`/`cache_fwd` price segments (found 2026-12-20).** For nine
+  names (APH, CRWD, CVNA, DD, FDX, HON, KLAC, MNST, SPGI) the raw daily bars
+  differ from `data/cache` by near-constant factors (cache/reference ratios
+  0.10 to 3.00) over multi-day segments in 2026-05-04..2026-09-03; six more
+  names (AEE, AMD, DELL, HONA, KEYS, ORCL) have one day over 1% each.
+  `paper_engine.load_panel` avoids those segments (it uses `data/cache` plus a
+  scaled tail) and `paper_data_check.py` guards the fault; old books, caches
+  and logs were not edited.
 
 - **CRWD 2026-07-02 is a 4:1 split**, not a −75% gap — the only split-signature trade in
   the book (2,860 ORB rows are affected the same way). It is left in place and disclosed;

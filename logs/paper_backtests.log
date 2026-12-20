@@ -1,0 +1,180 @@
+PAPER BACKTESTS - four mean-reversion papers on the local daily panel
+dates 2024-11-04 .. 2026-12-18  sessions 533  symbols 505 (503 S&P snapshot + SPY + QQQ)
+daily moves >45% after cleaning: [('2024-11-07', 'APP', 46.3), ('2024-11-15', 'BE', 59.2), ('2025-06-16', 'ECHO', 49.1), ('2025-08-26', 'ECHO', 70.2), ('2026-08-19', 'MRNA', 177.0)]
+data: data/cache (split-adjusted) + scaled data/cache_fwd tail; SNDK 9.5:1 split adjusted; current-index universe = survivorship bias; factor = SPY only; lookback 60 sessions; costs 18 bps stress / 2.86 bps floor
+pre-registration is the docstring of paper_backtests.py, written before this run
+==============================================================================
+H1 / H2  RESIDUAL vs CONVENTIONAL REVERSAL
+==============================================================================
+
+[monthly | decile | cost 18 bps] periods 22
+  residual     gross -0.152% net -0.319% median -0.313% win 45.5% turn 1.85  ann -4.43%  vol 12.24%  Sharpe -0.31  maxDD -19.91%
+               net beta mean +0.003 mean|.| 0.245 sd 0.312 corr(prior factor) -0.197; daily beta +0.142 t +4.54 R2 0.043
+  conventional gross -0.149% net -0.298% median -0.355% win 45.5% turn 1.66  ann -4.92%  vol 16.36%  Sharpe -0.23  maxDD -32.97%
+               net beta mean -0.092 mean|.| 0.370 sd 0.461 corr(prior factor) -0.752; daily beta +0.228 t +5.49 R2 0.061
+  paired residual - conventional: -0.021% 95% CI [-1.341%, +1.235%] sd 3.127pp
+  base base check: periods 22
+
+[monthly | decile | cost 2.86 bps] periods 22
+  residual     gross -0.152% net -0.179% median -0.167% win 50.0% turn 1.85  ann -2.80%  vol 12.19%  Sharpe -0.17  maxDD -18.02%
+               net beta mean +0.003 mean|.| 0.245 sd 0.312 corr(prior factor) -0.197; daily beta +0.140 t +4.46 R2 0.041
+  conventional gross -0.149% net -0.173% median -0.220% win 45.5% turn 1.66  ann -3.47%  vol 16.32%  Sharpe -0.14  maxDD -31.87%
+               net beta mean -0.092 mean|.| 0.370 sd 0.461 corr(prior factor) -0.752; daily beta +0.225 t +5.43 R2 0.060
+  paired residual - conventional: -0.006% 95% CI [-1.327%, +1.251%] sd 3.131pp
+
+[weekly | decile | cost 18 bps] periods 94
+  residual     gross -0.013% net -0.176% median -0.309% win 42.6% turn 1.81  ann -8.95%  vol 10.86%  Sharpe -0.81  maxDD -19.62%
+               net beta mean -0.020 mean|.| 0.279 sd 0.356 corr(prior factor) +0.081; daily beta -0.043 t -1.52 R2 0.005
+  conventional gross +0.073% net -0.081% median -0.162% win 46.8% turn 1.71  ann -4.76%  vol 15.14%  Sharpe -0.25  maxDD -22.27%
+               net beta mean -0.038 mean|.| 0.442 sd 0.547 corr(prior factor) -0.637; daily beta +0.240 t +6.39 R2 0.080
+  paired residual - conventional: -0.095% 95% CI [-0.340%, +0.140%] sd 1.190pp
+  base base check: periods 94
+
+[weekly | decile | cost 2.86 bps] periods 94
+  residual     gross -0.013% net -0.039% median -0.167% win 43.6% turn 1.81  ann -2.45%  vol 10.83%  Sharpe -0.17  maxDD -13.28%
+               net beta mean -0.020 mean|.| 0.279 sd 0.356 corr(prior factor) +0.081; daily beta -0.039 t -1.38 R2 0.004
+  conventional gross +0.073% net +0.049% median -0.025% win 50.0% turn 1.71  ann +1.66%  vol 15.18%  Sharpe +0.18  maxDD -17.00%
+               net beta mean -0.038 mean|.| 0.442 sd 0.547 corr(prior factor) -0.637; daily beta +0.244 t +6.47 R2 0.082
+  paired residual - conventional: -0.088% 95% CI [-0.333%, +0.147%] sd 1.189pp
+
+[monthly_linear | linear | cost 18 bps] periods 22
+  residual     gross -0.257% net -0.392% median -0.467% win 45.5% turn 1.49  ann -4.93%  vol 8.79%  Sharpe -0.53  maxDD -16.86%
+               net beta mean +0.004 mean|.| 0.178 sd 0.231 corr(prior factor) -0.174; daily beta +0.093 t +4.13 R2 0.036
+  conventional gross -0.190% net -0.314% median -0.530% win 45.5% turn 1.37  ann -4.52%  vol 12.76%  Sharpe -0.30  maxDD -26.55%
+               net beta mean -0.068 mean|.| 0.296 sd 0.365 corr(prior factor) -0.787; daily beta +0.187 t +5.80 R2 0.068
+  paired residual - conventional: -0.078% 95% CI [-1.068%, +0.853%] sd 2.356pp
+
+[monthly_linear | linear | cost 2.86 bps] periods 22
+  residual     gross -0.257% net -0.279% median -0.355% win 45.5% turn 1.49  ann -3.63%  vol 8.75%  Sharpe -0.38  maxDD -15.17%
+               net beta mean +0.004 mean|.| 0.178 sd 0.231 corr(prior factor) -0.174; daily beta +0.091 t +4.05 R2 0.034
+  conventional gross -0.190% net -0.210% median -0.421% win 45.5% turn 1.37  ann -3.31%  vol 12.73%  Sharpe -0.20  maxDD -25.56%
+               net beta mean -0.068 mean|.| 0.296 sd 0.365 corr(prior factor) -0.787; daily beta +0.185 t +5.75 R2 0.067
+  paired residual - conventional: -0.069% 95% CI [-1.057%, +0.864%] sd 2.357pp
+
+[weekly_linear | linear | cost 18 bps] periods 94
+  residual     gross -0.030% net -0.157% median -0.220% win 42.6% turn 1.42  ann -7.86%  vol 7.99%  Sharpe -0.98  maxDD -16.26%
+               net beta mean -0.009 mean|.| 0.204 sd 0.259 corr(prior factor) +0.067; daily beta -0.029 t -1.40 R2 0.004
+  conventional gross +0.022% net -0.105% median -0.202% win 44.7% turn 1.42  ann -5.61%  vol 11.51%  Sharpe -0.44  maxDD -20.45%
+               net beta mean -0.026 mean|.| 0.340 sd 0.421 corr(prior factor) -0.646; daily beta +0.183 t +6.42 R2 0.081
+  paired residual - conventional: -0.052% 95% CI [-0.221%, +0.112%] sd 0.827pp
+
+[weekly_linear | linear | cost 2.86 bps] periods 94
+  residual     gross -0.030% net -0.050% median -0.113% win 43.6% turn 1.42  ann -2.74%  vol 7.97%  Sharpe -0.31  maxDD -10.81%
+               net beta mean -0.009 mean|.| 0.204 sd 0.259 corr(prior factor) +0.067; daily beta -0.025 t -1.23 R2 0.003
+  conventional gross +0.022% net +0.002% median -0.090% win 46.8% turn 1.42  ann -0.35%  vol 11.53%  Sharpe +0.03  maxDD -15.68%
+               net beta mean -0.026 mean|.| 0.340 sd 0.421 corr(prior factor) -0.646; daily beta +0.186 t +6.50 R2 0.083
+  paired residual - conventional: -0.052% 95% CI [-0.220%, +0.112%] sd 0.824pp
+
+H1 primary (monthly decile, 18 bps): residual -0.319% vs conventional -0.298%; diff -0.021% CI [-1.341%, +1.235%]
+H1 VERDICT: NOT SUPPORTED (needs CI > 0 and residual net > 0)
+H2 primary: mean |net beta| residual 0.245 vs conventional 0.370; conventional mean -0.092
+H2 VERDICT: NOT SUPPORTED
+
+Secondary summary (net mean per period):
+  monthly        18.00 bps  residual -0.319% conventional -0.298% diff -0.021% [-1.341%, +1.235%] volR 12.24% volC 16.36%
+  monthly         2.86 bps  residual -0.179% conventional -0.173% diff -0.006% [-1.327%, +1.251%] volR 12.19% volC 16.32%
+  weekly         18.00 bps  residual -0.176% conventional -0.081% diff -0.095% [-0.340%, +0.140%] volR 10.86% volC 15.14%
+  weekly          2.86 bps  residual -0.039% conventional +0.049% diff -0.088% [-0.333%, +0.147%] volR 10.83% volC 15.18%
+  monthly_linear 18.00 bps  residual -0.392% conventional -0.314% diff -0.078% [-1.068%, +0.853%] volR 8.79% volC 12.76%
+  monthly_linear  2.86 bps  residual -0.279% conventional -0.210% diff -0.069% [-1.057%, +0.864%] volR 8.75% volC 12.73%
+  weekly_linear  18.00 bps  residual -0.157% conventional -0.105% diff -0.052% [-0.221%, +0.112%] volR 7.99% volC 11.51%
+  weekly_linear   2.86 bps  residual -0.050% conventional +0.002% diff -0.052% [-0.220%, +0.112%] volR 7.97% volC 11.53%
+
+==============================================================================
+H3  OU SCREEN (Fargaly 2026)
+==============================================================================
+null simulation: 100,000 paths per process, L=60, 1 factor, 200 factor draws x 500 names, seed 20261220
+  in-sample residual (bridge): retain 98.68% (se 0.036 pp), mean tau -1.960, median tau -1.880, median kappa 31.18
+  unconstrained random walk:   retain 77.97% (se 0.131 pp), mean tau -1.525, median kappa 18.68
+  simulation replication: PASS (bridge > 95% and random walk 65-90%)
+
+real panel: 236,251 stock-days over 473 days
+  pooled retention 99.01%  day-equal 99.01%  (old null 98.68%)
+  mean tau -1.977, median tau -1.891, median kappa 31.50
+  day-mean tau -1.977 block-bootstrap 95% CI [-2.045, -1.902] (null mean tau -1.960)
+
+screen effect on weekly residual reversal (18 bps): periods 94 vs 94
+  no screen: net -0.176% Sharpe -0.81 turn 1.81 names 499.5
+  screened:  net -0.156% Sharpe -0.71 turn 1.81 names 494.6
+  paired screened - unscreened: +0.020% 95% CI [+0.001%, +0.040%]
+H3 VERDICT: ADOPT SCREEN (needs net mean and Sharpe higher and CI > 0)
+
+==============================================================================
+H4  TSI MEAN REVERSION (Requejo 2023)
+==============================================================================
+
+SPY base: TSI(25,13)<-25 & RSI(14)<30, next-open, hold 5, 18 bps
+  trades 4  gross mean +3.240%  net mean +3.060%  win 75.0%
+  strategy: ann +6.49%  vol 9.46%  Sharpe +0.71  maxDD -4.38%
+  buy-hold: ann +10.62%  vol 17.98%  Sharpe +0.65  maxDD -19.00%
+
+QQQ base: TSI(25,13)<-25 & RSI(14)<30, next-open, hold 5, 18 bps
+  trades 5  gross mean +4.510%  net mean +4.330%  win 100.0%
+  strategy: ann +11.75%  vol 11.05%  Sharpe +1.06  maxDD -4.25%
+  buy-hold: ann +14.89%  vol 24.19%  Sharpe +0.69  maxDD -22.88%
+
+Sensitivity grid (net annual return %, net Sharpe; n trades):
+  SPY TSI<-10 RSI< - hold  1: n  44  ann  -8.91%  Sharpe -1.30  maxDD -20.63%
+  SPY TSI<-10 RSI<30.0 hold  1: n   7  ann  +6.08%  Sharpe +0.74  maxDD  -2.47%
+  SPY TSI<-10 RSI< - hold  5: n  16  ann  -0.06%  Sharpe +0.06  maxDD -15.01%
+  SPY TSI<-10 RSI<30.0 hold  5: n   5  ann  +4.43%  Sharpe +0.50  maxDD  -6.48%
+  SPY TSI<-10 RSI< - hold 10: n   8  ann  +2.55%  Sharpe +0.27  maxDD  -8.91%
+  SPY TSI<-10 RSI<30.0 hold 10: n   4  ann  +3.37%  Sharpe +0.37  maxDD -10.21%
+  SPY TSI<-25 RSI< - hold  1: n  12  ann  +8.47%  Sharpe +0.98  maxDD  -1.94%
+  SPY TSI<-25 RSI<30.0 hold  1: n   6  ann  +6.41%  Sharpe +0.78  maxDD  -1.89%
+  SPY TSI<-25 RSI< - hold  5: n   6  ann  +7.32%  Sharpe +0.76  maxDD  -6.79%
+  SPY TSI<-25 RSI<30.0 hold  5: n   4  ann  +6.49%  Sharpe +0.71  maxDD  -4.38%
+  SPY TSI<-25 RSI< - hold 10: n   4  ann  +4.74%  Sharpe +0.50  maxDD -10.29%
+  SPY TSI<-25 RSI<30.0 hold 10: n   4  ann  +7.18%  Sharpe +0.73  maxDD  -7.69%
+  SPY TSI<-40 RSI< - hold  1: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+  SPY TSI<-40 RSI<30.0 hold  1: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+  SPY TSI<-40 RSI< - hold  5: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+  SPY TSI<-40 RSI<30.0 hold  5: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+  SPY TSI<-40 RSI< - hold 10: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+  SPY TSI<-40 RSI<30.0 hold 10: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+  QQQ TSI<-10 RSI< - hold  1: n  52  ann  +1.87%  Sharpe +0.22  maxDD -11.01%
+  QQQ TSI<-10 RSI<30.0 hold  1: n   7  ann  +6.71%  Sharpe +0.74  maxDD  -3.22%
+  QQQ TSI<-10 RSI< - hold  5: n  19  ann  -5.95%  Sharpe -0.27  maxDD -18.43%
+  QQQ TSI<-10 RSI<30.0 hold  5: n   5  ann +11.42%  Sharpe +1.01  maxDD  -4.25%
+  QQQ TSI<-10 RSI< - hold 10: n  11  ann  +8.30%  Sharpe +0.54  maxDD -18.12%
+  QQQ TSI<-10 RSI<30.0 hold 10: n   5  ann  +7.34%  Sharpe +0.62  maxDD  -9.86%
+  QQQ TSI<-25 RSI< - hold  1: n  12  ann  +9.88%  Sharpe +1.03  maxDD  -2.17%
+  QQQ TSI<-25 RSI<30.0 hold  1: n   7  ann  +8.94%  Sharpe +0.97  maxDD  -1.46%
+  QQQ TSI<-25 RSI< - hold  5: n   6  ann +13.71%  Sharpe +1.20  maxDD  -4.25%
+  QQQ TSI<-25 RSI<30.0 hold  5: n   5  ann +11.75%  Sharpe +1.06  maxDD  -4.25%
+  QQQ TSI<-25 RSI< - hold 10: n   5  ann  +8.69%  Sharpe +0.72  maxDD  -9.86%
+  QQQ TSI<-25 RSI<30.0 hold 10: n   5  ann  +8.69%  Sharpe +0.72  maxDD  -9.86%
+  QQQ TSI<-40 RSI< - hold  1: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+  QQQ TSI<-40 RSI<30.0 hold  1: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+  QQQ TSI<-40 RSI< - hold  5: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+  QQQ TSI<-40 RSI<30.0 hold  5: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+  QQQ TSI<-40 RSI< - hold 10: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+  QQQ TSI<-40 RSI<30.0 hold 10: n   0  ann  +0.00%  Sharpe  +nan  maxDD  +0.00%
+
+Base cost comparison:
+  SPY cost  0.00 bps: ann  +6.90%  Sharpe +0.75  n 4
+  SPY cost  2.86 bps: ann  +6.83%  Sharpe +0.74  n 4
+  SPY cost 18.00 bps: ann  +6.49%  Sharpe +0.71  n 4
+  QQQ cost  0.00 bps: ann +12.29%  Sharpe +1.10  n 5
+  QQQ cost  2.86 bps: ann +12.20%  Sharpe +1.09  n 5
+  QQQ cost 18.00 bps: ann +11.75%  Sharpe +1.06  n 5
+H4 VERDICT: NOT SUPPORTED (needs both SPY and QQQ net return and net Sharpe above buy-and-hold, >=10 trades)
+
+==============================================================================
+H5  CROSS-CHECK WITH OUR GAP-FADE BOOK (descriptive)
+==============================================================================
+trades 344, sessions 114
+(a) session mean pnl (%) on SPY same-day return (%): slope +0.118 (se 0.240, t +0.49, n 114)
+(b) book net beta = mean(side * 60d beta):
+    mean -0.351 sd 1.413; vs SPY gap slope -0.888 (se 0.186), corr -0.424
+    vs prior-day SPY slope -0.047 (se 0.122), corr +0.116, n 114
+(c) gap decomposition gap = beta * SPY gap + residual gap:
+    n 343, median factor share 0.055, share with factor share >= 0.5: 5.2%
+    mean |gap| 8.160pp, mean |residual gap| 7.287pp
+    Spearman pnl vs |gap| +0.131; vs |residual gap| +0.148
+    pnl factor share >=0.5: n 18 mean +0.161%; <0.5: n 325 mean +0.440%; diff -0.279% 95% CI [-3.836%, +0.766%]
+H5: descriptive only, no verdict and no rule/book change
+
+Stored forward state at this run:
+  fade_book_fwd.csv: 36 trades / 15 sessions, mean pnl +0.069% (gross)
+  ge6_forward_log.csv: 13 trades / 9 sessions, mean gross -0.468%, mean net -0.497%

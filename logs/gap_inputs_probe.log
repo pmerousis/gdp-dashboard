@@ -76,3 +76,9 @@ as POLYGON_API_KEY in Settings -> Project settings -> Secrets.
    VERDICT: KEY - plan state unreadable, so quotes and era stay open.
 # run 9  2026-12-13T20:11:24Z  argv=[]  key_present=False
 POLYGON_API_KEY is not set; nothing to probe
+# run 10  2026-12-20T16:52:15Z  argv=[]  key_present=True
+KEY: the saved secret does not look like an API key (142 chars, starts 'ht', contains a URL separator).
+No request was sent. This value is a link or a saved page, not a key.
+Copy the bare key from the Polygon dashboard (API keys) and save it
+as POLYGON_API_KEY in Settings -> Project settings -> Secrets.
+   VERDICT: KEY - plan state unreadable, so quotes and era stay open.

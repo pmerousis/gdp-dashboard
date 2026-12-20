@@ -1,0 +1,44 @@
+paper data check - daily cache_ext/cache_fwd fault guard (2026-12-20)
+==============================================================================
+
+cache_ext vs data/cache: 9 segment symbol(s), 6 single-day symbol(s)
+  SEGMENT APH   n  85 factor 0.5000 2026-05-04 .. 2026-09-02
+  SEGMENT CRWD  n  41 factor 0.2500 2026-05-04 .. 2026-07-01
+  SEGMENT CVNA  n   4 factor 0.2000 2026-05-04 .. 2026-05-07
+  SEGMENT DD    n  35 factor 3.0000 2026-05-04 .. 2026-06-23
+  SEGMENT FDX   n  19 factor 0.8058 2026-05-04 .. 2026-05-29
+  SEGMENT HON   n  38 factor 1.0487 2026-05-04 .. 2026-06-26
+  SEGMENT KLAC  n  28 factor 0.1000 2026-05-04 .. 2026-06-11
+  SEGMENT MNST  n  68 factor 0.5000 2026-05-04 .. 2026-08-10
+  SEGMENT SPGI  n  40 factor 0.9459 2026-05-04 .. 2026-06-30
+  single-day: AEE 1.0162 2026-06-26, AMD 0.9859 2026-08-04, DELL 1.0138 2026-06-26, HONA 0.9788 2026-06-29, KEYS 0.9853 2026-06-26, ORCL 0.9876 2026-06-10
+  -> matches the nine documented names, factors and dates: PASS
+  -> no new single-day names: PASS
+
+cache_fwd vs data/cache: 9 segment symbol(s), 6 single-day symbol(s)
+  SEGMENT APH   n  85 factor 0.5000 2026-05-04 .. 2026-09-02
+  SEGMENT CRWD  n  41 factor 0.2500 2026-05-04 .. 2026-07-01
+  SEGMENT CVNA  n   4 factor 0.2000 2026-05-04 .. 2026-05-07
+  SEGMENT DD    n  35 factor 3.0000 2026-05-04 .. 2026-06-23
+  SEGMENT FDX   n  19 factor 0.8058 2026-05-04 .. 2026-05-29
+  SEGMENT HON   n  38 factor 1.0487 2026-05-04 .. 2026-06-26
+  SEGMENT KLAC  n  28 factor 0.1000 2026-05-04 .. 2026-06-11
+  SEGMENT MNST  n  68 factor 0.5000 2026-05-04 .. 2026-08-10
+  SEGMENT SPGI  n  40 factor 0.9459 2026-05-04 .. 2026-06-30
+  single-day: AEE 1.0162 2026-06-26, AMD 0.9859 2026-08-04, DELL 1.0138 2026-06-26, HONA 0.9788 2026-06-29, KEYS 0.9853 2026-06-26, ORCL 0.9876 2026-06-10
+  -> matches the nine documented names, factors and dates: PASS
+  -> no new single-day names: PASS
+
+engine panel (paper_engine.load_panel):
+  dates 533 (2024-11-04 .. 2026-12-18), symbols 505
+  -> shape 533 x 505: PASS
+  panel vs data/cache on shared dates: max abs close diff 0 (SNDK pre-split/9.5 diff 0)
+  -> panel uses the clean cache on shared dates (SNDK pre-split/9.5): PASS
+  stock moves >45%: [('2024-11-07', 'APP'), ('2024-11-15', 'BE'), ('2025-06-16', 'ECHO'), ('2025-08-26', 'ECHO'), ('2026-08-19', 'MRNA')]
+  -> exactly the five recorded events: PASS
+  SPY max |daily return| 10.50%, QQQ 12.00%
+  SNDK return on 2026-11-20 after split adjustment: -0.24%
+  -> SNDK split day is continuous: PASS
+
+==============================================================================
+VERDICT: PASS - fault is either the documented nine-name pattern or gone, and the engine panel is clean
