@@ -1,0 +1,37 @@
+Fade short side by SPY overnight gap sign (pre-registered 2026-12-21)
+spec: primary split SPY gap > 0 vs <= 0; session-clustered bootstrap 10000 draws, seed 20261221; gross pnl in %
+trades: book 344 / era 148; sessions with SPY gap 174; gap-up sessions 103
+
+[book] split: SPY gap > 0 vs SPY gap <= 0
+  SHORT gap-up n 127 ( 57 sess) mean -0.082%  |  other n  50 ( 24 sess) mean +1.508%  |  diff -1.590%  95% CI [-3.556%, +0.234%]
+  LONG  gap-up n  79 ( 45 sess) mean +0.049%  |  other n  88 ( 36 sess) mean +0.843%  |  diff -0.794%  95% CI [-1.988%, +0.411%]
+  ALL   gap-up n 206 ( 68 sess) mean -0.032%  |  other n 138 ( 46 sess) mean +1.084%  |  diff -1.116%  95% CI [-2.076%, -0.089%]
+
+[era] split: SPY gap > 0 vs SPY gap <= 0
+  SHORT gap-up n  54 ( 27 sess) mean -0.783%  |  other n  31 ( 16 sess) mean -0.248%  |  diff -0.535%  95% CI [-1.951%, +1.229%]
+  LONG  gap-up n  28 ( 20 sess) mean -0.209%  |  other n  35 ( 16 sess) mean +1.012%  |  diff -1.221%  95% CI [-3.333%, +0.967%]
+  ALL   gap-up n  82 ( 35 sess) mean -0.587%  |  other n  66 ( 25 sess) mean +0.420%  |  diff -1.007%  95% CI [-2.451%, +0.496%]
+
+[pooled] split: SPY gap > 0 vs SPY gap <= 0
+  SHORT gap-up n 181 ( 84 sess) mean -0.291%  |  other n  81 ( 40 sess) mean +0.836%  |  diff -1.127%  95% CI [-2.499%, +0.192%]
+  LONG  gap-up n 107 ( 65 sess) mean -0.019%  |  other n 123 ( 52 sess) mean +0.891%  |  diff -0.910%  95% CI [-1.957%, +0.178%]
+  ALL   gap-up n 288 (103 sess) mean -0.190%  |  other n 204 ( 71 sess) mean +0.869%  |  diff -1.059%  95% CI [-1.861%, -0.221%]
+
+Primary rule (SHORT only): both samples lower on SPY gap-up sessions AND pooled CI entirely below zero -> NOT SUPPORTED
+  book lower on gap-up: True (-0.082% vs +1.508%)
+  era lower on gap-up:  True (-0.783% vs -0.248%)
+  pooled diff -1.127% CI [-2.499%, +0.192%]
+
+Secondary (no verdict): big-gap split |SPY gap| >= 0.5% vs < 0.5%
+  book   SHORT big-gap n 132 mean +0.118% vs other mean +0.535% diff -0.417% CI [-2.085%, +1.066%]
+  era    SHORT big-gap n 55 mean +0.650% vs other mean -1.196% diff +1.845% CI [+0.096%, +3.462%]
+  pooled SHORT big-gap n 187 mean +0.268% vs other mean -0.071% diff +0.339% CI [-0.961%, +1.472%]
+
+[pooled, excluding FDX 2026-05-04 and CRWD 2026-07-02] split: SPY gap > 0 vs SPY gap <= 0
+  SHORT gap-up n 181 ( 84 sess) mean -0.291%  |  other n  80 ( 40 sess) mean +0.799%  |  diff -1.090%  95% CI [-2.467%, +0.233%]
+  LONG  gap-up n 106 ( 64 sess) mean -0.024%  |  other n 123 ( 52 sess) mean +0.891%  |  diff -0.915%  95% CI [-1.969%, +0.199%]
+  ALL   gap-up n 287 (102 sess) mean -0.192%  |  other n 203 ( 71 sess) mean +0.855%  |  diff -1.047%  95% CI [-1.866%, -0.197%]
+
+Sensitivity excluding the two disclosed boundary rows: pooled SHORT diff -1.090% CI [-2.467%, +0.233%]
+
+Net shift at 2.86 bps floor (-0.029%) and 18 bps (-0.180%): both group means and the difference shift by the same constant, so the CI and the verdict are unchanged.

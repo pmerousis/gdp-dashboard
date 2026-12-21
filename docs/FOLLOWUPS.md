@@ -634,3 +634,55 @@ any of them that must match the committed file needs the same pin.
    0.45 and 0.69 years held; the observed Sharpe sits inside the zero-skill ceiling.
 5. **Era length and survivorship** — bounded: 21 months for a 0.42 pp effect; missing
    names worth at most −0.39 pp, less than one month of noise.
+
+---
+
+## 8. The short side on SPY gap-up days, and what gate G2 can decide (2026-12-21)
+
+Two pre-registered checks, no rule, book, threshold or ledger changed. Scripts:
+`fade_spy_gap_split.py` (`data/fade_spy_gap_split.txt`, `data/fade_spy_gap_split.csv`,
+`logs/fade_spy_gap_split_1221.log`) and `g2_power.py` (`data/g2_power.txt`,
+`logs/g2_power_1221.log`).
+
+### 8.1 Does the short side fail when SPY gaps up? NOT SUPPORTED
+
+SPY overnight gap from the clean engine panel. Primary split: SPY gap > 0 vs ≤ 0;
+SHORT trades only; session-clustered bootstrap, 10,000 draws, seed 20261221.
+
+| sample | SHORT, SPY gap > 0 | SHORT, SPY gap ≤ 0 | diff, 95% CI |
+|---|---|---|---|
+| book | −0.082% (n=127, 57 sess) | +1.508% (n=50, 24 sess) | −1.590% [−3.556%, +0.234%] |
+| era | −0.783% (n=54, 27 sess) | −0.248% (n=31, 16 sess) | −0.535% [−1.951%, +1.229%] |
+| pooled | −0.291% (n=181, 84 sess) | +0.836% (n=81, 40 sess) | **−1.127% [−2.499%, +0.192%]** |
+
+**Verdict: NOT SUPPORTED.** The direction holds in both samples (SHORT trades are
+lower on SPY gap-up sessions), but the pooled CI includes zero, so the rule fails.
+Secondary, no verdict: pooled LONG diff −0.910% [−1.957%, +0.178%]; pooled ALL
+trades diff −1.059% [−1.861%, −0.221%], CI below zero — the book earns less on SPY
+gap-up days overall. Excluding the two disclosed corrupt boundary rows (FDX
+2026-05-04, CRWD 2026-07-02) leaves the SHORT diff at −1.090% [−2.467%, +0.233%].
+The |SPY gap| ≥ 0.5% split reverses sign across samples (book −0.417%, era +1.845%)
+and has no verdict. This is a hypothesis for the forward log, not a change to any rule.
+
+### 8.2 What gate G2 and the kill switch can decide at 40 trades / 20 sessions
+
+Simulation on the pooled ≥6% trades (249 trades, 124 sessions; net of the 2.86 bps
+floor; pooled net mean +0.619%; current forward log mean −0.497%). One simulated log:
+resample 20 sessions, add sessions until ≥40 trades (mean 43.8 trades / 21.7
+sessions); G2 = session-clustered 95% bootstrap CI above zero (400 draws); kill switch
+= any rolling 20-trade PF < 0.8 or mean < −1.0%. 2,000 logs per scenario, seed 20261221.
+
+| true net mean | P(G2 PASS) | P(G2 FAIL) | P(collect) | P(kill switch) |
+|---|---:|---:|---:|---:|
+| S0 null (0.000%) | **3.8%** | 5.1% | 91.1% | 79.8% |
+| S1 pooled ≥6% effect (+0.619%) | **15.3%** | 0.7% | 84.0% | 54.8% |
+| S2 decay (+0.100%) | 4.9% | 4.0% | 91.2% | 76.5% |
+| S3 current forward mean (−0.497%) | 1.1% | 15.1% | 83.9% | 91.5% |
+
+**MDE at 80% power for G2: +1.934% net per trade.** The gate's false-promotion rate
+under the null is 3.8%. Even if the pooled ≥6% effect (+0.619% net at the floor) is
+true, the 40-trade / 20-session gate promotes it only 15.3% of the time; it would
+need about +1.93%/trade net for 80% power. Separately, the kill switch fires in 79.8%
+of simulated logs even with a true zero mean, because PF < 0.8 on some rolling 20-trade
+window is common in this skewed distribution: it is a noisy stop on the log, not a
+verdict on the cell. The rules in `docs/PREREG_GE6.md` §3 and §5 are unchanged.

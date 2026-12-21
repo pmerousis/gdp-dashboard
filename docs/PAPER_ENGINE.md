@@ -312,6 +312,33 @@ B **-0.279%, 95% CI [-1.713%, +1.063%]**.
 - **Forward book touches none.** Zero rows on the nine names; its window
   starts 2026-11-25, after every fault window.
 
+### 3.7 H3 robustness: the screen verdict does not hold across alternatives
+
+Pre-registered 2026-12-21 (`paper_h3_robustness.py`; raw output
+`data/paper_h3_robustness.txt`; log `logs/paper_h3_robustness_1221.log`). H3
+was the only paper-engine verdict labelled ADOPT, and it rested on a paired
+screened-minus-unscreened gain of +0.020%/week with a CI lower bound of
++0.001% while both books lost money. The same weekly 5/5 decile residual
+reversal is run with the screen on and off in three alternatives, paired
+10,000-draw bootstrap seed 20261221:
+
+| run | periods | unscreened net / Sharpe | screened net / Sharpe | paired diff, 95% CI |
+|---|---:|---|---|---|
+| A: floor cost 2.86 bps, SPY factor | 94 | -0.039% / -0.17 | -0.019% / -0.08 | **+0.020% [+0.002%, +0.040%]** |
+| B: 120-session lookback, SPY factor | 82 | -0.082% / -0.38 | -0.096% / -0.43 | -0.014% [-0.072%, +0.043%] |
+| C: 60-session equal-weight factor | 94 | -0.136% / -0.66 | -0.132% / -0.64 | +0.004% [-0.013%, +0.022%] |
+
+- **H3 screen robustness: NOT ROBUST.** The pre-registered rule needs screened
+  net mean and Sharpe higher and the paired CI above zero in all three
+  alternatives; only A meets it. Under a 120-session lookback the screen
+  removes more names (499 to 430) and lowers net mean and Sharpe; under the
+  equal-weight factor the difference (+0.004%) has a CI spanning zero. The
+  primary H3 verdict (ADOPT SCREEN for the engine variant, 60-session SPY
+  factor, 18 bps) is unchanged; this is a robustness label on it.
+- **Profitability: LOSING IN ALL THREE.** The screened book's net mean is
+  below zero in A (-0.019%), B (-0.096%) and C (-0.132%). The primary H3 rule
+  had no profitability clause; the gain was never a profitable strategy.
+
 ---
 
 ## 4. How the papers relate to and oppose our work
@@ -419,6 +446,7 @@ been done for any paper result.
 python3 paper_engine.py --selfcheck       # PASS, exit 0
 python3 paper_backtests.py                # ~15 s, exit 0
 python3 paper_robustness.py               # ~10 s, exit 0
+python3 paper_h3_robustness.py            # ~8 s, exit 0
 python3 paper_data_check.py               # PASS, exit 0
 python3 paper_5m_check.py                 # PASS, exit 0
 ```
@@ -430,9 +458,11 @@ Outputs:
 | `paper_engine.py` | engine library and selfcheck |
 | `paper_backtests.py` | pre-registered tests and decision rules in the docstring |
 | `paper_robustness.py` | pre-registered H1/H2 robustness to 120-session lookback and equal-weight factor |
+| `paper_h3_robustness.py` | pre-registered H3 screen robustness under floor cost, 120-session lookback and equal-weight factor |
 | `paper_5m_check.py` | audit of the 5-minute cache and fade-book rows against the nine-name fault |
 | `data/paper_backtests.txt`, `logs/paper_backtests.log` | full result text |
 | `data/paper_robustness.txt`, `logs/paper_robustness_1220.log` | robustness result text |
+| `data/paper_h3_robustness.txt`, `logs/paper_h3_robustness_1221.log` | H3 screen robustness result text |
 | `logs/paper_5m_check_1220.log` | 5-minute/book fault audit log |
 | `data/paper_backtests_periods.csv` | every monthly/weekly period for residual and conventional, decile and linear, 18 and 2.86 bps |
 | `data/paper_backtests_ou_daily.csv` | daily OU screen retention and tau panel |
@@ -443,4 +473,6 @@ Verdicts: H1 NOT SUPPORTED; H2 NOT SUPPORTED by the rule (risk direction
 matches); H3 ADOPT SCREEN for the engine variant (tiny gain in a losing book;
 no live change); H4 NOT SUPPORTED; H5 descriptive only. Robustness: H2 risk
 result PASS in both alternatives; H1 robustness label CHANGED (120-session
-lookback CI > 0, equal-weight CI includes zero; residual net still negative).
+lookback CI > 0, equal-weight CI includes zero; residual net still negative);
+H3 screen robustness NOT ROBUST (only the floor-cost run keeps the gain;
+screened book loses net in all three alternatives).

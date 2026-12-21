@@ -1,0 +1,14 @@
+G2 gate and kill-switch power: simulation on the pooled >=6% trades (pre-registered 2026-12-21)
+population: 249 trades over 124 sessions (book 179/86 + era 70/38), net of 2.86 bps floor; pooled net mean +0.619%; forward log mean -0.497%
+rules: G2 needs >= 40 trades over >= 20 sessions and a clustered 95% CI above zero; kill switch: rolling 20-trade PF < 0.8 or mean < -1.0%
+simulation: 2000 logs per scenario, 400 session-bootstrap draws for the CI, seed 20261221; tick-floor net cost 2.86 bps
+
+scenario                               P(G2 PASS)  P(G2 FAIL)  P(collect)  P(kill switch)  trades  sessions
+S0 null (true mean 0.000%)                   3.8%        5.1%       91.1%           79.8%    43.8      21.7
+S1 pooled >=6% effect (+0.619%)             15.3%        0.7%       84.0%           54.8%    43.8      21.7
+S2 decay (true mean +0.100%)                 4.9%        4.0%       91.2%           76.5%    43.8      21.7
+S3 current forward mean (-0.497%)            1.1%       15.1%       83.9%           91.5%    43.8      21.7
+
+MDE at 80% power for G2: true net mean +1.934%/trade (bisection on [0, 5]%, 1000 logs per point)
+
+Reading: P(G2 PASS) under the null is the gate's false-promotion rate at its 40-trade / 20-session floor; P(G2 PASS) under S1 is its power to promote the pooled >=6% cell if that effect is the true one. No rule, threshold, book, forward log or ledger is changed.

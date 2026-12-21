@@ -1,0 +1,22 @@
+H3 robustness: OU screen verdict under cost, lookback and factor choice (pre-registered 2026-12-21)
+panel 533 sessions 2024-11-04 .. 2026-12-18, 503 stocks; weekly 5/5 decile residual reversal; seed 20261221
+primary H3 (paper_backtests.py): 60-session SPY factor, 18 bps, screened -0.156% vs unscreened -0.176%, paired CI [+0.001%, +0.040%] -> ADOPT SCREEN
+
+[A: floor cost 2.86 bps, SPY factor] lookback 60, cost 2.86 bps, periods 94
+  unscreened: net -0.039% gross -0.013% Sharpe -0.17 turn 1.81 names 499.5
+  screened:   net -0.019% gross +0.007% Sharpe -0.08 turn 1.81 names 494.6
+  paired screened - unscreened: +0.020% 95% CI [+0.002%, +0.040%]
+
+[B: 120-session lookback, SPY factor] lookback 120, cost 18 bps, periods 82
+  unscreened: net -0.082% gross +0.081% Sharpe -0.38 turn 1.80 names 499.1
+  screened:   net -0.096% gross +0.069% Sharpe -0.43 turn 1.83 names 430.4
+  paired screened - unscreened: -0.014% 95% CI [-0.072%, +0.043%]
+
+[C: 60-session equal-weight factor] lookback 60, cost 18 bps, periods 94
+  unscreened: net -0.136% gross +0.026% Sharpe -0.66 turn 1.81 names 500.5
+  screened:   net -0.132% gross +0.032% Sharpe -0.64 turn 1.82 names 496.4
+  paired screened - unscreened: +0.004% 95% CI [-0.013%, +0.022%]
+
+H3 screen robustness: NOT ROBUST (needs screened net mean and Sharpe higher and CI > 0 in ALL THREE alternatives)
+  by alternative: A yes, B no, C no
+Profitability of the screened book (separate note): LOSING IN ALL THREE (needs screened net mean > 0)
