@@ -121,7 +121,10 @@ Two desk checks added 2026-12-21: `fade_spy_gap_split.py` tests whether the
 short side fails on SPY gap-up sessions (direction holds in book and era, pooled
 SHORT CI includes zero: NOT SUPPORTED), and `g2_power.py` simulates gate G2 at
 40 trades / 20 sessions (3.8% false promotion, 15.3% power at the pooled ≥6%
-effect, MDE +1.934%/trade; kill switch fires in 79.8% of null logs). Headline results:
+effect, MDE +1.934%/trade; kill switch fires in 79.8% of null logs).
+`g2_power_clauses.py` splits that kill-switch rate by clause: the profit-factor
+clause (< 0.8) alone equals the combined rate in every scenario, and the mean
+clause (< −1.0%) alone fires in 0.0% of logs. Headline results:
 residual vs conventional reversal not supported (22 monthly periods, both
 negative net), risk direction matches (vol 12.24% vs 16.36%, mean |net beta|
 0.245 vs 0.370), OU screen replication passes (98.68% bridge vs 77.97% random

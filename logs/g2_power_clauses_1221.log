@@ -1,0 +1,47 @@
+G2 kill-switch clause split in the simulation (pre-registered 2026-12-21)
+population: 249 trades over 124 sessions, net of 2.86 bps floor; pooled net mean +0.619%; forward log mean -0.497%
+clauses: PF < 0.8 on any rolling 20-trade window, or mean < -1.0% on any rolling 20-trade window (PREREG_GE6 section 5)
+simulation: 2000 logs per scenario, same draws as g2_power.py (400 inner draws, seed 20261221)
+
+[S0 null (true mean 0.000%)]
+  combined kill switch (union):  79.8%  (g2_power.py:  79.8%)
+  PF clause ever (< 0.8):         79.8%
+  mean clause ever (< -1.0%):       52.2%
+  PF only:                     27.6%
+  mean only:                    0.0%
+  both clauses (any windows):  52.2%
+  earliest triggering window: PF only 62.5%, mean only  0.0%, both 17.3%, never 20.2%
+  median over logs of worst window PF 0.47, worst window mean -1.05%
+
+[S1 pooled >=6% effect (+0.619%)]
+  combined kill switch (union):  54.8%  (g2_power.py:  54.8%)
+  PF clause ever (< 0.8):         54.8%
+  mean clause ever (< -1.0%):       26.1%
+  PF only:                     28.7%
+  mean only:                    0.0%
+  both clauses (any windows):  26.1%
+  earliest triggering window: PF only 48.3%, mean only  0.0%, both  6.5%, never 45.2%
+  median over logs of worst window PF 0.73, worst window mean -0.43%
+
+[S2 decay (true mean +0.100%)]
+  combined kill switch (union):  76.5%  (g2_power.py:  76.5%)
+  PF clause ever (< 0.8):         76.5%
+  mean clause ever (< -1.0%):       47.9%
+  PF only:                     28.5%
+  mean only:                    0.0%
+  both clauses (any windows):  47.9%
+  earliest triggering window: PF only 61.4%, mean only  0.0%, both 15.2%, never 23.5%
+  median over logs of worst window PF 0.50, worst window mean -0.95%
+
+[S3 current forward mean (-0.497%)]
+  combined kill switch (union):  91.5%  (g2_power.py:  91.5%)
+  PF clause ever (< 0.8):         91.5%
+  mean clause ever (< -1.0%):       73.6%
+  PF only:                     17.9%
+  mean only:                    0.0%
+  both clauses (any windows):  73.6%
+  earliest triggering window: PF only 58.2%, mean only  0.0%, both 33.2%, never  8.6%
+  median over logs of worst window PF 0.33, worst window mean -1.55%
+
+VERDICT: RECONCILED - union clause rate equals g2_power.py's combined kill-switch rate in every scenario
+No rule, threshold, book, forward log or ledger is changed; this is a breakdown of the existing kill-switch rule's simulated triggers.

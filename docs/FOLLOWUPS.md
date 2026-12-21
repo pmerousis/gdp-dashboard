@@ -682,7 +682,24 @@ sessions); G2 = session-clustered 95% bootstrap CI above zero (400 draws); kill 
 **MDE at 80% power for G2: +1.934% net per trade.** The gate's false-promotion rate
 under the null is 3.8%. Even if the pooled ≥6% effect (+0.619% net at the floor) is
 true, the 40-trade / 20-session gate promotes it only 15.3% of the time; it would
-need about +1.93%/trade net for 80% power. Separately, the kill switch fires in 79.8%
-of simulated logs even with a true zero mean, because PF < 0.8 on some rolling 20-trade
-window is common in this skewed distribution: it is a noisy stop on the log, not a
-verdict on the cell. The rules in `docs/PREREG_GE6.md` §3 and §5 are unchanged.
+need about +1.93%/trade net for 80% power.
+
+**Which kill-switch clause fires (`g2_power_clauses.py`, pre-registered 2026-12-21;
+`data/g2_power_clauses.txt`, `logs/g2_power_clauses_1221.log`).** Same simulation and
+same draws (all scenario union rates reconcile exactly with `g2_power.py`):
+
+| scenario | combined (union) | PF < 0.8 ever | mean < −1.0% ever | PF only | mean only | both (any window) | earliest: PF / both / never |
+|---|---:|---:|---:|---:|---:|---:|---|
+| S0 null (0.000%) | 79.8% | **79.8%** | 52.2% | 27.6% | **0.0%** | 52.2% | 62.5% / 17.3% / 20.2% |
+| S1 pooled (+0.619%) | 54.8% | **54.8%** | 26.1% | 28.7% | **0.0%** | 26.1% | 48.3% / 6.5% / 45.2% |
+| S2 decay (+0.100%) | 76.5% | **76.5%** | 47.9% | 28.5% | **0.0%** | 47.9% | 61.4% / 15.2% / 23.5% |
+| S3 forward mean (−0.497%) | 91.5% | **91.5%** | 73.6% | 17.9% | **0.0%** | 73.6% | 58.2% / 33.2% / 8.6% |
+
+The combined rate is driven entirely by the **profit-factor clause**: in every
+scenario the PF clause ever rate equals the union rate, and the mean clause alone
+fires in 0.0% of logs. Whenever the mean clause fires, the PF clause also fires (on
+the same or another window). The median worst window PF is 0.47 under the null and
+0.33 at the current forward mean; the median worst window mean is −1.05% and −1.55%.
+So the kill switch is noisy because of PF < 0.8 in this skewed distribution: it is a
+stop on the log, not a verdict on the cell. The rules in `docs/PREREG_GE6.md` §3 and §5
+are unchanged.
