@@ -96,6 +96,7 @@ def main(argv: list[str] | None = None) -> int:
         if rc != 0:
             return rc
     checks = [
+        ("corporate_action_guard", [py, "corporate_action_audit.py", "--guard"]),
         ("fwd_log_check", [py, "fwd_log_check.py"]),
         ("early_close_check", [py, "early_close_check.py"]),
         ("progress_check", [py, "progress_check.py"]),

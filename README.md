@@ -148,7 +148,13 @@ fade book's gaps are idiosyncratic with a dynamic beta tilt on SPY gaps.
   names (AEE, AMD, DELL, HONA, KEYS, ORCL) have one day over 1% each.
   `paper_engine.load_panel` avoids those segments (it uses `data/cache` plus a
   scaled tail) and `paper_data_check.py` guards the fault; old books, caches
-  and logs were not edited.
+  and logs were not edited. `corporate_action_audit.py` (2026-12-21, PASS)
+  shows each segment ends just before a step in `cache_ext` while `data/cache`
+  stays continuous: split-consistent factors for APH, CRWD, CVNA, DD, KLAC and
+  MNST, distribution-consistent for FDX, HON and SPGI (HONA's single day
+  2026-06-29 at 2.12% is the HON spin-off boundary). No other name deviates by
+  more than 2% and the forward tail has no >25% jump; `--guard` is a
+  `refresh_forward.py` step.
 - **The 5-minute feed carries the same nine-name fault (checked 2026-12-20).**
   `paper_5m_check.py` confirms 5-minute last-bar closes equal the `cache_ext`
   daily closes on all fault dates. The fade book touches 4 rows on these names:

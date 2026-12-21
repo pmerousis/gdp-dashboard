@@ -1,0 +1,32 @@
+Corporate-action audit of the daily caches (pre-registered 2026-12-21)
+A. segments: data/cache vs data/cache_ext on shared dates; factor = cache/reference; next = first trading day after the segment
+  APH   n  85  factor 0.5000  2026-05-04 .. 2026-09-02  next 2026-09-03  cache_ext next-day -48.7%  data/cache next-day +2.5%  -> split-consistent
+  CRWD  n  41  factor 0.2500  2026-05-04 .. 2026-07-01  next 2026-07-02  cache_ext next-day -74.9%  data/cache next-day +0.4%  -> split-consistent
+  CVNA  n   4  factor 0.2000  2026-05-04 .. 2026-05-07  next 2026-05-08  cache_ext next-day -80.5%  data/cache next-day -2.6%  -> split-consistent
+  DD    n  35  factor 3.0000  2026-05-04 .. 2026-06-23  next 2026-06-24  cache_ext next-day +195.3%  data/cache next-day -1.6%  -> split-consistent
+  FDX   n  19  factor 0.8058  2026-05-04 .. 2026-05-29  next 2026-06-01  cache_ext next-day -17.8%  data/cache next-day +2.0%  -> distribution-consistent
+  HON   n  38  factor 1.0487  2026-05-04 .. 2026-06-26  next 2026-06-29  cache_ext next-day -1.6%  data/cache next-day -6.5%  -> distribution-consistent
+  KLAC  n  28  factor 0.1000  2026-05-04 .. 2026-06-11  next 2026-06-12  cache_ext next-day -89.4%  data/cache next-day +5.5%  -> split-consistent
+  MNST  n  68  factor 0.5000  2026-05-04 .. 2026-08-10  next 2026-08-11  cache_ext next-day -50.2%  data/cache next-day -0.4%  -> split-consistent
+  SPGI  n  40  factor 0.9459  2026-05-04 .. 2026-06-30  next 2026-07-01  cache_ext next-day +2.2%  data/cache next-day +7.7%  -> distribution-consistent
+  >1% segments found: ['APH', 'CRWD', 'CVNA', 'DD', 'FDX', 'HON', 'KLAC', 'MNST', 'SPGI']
+
+B. lower-threshold scan (|ratio - 1| > 0.2% on >= 2 dates, outside the nine):
+  names with >= 2 dates over 0.2%: 59 total, 50 outside the nine
+  HONA  max |dev| 2.12%  median ratio 0.9975  2026-06-29 .. 2026-10-28
+  AMD   max |dev| 1.41%  median ratio 0.9947  2026-06-26 .. 2026-08-04
+  DELL  max |dev| 1.38%  median ratio 0.9975  2026-05-28 .. 2026-08-31
+  AMZN  max |dev| 0.96%  median ratio 1.0037  2026-06-26 .. 2026-07-30
+  AAPL  max |dev| 0.88%  median ratio 1.0032  2026-06-26 .. 2026-11-02
+  MU    max |dev| 0.84%  median ratio 1.0023  2026-06-26 .. 2026-09-30
+  VYLR  max |dev| 0.71%  median ratio 1.0061  2026-10-01 .. 2026-10-05
+  LRCX  max |dev| 0.69%  median ratio 1.0045  2026-07-29 .. 2026-09-18
+  CBOE  max |dev| 0.64%  median ratio 0.9978  2026-05-06 .. 2026-10-22
+  ADI   max |dev| 0.63%  median ratio 1.0043  2026-05-20 .. 2026-06-26
+  documented single-day names over 2%: [('HONA', 2.12, '2026-06-29')] (known state)
+  no name outside the nine and the six documented single-day names has any single-day |ratio - 1| > 2%
+
+C. forward tail (data/cache_fwd daily bars after 2026-11-24, all symbols):
+  days with |open/prev_close or close/prev_close| > 25%: 0
+
+VERDICT: PASS - the nine >1% segments are unchanged, each lines up with a split- or distribution-consistent step in cache_ext while data/cache stays continuous, no name outside the nine deviates by more than 2%, and the forward tail holds no >25% jump
