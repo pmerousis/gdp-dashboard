@@ -1,0 +1,33 @@
+P3: gap breadth and the book's per-session P&L (PAPERS.md section 2.4; operational formulas fixed 2026-12-21)
+breadth B = |sum sign(gap)| / n per session; terciles by (B, session); session bootstrap 10000 draws, seed 20261221
+
+[book (in-sample)] 114 sessions, 344 trades, mean per-trade pnl +0.416%
+  low B: B 0.00-0.50  sessions  38  mean/trade +0.166%  sum  +46.18pp  win 55.3% sess+
+  mid B: B 0.50-1.00  sessions  38  mean/trade +0.461%  sum  +28.47pp  win 55.3% sess+
+  top B: B 1.00-1.00  sessions  38  mean/trade +0.451%  sum  +68.41pp  win 60.5% sess+
+  Spearman rho(breadth, session mean pnl) +0.058  95% CI [-0.127, +0.242]
+  top tercile minus rest: +0.137%  95% CI [-1.031%, +1.245%]
+  P3 DECISION RULE: NO SIZING RULE (needs top tercile mean <= 0 and rest mean > 0; sizing only, no entry rule change)
+
+[era (older out-of-sample)] 60 sessions, 148 trades, mean per-trade pnl -0.138%
+  low B: B 0.00-1.00  sessions  20  mean/trade -0.232%  sum  -20.28pp  win 50.0% sess+
+  mid B: B 1.00-1.00  sessions  20  mean/trade -0.562%  sum  -14.91pp  win 45.0% sess+
+  top B: B 1.00-1.00  sessions  20  mean/trade -0.624%  sum  +14.76pp  win 40.0% sess+
+  Spearman rho(breadth, session mean pnl) -0.035  95% CI [-0.289, +0.213]
+  top tercile minus rest: -0.227%  95% CI [-1.999%, +1.460%]
+
+[forward book] 15 sessions, 36 trades, mean per-trade pnl +0.069%
+  low B: B 0.00-0.60  sessions   5  mean/trade +1.404%  sum  +18.38pp  win 60.0% sess+
+  mid B: B 1.00-1.00  sessions   5  mean/trade -0.228%  sum  -18.36pp  win 20.0% sess+
+  top B: B 1.00-1.00  sessions   5  mean/trade +0.015%  sum   +2.47pp  win 40.0% sess+
+  Spearman rho(breadth, session mean pnl) -0.355  95% CI [-0.748, +0.184]
+  top tercile minus rest: -0.573%  95% CI [-3.047%, +1.773%]
+
+Monitor (no trigger):
+  monitor book: trailing 60 sessions mean breadth 0.682, signed share -0.109
+  top-20 candidate monitor (book, ranks file): 85 sessions; trailing 60 sessions mean directional share 0.550, gap SD 6.52pp
+  monitor era: trailing 60 sessions mean breadth 0.764, signed share +0.146
+  monitor forward: only 15 sessions (< 60); mean breadth 0.773, signed share +0.062
+
+P3 VERDICT: NO SIZING RULE (top tercile mean +0.451%, rest +0.313%)
+Sizing only: never changes which names are traded. No book, rule, threshold, forward log or ledger changed.

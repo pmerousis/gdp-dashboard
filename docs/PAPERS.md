@@ -195,6 +195,20 @@ tercile. Never change which names are traded. A separate 60-session rolling corr
 the top-20 gaps is a **monitor**, not a signal: it says whether the long-dispersion leg is
 decaying, and it cannot trigger a trade.
 
+**P3 executed 2026-12-21 (`gap_breadth_p3.py`): NO SIZING RULE.** Operational
+formulas fixed before the run: directional breadth B = |Σ sign(gap)| / n per
+session on the traded fade rows; sessions sorted by (B, date) and split into equal
+terciles; session P&L = mean trade pnl; session bootstrap 10,000 draws, seed
+20261221. Book (114 sessions): low B mean +0.166%, mid B +0.461%, top B (B = 1)
++0.451%; Spearman rho +0.058 [−0.127, +0.242]; top minus rest +0.137%
+[−1.031%, +1.245%]. Era (60 sessions): top B −0.624%, rest −0.399%, rho −0.035
+[−0.289, +0.213]. Forward (15 sessions): top +0.015%, rest +0.588%, rho −0.355
+[−0.748, +0.184]. The pre-registered condition (top tercile ≤ 0 and rest > 0) is
+not met, so no sizing rule follows. Monitor (no trigger): trailing 60-session mean
+breadth 0.682 (book), 0.764 (era); top-20 candidate directional share 0.550, gap
+SD 6.52pp at the book end. No rule, book, threshold or ledger changed. Sources:
+`data/gap_breadth_p3.txt`, `data/gap_breadth_p3.csv`, `logs/gap_breadth_p3_1221.log`.
+
 ---
 
 ## 3. Discipline for using either paper
