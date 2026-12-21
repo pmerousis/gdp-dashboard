@@ -88,6 +88,12 @@ mix in. Forward data to 2026-12-18 lives in the forward book, the ≥6% log and
 `reports/progress.html`. `panel_date_check.py` guards the split (SNAPSHOT,
 exit 0) and is a `refresh_forward.py` step.
 
+**Longer daily history (blocked).** `docs/LONGER_HISTORY_PLAN.md` records what
+the paper H1/H2 rerun needs (≥ 120 monthly periods, ~2,580 sessions, in a new
+split-adjusted cache) and the pre-registered rerun rule. `paper_long_history_check.py`
+reports NOT RUNNABLE (exit 3) while the clean panel holds 533 sessions / 22
+periods; it needs a paid daily feed and a bare key.
+
 **Trial accounting proposal.** `docs/TRIAL_ACCOUNTING_PROPOSAL.md` lists the
 studies run after the 433-row ledger closed (the paper-engine H1–H4, the SPY-gap
 split, P3) and proposes a count for the owner; it also names P5

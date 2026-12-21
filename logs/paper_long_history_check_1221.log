@@ -1,0 +1,11 @@
+Longer-history readiness for the paper H1/H2 rerun (2026-12-21)
+clean panel: 533 sessions (2024-11-04 .. 2026-12-18), 22 non-overlapping monthly periods
+required: >= 120 monthly periods (2580 sessions)
+  data/cache: 521 distinct daily dates in 1d_*.json
+  data/cache_ext: 537 distinct daily dates in 1d_*.json
+  data/cache_fwd: 554 distinct daily dates in 1d_*.json
+  data/cache_oos: 521 distinct daily dates in 1d_*.json
+  guard paper_data_check.py: exit 0
+  guard corporate_action_audit.py: exit 0
+
+VERDICT: NOT RUNNABLE - the clean panel holds 533 sessions (22 monthly periods) against 2580 required (120 periods). Local caches start 2024-11-04 (pm_hist starts 2026-05 and holds intraday bars, not daily history). A longer split-adjusted daily feed is needed; see docs/LONGER_HISTORY_PLAN.md. No score was computed.

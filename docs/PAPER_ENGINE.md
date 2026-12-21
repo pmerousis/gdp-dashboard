@@ -417,7 +417,12 @@ reversal is run with the screen on and off in three alternatives, paired
 3. If a longer daily S&P history is ever added (more than 2 years), rerun
    H1/H2; the current 22 monthly periods cannot settle the residual reversal
    claim. The data issue in `cache_ext`/`cache_fwd` daily bars should be fixed
-   at the source before extending the panel. It affects the 5-minute feed too
+   at the source before extending the panel; `corporate_action_audit.py`
+   (2026-12-21) shows the steps are corporate actions that `data/cache` adjusts
+   and `cache_ext` does not. `paper_long_history_check.py` reports NOT
+   RUNNABLE (exit 3) on the 533-session local panel, and
+   `docs/LONGER_HISTORY_PLAN.md` fixes the data need and the pre-registered
+   rerun rule (≥ 120 monthly periods). It affects the 5-minute feed too
    (§3.6): the fade book has 2 boundary rows with corrupt overnight returns and
    2 interior rows with valid percentage returns; the forward book has none.
    Guard done 2026-12-20: `python3 paper_data_check.py` exits 0 on the
