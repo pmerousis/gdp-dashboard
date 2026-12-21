@@ -1,0 +1,6 @@
+Daily panel date check (in-sample snapshot rule, 2026-12-21)
+daily_panel.csv last session: 2026-11-24
+in-sample sources: fade_book_ext 2026-11-24, orb_record_ext 2026-11-24, burst_book_trades 2026-11-24, nov_top20_candidates 2026-11-24
+forward fade book last session: 2026-12-18 (not expected in the panel; see reports/progress.html)
+
+VERDICT: SNAPSHOT - daily_panel.csv matches the in-sample books through 2026-11-24; forward data to 2026-12-18 is shown on progress.html.

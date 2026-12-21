@@ -81,6 +81,13 @@ pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-18) and buil
 with `forward_cache.py --build/--run`, which takes the daily volume baseline from
 the book's own feed so RVOL matches the book. See `reports/README.md`.
 
+**Daily panel is the in-sample snapshot.** `data/daily_panel.csv` (and its
+HTML/TXT) ends 2026-11-24 because `daily_panel.py` reads the in-sample books
+only (fade, ORB, doji, burst); there is no forward ORB, doji or burst book to
+mix in. Forward data to 2026-12-18 lives in the forward book, the ≥6% log and
+`reports/progress.html`. `panel_date_check.py` guards the split (SNAPSHOT,
+exit 0) and is a `refresh_forward.py` step.
+
 **Trial accounting proposal.** `docs/TRIAL_ACCOUNTING_PROPOSAL.md` lists the
 studies run after the 433-row ledger closed (the paper-engine H1–H4, the SPY-gap
 split, P3) and proposes a count for the owner; it also names P5

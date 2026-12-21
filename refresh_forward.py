@@ -99,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         ("corporate_action_guard", [py, "corporate_action_audit.py", "--guard"]),
         ("fwd_log_check", [py, "fwd_log_check.py"]),
         ("early_close_check", [py, "early_close_check.py"]),
+        ("panel_date_check", [py, "panel_date_check.py"]),
         ("progress_check", [py, "progress_check.py"]),
         ("ledger_check", [py, "ledger_check.py"]),
     ]
