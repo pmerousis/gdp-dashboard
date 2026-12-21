@@ -81,6 +81,11 @@ pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-18) and buil
 with `forward_cache.py --build/--run`, which takes the daily volume baseline from
 the book's own feed so RVOL matches the book. See `reports/README.md`.
 
+**Trial accounting proposal.** `docs/TRIAL_ACCOUNTING_PROPOSAL.md` lists the
+studies run after the 433-row ledger closed (the paper-engine H1–H4, the SPY-gap
+split, P3) and proposes a count for the owner; it also names P5
+(`momentum_universe.py`) as the open decision. It changes no ledger row.
+
 **Checks on the record.** `python3 progress_check.py` compares the figures on
 `reports/progress.html` with the stored CSVs and exits 1 if any figure is stale.
 `python3 ledger_check.py` checks the trial ledger against the prose that quotes its
