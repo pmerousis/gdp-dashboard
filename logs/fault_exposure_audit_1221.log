@@ -1,0 +1,55 @@
+Nine-name price-segment fault: exposure of every stored CSV (2026-12-21)
+windows (first..last) and reversion day:
+  APH   2026-05-04 .. 2026-09-02  reversion 2026-09-03
+  CRWD  2026-05-04 .. 2026-07-01  reversion 2026-07-02
+  CVNA  2026-05-04 .. 2026-05-07  reversion 2026-05-08
+  DD    2026-05-04 .. 2026-06-23  reversion 2026-06-24
+  FDX   2026-05-04 .. 2026-05-29  reversion 2026-06-01
+  HON   2026-05-04 .. 2026-06-26  reversion 2026-06-29
+  KLAC  2026-05-04 .. 2026-06-11  reversion 2026-06-12
+  MNST  2026-05-04 .. 2026-08-10  reversion 2026-08-11
+  SPGI  2026-05-04 .. 2026-06-30  reversion 2026-07-01
+
+files with matched rows: 30; matched rows: 416
+
+file                                      boundary interior  boundary sum  interior sum  payoff col  symbols
+fault_exposure_audit.csv                     71          137         +0.000        +0.000  -          APH,CRWD,CVNA,DD,FDX,HON,KLAC,MNST,SPGI
+daily_panel.csv                               7           24         +4.335       +24.578  gross      APH,CRWD,DD,FDX,HON,KLAC,MNST
+orb_record_ext.csv                            5           19         +0.012        +5.248  bias_pnl   APH,CRWD,DD,FDX,HON,KLAC,MNST
+top20_candidates_full.csv                     4           14         +0.000        +0.000  -          APH,CRWD,DD,FDX,HON,KLAC,MNST
+atr_book_trades.csv                           5           11        -83.583        -6.513  pnl        APH,CRWD,CVNA,DD,HON,KLAC,MNST,SPGI
+fade_rvol_ranks.csv                           6            7         +9.383        +1.031  pnl        APH,CRWD,CVNA,DD,FDX,KLAC,MNST
+burst_book_trades.csv                         0            9         +0.000       +14.578  pnl        APH,CRWD,FDX,KLAC,MNST
+wl_trades.csv                                 0            9         +0.000        +0.000  -          APH,CRWD,FDX,KLAC,MNST
+burst_features_ext.csv                        2            2         +4.323        +2.832  pnl        CRWD,FDX
+entry_study_trades.csv                        2            2         +4.323        +2.832  book_pnl   CRWD,FDX
+extreme_close_study_trades.csv                2            2         +3.963        +2.472  pnl        CRWD,FDX
+fade_book_ext.csv                             2            2         +4.323        +2.832  pnl        CRWD,FDX
+fade_book_ext_new.csv                         2            2         +4.323        +2.832  pnl        CRWD,FDX
+fade_cost_survival.csv                        2            2         +4.323        +2.832  pnl        CRWD,FDX
+fade_entry_fills.csv                          2            2         +0.000        +0.000  -          CRWD,FDX
+fade_exit_legs.csv                            2            2         +0.000        +0.000  -          CRWD,FDX
+fade_limit_fills.csv                          2            2         +4.323        +2.832  pnl_book   CRWD,FDX
+fade_market_adj_book.csv                      2            2         +4.323        +2.832  pnl        CRWD,FDX
+fade_spread_book.csv                          2            2         +4.323        +2.832  pnl        CRWD,FDX
+fade_spread_proxy.csv                         2            2         +4.323        +2.832  pnl        CRWD,FDX
+fade_spy_gap_split.csv                        2            2         +4.323        +2.832  pnl        CRWD,FDX
+fade_uncovered_check.csv                      2            2         +0.000        +0.000  -          CRWD,FDX
+fade_vwap_1m.csv                              2            2         +0.000        +0.000  -          CRWD,FDX
+fade_vwap_volume.csv                          2            2         +4.323        +2.832  book_pnl   CRWD,FDX
+followups_neutral.csv                         2            2         +4.266        +2.774  net_floor  CRWD,FDX
+gapfill_study_trades.csv                      2            2         +4.323        +2.832  book_pnl   CRWD,FDX
+paper_backtests_fade_decomp.csv               2            2         +4.323        +2.832  pnl        CRWD,FDX
+pm_volume_features_ext.csv                    2            2         +0.000        +0.000  -          CRWD,FDX
+return_edge_study_trades.csv                  2            2         +0.000        +0.000  -          CRWD,FDX
+stop_adr_study_trades.csv                     2            2         +4.323        +2.832  book_pnl   CRWD,FDX
+
+distinct (session, symbol, class) rows across all files: 53 (boundary 13, interior 40)
+
+primary fade book rows on the nine names (boundary rows have corrupt overnight returns):
+  2026-05-04 FDX   SHORT boundary pnl +3.804%
+  2026-05-27 CRWD  LONG  interior pnl -1.953%
+  2026-06-04 CRWD  LONG  interior pnl +4.785%
+  2026-07-02 CRWD  LONG  boundary pnl +0.519%
+
+AUDIT COMPLETE - no data, book, rule, threshold or ledger changed. Interior rows sit in constant-factor segments so their percentage gaps and P&L are valid; boundary rows are the disclosed overnight-return exceptions.

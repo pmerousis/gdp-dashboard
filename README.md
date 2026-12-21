@@ -153,8 +153,12 @@ fade book's gaps are idiosyncratic with a dynamic beta tilt on SPY gaps.
   stays continuous: split-consistent factors for APH, CRWD, CVNA, DD, KLAC and
   MNST, distribution-consistent for FDX, HON and SPGI (HONA's single day
   2026-06-29 at 2.12% is the HON spin-off boundary). No other name deviates by
-  more than 2% and the forward tail has no >25% jump; `--guard` is a
-  `refresh_forward.py` step.
+  more than 2% and the   forward tail has no >25% jump; `--guard` is a
+  `refresh_forward.py` step. `fault_exposure_audit.py` (2026-12-21) sweeps every
+  stored CSV: 29 files hold rows on the nine names inside the windows (53
+  distinct session-symbol-class rows: 13 boundary, 40 interior). Boundary
+  exposure: ATR book 5 rows summing −83.6 pp, ORB 5 rows, daily panel 7 rows;
+  interior rows have valid percentage returns. Old outputs are not edited.
 - **The 5-minute feed carries the same nine-name fault (checked 2026-12-20).**
   `paper_5m_check.py` confirms 5-minute last-bar closes equal the `cache_ext`
   daily closes on all fault dates. The fade book touches 4 rows on these names:
