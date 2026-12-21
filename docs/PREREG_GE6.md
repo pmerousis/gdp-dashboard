@@ -119,10 +119,23 @@ and **2026-12-24** (1 pm, Christmas Eve). 2026-07-03 was a full closure.
 
 On a declared early close: **no new entries for either book**, and the session is
 marked on the panels. 2026-11-27 is inside the book window and holds 8 fade
-trades; the burst book has none there. The 5-minute cache carries a full 78 bars
-for that date, so the early close is **not encoded in the bars on this tape** —
+trades; the burst book has none there. The 5-minute cache carries a full 78 bars for that date, so the early close is **not encoded in the bars on this tape** —
 the marker is the exchange calendar, not a measurement. Recording that limitation
 is part of the rule: a bar-count detector would see nothing.
+
+**Forward early-close check, 2026-12-21.** `early_close_check.py` applies §7 to the
+forward book and the ≥6% forward log. `2026-11-27` is inside the forward window
+(2026-11-25 ..) and already holds 7 forward-book trades and 2 ≥6% log trades
+(MRVL −3.18% gross, SNDK −9.63% gross; net sum −12.865%). They are disclosed and
+not edited. Excluding that session moves the forward book from 36 trades / 15
+sessions at +0.069% gross to 29 / 14 at +0.945% (win 55.2% against 44.4%), and
+the ≥6% log from 13 trades / 9 sessions at −0.468% gross (−0.497% net at the
+floor) to 11 / 8 at +0.611% gross (+0.583% net). Gate progress without the
+session is 11/8 of 40/20. `2026-12-24` has no forward rows because it is not
+yet in the data; the check exits 1 (FLAGGED) if a declared early close on or
+after that date holds forward rows, and is a step in `refresh_forward.py`. The
+rule in §7 and the gate and kill-switch thresholds do not change; whether to
+filter forward entries on early-close sessions is an owner decision.
 
 ## 8. What this document is not
 

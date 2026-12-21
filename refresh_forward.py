@@ -97,6 +97,7 @@ def main(argv: list[str] | None = None) -> int:
             return rc
     checks = [
         ("fwd_log_check", [py, "fwd_log_check.py"]),
+        ("early_close_check", [py, "early_close_check.py"]),
         ("progress_check", [py, "progress_check.py"]),
         ("ledger_check", [py, "ledger_check.py"]),
     ]

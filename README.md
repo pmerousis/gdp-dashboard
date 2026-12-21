@@ -102,7 +102,12 @@ the `--no-fetch` run passed every step and changed no data file. If a fetch is
 requested, a preflight checks the key's shape before any request and exits 3
 with nothing fetched when the key is missing or link-shaped (it never prints the
 key). On 2026-12-20 the saved secret is link-shaped (142 chars): save the bare
-key as `POLYGON_API_KEY` before using the fetch path.
+key as `POLYGON_API_KEY` before using the fetch path. `early_close_check.py`
+applies the declared early-close rule to the forward data: the 2026-11-27 rows
+(7 book trades, 2 ≥6% log trades) are disclosed — excluding them moves the
+≥6% forward log from −0.497% to +0.583% net at the floor — and any row on a
+declared early close from 2026-12-24 onward returns exit 1 (FLAGGED). It is
+part of `refresh_forward.py`.
 
 **Paper backtest engine.** `paper_engine.py` (library + `--selfcheck`) and
 `paper_backtests.py` (pre-registered tests) apply four mean-reversion papers
