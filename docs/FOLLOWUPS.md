@@ -703,3 +703,12 @@ the same or another window). The median worst window PF is 0.47 under the null a
 So the kill switch is noisy because of PF < 0.8 in this skewed distribution: it is a
 stop on the log, not a verdict on the cell. The rules in `docs/PREREG_GE6.md` §3 and §5
 are unchanged.
+
+**Owner options (`g2_kill_options.py`, pre-registered 2026-12-21; `data/g2_kill_options.txt`).**
+Same simulation and draws, 2,000 logs per scenario. Trigger rate under the null (S0),
+with the mean clause at −1.0%: **79.8%** at PF < 0.8 (current), **63.0%** at PF < 0.6,
+**55.6%** at PF < 0.5, **52.8%** at PF < 0.4. At PF < 0.4 with mean < −2.0% the null
+rate is 40.6%. Single clauses under the null: PF < 0.8 only 79.8%, PF < 0.5 only
+53.2%, mean < −1.0% only 52.2%, mean < −2.0% only 14.2%. Under the pooled ≥6% effect
+(S1) the current rule still fires 54.8% of the time. No threshold is selected; §5 stands
+until the owner decides, and any change is a new trial.

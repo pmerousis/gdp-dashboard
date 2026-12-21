@@ -130,7 +130,10 @@ SHORT CI includes zero: NOT SUPPORTED), and `g2_power.py` simulates gate G2 at
 effect, MDE +1.934%/trade; kill switch fires in 79.8% of null logs).
 `g2_power_clauses.py` splits that kill-switch rate by clause: the profit-factor
 clause (< 0.8) alone equals the combined rate in every scenario, and the mean
-clause (< −1.0%) alone fires in 0.0% of logs. `gap_breadth_p3.py` executes the
+clause (< −1.0%) alone fires in 0.0% of logs. `g2_kill_options.py` gives the
+owner threshold options on the same simulation (null trigger 79.8% at PF < 0.8,
+63.0% at PF < 0.6, 55.6% at PF < 0.5, 52.8% at PF < 0.4; no threshold selected).
+`gap_breadth_p3.py` executes the
 P3 sizing test from `docs/PAPERS.md` §2.4: NO SIZING RULE (book top-breadth
 tercile +0.451% vs rest +0.313%, Spearman rho +0.058). Headline results:
 residual vs conventional reversal not supported (22 monthly periods, both

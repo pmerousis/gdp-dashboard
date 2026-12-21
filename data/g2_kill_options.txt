@@ -1,0 +1,21 @@
+G2 kill-switch owner options: trigger rate by threshold pair (pre-registered 2026-12-21)
+population: 249 trades / 124 sessions, net of 2.86 bps floor; pooled mean +0.619%, forward mean -0.497%
+simulation: 2000 logs per scenario, 20 sessions (add until >= 40 trades), seed 20261221; rolling 20-trade windows
+true means: S0 null +0.000%, S1 pooled +0.619%, S2 decay +0.100%, S3 forward -0.497%
+
+combined rule: trigger if any 20-trade window has PF < pf_cut OR mean < mean_cut
+pf_cut \ mean_cut         -1.0%      -1.5%      -2.0%
+PF < 0.8            79.8/ 54.8/ 76.5/ 91.5   79.8/ 54.8/ 76.5/ 91.5   79.8/ 54.8/ 76.5/ 91.5
+PF < 0.6            63.0/ 37.8/ 59.4/ 82.3   62.8/ 37.8/ 59.2/ 82.2   62.8/ 37.8/ 59.2/ 82.2
+PF < 0.5            55.6/ 29.6/ 52.0/ 76.2   53.2/ 27.7/ 49.6/ 73.0   53.2/ 27.7/ 49.6/ 73.0
+PF < 0.4            52.8/ 26.7/ 48.4/ 73.9   41.5/ 18.8/ 36.9/ 61.7   40.6/ 18.4/ 36.2/ 60.8
+  (each cell lists S0/null, S1/pooled, S2/decay, S3/forward in %)
+
+single clauses (trigger if any 20-trade window satisfies only that clause):
+rule                          S0 null   S1 pooled  S2 decay   S3 forward
+PF < 0.8 only                       79.8%       54.8%       76.5%       91.5%  
+PF < 0.5 only                       53.2%       27.7%       49.6%       73.0%  
+mean < -1.0% only                   52.2%       26.1%       47.9%       73.6%  
+mean < -2.0% only                   14.2%        3.7%       11.7%       30.9%  
+
+No threshold is selected here; PREREG_GE6 section 5's rule (PF < 0.8 or mean < -1.0%) stands until the owner decides otherwise. Any change is a new trial and an owner decision, not a side effect of this table.
