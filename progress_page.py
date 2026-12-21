@@ -163,6 +163,7 @@ def build() -> str | None:
     ge6 = stats(fwd_ge6)
     ge6_sess = ge6["sessions"]
     ge6_log_n = len(ge6_log)
+    ge6_log_sess = len({r["session"] for r in ge6_log})
     need_trades = max(0, GATE_TRADES - ge6["n"])
     need_sess = max(0, GATE_SESSIONS - ge6_sess)
     per_sess = ge6["n"] / ge6_sess if ge6_sess else 0.0
@@ -330,8 +331,11 @@ def build() -> str | None:
     add("<tr><td><b>F3</b> · one-shot monotonicity test</td>"
         "<td class='wide'>one isotonic regression of trade P&amp;L on |gap|, "
         "session-clustered bootstrap, seed 20261202, run once on sessions after 2026-11-24</td>"
-        f"<td class='wide'>forward log now has {S_fwd['n']} trades over {S_fwd['sessions']} "
-        "sessions; it is scored once, on the whole forward sample, and not re-cut</td>"
+        f"<td class='wide'>forward ≥6% log (<code>data/ge6_forward_log.csv</code>, the "
+        f"sample PREREG §4 names) now has {ge6_log_n} trades over {ge6_log_sess} "
+        f"sessions; the full forward book holds {S_fwd['n']} trades over "
+        f"{S_fwd['sessions']} sessions. Scored once, on the whole forward ≥6% log, "
+        "and not re-cut</td>"
         "<td><span class='badge open'>not run</span></td></tr>")
     add("<tr><td><b>T1</b> · real round-trip cost</td>"
         "<td class='wide'>measure NBBO spreads; 2.86 bps is a tick floor, not a spread</td>"

@@ -86,8 +86,9 @@ the book's own feed so RVOL matches the book. See `reports/README.md`.
 `python3 ledger_check.py` checks the trial ledger against the prose that quotes its
 total (P4 of `docs/TRIAL_LEDGER_POLICY.md`) and traces each ledger row's source file.
 `python3 f3_isotonic.py` runs the one-shot F3 test of `docs/PREREG_GE6.md` §4 once
-the forward log reaches the G2 sample floor (40 trades over 20 sessions); before that
-it prints NOT RUNNABLE and exits 3. It writes `data/f3_isotonic.txt` once and locks
+the forward ≥6% log (`data/ge6_forward_log.csv`, the sample §4/§6 name) reaches the
+G2 sample floor (40 trades over 20 sessions); before that it prints NOT RUNNABLE and
+exits 3. It writes `data/f3_isotonic.txt` once and locks
 that file against a second look. None of the three changes a rule, book or ledger.
 
 **Forward rebuild check and one-command refresh.** `python3 forward_repro_check.py`

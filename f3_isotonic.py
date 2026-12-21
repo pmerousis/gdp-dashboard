@@ -11,8 +11,14 @@ cell's mean against zero under that fit; sample: the crossing has to hold at
 This file only executes that rule. It changes no threshold, book or ledger.
 
 Operational reading of §4 (written before the first real run, 2026-12-19):
-  - data: data/fade_book_fwd.csv, sessions after 2026-11-24; net P&L = pnl
-    minus the 2.86 bps tick floor (a lower bound, not a spread).
+  - data: data/ge6_forward_log.csv (the forward log named in §4 and §6: one
+    row per forward >=6% trade), sessions after 2026-11-24; net P&L = the
+    net column (gross minus the 2.86 bps tick floor, a lower bound, not a spread).
+  - Correction, 2026-12-21: the first version of this runner read
+    data/fade_book_fwd.csv (all forward trades, including gaps below 6%)
+    instead of data/ge6_forward_log.csv, for both the sample and the guard.
+    It was corrected to the forward log before any score existed (neither
+    version reached the guard). The rule in PREREG_GE6 §4 is unchanged.
   - one draw: resample sessions with replacement (seed 20261202), gather their
     trades, fit PAVA isotonic regression of net P&L on |gap|, and take the
     fitted cell mean (mean fitted value over the drawn trades in the cell) for
@@ -23,7 +29,7 @@ Operational reading of §4 (written before the first real run, 2026-12-19):
   - PASS: both p-values < 0.05 (the usual two-sided 5% level); FAIL: either
     cell's interval lies entirely below zero; otherwise INCONCLUSIVE. Reported
     once with that one of these three labels.
-  - guard: the test is not scored while the forward book holds fewer than
+  - guard: the test is not scored while the forward >=6% log holds fewer than
     40 trades over 20 sessions (the G2 sample floor). This is an operational
     guard so a thin log is not scored early; it is not a change to §4.
   - one shot: when scored, the output is written to data/f3_isotonic.txt and
@@ -53,7 +59,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-BOOK = DATA / "fade_book_fwd.csv"
+FORWARD_LOG = DATA / "ge6_forward_log.csv"
 OUT = DATA / "f3_isotonic.txt"
 FLOOR_BPS = 2.86
 SEED = 20261202
@@ -136,13 +142,19 @@ def classify(rows: list[tuple[str, float, float]]) -> tuple[str, dict]:
 
 
 def read_book() -> list[tuple[str, float, float]]:
+    """Forward >=6% log rows after 2026-11-24: (session, |gap|, net at floor)."""
     rows = []
-    with BOOK.open(newline="", encoding="utf-8") as fh:
+    with FORWARD_LOG.open(newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             if r["session"] <= "2026-11-24":
                 continue
-            rows.append((r["session"], abs(float(r["gap_pct"])),
-                         float(r["pnl"]) - FLOOR_BPS / 100.0))
+            gross = float(r["gross"])
+            net = float(r["net"])
+            floor_net = gross - FLOOR_BPS / 100.0
+            if abs(net - floor_net) > 1e-3:
+                raise ValueError(f"ge6 log net {net} != gross - floor {floor_net} "
+                                 f"on {r['session']} {r['symbol']}")
+            rows.append((r["session"], abs(float(r["gap_pct"])), net))
     return rows
 
 
@@ -195,8 +207,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.selfcheck:
         return selfcheck()
-    if not BOOK.exists():
-        print(f"missing: {BOOK.relative_to(ROOT)}")
+    if not FORWARD_LOG.exists():
+        print(f"missing: {FORWARD_LOG.relative_to(ROOT)}")
         return 2
     rows = read_book()
     sessions = len({s for s, _, _ in rows})
@@ -205,9 +217,9 @@ def main(argv: list[str] | None = None) -> int:
               "one-shot (use --overwrite only for a data correction)")
         return 3
     if len(rows) < GUARD_TRADES or sessions < GUARD_SESSIONS:
-        print(f"NOT RUNNABLE - forward log holds {len(rows)} trades over {sessions} "
-              f"sessions; the guard needs {GUARD_TRADES} trades over {GUARD_SESSIONS} "
-              "sessions (G2 sample floor). No score was computed.")
+        print(f"NOT RUNNABLE - forward >=6% log holds {len(rows)} trades over "
+              f"{sessions} sessions; the guard needs {GUARD_TRADES} trades over "
+              f"{GUARD_SESSIONS} sessions (G2 sample floor). No score was computed.")
         return 3
     text, _ = report(rows)
     print(text, end="")

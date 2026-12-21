@@ -68,6 +68,15 @@ At 2026-12-02 the forward log holds 11 trades over 2 sessions and 3 in the ≥10
 cell, so the test is **not runnable**. The rule above is fixed now, before the
 sample exists, and it will not be changed when it does.
 
+**Runner correction, 2026-12-21.** `f3_isotonic.py` first read
+`data/fade_book_fwd.csv` (every forward trade, including gaps below 6%) for
+both its sample and its 40-trade / 20-session guard. §4 and §6 name the forward
+log as `data/ge6_forward_log.csv` (one row per forward ≥6% trade), and the
+2026-12-02 count quoted above is that log. The runner was corrected to read the
+forward ≥6% log before any score existed (the log holds 13 trades over 9
+sessions; the guard is not met). The rule, seed, guard and one-shot lock are
+unchanged.
+
 ## 5. Kill switch
 
 If the forward ≥6% log, at any rolling 20 trades, has a profit factor below 0.8 or
