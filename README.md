@@ -118,8 +118,10 @@ PASS/FAIL line each; `--heavy` adds `repro_check.py` and
 `gap_inputs_probe_selfcheck.py`.
 `refresh_forward.py` runs 10 of those 15 checks at the end (all except
 `paper_5m_check.py`, `doc_check.py`, `paper_engine.py`, `f3_isotonic.py` and
-`g2_gate.py`). `doc_check.py` verifies these counts and lists against the
-code.
+`g2_gate.py`). `python3 run_checks.py --list` prints all 17 checks, and
+`--only NAME` (a script name or check label) runs only the named checks, so
+the two slow checks can run inside the command time limit. `doc_check.py`
+verifies these counts and lists against the code.
 `python3 f3_isotonic.py` runs the one-shot F3 test of `docs/PREREG_GE6.md` §4 once
 the forward ≥6% log (`data/ge6_forward_log.csv`, the sample §4/§6 name) reaches the
 G2 sample floor (40 trades over 20 sessions); before that it prints NOT RUNNABLE and

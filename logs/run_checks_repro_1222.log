@@ -1,0 +1,7 @@
+run_checks: 1 selected check(s)
+
+check                      result  rc    sec  last line
+book rebuild (slow)        PASS     0  480.1  VERDICT: REPRODUCES - the committed book is byte-identical to the rebuild.
+
+VERDICT: PASS - all 1 checks passed
+rc=0 secs=480

@@ -33,10 +33,21 @@ Decision rule, written before the first run (2026-12-22):
   Status commands that are not pass/fail (f3_isotonic.py and g2_gate.py on the
   live log, paper_long_history_check.py) are not in the suite: they return 3
   while a gate is not reached, by design.
+  Selector (rule written 2026-12-22, before the first run):
+    --list prints every check (fast then heavy: suite, label, command) and
+    exits 0. --only NAMES takes comma-separated script file names or exact
+    labels (case-insensitive) and runs only those checks, in fast-then-heavy
+    order; --heavy is ignored with --only. An empty or unknown name prints
+    the known names and exits 2. The table, PASS/FAIL rule and exit codes are
+    the same as the full suite. This lets one slow check run inside the
+    command time limit.
 
 Usage:
     python3 run_checks.py            # fast suite (15 checks)
     python3 run_checks.py --heavy    # fast suite + the 2 slow checks
+    python3 run_checks.py --list     # print the 17 checks and exit
+    python3 run_checks.py --only repro_check.py
+    python3 run_checks.py --only "doc claims,ledger_check.py"
 """
 
 from __future__ import annotations
@@ -77,16 +88,58 @@ def last_line(text: str) -> str:
     return lines[-1][:110] if lines else ""
 
 
+def select(names: list[str]) -> tuple[list[tuple[str, list[str]]], list[str]]:
+    """Pick checks by script file name or exact label, in fast-then-heavy order."""
+    pool = FAST + HEAVY
+    chosen: list[int] = []
+    unknown: list[str] = []
+    for raw in names:
+        key = raw.strip().lower()
+        hits = [i for i, (label, cmd) in enumerate(pool)
+                if cmd[0].lower() == key or label.lower() == key]
+        if not hits:
+            unknown.append(raw.strip())
+        for i in hits:
+            if i not in chosen:
+                chosen.append(i)
+    return [pool[i] for i in sorted(chosen)], unknown
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--heavy", action="store_true")
+    ap.add_argument("--only", default=None,
+                    help="comma-separated script names or labels to run")
+    ap.add_argument("--list", action="store_true", help="print the checks and exit")
     a = ap.parse_args(argv)
-    suite = FAST + (HEAVY if a.heavy else [])
+    if a.list:
+        for tag, group in (("fast", FAST), ("heavy", HEAVY)):
+            for label, cmd in group:
+                print(f"{tag:5} {label:26} {' '.join(cmd)}")
+        print(f"\n{len(FAST)} fast checks, {len(HEAVY)} heavy checks")
+        return 0
+    if a.only is not None:
+        names = [x for x in a.only.split(",") if x.strip()]
+        if not names:
+            print("--only: no check names given")
+            return 2
+        suite, unknown = select(names)
+        if unknown:
+            print(f"--only: unknown check(s): {', '.join(unknown)}")
+            print("known: " + ", ".join(cmd[0] for _, cmd in FAST + HEAVY))
+            return 2
+        mode = "selected"
+    else:
+        suite = FAST + (HEAVY if a.heavy else [])
+        mode = "heavy" if a.heavy else "fast"
     missing = [cmd[0] for _, cmd in suite if not (ROOT / cmd[0]).exists()]
     if missing:
         print(f"missing script(s): {', '.join(missing)}")
         return 2
-    print(f"run_checks: {len(suite)} checks ({'heavy' if a.heavy else 'fast'} suite)\n")
+    if mode == "selected":
+        print(f"run_checks: {len(suite)} selected check(s)\n")
+    else:
+        print(f"run_checks: {len(suite)} checks ({mode} suite)\n")
     print(f"{'check':26} {'result':6} {'rc':>3} {'sec':>6}  last line")
     failed = []
     for label, cmd in suite:

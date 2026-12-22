@@ -1,19 +1,20 @@
-run_checks: 14 checks (fast suite)
+run_checks: 15 checks (fast suite)
 
 check                      result  rc    sec  last line
-corporate-action guard     PASS     0    3.5  CLEAR - no forward-tail day after 2026-11-24 has |open/prev or close/prev| > 25%
-daily cache fault          PASS     0   13.8  VERDICT: PASS - fault is either the documented nine-name pattern or gone, and the engine panel is clean
+corporate-action guard     PASS     0    4.0  CLEAR - no forward-tail day after 2026-11-24 has |open/prev or close/prev| > 25%
+daily cache fault          PASS     0   14.8  VERDICT: PASS - fault is either the documented nine-name pattern or gone, and the engine panel is clean
 5-minute cache fault       PASS     0    1.8  VERDICT: PASS - 5-minute feed carries the same nine-name fault; book touches 4 rows (2 boundary, 2 interior); 
-era cache audit            PASS     0    3.4  VERDICT: PASS - merge and step findings match the expected state; 2 era row(s) exposed and disclosed (not edit
+era cache audit            PASS     0    3.6  VERDICT: PASS - merge and step findings match the expected state; 2 era row(s) exposed and disclosed (not edit
 forward log rebuilt        PASS     0    0.2  VERDICT: REBUILT - the ge6 log is not older than the forward book.
 early-close rule           PASS     0    0.2  wrote data/early_close_check.txt and logs/early_close_check_1221.log
 daily panel snapshot       PASS     0    0.2  VERDICT: SNAPSHOT - daily_panel.csv matches the in-sample books through 2026-11-24; forward data to 2026-12-18
-progress page              PASS     0    0.2  VERDICT: MATCH - every checked figure on progress.html matches the stored data
-trial ledger               PASS     0    0.2  VERDICT: PASS - no cited count exceeds N+1 and every ledger source path exists
-forward reproduce          PASS     0   24.1  VERDICT: REPRODUCES - forward book is byte-identical and the >=6% log matches it.
-P3 gap-breadth monitor     PASS     0    1.5  VERDICT: PASS - monitor series reproduces every published P3 monitor value. Monitor only: no threshold, no tri
-paper engine selfcheck     PASS     0    1.3  selfcheck: PASS
-F3 runner selfcheck        PASS     0    2.8  SELFCHECK: PASS
+progress page              PASS     0    0.3  VERDICT: MATCH - every checked figure on progress.html matches the stored data
+trial ledger               PASS     0    0.3  VERDICT: PASS - no cited count exceeds N+1 and every ledger source path exists
+forward reproduce          PASS     0   26.6  VERDICT: REPRODUCES - forward book is byte-identical and the >=6% log matches it.
+P3 gap-breadth monitor     PASS     0    1.6  VERDICT: PASS - monitor series reproduces every published P3 monitor value. Monitor only: no threshold, no tri
+doc claims                 PASS     0    0.4  VERDICT: PASS - the README, run_checks.py and refresh_forward.py state the same counts and lists as the code: 
+paper engine selfcheck     PASS     0    1.7  selfcheck: PASS
+F3 runner selfcheck        PASS     0    3.4  SELFCHECK: PASS
 G2 runner selfcheck        PASS     0    0.6  SELFCHECK: PASS
 
-VERDICT: PASS - all 14 checks passed
+VERDICT: PASS - all 15 checks passed
