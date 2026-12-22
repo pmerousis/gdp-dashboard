@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""One command to run the record's checks and print a pass/fail table.
+
+The checks are spread over separate scripts; until now there was no single
+front door. This file runs them in a fixed order and prints one line per
+check: exit code, seconds and the last line of output. It changes no rule,
+book, threshold or ledger; checks that write output files write their own
+(the same files as when run alone).
+
+Decision rule, written before the first run (2026-12-22):
+  Fast suite (default), each run from the repo root with the current Python:
+    corporate_action_audit.py --guard   forward tail has no >25% jump
+    paper_data_check.py                 daily-cache nine-name fault guard
+    paper_5m_check.py                   5-minute feed fault audit
+    era_cache_audit.py                  era cache corporate-action audit
+    fwd_log_check.py                    ge6 log rebuilt after the forward book
+    early_close_check.py                declared early-close rule on forward
+    panel_date_check.py                 daily panel is the in-sample snapshot
+    progress_check.py                   progress.html matches stored data
+    ledger_check.py                     ledger count and source traceability
+    forward_repro_check.py              forward book and ge6 log reproduce
+    paper_engine.py --selfcheck         paper engine selfcheck
+    f3_isotonic.py --selfcheck          F3 runner selfcheck (reads no log)
+    g2_gate.py --selfcheck              G2/kill-switch runner selfcheck
+  Heavy suite (--heavy): the fast suite plus the two slow checks
+    repro_check.py                      rebuilds the 344-trade book (~5 min)
+    gap_inputs_probe_selfcheck.py       quote/era probe selfcheck (~160 s)
+  Each check is expected to exit 0; the table marks it PASS or FAIL with its
+  exit code. Any nonzero check -> exit 1, with every failing name listed.
+  A script missing on disk -> exit 2. All pass -> exit 0.
+  Status commands that are not pass/fail (f3_isotonic.py and g2_gate.py on the
+  live log, paper_long_history_check.py) are not in the suite: they return 3
+  while a gate is not reached, by design.
+
+Usage:
+    python3 run_checks.py            # fast suite
+    python3 run_checks.py --heavy    # fast suite + repro_check.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+FAST: list[tuple[str, list[str]]] = [
+    ("corporate-action guard", ["corporate_action_audit.py", "--guard"]),
+    ("daily cache fault", ["paper_data_check.py"]),
+    ("5-minute cache fault", ["paper_5m_check.py"]),
+    ("era cache audit", ["era_cache_audit.py"]),
+    ("forward log rebuilt", ["fwd_log_check.py"]),
+    ("early-close rule", ["early_close_check.py"]),
+    ("daily panel snapshot", ["panel_date_check.py"]),
+    ("progress page", ["progress_check.py"]),
+    ("trial ledger", ["ledger_check.py"]),
+    ("forward reproduce", ["forward_repro_check.py"]),
+    ("paper engine selfcheck", ["paper_engine.py", "--selfcheck"]),
+    ("F3 runner selfcheck", ["f3_isotonic.py", "--selfcheck"]),
+    ("G2 runner selfcheck", ["g2_gate.py", "--selfcheck"]),
+]
+HEAVY: list[tuple[str, list[str]]] = [
+    ("book rebuild (slow)", ["repro_check.py"]),
+    ("inputs probe selfcheck", ["gap_inputs_probe_selfcheck.py"]),
+]
+
+
+def last_line(text: str) -> str:
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    return lines[-1][:110] if lines else ""
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--heavy", action="store_true")
+    a = ap.parse_args(argv)
+    suite = FAST + (HEAVY if a.heavy else [])
+    missing = [cmd[0] for _, cmd in suite if not (ROOT / cmd[0]).exists()]
+    if missing:
+        print(f"missing script(s): {', '.join(missing)}")
+        return 2
+    print(f"run_checks: {len(suite)} checks ({'heavy' if a.heavy else 'fast'} suite)\n")
+    print(f"{'check':26} {'result':6} {'rc':>3} {'sec':>6}  last line")
+    failed = []
+    for label, cmd in suite:
+        t0 = time.time()
+        res = subprocess.run([sys.executable, *cmd], cwd=ROOT,
+                             capture_output=True, text=True)
+        dt = time.time() - t0
+        state = "PASS" if res.returncode == 0 else "FAIL"
+        if res.returncode != 0:
+            failed.append((label, res.returncode))
+        tail = last_line(res.stdout + "\n" + res.stderr)
+        print(f"{label:26} {state:6} {res.returncode:3} {dt:6.1f}  {tail}")
+    print("")
+    if failed:
+        print(f"VERDICT: FAIL - {len(failed)} check(s) failed: "
+              + ", ".join(f"{l} (rc={rc})" for l, rc in failed))
+        return 1
+    print(f"VERDICT: PASS - all {len(suite)} checks passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

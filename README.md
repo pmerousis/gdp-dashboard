@@ -111,6 +111,12 @@ split, P3) and proposes a count for the owner; it also names P5
 `reports/progress.html` with the stored CSVs and exits 1 if any figure is stale.
 `python3 ledger_check.py` checks the trial ledger against the prose that quotes its
 total (P4 of `docs/TRIAL_LEDGER_POLICY.md`) and traces each ledger row's source file.
+`python3 run_checks.py` runs the fast check suite (13 checks: data guards,
+cache faults, era audit, forward rebuild and early-close checks, page, ledger
+and the runners' selfchecks) and prints one PASS/FAIL line each; `--heavy` adds
+`repro_check.py` and `gap_inputs_probe_selfcheck.py`. `refresh_forward.py` now
+also runs `paper_data_check.py`, `era_cache_audit.py` and
+`forward_repro_check.py` in its checks step.
 `python3 f3_isotonic.py` runs the one-shot F3 test of `docs/PREREG_GE6.md` §4 once
 the forward ≥6% log (`data/ge6_forward_log.csv`, the sample §4/§6 name) reaches the
 G2 sample floor (40 trades over 20 sessions); before that it prints NOT RUNNABLE and
