@@ -68,6 +68,16 @@ At 2026-12-02 the forward log holds 11 trades over 2 sessions and 3 in the ≥10
 cell, so the test is **not runnable**. The rule above is fixed now, before the
 sample exists, and it will not be changed when it does.
 
+**Runners for G2 and the kill switch, 2026-12-22.** Until now no script
+executed §3 or §5. `g2_gate.py` does, and changes neither rule: it reads
+`data/ge6_forward_log.csv`, checks net = gross − 2.86 bps, evaluates the
+§5 kill switch over every rolling 20-trade window (PF < 0.8 or mean < −1.0%)
+and the §3 gate, and locks its first PASS, FAIL or WITHDRAWN to
+`data/g2_gate.txt`. §3 names no seed or draw count for the gate interval, so
+they were fixed before the floor is reached: session-clustered bootstrap,
+10,000 draws, seed 20261222. At 2026-12-22 the log holds 13 trades over 9
+sessions: kill switch not evaluable (< 20 trades), gate COLLECTING, exit 3.
+
 **Runner correction, 2026-12-21.** `f3_isotonic.py` first read
 `data/fade_book_fwd.csv` (every forward trade, including gaps below 6%) for
 both its sample and its 40-trade / 20-session guard. §4 and §6 name the forward

@@ -81,6 +81,14 @@ pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-18) and buil
 with `forward_cache.py --build/--run`, which takes the daily volume baseline from
 the book's own feed so RVOL matches the book. See `reports/README.md`.
 
+**G2 gate and kill-switch runner.** `g2_gate.py` executes `docs/PREREG_GE6.md`
+§3 and §5 on `data/ge6_forward_log.csv`: rolling 20-trade kill switch (PF < 0.8
+or mean < −1.0% net at the floor), then the 40-trade / 20-session gate with a
+session-clustered 95% interval (10,000 draws, seed 20261222, fixed before the
+floor). On 2026-12-22: 13 trades over 9 sessions, kill switch not evaluable,
+gate COLLECTING (exit 3). The first PASS, FAIL or WITHDRAWN is locked to
+`data/g2_gate.txt`; `--selfcheck` passes.
+
 **Daily panel is the in-sample snapshot.** `data/daily_panel.csv` (and its
 HTML/TXT) ends 2026-11-24 because `daily_panel.py` reads the in-sample books
 only (fade, ORB, doji, burst); there is no forward ORB, doji or burst book to

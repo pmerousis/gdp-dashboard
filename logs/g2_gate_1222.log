@@ -1,0 +1,6 @@
+G2 gate and kill switch (docs/PREREG_GE6.md §3, §5)
+sample: 13 forward >=6% trades over 9 sessions (data/ge6_forward_log.csv, sessions after 2026-11-24), net of 2.86 bps floor
+kill switch: not evaluable (13 < 20 trades in the log)
+gate G2: collecting - 13/40 trades, 9/20 sessions; no interval computed
+
+VERDICT: COLLECTING
