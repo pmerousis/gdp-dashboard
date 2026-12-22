@@ -1,0 +1,37 @@
+Corporate-action audit of the era cache data/cache_oos (pre-registered 2026-12-22)
+era window 2026-01-20 .. 2026-04-30; cache_oos daily compared with data/cache daily
+disclosure: the need for this audit came from a 2026-12-22 scan that saw the merge ratios and the BKNG row; rule fixed before this formal run
+rule correction (labelled): the first run of this rule returned FAIL and is kept in logs/era_cache_audit_1222_firstrun.log; rules A and B were corrected (step date; median over mismatched dates) and the expected sets are unchanged
+
+A. merge-boundary mismatch (>= 2 era dates with |cache_oos/cache - 1| > 1%)
+  APH   dates  71/ 71  median ratio 2.0000  split-consistent  2026-01-20 .. 2026-04-30
+  BDX   dates  15/ 71  median ratio 1.2720  distribution/other-consistent  2026-01-20 .. 2026-02-09
+  BKNG  dates  52/ 71  median ratio 25.0000  split-consistent  2026-01-20 .. 2026-04-02
+  BNY   dates  14/ 14  median ratio 0.0848  split-consistent  2026-01-20 .. 2026-02-06
+  CRWD  dates  71/ 71  median ratio 4.0000  split-consistent  2026-01-20 .. 2026-04-30
+  CVNA  dates  71/ 71  median ratio 5.0001  split-consistent  2026-01-20 .. 2026-04-30
+  DD    dates  71/ 71  median ratio 0.3333  split-consistent  2026-01-20 .. 2026-04-30
+  FDX   dates  71/ 71  median ratio 1.2410  distribution/other-consistent  2026-01-20 .. 2026-04-30
+  HON   dates  71/ 71  median ratio 0.9535  distribution/other-consistent  2026-01-20 .. 2026-04-30
+  KLAC  dates  71/ 71  median ratio 10.0000  split-consistent  2026-01-20 .. 2026-04-30
+  MNST  dates  71/ 71  median ratio 2.0000  split-consistent  2026-01-20 .. 2026-04-30
+  SPGI  dates  71/ 71  median ratio 1.0570  distribution/other-consistent  2026-01-20 .. 2026-04-30
+  mismatch names: 12: APH, BDX, BKNG, BNY, CRWD, CVNA, DD, FDX, HON, KLAC, MNST, SPGI
+
+B. in-era corporate-action steps (persistent > 5% change in the ratio)
+  BDX   2026-02-10  ratio 1.2721 -> 0.9997  raw factor 1.2724  distribution/other-consistent
+  BKNG  2026-04-06  ratio 25.0000 -> 1.0001  raw factor 24.9972  split-consistent
+  in-era steps: 2: BDX 2026-02-10, BKNG 2026-04-06
+
+C. era-book exposure
+  EXPOSED 2026-02-10 BDX   LONG  gap   -19.97%  gross pnl  +2.77%  (in-era corporate-action step)
+  EXPOSED 2026-04-06 BKNG  LONG  gap   -96.04%  gross pnl  +4.28%  (in-era corporate-action step; |gap| > 25%)
+  raw single-day moves > 20% in cache_oos inside the era: 17; 16 are not step dates (the same move is in data/cache, i.e. a real price move): BE 2026-04-14 1.24, BE 2026-04-29 1.27, CHTR 2026-04-24 0.74, DELL 2026-02-27 1.22, DVA 2026-02-03 1.21, HUM 2026-01-27 0.79, INTC 2026-04-24 1.24, IT 2026-02-03 0.79, KEYS 2026-02-24 1.23, NXPI 2026-04-29 1.26, PYPL 2026-02-03 0.79, SKYD 2026-02-27 1.21, SMCI 2026-03-20 0.67, URI 2026-04-23 1.23, VRT 2026-02-11 1.24, _VIX 2026-03-06 1.24
+
+D. sensitivity (descriptive): with and without the exposed rows
+  era, all                    n=148 sessions= 60 gross mean -0.138%  win 52.0%  total -20.43pp
+  era, without exposed        n=146 sessions= 59 gross mean -0.188%  win 51.4%  total -27.49pp
+  book+era, all               n=492 sessions=174 gross mean +0.249%  win 53.5%  total +122.63pp
+  book+era, without exposed   n=490 sessions=173 gross mean +0.236%  win 53.3%  total +115.58pp
+
+VERDICT: PASS - merge and step findings match the expected state; 2 era row(s) exposed and disclosed (not edited). The era is out-of-sample evidence in earlier studies; the sensitivity above is printed beside them and no old book or result is rewritten.

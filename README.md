@@ -170,6 +170,8 @@ fade book's gaps are idiosyncratic with a dynamic beta tilt on SPY gaps.
 
 ## Known artifacts in the data
 
+- **Era cache `data/cache_oos` carries corporate actions (found 2026-12-22).** `era_cache_audit.py` (PASS; first run FAIL on its step-date rule, corrected and kept in `logs/era_cache_audit_1222_firstrun.log`) finds a merge boundary at 2026-01-20 for 12 names (Yahoo-adjusted history vs raw Polygon era bars; none selected on the first era session) and two corporate actions inside the era window: BDX 2026-02-10 (factor 1.272) and BKNG 2026-04-06 (25:1 split). The era book holds two exposed rows, both LONG and both winners: BDX 2026-02-10 gap −19.97%, pnl +2.77%; BKNG 2026-04-06 gap −96.04%, pnl +4.28%. Without them the era is 146 trades / 59 sessions at −0.188% gross (from −0.138%) and pooled book+era is 490 trades at +0.236% (from +0.249%). Old books and results are not edited; see `docs/FOLLOWUPS.md` §8.3 and `data/era_cache_audit.txt`.
+
 - **Daily `cache_ext`/`cache_fwd` price segments (found 2026-12-20).** For nine
   names (APH, CRWD, CVNA, DD, FDX, HON, KLAC, MNST, SPGI) the raw daily bars
   differ from `data/cache` by near-constant factors (cache/reference ratios

@@ -248,6 +248,14 @@ them is −0.493% (n=69). That does not overturn the book's interval, but it mea
 next sample should be expected to say something the May–October one did not, and the
 rolling-20-trade profit-factor kill switch is the mechanism that catches it.
 
+**Post-script, 2026-12-22 (see §8.3).** The era cache carries two unadjusted
+corporate actions inside its window, and the era book holds two rows on them:
+BDX 2026-02-10 (gap −19.97%, pnl +2.77%) and BKNG 2026-04-06 (gap −96.04%, pnl
++4.28%). Without those two rows the era is 146 trades / 59 sessions, mean
+−0.188% (not −0.138%), total −27.49pp; pooled book+era is 490 trades, mean
++0.236%. The verdict (no replication, no refutation) does not change; old books
+and numbers were not edited.
+
 ---
 
 ## 5. What is the Sharpe worth after 433 trials?
@@ -712,3 +720,50 @@ rate is 40.6%. Single clauses under the null: PF < 0.8 only 79.8%, PF < 0.5 only
 53.2%, mean < −1.0% only 52.2%, mean < −2.0% only 14.2%. Under the pooled ≥6% effect
 (S1) the current rule still fires 54.8% of the time. No threshold is selected; §5 stands
 until the owner decides, and any change is a new trial.
+
+### 8.3 The era cache carries corporate actions, and the era book holds two rows (2026-12-22)
+
+**Script:** `era_cache_audit.py` (pre-registered 2026-12-22; first run FAIL on
+the step-date rule, corrected and labelled in the file; first-run output kept in
+`logs/era_cache_audit_1222_firstrun.log`; **PASS**, exit 0). **Outputs:**
+`data/era_cache_audit.txt`, `logs/era_cache_audit_1222.log`.
+
+`corporate_action_audit.py` checked `cache` against `cache_ext` and the forward
+tail, not `data/cache_oos` (the era cache: Yahoo daily history from
+`data/cache` before 2026-01-20, then daily rows from the era's Polygon 5m bars).
+The audit finds two layers:
+
+1. **Merge boundary (2026-01-20).** 12 names have a constant scale difference
+   between `cache_oos` and `data/cache` over the era: APH 2.0, BKNG 25.0, BNY
+   1/11.8, CRWD 4.0, CVNA 5.0, DD 1/3, KLAC 10.0, MNST 2.0 (split-consistent)
+   and BDX 1.272, FDX 1.241, HON 0.954, SPGI 1.057 (distribution/other). The
+   reference is adjusted for actions after the era; the raw feed is not. Only the
+   **prior close of the first era session** is affected for these names. None of
+   the 12 was selected on 2026-01-20 (the five rows are AMAT, APP, EQT, MMM,
+   TPL), so no booked row has a merge-boundary gap. The unselected ranking pool
+   that day is not reconstructed; that limitation stands.
+2. **In-era steps.** Two corporate actions fall inside the era window:
+   **BDX 2026-02-10** (factor 1.272, distribution/other) and **BKNG 2026-04-06**
+   (factor 25.0, split-consistent, 25:1). The raw 5m bars are unadjusted, so
+   both days show a false overnight gap.
+
+**Era-book exposure (disclosed, not edited).**
+
+| session | symbol | side | gap % | gross pnl % | cause |
+|---|---|---|---:|---:|---|
+| 2026-02-10 | BDX | LONG | −19.97 | +2.77 | BDX corporate action that morning |
+| 2026-04-06 | BKNG | LONG | −96.04 | +4.28 | BKNG 25:1 split that morning |
+
+Both rows were selected only because the unadjusted action manufactured a
+negative gap, and both happen to be winners. The other 16 raw daily moves over
+20% inside the era are real price moves (the same move appears in `data/cache`).
+
+**Sensitivity (descriptive, no re-quote).** Era excluding the two rows: 146
+trades / 59 sessions, mean −0.188% (from −0.138%), win 51.4% (from 52.0%),
+total −27.49pp (from −20.43pp). Pooled book+era excluding them: 490 trades,
+mean +0.236% (from +0.249%). The era verdict (no replication, no refutation)
+does not move; the two rows are two winners removed from a losing sample, so the
+era is slightly weaker without them. Old books, pages and results are not
+rewritten; `era_cache_audit.py` fails if a new mismatch name, step or exposed row
+appears. Guarding new era-style pulls is covered by the same rules: a new cache
+must pass `corporate_action_audit.py` and this audit.
