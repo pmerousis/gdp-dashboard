@@ -180,6 +180,14 @@ clause (< 0.8) alone equals the combined rate in every scenario, and the mean
 clause (< −1.0%) alone fires in 0.0% of logs. `g2_kill_options.py` gives the
 owner threshold options on the same simulation (null trigger 79.8% at PF < 0.8,
 63.0% at PF < 0.6, 55.6% at PF < 0.5, 52.8% at PF < 0.4; no threshold selected).
+`g2_conditional.py` (pre-registered 2026-12-22) simulates the existing G2 gate
+and kill switch from the stored forward log to the 40/20 floor by resampling
+the log's own sessions (2,000 paths, gate bootstrap 10,000 draws, seed
+20261222): primary on the full 13/9 log P(PASS) 0.1%, P(FAIL) 0.0%,
+P(COLLECTING) 13.4%, P(WITHDRAWN) 86.5%; secondary without the disclosed
+2026-11-27 rows (11/8) P(PASS) 11.6%, P(FAIL) 0.0%, P(COLLECTING) 51.4%,
+P(WITHDRAWN) 37.0%. It is an operating characteristic, not a trial, and changes
+no rule, book, log, lock or ledger; see `data/g2_conditional.txt`.
 `gap_breadth_p3.py` executes the
 P3 sizing test from `docs/PAPERS.md` §2.4: NO SIZING RULE (book top-breadth
 tercile +0.451% vs rest +0.313%, Spearman rho +0.058). `gap_breadth_monitor.py`

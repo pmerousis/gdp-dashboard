@@ -1,0 +1,22 @@
+Conditional operating characteristic of G2 and the kill switch (pre-registered 2026-12-22)
+stored forward log: data/ge6_forward_log.csv; net = gross - 2.86 bps floor; sessions after 2026-11-24
+  PRIMARY (full log): 13 trades / 9 sessions (2026-11-25 .. 2026-12-18); gross mean -0.468%, net mean -0.497%, win 38.5%
+  SECONDARY (excl. 2026-11-27): 11 trades / 8 sessions (2026-11-25 .. 2026-12-18); gross mean +0.611%, net mean +0.583%, win 45.5%
+
+rules: G2 floor >= 40 trades and >= 20 sessions; clustered 95% interval, 10000 draws, seed 20261222;
+       kill switch rolling 20-trade PF < 0.8 or mean < -1.0% net, takes precedence over the gate
+simulation: 2000 future paths per sample, outer seed 20261222; future sessions drawn with replacement from the sample's own stored sessions; stored trades stay in place; stop at the 40/20 floor
+
+sample                                P(PASS)  P(FAIL)  P(COLLECT)  P(WITHDRAWN)  se_max  trades  sessions
+PRIMARY (13/9)                           0.1%     0.0%        13.4%         86.5%   0.77    40.4      27.9
+SECONDARY (11/8)                        11.6%     0.0%        51.4%         37.0%   1.12    40.4      29.3
+
+withdrawal clauses among all simulated logs:
+  PRIMARY (13/9)   PF clause only  63.8% | mean clause only   0.0% | both  22.7%
+  SECONDARY (11/8) PF clause only  36.5% | mean clause only   0.0% | both   0.6%
+
+mean net per trade at the floor of simulated logs that PASS:
+  PRIMARY (13/9)   +1.440%
+  SECONDARY (11/8) +1.376%
+
+Reading: these probabilities are the operating characteristic of the existing G2 gate and kill switch, conditional on the stored log's own session distribution. They are not a new trial, not a verdict on the >=6% cell, and they change no rule, threshold, book, log, lock or ledger. The stored log itself is at COLLECTING (13/9); the kill-switch windows are not evaluable until a log holds 20 trades, which this simulation reaches by construction.

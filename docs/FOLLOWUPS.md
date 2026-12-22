@@ -847,3 +847,35 @@ rules, the early-close guard for 2026-12-24, and the data-stall rules (no key
 preflight exit 3, an in-progress session never pulled, no hand edits). It
 changes no rule, threshold, book, log or ledger; it only puts the existing
 rules of `docs/PREREG_GE6.md` §§3, 4, 5, 7 in one place.
+
+### 8.7 Conditional operating characteristic of G2 from the stored log (2026-12-22)
+
+**Script:** `g2_conditional.py` (pre-registered 2026-12-22; exit 0; 7 s).
+**Outputs:** `data/g2_conditional.txt`, `logs/g2_conditional_1222.log`. No rule,
+threshold, book, log, lock or ledger is changed; this is an operating
+characteristic of the existing rule, not a trial.
+
+Question: starting from the stored forward ≥6% log as it stands (13 trades /
+9 sessions), what does the existing G2 gate and kill switch do if later sessions
+arrive from the same session distribution as the stored log? Future sessions
+are drawn with replacement from the sample's own stored sessions; the stored
+trades stay in place; draws stop when the log reaches ≥ 40 trades and ≥ 20
+sessions. The kill switch is checked over every rolling 20-trade window in log
+order (PF < 0.8 or mean < −1.0% net → WITHDRAWN, taking precedence); otherwise
+the gate uses the 2.5% / 97.5% session-clustered bootstrap interval (10,000
+draws, seed 20261222) at the floor. 2,000 paths per sample, outer seed
+20261222.
+
+| sample | P(PASS) | P(FAIL) | P(COLLECTING) | P(WITHDRAWN) | MC se (max) | mean trades | mean sessions |
+|---|---|---|---|---|---|---|---|
+| primary: full log 13 trades / 9 sessions (net mean −0.497%) | 0.1% | 0.0% | 13.4% | 86.5% | 0.77 pp | 40.4 | 27.9 |
+| secondary: without 2026-11-27, 11 trades / 8 sessions (net mean +0.583%) | 11.6% | 0.0% | 51.4% | 37.0% | 1.12 pp | 40.4 | 29.3 |
+
+Withdrawal clauses (share of all simulated logs): primary PF clause only
+63.8%, mean clause only 0.0%, both 22.7%; secondary 36.5%, 0.0%, 0.6%. Mean
+net per trade at the floor of passing logs: primary +1.440%, secondary
++1.376%. Reading: conditional on the full log's own weak distribution, the
+kill switch withdraws most paths before or at the floor (the PF clause drives
+it); without the two disclosed 2026-11-27 rows the gate has an 11.6% chance to
+pass. The stored log itself is still COLLECTING at 13/9; nothing here is a
+verdict on the ≥6% cell or a change to any rule.

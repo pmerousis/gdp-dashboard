@@ -24,6 +24,7 @@ is also open and is the owner's call.
 | `gap_breadth_p3.py` (P3 breadth sizing test) | 2026-12-21 | fade book | yes, `docs/PAPERS.md` §2.4 | **count 1** |
 | `early_close_check.py` (sensitivity without 2026-11-27) | 2026-12-21 | forward book + log | rule already in PREREG_GE6 §7 | 0 (data-rule application) |
 | `g2_power.py`, `g2_power_clauses.py`, `g2_kill_options.py` | 2026-12-21 | simulated forward ≥6% log | yes, docstrings | 0 (operating-characteristics of an existing rule) |
+| `g2_conditional.py` (conditional from the stored log to the floor) | 2026-12-22 | stored forward ≥6% log + simulated future sessions | yes, docstring | 0 (operating-characteristic of an existing rule) |
 | `corporate_action_audit.py`, `fault_exposure_audit.py`, `paper_data_check.py`, `paper_5m_check.py`, `f3_isotonic.py` fix, checks | 2026-12-20/21 | stored data | checks | 0 (data audits and checks) |
 | `momentum_universe.py` (Baltussen market-level rule) | 2026-12-05 | SPY and 503 names | yes, `docs/NEXT_THREE.md` §3 | 1, **already policy P5** |
 
