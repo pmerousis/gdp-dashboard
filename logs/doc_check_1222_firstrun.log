@@ -1,0 +1,8 @@
+Documentation claims check (pre-registered 2026-12-22)
+code: run_checks FAST 15 checks, HEAVY 2; refresh_forward checks 10
+claims checked: README fast count, --heavy additions, refresh count/exceptions, refresh list, run_checks docstring, refresh_forward docstring
+
+  MISMATCH  README: fast check suite count not found
+  MISMATCH  README --heavy adds [], code HEAVY is ['repro_check.py', 'gap_inputs_probe_selfcheck.py']
+
+VERDICT: FAIL - 2 documentation claim(s) do not match the code

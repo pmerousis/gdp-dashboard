@@ -8,7 +8,7 @@ book, threshold or ledger; checks that write output files write their own
 (the same files as when run alone).
 
 Decision rule, written before the first run (2026-12-22):
-  Fast suite (default, 14 checks), each run from the repo root with the current Python:
+  Fast suite (default, 15 checks), each run from the repo root with the current Python:
     corporate_action_audit.py --guard   forward tail has no >25% jump
     paper_data_check.py                 daily-cache nine-name fault guard
     paper_5m_check.py                   5-minute feed fault audit
@@ -20,6 +20,7 @@ Decision rule, written before the first run (2026-12-22):
     ledger_check.py                     ledger count and source traceability
     forward_repro_check.py              forward book and ge6 log reproduce
     gap_breadth_monitor.py              P3 decay monitor series and P3 cross-check
+    doc_check.py                        docs' check counts and refresh lists match code
     paper_engine.py --selfcheck         paper engine selfcheck
     f3_isotonic.py --selfcheck          F3 runner selfcheck (reads no log)
     g2_gate.py --selfcheck              G2/kill-switch runner selfcheck
@@ -34,7 +35,7 @@ Decision rule, written before the first run (2026-12-22):
   while a gate is not reached, by design.
 
 Usage:
-    python3 run_checks.py            # fast suite (14 checks)
+    python3 run_checks.py            # fast suite (15 checks)
     python3 run_checks.py --heavy    # fast suite + the 2 slow checks
 """
 
@@ -60,6 +61,7 @@ FAST: list[tuple[str, list[str]]] = [
     ("trial ledger", ["ledger_check.py"]),
     ("forward reproduce", ["forward_repro_check.py"]),
     ("P3 gap-breadth monitor", ["gap_breadth_monitor.py"]),
+    ("doc claims", ["doc_check.py"]),
     ("paper engine selfcheck", ["paper_engine.py", "--selfcheck"]),
     ("F3 runner selfcheck", ["f3_isotonic.py", "--selfcheck"]),
     ("G2 runner selfcheck", ["g2_gate.py", "--selfcheck"]),

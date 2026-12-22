@@ -41,9 +41,9 @@ trade reproduces to the last digit. The current runbook is `nov_after25.sh`.
 
 | path | what |
 |---|---|
-| `*.py` (61 tracked) | The pipeline. `fade_common.py` = shared data access; `fade_book_ext.py` = the book builder; `daily_panel.py` / `november_panels.py` = the panels; `streamlit_app.py` = the dashboard. |
+| `*.py` | The pipeline, studies, audits and checks. `fade_common.py` = shared data access; `fade_book_ext.py` = the book builder; `daily_panel.py` / `november_panels.py` = the panels; `streamlit_app.py` = the dashboard. |
 | `*.sh` | The harvest-then-verify-then-rebuild runbooks (`nov_after.sh` … `nov_after25.sh`). |
-| `docs/` | `PAPERS.md`, `STRATEGY.md`, `REVISION.md`, `LOGIC_AND_FINDINGS.md`, `STRATEGIES_AND_CODE.md`, `DATA_MANIFEST.md`, `PANEL_REVIEW_QULLAMAGGIE.md`. |
+| `docs/` | The design, study, pre-registration and check documents: `PAPERS.md`, `STRATEGY.md`, `REVISION.md`, `FOLLOWUPS.md`, `PAPER_ENGINE.md`, `PREREG_GE6.md`, `LOGIC_AND_FINDINGS.md`, `STRATEGIES_AND_CODE.md`, `DATA_MANIFEST.md`, `PANEL_REVIEW_QULLAMAGGIE.md`. |
 | `data/` | The book, the other three books, every study output and report, the panels, `data/backups/` (timestamped pre-change copies) and the raw Polygon caches (`cache_ext/`, `pm_5m/`, `pm_hist/`, `pm_1m/`, …). |
 | `logs/` | Run logs for every harvest, rebuild and panel. |
 
@@ -111,12 +111,15 @@ split, P3) and proposes a count for the owner; it also names P5
 `reports/progress.html` with the stored CSVs and exits 1 if any figure is stale.
 `python3 ledger_check.py` checks the trial ledger against the prose that quotes its
 total (P4 of `docs/TRIAL_LEDGER_POLICY.md`) and traces each ledger row's source file.
-`python3 run_checks.py` runs the fast check suite (14 checks: data guards,
+`python3 run_checks.py` runs the fast check suite (15 checks: data guards,
 cache faults, era audit, forward rebuild and early-close checks, P3 monitor,
-page, ledger and the runners' selfchecks) and prints one PASS/FAIL line each;
-`--heavy` adds `repro_check.py` and `gap_inputs_probe_selfcheck.py`.
-`refresh_forward.py` runs 10 of those 14 checks at the end (all except
-`paper_5m_check.py` and the three selfchecks).
+page, ledger, doc-claim check and the runners' selfchecks) and prints one
+PASS/FAIL line each; `--heavy` adds `repro_check.py` and
+`gap_inputs_probe_selfcheck.py`.
+`refresh_forward.py` runs 10 of those 15 checks at the end (all except
+`paper_5m_check.py`, `doc_check.py`, `paper_engine.py`, `f3_isotonic.py` and
+`g2_gate.py`). `doc_check.py` verifies these counts and lists against the
+code.
 `python3 f3_isotonic.py` runs the one-shot F3 test of `docs/PREREG_GE6.md` §4 once
 the forward ≥6% log (`data/ge6_forward_log.csv`, the sample §4/§6 name) reaches the
 G2 sample floor (40 trades over 20 sessions); before that it prints NOT RUNNABLE and

@@ -1,0 +1,5 @@
+Documentation claims check (pre-registered 2026-12-22)
+code: run_checks FAST 15 checks, HEAVY 2; refresh_forward checks 10
+claims checked: README fast count, --heavy additions, refresh count/exceptions, refresh list, run_checks docstring, refresh_forward docstring
+
+VERDICT: PASS - the README, run_checks.py and refresh_forward.py state the same counts and lists as the code: 15 fast checks, 2 heavy checks, 10 refresh checks, 5 fast checks not in refresh. No rule, book or ledger changed.
