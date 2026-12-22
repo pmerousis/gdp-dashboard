@@ -12,8 +12,8 @@ PRIMARY (13/9)                           0.1%     0.0%        13.4%         86.5
 SECONDARY (11/8)                        11.6%     0.0%        51.4%         37.0%   1.12    40.4      29.3
 
 withdrawal clauses among all simulated logs:
-  PRIMARY (13/9)   PF clause only  63.8% | mean clause only   0.0% | both  22.7%
-  SECONDARY (11/8) PF clause only  36.5% | mean clause only   0.0% | both   0.6%
+  PRIMARY (13/9)   PF clause only  22.8% | mean clause only   0.0% | both  63.7%
+  SECONDARY (11/8) PF clause only  26.6% | mean clause only   0.0% | both  10.4%
 
 mean net per trade at the floor of simulated logs that PASS:
   PRIMARY (13/9)   +1.440%

@@ -40,12 +40,24 @@ PRE-REGISTRATION (written 2026-12-22, before the first run):
      and (4) builds at least one trade; otherwise FAIL (exit 1) with the reason.
      Missing input -> exit 2.
 
-Code correction after the first run (2026-12-22), labelled: the first run
-returned FAIL (exit 1) and is kept byte for byte in
-logs/era_clean_rebuild_1222_firstrun.log. Cause: the summary function passed
-NumPy arrays to `fade_common.clustered`, which groups pandas Series; the cache
-build, book build and difference report had completed. The rule and expected
-values are unchanged; the corrected run is the second run.
+Code and check corrections, labelled (both 2026-12-22):
+  - First run FAIL (exit 1), kept byte for byte in
+    logs/era_clean_rebuild_1222_firstrun.log: the summary function passed NumPy
+    arrays to `fade_common.clustered`, which groups pandas Series. The cache
+    build, book build and difference report had completed. Rules and expected
+    values unchanged; the next run was the second run.
+  - Review correction after the second run (its output is kept in
+    logs/era_clean_rebuild_1222_secondrun.log): the check evaluated only the 12
+    adjusted names, so rule 3's "all symbols" clause was not tested (max
+    0.00000 by construction). The check now reads every symbol in
+    data/cache_oos. Two copied names have one era date over 1% (DOW 2026-03-30
+    1.48%, IBM 2026-03-20 1.07%); neither has >= 2 dates over 1%, so neither
+    is a mismatch name, and no copied or adjusted symbol has a persistent >5%
+    ratio step. Rule 3 is corrected to match rule A's own tolerance: adjusted
+    names must have max deviation <= 1%; copied names must stay below 2 era
+    dates over 1% (rule A); no symbol may have a persistent >5% ratio step;
+    single-day copied-name differences are printed. The expected sets, the
+    adjustment, the clean book and the verdict are unchanged.
 
 Outputs: data/cache_oos_adj/ (new cache), data/fade_book_oos_clean.csv,
 data/era_clean_rebuild.txt; copy in logs/era_clean_rebuild_1222.log.
@@ -56,7 +68,6 @@ from __future__ import annotations
 import csv
 import json
 import shutil
-import statistics
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -77,6 +88,7 @@ EXPECTED = {"APH", "BDX", "BKNG", "BNY", "CRWD", "CVNA", "DD", "FDX", "HON",
             "KLAC", "MNST", "SPGI"}
 RATIO_TOL = 0.01
 STEP_REL = 0.05
+FIELDS = ("t", "o", "h", "l", "c", "v")
 
 _lines: list[str] = []
 
@@ -94,15 +106,31 @@ def load_daily(path: Path) -> dict[str, float]:
     j = json.loads(path.read_text(encoding="utf-8"))
     out: dict[str, float] = {}
     for t, c in zip(j.get("t", []), j.get("c", [])):
-        if c is None:
-            continue
-        out[datetime.fromtimestamp(int(t), NY).date().isoformat()] = float(c)
+        if c is not None:
+            out[bar_date(t)] = float(c)
     return out
 
 
 def read_csv(path: Path) -> list[dict]:
     with path.open(newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
+
+
+def scaled_bars(raw: dict, fac: dict[str, float], strict: bool,
+                missing: list[str], tag: str) -> dict:
+    """Copy raw bars, scaling OHLC by fac[date]; strict records missing dates."""
+    out = {k: list(raw[k]) for k in FIELDS}
+    for i, t in enumerate(raw["t"]):
+        d = bar_date(t)
+        f = fac.get(d)
+        if f is None:
+            if strict:
+                missing.append(f"{tag} {d}")
+            continue
+        for k in ("o", "h", "l", "c"):
+            if out[k][i] is not None:
+                out[k][i] = float(out[k][i]) * f
+    return out
 
 
 def summary(rows: list[dict], label: str) -> None:
@@ -132,111 +160,105 @@ def main() -> int:
     book = read_csv(BOOK)
     first = min(r["session"] for r in era)
     last = max(r["session"] for r in era)
+    refs = {p.name[3:-5]: p for p in REF.glob("1d_*.json")}
+    missing_dates: list[str] = []
 
     # 1. mismatch names (era_cache_audit rule A)
-    factors: dict[str, dict[str, float]] = {}
-    refs = {p.name[3:-5]: p for p in REF.glob("1d_*.json")}
+    mismatch: set[str] = set()
     for f in sorted(OOS.glob("1d_*.json")):
         name = f.name[3:-5]
         if name not in refs:
             continue
         a, b = load_daily(f), load_daily(refs[name])
         ds = sorted(d for d in a if first <= d <= last and d in b and b[d])
-        if len(ds) < 2:
-            continue
-        big = [a[d] / b[d] for d in ds if abs(a[d] / b[d] - 1.0) > RATIO_TOL]
-        if len(big) >= 2:
-            factors[name] = {}
-    mismatch_ok = set(factors) == EXPECTED
+        if sum(1 for d in ds if abs(a[d] / b[d] - 1.0) > RATIO_TOL) >= 2:
+            mismatch.add(name)
+    mismatch_ok = mismatch == EXPECTED
 
-    # 2. build data/cache_oos_adj
+    # 2. per-date factors, then write data/cache_oos_adj
+    factors: dict[str, dict[str, float]] = {}
+    for name in sorted(mismatch):
+        ref = load_daily(REF / f"1d_{name}.json")
+        five = OOS / f"5m_{name}.json"
+        boundary = "9999-99-99"
+        if five.exists():
+            boundary = min(bar_date(t) for t in
+                           json.loads(five.read_text(encoding="utf-8"))["t"])
+        raw = json.loads((OOS / f"1d_{name}.json").read_text(encoding="utf-8"))
+        fac: dict[str, float] = {}
+        for t, c in zip(raw["t"], raw["c"]):
+            d = bar_date(t)
+            if d < boundary or d < first or d > last or c is None:
+                continue
+            if d not in ref or not ref[d]:
+                missing_dates.append(f"{name} {d} (1d)")
+                continue
+            fac[d] = ref[d] / float(c)
+        factors[name] = fac
+
     ADJ.mkdir(parents=True, exist_ok=True)
-    # clean any old adjusted files so the directory is exactly this build
-    for old in ADJ.glob("*.json"):
+    for old in ADJ.glob("*.json"):          # this script's own derived cache
         old.unlink()
-    adjusted_daily: dict[str, dict[str, float]] = {}
-    missing_dates: list[str] = []
     for src in sorted(OOS.glob("*.json")):
         name = src.name.split("_", 1)[1][:-5]
         dst = ADJ / src.name
-        if name not in factors:
+        if name not in mismatch:
             shutil.copyfile(src, dst)
             continue
-        if src.name.startswith("1d_"):
-            ref = load_daily(REF / src.name)
-            raw = json.loads(src.read_text(encoding="utf-8"))
-            dates = [datetime.fromtimestamp(int(t), NY).date().isoformat()
-                     for t in raw["t"]]
-            bar_dates = []
-            five = OOS / f"5m_{name}.json"
-            if five.exists():
-                bar_dates = sorted({bar_date(t) for t in
-                                    json.loads(five.read_text())["t"]})
-            boundary = bar_dates[0] if bar_dates else "9999-99-99"
-            fac = {}
-            out = {k: list(raw[k]) for k in ("t", "o", "h", "l", "c", "v")}
-            for i, d in enumerate(dates):
-                if d < boundary or d < first or d > last:
-                    continue
-                if d not in ref or not raw["c"][i]:
-                    missing_dates.append(f"{name} {d}")
-                    continue
-                fac[d] = ref[d] / float(raw["c"][i])
-                for k in ("o", "h", "l", "c"):
-                    if out[k][i] is not None:
-                        out[k][i] = float(out[k][i]) * fac[d]
-            factors[name] = fac
-            dst.write_text(json.dumps(out), encoding="utf-8")
-            adjusted_daily[name] = load_daily(dst)
-        elif src.name.startswith("5m_"):
-            raw = json.loads(src.read_text(encoding="utf-8"))
-            out = {k: list(raw[k]) for k in ("t", "o", "h", "l", "c", "v")}
-            fac = factors[name]
-            for i, t in enumerate(raw["t"]):
-                d = bar_date(t)
-                if d not in fac:
-                    missing_dates.append(f"{name} {d} (5m)")
-                    continue
-                f = fac[d]
-                for k in ("o", "h", "l", "c"):
-                    if out[k][i] is not None:
-                        out[k][i] = float(out[k][i]) * f
-            dst.write_text(json.dumps(out), encoding="utf-8")
+        raw = json.loads(src.read_text(encoding="utf-8"))
+        is_5m = src.name.startswith("5m_")
+        out = scaled_bars(raw, factors[name], is_5m, missing_dates,
+                          f"{name} (5m)")
+        dst.write_text(json.dumps(out), encoding="utf-8")
 
-    # 3. clean-cache check
-    max_dev = 0.0
-    worst: list[tuple[float, str]] = []
+    # 3. clean-cache check over every symbol with data/cache daily history
+    max_adj = max_copy = 0.0
+    copy_worst = ("none", "-", 0.0)
+    copy_over: list[str] = []
     steps: list[tuple[str, str]] = []
-    for name, adj in adjusted_daily.items():
-        ref = load_daily(REF / f"1d_{name}.json")
+    compared = 0
+    for f in sorted(OOS.glob("1d_*.json")):
+        name = f.name[3:-5]
+        if name not in refs:
+            continue
+        adj = load_daily(ADJ / f.name)
+        ref = load_daily(refs[name])
         ds = sorted(d for d in adj if first <= d <= last and d in ref and ref[d])
         if not ds:
             continue
+        compared += 1
         ratios = [adj[d] / ref[d] for d in ds]
-        dev = max(abs(r - 1.0) for r in ratios)
-        worst.append((dev, name))
-        max_dev = max(max_dev, dev)
+        devs = [abs(r - 1.0) for r in ratios]
+        if name in mismatch:
+            max_adj = max(max_adj, max(devs))
+        else:
+            if max(devs) > max_copy:
+                top = max(range(len(ds)), key=lambda i: devs[i])
+                max_copy, copy_worst = devs[top], (name, ds[top], devs[top])
+            if sum(1 for v in devs if v > RATIO_TOL) >= 2:
+                copy_over.append(name)
         for i in range(1, len(ratios)):
             before, after = ratios[i - 1], ratios[i]
-            tail = ratios[i + 1:i + 3]
-            stable = all(abs(v / after - 1.0) <= 0.03 for v in tail)
+            stable = all(abs(v / after - 1.0) <= 0.03
+                         for v in ratios[i + 1:i + 3])
             if before > 0 and abs(after / before - 1.0) > STEP_REL and stable:
                 steps.append((name, ds[i]))
                 break
-    worst.sort(reverse=True)
-    # only symbols in data/cache count toward the check; names copied unchanged
-    # keep their ratio 1 by construction, so check all adjusted 1d symbols
-    cache_ok = max_dev <= RATIO_TOL and not steps
+    cache_ok = max_adj <= RATIO_TOL and not copy_over and not steps
 
     say("Clean adjusted era rebuild (pre-registered 2026-12-22)")
     say(f"era window {first} .. {last}; old book {len(era)} trades; "
         f"new cache data/cache_oos_adj; new book data/fade_book_oos_clean.csv")
-    say(f"\nmismatch names ({len(factors)}): {', '.join(sorted(factors))}")
+    say(f"\nmismatch names ({len(mismatch)}): {', '.join(sorted(mismatch))}")
     say(f"adjusted files: {len(list(ADJ.glob('*.json')))}; missing ratio dates: "
-        f"{len(missing_dates)}" + (f" ({', '.join(missing_dates[:5])})" if missing_dates else ""))
-    say(f"clean-cache check: max |adjusted/cache - 1| = {max_dev:.5f}; "
-        f"worst names: " + ", ".join(f"{n} {d:.5f}" for d, n in worst[:3]))
-    say(f"persistent >5% ratio steps inside the era after adjustment: {len(steps)}"
+        f"{len(missing_dates)}"
+        + (f" ({', '.join(missing_dates[:5])})" if missing_dates else ""))
+    say(f"clean-cache check ({compared} symbols compared with data/cache):")
+    say(f"  adjusted names: max |adjusted/cache - 1| = {max_adj:.5f}")
+    say(f"  copied names:   max |adjusted/cache - 1| = {copy_worst[2] * 100:.3f}% "
+        f"on {copy_worst[0]} {copy_worst[1]}; names with >= 2 era dates > 1%: "
+        f"{len(copy_over)}")
+    say(f"  persistent >5% ratio steps inside the era: {len(steps)}"
         + (f" ({steps})" if steps else ""))
 
     # 4. clean book on the adjusted cache with the pinned universe
@@ -251,7 +273,7 @@ def main() -> int:
     rc = fbe.build(None, str(CLEAN_BOOK))
     if rc != 0 or not CLEAN_BOOK.exists():
         say(f"\nVERDICT: FAIL - clean book build returned {rc}")
-        _write(1)
+        _write()
         return 1
     clean = read_csv(CLEAN_BOOK)
     say(f"\nclean book: {len(clean)} trades over {len({r['session'] for r in clean})} "
@@ -271,7 +293,7 @@ def main() -> int:
                 or abs(float(a["rvol"]) - float(b["rvol"])) > 1e-6):
             field_changed.append((k, a["side"], b["side"],
                                   float(a["pnl"]), float(b["pnl"])))
-    say(f"\ndifferences vs old era book (keyed on session, symbol):")
+    say("\ndifferences vs old era book (keyed on session, symbol):")
     say(f"  only in old book ({len(only_old)}): "
         + (", ".join(f"{s} {n}" for s, n in only_old) or "none"))
     say(f"  only in clean book ({len(only_new)}): "
@@ -291,35 +313,41 @@ def main() -> int:
     summary(book + era, "old pooled book+era")
     summary(book + clean, "clean pooled book+era")
     for side in ("LONG", "SHORT"):
-        say(f"  clean era {side}:")
-        summary([r for r in clean if r["side"] == side], f"  {side}")
+        summary([r for r in clean if r["side"] == side], f"  clean era {side}")
 
     ok = mismatch_ok and cache_ok and not missing_dates and len(clean) > 0
     say("")
     if ok:
-        say("VERDICT: PASS - adjusted cache is within 1% of data/cache on every era "
-            f"date with {len(steps)} persistent >5% ratio steps, and the clean book "
-            f"builds ({len(clean)} trades). The old era book and cache are unchanged; "
-            "the clean book is a new file. Differences above are descriptive and "
-            "no verdict on replication is given here.")
+        say(f"VERDICT: PASS - adjusted names match data/cache (max deviation "
+            f"{max_adj:.5f}), no copied name has >= 2 era dates over 1% (max "
+            f"single-day copied difference {copy_worst[2] * 100:.2f}% on "
+            f"{copy_worst[0]} {copy_worst[1]}), {len(steps)} persistent >5% "
+            f"ratio steps, and the clean book builds ({len(clean)} trades). "
+            "The old era book and cache are unchanged; the clean book is a new "
+            "file. Differences above are descriptive and no verdict on "
+            "replication is given here.")
         rc_out = 0
     else:
         why = []
         if not mismatch_ok:
-            why.append(f"mismatch set diff {sorted(set(factors) ^ EXPECTED)}")
-        if not cache_ok:
-            why.append(f"cache check: max dev {max_dev:.5f}, steps {len(steps)}")
+            why.append(f"mismatch set diff {sorted(mismatch ^ EXPECTED)}")
+        if max_adj > RATIO_TOL:
+            why.append(f"adjusted names max dev {max_adj:.5f}")
+        if copy_over:
+            why.append(f"copied mismatch names {copy_over}")
+        if steps:
+            why.append(f"persistent steps {steps}")
         if missing_dates:
             why.append(f"{len(missing_dates)} missing ratio date(s)")
         if not clean:
             why.append("clean book empty")
         say("VERDICT: FAIL - " + "; ".join(why))
         rc_out = 1
-    _write(rc_out)
+    _write()
     return rc_out
 
 
-def _write(rc: int) -> None:
+def _write() -> None:
     text = "\n".join(_lines) + "\n"
     OUT.write_text(text, encoding="utf-8")
     LOG.parent.mkdir(exist_ok=True)

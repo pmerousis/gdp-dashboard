@@ -126,10 +126,10 @@ Run all commands from the repository root.
 - If the check returns FLAGGED: stop; do not promote, log or edit those rows;
   report the rows; the filter or rule decision for forward early-close
   sessions is the owner's.
-- A pull through 2026-12-24 still returns the short session's bars. The §7
-  guard above, not the bar count, must keep that session out of any new-entry
-  claim. If the pipeline writes rows there, the check flags it and the rows
-  stay disclosed pending the owner's decision.
+- A pull through 2026-12-24 still returns the short session's bars. If the
+  pipeline writes rows there, `early_close_check.py` returns FLAGGED; stop, do
+  not promote those rows, and leave them disclosed pending the owner's
+  decision.
 
 ## 5. Data stall and missing data
 

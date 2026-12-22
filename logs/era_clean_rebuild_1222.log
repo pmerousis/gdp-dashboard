@@ -3,8 +3,10 @@ era window 2026-01-20 .. 2026-04-30; old book 148 trades; new cache data/cache_o
 
 mismatch names (12): APH, BDX, BKNG, BNY, CRWD, CVNA, DD, FDX, HON, KLAC, MNST, SPGI
 adjusted files: 1003; missing ratio dates: 0
-clean-cache check: max |adjusted/cache - 1| = 0.00000; worst names: MNST 0.00000, HON 0.00000, CVNA 0.00000
-persistent >5% ratio steps inside the era after adjustment: 0
+clean-cache check (502 symbols compared with data/cache):
+  adjusted names: max |adjusted/cache - 1| = 0.00000
+  copied names:   max |adjusted/cache - 1| = 1.481% on DOW 2026-03-30; names with >= 2 era dates > 1%: 0
+  persistent >5% ratio steps inside the era: 0
 skipped: {'doji': 332}
 
 candidates 1088 -> fade trades 146 over 59 sessions, 109 symbols
@@ -30,9 +32,7 @@ summaries (gross, session-clustered 95% CI, 10,000 draws, seed 20261128):
   in-sample book             n=344 sessions=114 mean +0.416%  95% CI [-0.078, +0.902]  win 54.1%  total +143.06pp
   old pooled book+era        n=492 sessions=174 mean +0.249%  95% CI [-0.169, +0.668]  win 53.5%  total +122.63pp
   clean pooled book+era      n=490 sessions=173 mean +0.236%  95% CI [-0.181, +0.654]  win 53.3%  total +115.58pp
-  clean era LONG:
-    LONG                     n= 61 sessions= 35 mean +0.369%  95% CI [-0.820, +1.691]  win 52.5%  total +22.49pp
-  clean era SHORT:
-    SHORT                    n= 85 sessions= 43 mean -0.588%  95% CI [-1.404, +0.276]  win 50.6%  total -49.98pp
+    clean era LONG           n= 61 sessions= 35 mean +0.369%  95% CI [-0.820, +1.691]  win 52.5%  total +22.49pp
+    clean era SHORT          n= 85 sessions= 43 mean -0.588%  95% CI [-1.404, +0.276]  win 50.6%  total -49.98pp
 
-VERDICT: PASS - adjusted cache is within 1% of data/cache on every era date with 0 persistent >5% ratio steps, and the clean book builds (146 trades). The old era book and cache are unchanged; the clean book is a new file. Differences above are descriptive and no verdict on replication is given here.
+VERDICT: PASS - adjusted names match data/cache (max deviation 0.00000), no copied name has >= 2 era dates over 1% (max single-day copied difference 1.48% on DOW 2026-03-30), 0 persistent >5% ratio steps, and the clean book builds (146 trades). The old era book and cache are unchanged; the clean book is a new file. Differences above are descriptive and no verdict on replication is given here.

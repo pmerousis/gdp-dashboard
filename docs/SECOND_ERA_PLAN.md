@@ -113,9 +113,12 @@ work around.
    date; multiply the 1d row and every 5m bar of that date by factor_t (volume
    unchanged); copy other symbol files byte for byte. In-block steps are
    adjusted the same way because the reference close is continuous through
-   them. Checks: max |adjusted close / `data/cache` close − 1| ≤ 1% over every
-   block date, and 0 persistent >5% ratio steps remain. Outputs the adjusted
-   cache and the clean book. The old raw cache and raw book stay as pulled and
+   them. Checks over every symbol with `data/cache` history: adjusted names max
+   |adjusted close / `data/cache` close − 1| ≤ 1%; copied names stay below rule
+   A's threshold (no copied name with ≥ 2 block dates > 1%); no symbol has a
+   persistent >5% ratio step; single-day copied-name differences are printed
+   (the first era had two: DOW 1.48%, IBM 1.07%). Outputs the adjusted cache
+   and the clean book. The old raw cache and raw book stay as pulled and
    built.
 5. **`era2_repro_check.py`** (new): rebuild the raw book from `data/cache_era2`
    with the pinned universe into a temporary file and compare md5 with

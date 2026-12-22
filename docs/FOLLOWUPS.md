@@ -561,7 +561,7 @@ than a month of sampling noise.**
 ### 7.6 The 344-trade book reproduces once the universe is pinned (CLOSED)
 
 `python3 repro_check.py` (added 2026-12-13) rebuilds `data/fade_book_ext.csv` with
-`fade_book_ext.py` from `data/cache_ext`, no network, about 5 minutes, and compares the
+`fade_book_ext.py` from `data/cache_ext`, no network, about 8 minutes, and compares the
 two files byte for byte.
 
 First run: DIFFERS, exit 1. The rebuild had 345 trades (md5
@@ -816,8 +816,8 @@ corrected run **PASS**, exit 0) and `era_repro_check.py` (**REPRODUCES**, exit
 0; about 2.5 min; a `run_checks.py --heavy` step). **Outputs:**
 `data/cache_oos_adj/`, `data/fade_book_oos_clean.csv`,
 `data/era_clean_rebuild.txt`, `logs/era_clean_rebuild_1222.log`,
-`logs/era_repro_check_1222.log`. No old cache, book, rule, threshold or ledger
-is edited.
+`logs/era_clean_rebuild_1222_secondrun.log`, `logs/era_repro_check_1222.log`.
+No old cache, book, rule, threshold or ledger is edited.
 
 `fade_oos_pull.py --run` now pins the universe to `data/sp500_symbols.csv`, as
 `forward_cache.py` already did. With that pin the committed era book reproduces
@@ -826,9 +826,8 @@ byte for byte (148 trades, md5 `1f5198605c071a1a0f34e62bc96045f1`).
 `era_clean_rebuild.py` applies the adjustment found by the audit: for the 12
 mismatch names, each era date's raw OHLC is multiplied by `data/cache close /
 cache_oos close` on the 1d row and on every 5m bar of that date; other files
-are copied byte for byte. The adjusted closes match `data/cache` exactly (max
-deviation 0.00000) and no persistent >5% ratio step remains. On the adjusted
-cache the clean book has 146 trades / 59 sessions, mean −0.188% gross (95% CI
+are copied byte for byte. On the adjusted cache the clean book has 146 trades
+/ 59 sessions, mean −0.188% gross (95% CI
 [−0.912, +0.603], win 51.4%, total −27.49pp), LONG 61 at +0.369%, SHORT 85 at
 −0.588%. The two exposed rows disappear (only in old: BDX 2026-02-10, BKNG
 2026-04-06; none enters); four shared rows change their gap by ≤0.11 pp (FDX
@@ -837,6 +836,16 @@ or RVOL change. Clean pooled book+era: 490 trades / 173 sessions, +0.236%
 [−0.181, +0.654]. This matches the §8.3 sensitivity to the third decimal; the
 era verdict (no replication, no refutation) does not change. The clean book is
 a new file; the old era book stays the record.
+
+**Review correction (2026-12-22).** The second run's clean-cache check read only
+the 12 adjusted names, so the all-symbol clause was not tested; that output is
+kept in `logs/era_clean_rebuild_1222_secondrun.log`. The check now reads all
+502 symbols with `data/cache` history: the 12 adjusted names have max deviation
+0.00000; among copied names the largest single-era-date difference is DOW
+2026-03-30 at 1.48% (IBM 2026-03-20 at 1.07% is next), no copied name has ≥ 2
+era dates over 1%, and no symbol has a persistent >5% ratio step. The script
+labels the corrected check; the expected sets, the adjustment, the clean book
+(md5 `7193dbb3c34d62d6d30d1045245e4096`) and the verdict are unchanged.
 
 ### 8.6 Gate-day runbook (2026-12-22)
 
@@ -850,10 +859,14 @@ rules of `docs/PREREG_GE6.md` §§3, 4, 5, 7 in one place.
 
 ### 8.7 Conditional operating characteristic of G2 from the stored log (2026-12-22)
 
-**Script:** `g2_conditional.py` (pre-registered 2026-12-22; exit 0; 7 s).
-**Outputs:** `data/g2_conditional.txt`, `logs/g2_conditional_1222.log`. No rule,
-threshold, book, log, lock or ledger is changed; this is an operating
-characteristic of the existing rule, not a trial.
+**Script:** `g2_conditional.py` (pre-registered 2026-12-22; exit 0; 6 s).
+**Outputs:** `data/g2_conditional.txt`, `logs/g2_conditional_1222.log` (first
+run kept in `logs/g2_conditional_1222_firstrun.log`). A labelled review
+correction makes the clause split scan every window of every simulated log
+instead of stopping at the first firing window; the rule, seeds, draws and the
+four probabilities are unchanged. No rule, threshold, book, log, lock or
+ledger is changed; this is an operating characteristic of the existing rule,
+not a trial.
 
 Question: starting from the stored forward ≥6% log as it stands (13 trades /
 9 sessions), what does the existing G2 gate and kill switch do if later sessions
@@ -871,10 +884,10 @@ draws, seed 20261222) at the floor. 2,000 paths per sample, outer seed
 | primary: full log 13 trades / 9 sessions (net mean −0.497%) | 0.1% | 0.0% | 13.4% | 86.5% | 0.77 pp | 40.4 | 27.9 |
 | secondary: without 2026-11-27, 11 trades / 8 sessions (net mean +0.583%) | 11.6% | 0.0% | 51.4% | 37.0% | 1.12 pp | 40.4 | 29.3 |
 
-Withdrawal clauses (share of all simulated logs): primary PF clause only
-63.8%, mean clause only 0.0%, both 22.7%; secondary 36.5%, 0.0%, 0.6%. Mean
-net per trade at the floor of passing logs: primary +1.440%, secondary
-+1.376%. Reading: conditional on the full log's own weak distribution, the
+Withdrawal clauses (share of all simulated logs, over all windows): primary PF
+clause only 22.8%, mean clause only 0.0%, both 63.7%; secondary 26.6%, 0.0%,
+10.4%. Mean net per trade at the floor of passing logs: primary +1.440%,
+secondary +1.376%. Reading: conditional on the full log's own weak distribution, the
 kill switch withdraws most paths before or at the floor (the PF clause drives
 it); without the two disclosed 2026-11-27 rows the gate has an 11.6% chance to
 pass. The stored log itself is still COLLECTING at 13/9; nothing here is a

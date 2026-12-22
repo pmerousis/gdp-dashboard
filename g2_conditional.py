@@ -51,11 +51,20 @@ Simulation design:
     The draw stream is vectorized in NumPy with the same seed and settings.
   - 2,000 simulated logs per sample; outer RNG seed 20261222 (NumPy
     default_rng), inner bootstrap seed 20261222 for every simulated log.
-  - Report: P(PASS), P(FAIL), P(COLLECTING), P(WITHDRAWN); Monte Carlo
+  -     Report: P(PASS), P(FAIL), P(COLLECTING), P(WITHDRAWN); Monte Carlo
     standard error of the largest probability; mean trades and sessions at
-    the floor; withdrawal split by clause (PF only, mean only, both); mean net
-    per trade of the simulated logs that PASS. A simulation is an operating
-    characteristic, not a trial (0 under the trial accounting proposal).
+    the floor; withdrawal split by clause (PF met ever, mean met ever, both
+    ever, over all windows of all simulated logs); mean net per trade of the
+    simulated logs that PASS. A simulation is an operating characteristic,
+    not a trial (0 under the trial accounting proposal).
+
+Post-run code correction (2026-12-22, review), labelled: the first run (kept
+in logs/g2_conditional_1222_firstrun.log) stopped the kill-window scan at the
+first firing window, so a log was classed "PF only" even when a later window
+also met the mean clause (and the reverse). The scan now covers every window
+of every simulated log. The withdrawal rule, the gate, the seeds, the draws
+and the PASS/FAIL/COLLECTING/WITHDRAWN probabilities are unchanged; only the
+clause shares can change. The corrected run is the second run.
 
 Outputs: data/g2_conditional.txt; copy in logs/g2_conditional_1222.log.
 Exit codes: 0 completed, 2 missing input.
@@ -120,20 +129,14 @@ def session_groups(rows: list[dict]) -> list[np.ndarray]:
 
 
 def kill_fires(vals: np.ndarray) -> tuple[bool, bool, bool]:
-    """(fired, pf_clause, mean_clause) over every rolling 20-trade window."""
+    """(fired, pf_clause met, mean_clause met) over all rolling 20-trade windows."""
     pf_hit = mean_hit = False
     for i in range(KILL_WINDOW, len(vals) + 1):
         w = vals[i - KILL_WINDOW:i]
         loss = -float(w[w < 0].sum())
         gain = float(w[w > 0].sum())
-        pf = gain / loss if loss > 0 else float("inf")
-        mean = float(w.mean())
-        if pf < PF_CUT:
-            pf_hit = True
-        if mean < MEAN_CUT:
-            mean_hit = True
-        if pf_hit or mean_hit:
-            break
+        pf_hit |= (gain / loss if loss > 0 else float("inf")) < PF_CUT
+        mean_hit |= float(w.mean()) < MEAN_CUT
     return pf_hit or mean_hit, pf_hit, mean_hit
 
 
@@ -195,8 +198,7 @@ def simulate(rows: list[dict], label: str) -> dict:
                 pass_means.append(mn)
         counts[verdict] += 1
     return {
-        "label": label, "start_trades": start_trades,
-        "start_sessions": start_sessions, "counts": counts,
+        "label": label, "counts": counts,
         "pf_only": pf_only, "mean_only": mean_only, "both": both,
         "pass_mean": float(np.mean(pass_means)) if pass_means else float("nan"),
         "trades": float(np.mean(trades_at_stop)),
@@ -249,7 +251,8 @@ def main() -> int:
     say("\nsample                                P(PASS)  P(FAIL)  P(COLLECT)  "
         "P(WITHDRAWN)  se_max  trades  sessions")
     results = []
-    for rows_i, label in ((primary, "PRIMARY (13/9)"), (secondary, "SECONDARY (11/8)")):
+    for rows_i, name in ((primary, "PRIMARY"), (secondary, "SECONDARY")):
+        label = f"{name} ({len(rows_i)}/{len({r['session'] for r in rows_i})})"
         r = simulate(rows_i, label)
         results.append(r)
         c = r["counts"]
