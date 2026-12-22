@@ -43,7 +43,7 @@ trade reproduces to the last digit. The current runbook is `nov_after25.sh`.
 |---|---|
 | `*.py` | The pipeline, studies, audits and checks. `fade_common.py` = shared data access; `fade_book_ext.py` = the book builder; `daily_panel.py` / `november_panels.py` = the panels; `streamlit_app.py` = the dashboard. |
 | `*.sh` | The harvest-then-verify-then-rebuild runbooks (`nov_after.sh` … `nov_after25.sh`). |
-| `docs/` | The design, study, pre-registration and check documents: `PAPERS.md`, `STRATEGY.md`, `REVISION.md`, `FOLLOWUPS.md`, `PAPER_ENGINE.md`, `PREREG_GE6.md`, `LOGIC_AND_FINDINGS.md`, `STRATEGIES_AND_CODE.md`, `DATA_MANIFEST.md`, `PANEL_REVIEW_QULLAMAGGIE.md`, `GATE_DAY_RUNBOOK.md`. |
+| `docs/` | The design, study, pre-registration and check documents: `PAPERS.md`, `STRATEGY.md`, `REVISION.md`, `FOLLOWUPS.md`, `PAPER_ENGINE.md`, `PREREG_GE6.md`, `LOGIC_AND_FINDINGS.md`, `STRATEGIES_AND_CODE.md`, `DATA_MANIFEST.md`, `PANEL_REVIEW_QULLAMAGGIE.md`, `GATE_DAY_RUNBOOK.md`, `SECOND_ERA_PLAN.md`. |
 | `data/` | The book, the other three books, every study output and report, the panels, `data/backups/` (timestamped pre-change copies) and the raw Polygon caches (`cache_ext/`, `pm_5m/`, `pm_hist/`, `pm_1m/`, …). |
 | `logs/` | Run logs for every harvest, rebuild and panel. |
 
@@ -97,6 +97,14 @@ only (fade, ORB, doji, burst); there is no forward ORB, doji or burst book to
 mix in. Forward data to 2026-12-18 lives in the forward book, the ≥6% log and
 `reports/progress.html`. `panel_date_check.py` guards the split (SNAPSHOT,
 exit 0) and is a `refresh_forward.py` step.
+
+**Second era plan (blocked on key).** `docs/SECOND_ERA_PLAN.md` fixes the older
+5-minute blocks before 2026-01-20 (Block A 2025-07-01..2026-01-19, ~139
+sessions; Block B 2024-12-16..2025-06-30, ~133 sessions), the new caches and
+scripts, the audits before any book is read, and the pre-registered evaluation
+(same rule; primary label from Block A's clean eligible sample; declared early
+closes excluded). Nothing is fetched: the saved key is link-shaped. No rule,
+book or ledger changes.
 
 **Longer daily history (blocked).** `docs/LONGER_HISTORY_PLAN.md` records what
 the paper H1/H2 rerun needs (≥ 120 monthly periods, ~2,580 sessions, in a new

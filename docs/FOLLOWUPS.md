@@ -879,3 +879,22 @@ kill switch withdraws most paths before or at the floor (the PF clause drives
 it); without the two disclosed 2026-11-27 rows the gate has an 11.6% chance to
 pass. The stored log itself is still COLLECTING at 13/9; nothing here is a
 verdict on the ≥6% cell or a change to any rule.
+
+### 8.8 Second older era block plan (2026-12-22)
+
+`docs/SECOND_ERA_PLAN.md` fixes, before any older data exists, a second
+evidence sample from the two years of 5-minute history the plan serves. Blocks:
+A 2025-07-01 .. 2026-01-19 (~139 sessions, adjacent to the first era),
+then B 2024-12-16 .. 2025-06-30 (~133 sessions), each with new raw and clean
+caches (`data/cache_era2`, `data/cache_era2_adj`), a new pull script, audit,
+boundary-pool, clean-rebuild and reproduction check. Declared 1 pm early closes
+(2025-07-03, 2025-11-28, 2025-12-24 in A; 2024-12-24 in B) are excluded from
+the primary sample as §7 declares, with an all-rows sensitivity. The
+pre-registered primary label comes from Block A's clean eligible sample with
+the same session-clustered interval (10,000 draws, seed 20261128): above zero
+REPLICATES, entirely below zero REFUTES, otherwise NO REPLICATION, NO
+REFUTATION; Block B and pooled A+B are reported beside. Nothing is fetched:
+the saved `POLYGON_API_KEY` is link-shaped, so the preflight stops with exit 3.
+Once a bare key is saved, each block costs about 3.5–5 hours of fetching at
+5 requests/minute (2–3 pages per symbol, resumable), then under an hour of
+local work. No rule, book, forward log, lock or ledger changes.

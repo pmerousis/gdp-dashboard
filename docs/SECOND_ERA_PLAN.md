@@ -1,0 +1,188 @@
+# Second era plan: an older 5-minute block before 2026-01-20 (blocked on key)
+
+**Written:** 2026-12-22, before any older data exists.
+**Status: blocked on the API key.** Nothing in this plan has been fetched or run.
+The saved `POLYGON_API_KEY` is link-shaped (142 characters), so the fetch
+preflight stops with exit 3 and sends nothing; the owner must save the bare key
+in Settings → Project settings → Secrets as `POLYGON_API_KEY` first. This file
+fixes the block boundaries, the new caches, the audits and the evaluation rule
+now, so no choice is made after seeing the older data. It changes no rule,
+threshold, book, forward log, lock or ledger.
+
+## 1. Why a second era
+
+The first era is 2026-01-20 .. 2026-04-30 (71 sessions): 148 trades over 60
+sessions, mean −0.138% gross; on the clean adjusted cache (`era_clean_rebuild.py`)
+146 trades over 59 sessions at −0.188% (95% CI [−0.912, +0.603]). Its verdict is
+**no replication, no refutation**: the interval covers both zero and the book's
++0.416%. What it does show is a split: LONG +0.469% (n=63) against the book's
++0.467%, SHORT −0.588% against +0.367%.
+
+Polygon's free plan serves two years of 5-minute aggregates. At 2026-12-22 that
+reaches back to about **2024-12-16**. The window 2024-12-16 .. 2026-01-19 (about
+272 sessions) is older than the era and has never been read by any study here.
+A second block roughly triples the out-of-sample sample, adds a different tape
+and tests whether the LONG / SHORT split repeats.
+
+## 2. Blocks, in order
+
+| block | sessions (exclusive end) | sessions (approx.) | declared 1 pm early closes |
+|---|---|---|---|
+| **A (first)** | 2025-07-01 .. 2026-01-19 (end 2026-01-20) | 139 | 2025-07-03, 2025-11-28, 2025-12-24 |
+| **B (second, only after A is audited and built)** | 2024-12-16 .. 2025-06-30 (end 2025-07-01) | 133 | 2024-12-24 |
+
+- Block A ends the session before the first era starts (2026-01-20), so the two
+  are adjacent. Block B ends the session before Block A starts (2025-07-01).
+- The earliest date the plan serves is not assumed. `gap_inputs_probe.py` E1
+  checks candidate sessions oldest-first; if 2024-12-16 does not serve, Block B
+  starts at the first date that does, and the date is recorded. Dates that do
+  not serve are not filled or borrowed from another feed.
+- Do not fetch Block B until Block A is pulled, audited, cleaned, built and its
+  report is on disk. This keeps each step's faults separate.
+- Full closures (for example 2025-01-09, the day of mourning) are expected to
+  have no bars. A missing closure is not a fault; a missing ordinary session is
+  reported as a gap.
+
+## 3. New files and caches (old ones stay untouched)
+
+| path | what |
+|---|---|
+| `era2_pull.py` | new pull/build/run script for the older blocks; `fade_oos_pull.py` is not edited |
+| `data/pm_era2/5m/{SYM}.json` | raw RTH Polygon bars per symbol and block (`{"from","to","bars":[...]}`), resumable |
+| `data/cache_era2/5m_{SYM}.json` | flat columnar cache (`t` seconds, `o`, `h`, `l`, `c`, `v`) |
+| `data/cache_era2/1d_{SYM}.json` | `data/cache` Yahoo daily before the block's first bar, plus daily rows summed from the block's own 5m bars |
+| `data/fade_book_era2.csv` | raw-block era book from the unchanged pipeline |
+| `era2_cache_audit.py` | audit of `data/cache_era2` (same rules A and B as `era_cache_audit.py`) |
+| `era2_boundary_pool.py` | first-session top-20 pool reconstruction (same as `era_boundary_pool.py`) |
+| `era2_clean_rebuild.py` | adjusted cache `data/cache_era2_adj/` and clean book `data/fade_book_era2_clean.csv` |
+| `era2_repro_check.py` | pinned rebuild of the raw book from `data/cache_era2`, md5 compare |
+| `data/era2_*.txt`, `logs/era2_*` | outputs and logs |
+
+- **Universe:** pinned `data/sp500_symbols.csv` (503 stocks), as in the era and
+  forward rebuilds. `era2_pull.py --run` must pin the universe. Symbols with no
+  bars in the block are listed (the first era lost 9 of 507 this way); the
+  ranking pool size is reported, not patched. Survivorship bias is unchanged
+  and is stated in the result.
+- **RVOL baseline:** the 14-day daily volume baseline for RVOL comes from the
+  block's own 5m daily rows inside the block and from `data/cache` before it,
+  exactly as in `cache_oos`; daily volume must come from the same feed as the
+  bars. The first ~14 sessions of each block therefore mix Yahoo and Polygon
+  daily volume; as in the first era, the report includes the result without
+  the first 15 sessions as a descriptive sensitivity, not as the primary.
+- **No old edits:** `data/cache`, `data/cache_oos`, `data/cache_oos_adj`,
+  `data/fade_book_ext.csv`, `data/fade_book_oos.csv`,
+  `data/fade_book_oos_clean.csv`, `data/fade_book_fwd.csv`,
+  `data/ge6_forward_log.csv` and the ledger are not edited. New raw caches are
+  gitignored (rebuildable raw feeds, not evidence); the books, audit outputs and
+  logs are committed.
+- **Pull conventions:** same request settings and 5 requests/minute limiter as
+  `fade_oos_pull.py`; the endpoint returns extended-hours 5-minute bars
+  (~192 a session), filtered to 78 RTH bars 09:30–15:55. A page carries about
+  11–13k bars, so a ~139-session block costs **2–3 pages per symbol**: roughly
+  1,000–1,500 requests, **3.5–5 hours** at 5/min per block, 7–10 hours for both.
+  Raw files are written per symbol and skipped when `covered`; the pull is
+  resumable, and a smoke test runs `--limit 3` first. The first-era pull (71
+  sessions, one page) took 100 minutes ideal and 3 h 20 m with one paused
+  session.
+
+## 4. Audits before any book is read
+
+Run in this order for each block; a nonzero exit is a stop, not something to
+work around.
+
+1. **Pull shape:** key preflight (never prints the key), symbol count, sessions
+   and bars per session, symbols without bars, sessions with fewer than 78 RTH
+   bars (list them).
+2. **`era2_cache_audit.py`** (new; rules pre-registered in its docstring, same
+   as `era_cache_audit.py`):
+   - rule A: merge-boundary mismatch names — ratios `cache_era2 close /
+     data/cache close` over the block's shared dates; a name is a mismatch when
+     ≥ 2 dates have |ratio − 1| > 1%. Expect more names than the first era's
+     12, because the older window spans more splits and distributions. List
+     every name and factor.
+   - rule B: persistent ratio steps inside the block — split or distribution
+     actions not adjusted in the raw feed. List every name, date and factor.
+   - expected exit 0 only when every mismatch and step is disclosed; any
+     unexplained ratio pattern fails.
+3. **`era2_boundary_pool.py`** (new): rebuild the first session's top-20 RVOL
+   pick with the pinned universe and show whether any mismatch name is in it
+   and whether the corrected prior close changes any first-session fade trade
+   (the first era's PASS: 12 names rank 98th or lower; none in the top 20).
+4. **`era2_clean_rebuild.py`** (new, same rule as `era_clean_rebuild.py`): for
+   each mismatch name, factor_t = `data/cache` close / raw close on each block
+   date; multiply the 1d row and every 5m bar of that date by factor_t (volume
+   unchanged); copy other symbol files byte for byte. In-block steps are
+   adjusted the same way because the reference close is continuous through
+   them. Checks: max |adjusted close / `data/cache` close − 1| ≤ 1% over every
+   block date, and 0 persistent >5% ratio steps remain. Outputs the adjusted
+   cache and the clean book. The old raw cache and raw book stay as pulled and
+   built.
+5. **`era2_repro_check.py`** (new): rebuild the raw book from `data/cache_era2`
+   with the pinned universe into a temporary file and compare md5 with
+   `data/fade_book_era2.csv` (byte-identical = REPRODUCES, exit 0). This is the
+   same guard as `era_repro_check.py`.
+6. **Unchanged guards:** `corporate_action_audit.py --guard`,
+   `paper_data_check.py`, `era_cache_audit.py` (old era untouched), and
+   `python3 run_checks.py` must still pass. Add the new audit scripts to the
+   check suite only after they exist and pass; update `doc_check.py` counts in
+   the same commit that adds them.
+
+## 5. Pre-registered evaluation rule (fixed 2026-12-22)
+
+The rule, filters, thresholds, top-20 RVOL screen, 09:35 entry, close exit,
+$10,000 notional, 2.86 bps floor and 18 bps stress cost are the book's,
+unchanged. No bucket, band, side filter or outlier rule is added. The book is
+built with `fade_book_ext.build` on the clean adjusted cache.
+
+**Eligible sessions.** A session is in the primary sample only when (a) the
+reference symbol has 78 RTH bars (a full session) and (b) it is not a declared
+1 pm early close. Declared early closes in the blocks (Section 2) are marked and
+excluded from new entries, as `docs/PREREG_GE6.md` §7 declares; the 5-minute
+tape may carry 78 bars on an early close, so the exchange calendar, not a bar
+count, marks them. Every excluded session and its row count is listed. A
+sensitivity with all rows (including early closes and any short-bar session) is
+printed beside the primary, labelled descriptive.
+
+**Primary verdict (Block A clean, eligible):** session-clustered 95% interval
+on mean gross P&L per trade, 10,000 draws, seed 20261128 (the same interval and
+seed as the first era report):
+
+- lower bound > 0 → **REPLICATES**;
+- upper bound < 0 → **REFUTES**;
+- otherwise → **NO REPLICATION, NO REFUTATION**.
+
+**Extension (Block B clean, eligible):** the same rule, reported separately as
+an independent older block. The pooled A+B sample is reported beside with its
+own interval and the same labels, for information only: if A and B disagree,
+both stand and the pooled label does not replace them. No block is dropped
+after its result is seen.
+
+**Reported with each sample:** trades, sessions, mean gross, 95% CI, win, total
+on $10k, net at 2.86 bps and at 18 bps, LONG and SHORT split with the same
+statistics, mean minus the in-sample book with a clustered difference CI, gap
+bands (3–6, 6–10, 10–15, ≥15%) and monthly breakdown as description only, top
+10 trades, and the event rows exposed to any corporate action or boundary name.
+The LONG / SHORT split is the pre-registered diagnostic question (does LONG
+replicate while SHORT stays negative?) and is secondary; it does not flip the
+primary label.
+
+**What is not done:** no re-cut after seeing a block; no combining with the
+forward log into one gate; no change to `docs/PREREG_GE6.md`, G2, F3, the
+forward log, the era book or the ledger. Same rule on a new older sample is not
+a new rule; if the owner counts a new sample under the trial-accounting
+proposal, that is the owner's decision — this plan edits no ledger row.
+
+## 6. Blocker and timing
+
+- **Blocker now:** bare `POLYGON_API_KEY`. The saved secret is link-shaped; the
+  preflight exits 3 and fetches nothing. T1 quotes remain blocked separately
+  (no quotes entitlement) and are not needed here.
+- **After the key is saved:** smoke test 3 symbols (about 1 minute), then Block A
+  in the background with a log (3.5–5 hours at 5/min, resumable); audit, clean,
+  build and report (under an hour of local work: audits seconds, clean rebuild
+  and book ~3 minutes each). Only then Block B (another 3.5–5 hours) and the
+  same steps. The earliest result for Block A is the same day the key works;
+  both blocks need about one day of fetching.
+- **If the plan serves less than two years:** the probe date becomes the Block B
+  start and the plan records the shorter window; nothing is inferred beyond
+  the served dates.
