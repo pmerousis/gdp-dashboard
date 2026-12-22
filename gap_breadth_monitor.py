@@ -31,6 +31,15 @@ PRE-REGISTRATION (written 2026-12-22, before the first run):
     top-20 candidate directional share and gap SD at the book end. All equal
     -> PASS (exit 0); any difference -> FAIL (exit 1); missing input -> exit 2.
 
+Rule amendment (labelled, 2026-12-22, before the first check run): the rule
+above compared the forward trailing value with the published 15-session value
+unconditionally. When the forward book grows past 2026-12-18 the trailing window
+changes, so the forward comparison is now made only while the forward session
+count equals the published one (15 sessions). With more sessions the forward
+value is printed as extended and is not compared. Book, era and top-20 (fixed
+samples) are always compared, and the 15-session state gives the same output as
+the first run. This lets the monitor be a refresh and `run_checks.py` step.
+
 Outputs: data/gap_breadth_monitor.csv, data/gap_breadth_monitor.txt; copy in
 logs/gap_breadth_monitor_1222.log.
 """
@@ -140,7 +149,8 @@ def main() -> int:
         say(f"  breadth {last['breadth']:.3f}, trailing-{int(last['n_t60'])} mean "
             f"{last['breadth_t60']:.3f}; signed share {last['signed_share']:+.3f}, "
             f"trailing mean {last['signed_t60']:+.3f}")
-        checks.append((name, float(last["breadth_t60"]), float(last["signed_t60"]), 3))
+        if name != "forward":
+            checks.append((name, float(last["breadth_t60"]), float(last["signed_t60"]), 3))
     if not rk.empty:
         last = rk.iloc[-1]
         say(f"\n[top-20 candidates, book] {len(rk)} sessions, last {last['session']} "
@@ -157,9 +167,8 @@ def main() -> int:
     m = re.search(r"monitor era: trailing 60 sessions mean breadth ([0-9.]+), signed share ([+-][0-9.]+)", p3)
     if m:
         mon["era"] = (float(m.group(1)), float(m.group(2)))
-    m = re.search(r"monitor forward: only \d+ sessions \(< 60\); mean breadth ([0-9.]+), signed share ([+-][0-9.]+)", p3)
-    if m:
-        mon["forward"] = (float(m.group(1)), float(m.group(2)))
+    m = re.search(r"monitor forward: only (\d+) sessions \(< 60\); mean breadth ([0-9.]+), signed share ([+-][0-9.]+)", p3)
+    fwd_pub = (int(m.group(1)), float(m.group(2)), float(m.group(3))) if m else None
     m = re.search(r"trailing 60 sessions mean directional share ([0-9.]+), gap SD ([0-9.]+)pp", p3)
     top20_pub = (float(m.group(1)), float(m.group(2))) if m else None
 
@@ -175,6 +184,26 @@ def main() -> int:
             f"{'MATCH' if ok else 'DIFFER'}")
         if not ok:
             bad.append(f"{name}: series {b:.3f}/{s:+.3f} != published {pb:.3f}/{ps:+.3f}")
+    n_fwd = len(samples["forward"])
+    fwd_last = samples["forward"].iloc[-1]
+    if fwd_pub is None:
+        bad.append("forward published monitor line not found")
+    else:
+        pn, pb, ps = fwd_pub
+        if n_fwd == pn:
+            ok = (round(float(fwd_last["breadth_t60"]), 3) == round(pb, 3)
+                  and round(float(fwd_last["signed_t60"]), 3) == round(ps, 3))
+            say(f"  forward series {fwd_last['breadth_t60']:.3f}/{fwd_last['signed_t60']:+.3f}  "
+                f"published ({pn} sessions) {pb:.3f}/{ps:+.3f}  {'MATCH' if ok else 'DIFFER'}")
+            if not ok:
+                bad.append(f"forward: series {float(fwd_last['breadth_t60']):.3f}/"
+                           f"{float(fwd_last['signed_t60']):+.3f} != published {pb:.3f}/{ps:+.3f}")
+        elif n_fwd > pn:
+            say(f"  forward extended {fwd_last['breadth_t60']:.3f}/{fwd_last['signed_t60']:+.3f} "
+                f"over {n_fwd} sessions (published value was {pn} sessions; not compared - "
+                "monitor only)")
+        else:
+            bad.append(f"forward series has {n_fwd} sessions, fewer than the published {pn}")
     if top20_pub is None or rk.empty:
         bad.append("top-20 candidate monitor line or series missing")
     else:

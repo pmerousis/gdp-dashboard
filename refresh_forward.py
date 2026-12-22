@@ -17,9 +17,9 @@ never pulled. Pass --end to set it yourself.
 
 Checks at the end: corporate_action_audit --guard, paper_data_check,
 fwd_log_check, early_close_check, panel_date_check, era_cache_audit,
-forward_repro_check, progress_check, ledger_check. Each is printed with its
-exit code; the first nonzero code is the command's exit code. The same set
-(plus selfchecks) is available as `python3 run_checks.py`.
+forward_repro_check, gap_breadth_monitor, progress_check, ledger_check. Each
+is printed with its exit code; the first nonzero code is the command's exit
+code. The same set (plus selfchecks) is available as `python3 run_checks.py`.
 
 Usage:
     python3 refresh_forward.py                 # fetch, rebuild, check
@@ -106,6 +106,7 @@ def main(argv: list[str] | None = None) -> int:
         ("panel_date_check", [py, "panel_date_check.py"]),
         ("era_cache_audit", [py, "era_cache_audit.py"]),
         ("forward_repro_check", [py, "forward_repro_check.py"]),
+        ("gap_breadth_monitor", [py, "gap_breadth_monitor.py"]),
         ("progress_check", [py, "progress_check.py"]),
         ("ledger_check", [py, "ledger_check.py"]),
     ]

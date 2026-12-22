@@ -19,6 +19,7 @@ Decision rule, written before the first run (2026-12-22):
     progress_check.py                   progress.html matches stored data
     ledger_check.py                     ledger count and source traceability
     forward_repro_check.py              forward book and ge6 log reproduce
+    gap_breadth_monitor.py              P3 decay monitor series and P3 cross-check
     paper_engine.py --selfcheck         paper engine selfcheck
     f3_isotonic.py --selfcheck          F3 runner selfcheck (reads no log)
     g2_gate.py --selfcheck              G2/kill-switch runner selfcheck
@@ -58,6 +59,7 @@ FAST: list[tuple[str, list[str]]] = [
     ("progress page", ["progress_check.py"]),
     ("trial ledger", ["ledger_check.py"]),
     ("forward reproduce", ["forward_repro_check.py"]),
+    ("P3 gap-breadth monitor", ["gap_breadth_monitor.py"]),
     ("paper engine selfcheck", ["paper_engine.py", "--selfcheck"]),
     ("F3 runner selfcheck", ["f3_isotonic.py", "--selfcheck"]),
     ("G2 runner selfcheck", ["g2_gate.py", "--selfcheck"]),

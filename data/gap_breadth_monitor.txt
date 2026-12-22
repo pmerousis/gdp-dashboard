@@ -16,7 +16,7 @@ trailing window: last up to 60 sessions of each sample; forward has 15 sessions;
 Cross-check against data/gap_breadth_p3.txt (last trailing value):
   book    series 0.682/-0.109  published 0.682/-0.109  MATCH
   era     series 0.764/+0.146  published 0.764/+0.146  MATCH
-  forward series 0.773/+0.062  published 0.773/+0.062  MATCH
+  forward series 0.773/+0.062  published (15 sessions) 0.773/+0.062  MATCH
   top-20  series 0.550/6.52pp  published 0.550/6.52pp  MATCH
 
 VERDICT: PASS - monitor series reproduces every published P3 monitor value. Monitor only: no threshold, no trigger, no sizing rule (P3 verdict: NO SIZING RULE), no book, rule or ledger changed.
