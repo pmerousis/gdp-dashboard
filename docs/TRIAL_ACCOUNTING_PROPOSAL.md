@@ -69,6 +69,11 @@ open question.
 4. If declined for now, the ledger keeps its current state, and the six studies
    stay recorded here as uncounted; the same question will return at the next
    study.
+5. Separately, when the LONG-only forward ≥6% diagnostic pre-registered in
+   `docs/PREREG_LONG_FORWARD.md` reaches its floor (40 LONG trades over 20
+   sessions; 5 LONG trades / 5 sessions at writing, not scored), decide
+   whether it counts as 1. It is not scored yet, so it adds no row here and
+   the ledger stays at its current state.
 
 ## 4. What this document does not do
 

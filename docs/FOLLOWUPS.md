@@ -898,3 +898,19 @@ the saved `POLYGON_API_KEY` is link-shaped, so the preflight stops with exit 3.
 Once a bare key is saved, each block costs about 3.5–5 hours of fetching at
 5 requests/minute (2–3 pages per symbol, resumable), then under an hour of
 local work. No rule, book, forward log, lock or ledger changes.
+
+### 8.9 LONG-only forward ≥6% diagnostic pre-registered (2026-12-22)
+
+`docs/PREREG_LONG_FORWARD.md` fixes a separate diagnostic on the LONG rows of
+`data/ge6_forward_log.csv` (sessions after 2026-11-24, net = gross − 2.86 bps):
+floor ≥ 40 LONG trades over ≥ 20 sessions; session-clustered 95% interval
+(10,000 draws, seed 20261222) entirely above zero → PASS, entirely below zero →
+FAIL, otherwise COLLECTING; rolling 20 LONG trades with PF < 0.8 or mean <
+−1.0% net → WITHDRAWN, taking precedence. Declared early-close rows are
+excluded from the primary sample (none is LONG on 2026-11-27 today). At writing
+the log holds 5 LONG trades over 5 sessions (+0.671% gross, +0.642% net) against
+8 SHORT at −1.180% gross; the floor is not reached and nothing is scored. The
+diagnostic is not yet a script; its runner must lock its first verdict to
+`data/long_gate.txt` when written. It changes neither G2 nor F3, no PREREG_GE6
+rule, book, log or lock, and no ledger row (the owner decides any count under
+`docs/TRIAL_ACCOUNTING_PROPOSAL.md`).

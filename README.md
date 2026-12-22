@@ -43,7 +43,7 @@ trade reproduces to the last digit. The current runbook is `nov_after25.sh`.
 |---|---|
 | `*.py` | The pipeline, studies, audits and checks. `fade_common.py` = shared data access; `fade_book_ext.py` = the book builder; `daily_panel.py` / `november_panels.py` = the panels; `streamlit_app.py` = the dashboard. |
 | `*.sh` | The harvest-then-verify-then-rebuild runbooks (`nov_after.sh` … `nov_after25.sh`). |
-| `docs/` | The design, study, pre-registration and check documents: `PAPERS.md`, `STRATEGY.md`, `REVISION.md`, `FOLLOWUPS.md`, `PAPER_ENGINE.md`, `PREREG_GE6.md`, `LOGIC_AND_FINDINGS.md`, `STRATEGIES_AND_CODE.md`, `DATA_MANIFEST.md`, `PANEL_REVIEW_QULLAMAGGIE.md`, `GATE_DAY_RUNBOOK.md`, `SECOND_ERA_PLAN.md`. |
+| `docs/` | The design, study, pre-registration and check documents: `PAPERS.md`, `STRATEGY.md`, `REVISION.md`, `FOLLOWUPS.md`, `PAPER_ENGINE.md`, `PREREG_GE6.md`, `LOGIC_AND_FINDINGS.md`, `STRATEGIES_AND_CODE.md`, `DATA_MANIFEST.md`, `PANEL_REVIEW_QULLAMAGGIE.md`, `GATE_DAY_RUNBOOK.md`, `SECOND_ERA_PLAN.md`, `PREREG_LONG_FORWARD.md`. |
 | `data/` | The book, the other three books, every study output and report, the panels, `data/backups/` (timestamped pre-change copies) and the raw Polygon caches (`cache_ext/`, `pm_5m/`, `pm_hist/`, `pm_1m/`, …). |
 | `logs/` | Run logs for every harvest, rebuild and panel. |
 
@@ -89,7 +89,14 @@ floor). On 2026-12-22: 13 trades over 9 sessions, kill switch not evaluable,
 gate COLLECTING (exit 3). The first PASS, FAIL or WITHDRAWN is locked to
 `data/g2_gate.txt`; `--selfcheck` passes. The day-by-day procedure, exit codes,
 lock files, early-close guard and data-stall rules are in
-[docs/GATE_DAY_RUNBOOK.md](docs/GATE_DAY_RUNBOOK.md).
+[docs/GATE_DAY_RUNBOOK.md](docs/GATE_DAY_RUNBOOK.md). A separate LONG-only
+forward ≥6% diagnostic is pre-registered in
+[docs/PREREG_LONG_FORWARD.md](docs/PREREG_LONG_FORWARD.md): ≥ 40 LONG trades /
+≥ 20 sessions, floor cost, clustered 95% interval (10,000 draws, seed
+20261222) above zero PASS, below zero FAIL, else COLLECTING; rolling 20 LONG
+trades with PF < 0.8 or mean < −1.0% net WITHDRAWN. At writing it holds 5 LONG
+trades / 5 sessions (+0.671% gross, +0.642% net). It changes neither G2 nor F3
+and adds no ledger row.
 
 **Daily panel is the in-sample snapshot.** `data/daily_panel.csv` (and its
 HTML/TXT) ends 2026-11-24 because `daily_panel.py` reads the in-sample books
