@@ -23,6 +23,11 @@ What can and cannot be answered with this key:
 
 Output: reports/followups.html, data/followups_*.csv, data/may_winners.csv
 Usage:  python3 desk_followups.py
+
+Performance note (2026-12-22): bars5() now caches each symbol's 5-minute JSON
+per process (it was re-read on every call from f5, f7 and f9). No rule, number
+or file format changes; the HTML and every CSV must stay byte-identical to the
+pre-change run (checked by md5 before and after).
 """
 from __future__ import annotations
 
@@ -120,8 +125,13 @@ def daily(symbol: str) -> dict[date, tuple]:
     return out
 
 
+_BARS5: dict[str, dict[date, dict[dtime, tuple]]] = {}
+
+
 def bars5(symbol: str) -> dict[date, dict[dtime, tuple]]:
-    """5-minute OHLCV by session, book cache plus forward cache."""
+    """5-minute OHLCV by session, book cache plus forward cache (cached per process)."""
+    if symbol in _BARS5:
+        return _BARS5[symbol]
     out: dict[date, dict[dtime, tuple]] = defaultdict(dict)
     for base in (PM5, PM_FWD5):
         path = base / f"{symbol}.json"
@@ -131,6 +141,7 @@ def bars5(symbol: str) -> dict[date, dict[dtime, tuple]]:
         for b in d.get("bars") or []:
             ts = epoch(b["t"]).astimezone(NY)
             out[ts.date()][ts.time()] = (b["o"], b["h"], b["l"], b["c"], b["v"] or 0.0)
+    _BARS5[symbol] = out
     return out
 
 
