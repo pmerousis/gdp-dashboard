@@ -807,3 +807,33 @@ and changes no booked row. **The 2026-01-20 merge boundary is clean for the era
 book: it touches neither the top-20 pick nor any booked trade.** The 12 names'
 corrected gaps are all between −2.7% and +0.3%, which is what the raw tape says
 once the adjustment is removed.
+
+### 8.5 A clean adjusted era cache and era book (2026-12-22)
+
+**Scripts:** `era_clean_rebuild.py` (pre-registered 2026-12-22; first run FAIL
+on a summary helper, kept in `logs/era_clean_rebuild_1222_firstrun.log`;
+corrected run **PASS**, exit 0) and `era_repro_check.py` (**REPRODUCES**, exit
+0; about 2.5 min; a `run_checks.py --heavy` step). **Outputs:**
+`data/cache_oos_adj/`, `data/fade_book_oos_clean.csv`,
+`data/era_clean_rebuild.txt`, `logs/era_clean_rebuild_1222.log`,
+`logs/era_repro_check_1222.log`. No old cache, book, rule, threshold or ledger
+is edited.
+
+`fade_oos_pull.py --run` now pins the universe to `data/sp500_symbols.csv`, as
+`forward_cache.py` already did. With that pin the committed era book reproduces
+byte for byte (148 trades, md5 `1f5198605c071a1a0f34e62bc96045f1`).
+
+`era_clean_rebuild.py` applies the adjustment found by the audit: for the 12
+mismatch names, each era date's raw OHLC is multiplied by `data/cache close /
+cache_oos close` on the 1d row and on every 5m bar of that date; other files
+are copied byte for byte. The adjusted closes match `data/cache` exactly (max
+deviation 0.00000) and no persistent >5% ratio step remains. On the adjusted
+cache the clean book has 146 trades / 59 sessions, mean −0.188% gross (95% CI
+[−0.912, +0.603], win 51.4%, total −27.49pp), LONG 61 at +0.369%, SHORT 85 at
+−0.588%. The two exposed rows disappear (only in old: BDX 2026-02-10, BKNG
+2026-04-06; none enters); four shared rows change their gap by ≤0.11 pp (FDX
+2026-03-20, HON 2026-04-23, APH 2026-04-29, BKNG 2026-04-29) with no side, pnl
+or RVOL change. Clean pooled book+era: 490 trades / 173 sessions, +0.236%
+[−0.181, +0.654]. This matches the §8.3 sensitivity to the third decimal; the
+era verdict (no replication, no refutation) does not change. The clean book is
+a new file; the old era book stays the record.

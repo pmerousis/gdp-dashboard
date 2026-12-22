@@ -24,8 +24,9 @@ Decision rule, written before the first run (2026-12-22):
     paper_engine.py --selfcheck         paper engine selfcheck
     f3_isotonic.py --selfcheck          F3 runner selfcheck (reads no log)
     g2_gate.py --selfcheck              G2/kill-switch runner selfcheck
-  Heavy suite (--heavy): the fast suite plus the two slow checks
-    repro_check.py                      rebuilds the 344-trade book (~5 min)
+  Heavy suite (--heavy): the fast suite plus the three slow checks
+    repro_check.py                      rebuilds the 344-trade book (~8 min)
+    era_repro_check.py                  rebuilds the 148-trade era book (~2.5 min)
     gap_inputs_probe_selfcheck.py       quote/era probe selfcheck (~160 s)
   Each check is expected to exit 0; the table marks it PASS or FAIL with its
   exit code. Any nonzero check -> exit 1, with every failing name listed.
@@ -44,8 +45,8 @@ Decision rule, written before the first run (2026-12-22):
 
 Usage:
     python3 run_checks.py            # fast suite (15 checks)
-    python3 run_checks.py --heavy    # fast suite + the 2 slow checks
-    python3 run_checks.py --list     # print the 17 checks and exit
+    python3 run_checks.py --heavy    # fast suite + the 3 slow checks
+    python3 run_checks.py --list     # print the 18 checks and exit
     python3 run_checks.py --only repro_check.py
     python3 run_checks.py --only "doc claims,ledger_check.py"
 """
@@ -79,6 +80,7 @@ FAST: list[tuple[str, list[str]]] = [
 ]
 HEAVY: list[tuple[str, list[str]]] = [
     ("book rebuild (slow)", ["repro_check.py"]),
+    ("era book reproduce (slow)", ["era_repro_check.py"]),
     ("inputs probe selfcheck", ["gap_inputs_probe_selfcheck.py"]),
 ]
 

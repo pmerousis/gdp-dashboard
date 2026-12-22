@@ -1,0 +1,32 @@
+Clean adjusted era rebuild (pre-registered 2026-12-22)
+era window 2026-01-20 .. 2026-04-30; old book 148 trades; new cache data/cache_oos_adj; new book data/fade_book_oos_clean.csv
+
+mismatch names (12): APH, BDX, BKNG, BNY, CRWD, CVNA, DD, FDX, HON, KLAC, MNST, SPGI
+adjusted files: 1003; missing ratio dates: 0
+clean-cache check: max |adjusted/cache - 1| = 0.00000; worst names: MNST 0.00000, HON 0.00000, CVNA 0.00000
+persistent >5% ratio steps inside the era after adjustment: 0
+
+clean book: 146 trades over 59 sessions, 109 symbols
+
+differences vs old era book (keyed on session, symbol):
+  only in old book (2): 2026-02-10 BDX, 2026-04-06 BKNG
+  only in clean book (0): none
+  shared rows with gap change > 0.01 pp (4):
+    2026-03-20 FDX   gap    +6.94% ->    +6.87%
+    2026-04-23 HON   gap    -5.44% ->    -5.52%
+    2026-04-29 APH   gap    +7.06% ->    +7.17%
+    2026-04-29 BKNG  gap    -5.04% ->    -5.10%
+  shared rows with side / pnl / rvol change (0):
+
+summaries (gross, session-clustered 95% CI, 10,000 draws, seed 20261128):
+  old era                    n=148 sessions= 60 mean -0.138%  95% CI [-0.864, +0.658]  win 52.0%  total -20.43pp
+  clean era                  n=146 sessions= 59 mean -0.188%  95% CI [-0.912, +0.603]  win 51.4%  total -27.49pp
+  in-sample book             n=344 sessions=114 mean +0.416%  95% CI [-0.078, +0.902]  win 54.1%  total +143.06pp
+  old pooled book+era        n=492 sessions=174 mean +0.249%  95% CI [-0.169, +0.668]  win 53.5%  total +122.63pp
+  clean pooled book+era      n=490 sessions=173 mean +0.236%  95% CI [-0.181, +0.654]  win 53.3%  total +115.58pp
+  clean era LONG:
+    LONG                     n= 61 sessions= 35 mean +0.369%  95% CI [-0.820, +1.691]  win 52.5%  total +22.49pp
+  clean era SHORT:
+    SHORT                    n= 85 sessions= 43 mean -0.588%  95% CI [-1.404, +0.276]  win 50.6%  total -49.98pp
+
+VERDICT: PASS - adjusted cache is within 1% of data/cache on every era date with 0 persistent >5% ratio steps, and the clean book builds (146 trades). The old era book and cache are unchanged; the clean book is a new file. Differences above are descriptive and no verdict on replication is given here.

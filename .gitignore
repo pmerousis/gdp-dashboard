@@ -167,6 +167,7 @@ cython_debug/
 /data/cache_ext/
 /data/cache_fwd/
 /data/cache_oos/
+/data/cache_oos_adj/
 /data/panel/
 /data/pm_*/
 /data/backups/

@@ -23,6 +23,10 @@ Conventions are the book's, not new ones:
     data/cache_oos/1d_{SYM}.json  Yahoo daily before the era start, plus daily
                                   bars summed from the era's own 5-minute bars
 
+The universe for --run is pinned to `data/sp500_symbols.csv`, as in
+`forward_cache.py` and the reproduction checks. `era_repro_check.py` checks
+that the pinned rebuild is byte-identical to the committed era book.
+
 The last point is the same 0.5-0.75x volume-scale trap `fade_book_ext.py`
 documents: `filter_research.symbol_panel` divides the 09:30 bar's volume by a
 14-day mean of *daily* volume, so daily volume inside the window must come from
@@ -224,11 +228,16 @@ def build() -> int:
 # 3. The book, on the era, through the unchanged pipeline
 # --------------------------------------------------------------------------- #
 def run() -> int:
+    import pandas as pd
+    import entry_cost
     import fade_book_ext as fbe
+    import top_volume as tv
 
     if not CACHE_OOS.exists() or not any(CACHE_OOS.glob("5m_*.json")):
         print("data/cache_oos is empty; run: python3 fade_oos_pull.py --build")
         return 1
+    snap = pd.read_csv(tv.FALLBACK_LIST).fillna("").to_dict("records")
+    entry_cost.load_universe = lambda path=None: snap
     fbe.EXT = CACHE_OOS
     return fbe.build(None, str(OOS_BOOK))
 
