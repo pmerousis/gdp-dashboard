@@ -115,8 +115,8 @@ total (P4 of `docs/TRIAL_LEDGER_POLICY.md`) and traces each ledger row's source 
 cache faults, era audit, forward rebuild and early-close checks, P3 monitor,
 page, ledger and the runners' selfchecks) and prints one PASS/FAIL line each;
 `--heavy` adds `repro_check.py` and `gap_inputs_probe_selfcheck.py`.
-`refresh_forward.py` now also runs `paper_data_check.py`, `era_cache_audit.py`,
-`forward_repro_check.py` and `gap_breadth_monitor.py` in its checks step.
+`refresh_forward.py` runs 10 of those 14 checks at the end (all except
+`paper_5m_check.py` and the three selfchecks).
 `python3 f3_isotonic.py` runs the one-shot F3 test of `docs/PREREG_GE6.md` §4 once
 the forward ≥6% log (`data/ge6_forward_log.csv`, the sample §4/§6 name) reaches the
 G2 sample floor (40 trades over 20 sessions); before that it prints NOT RUNNABLE and
@@ -129,9 +129,13 @@ rebuilds `data/fade_book_fwd.csv` from `data/cache_fwd` with the pinned universe
 the forward book. It reproduces: 36 trades, md5 `c4cb55001d9511902f6157afc87fe937`,
 13 log rows, exit 0. `python3 refresh_forward.py` runs the daily refresh in one
 command — fetch (unless `--no-fetch`), cache build, book, follow-ups, progress
-page, then the checks listed above and `fwd_log_check`, `progress_check` and
-`ledger_check`. On 2026-12-19
-the `--no-fetch` run passed every step and changed no data file. `desk_followups.py`
+page, then 10 checks: `corporate_action_audit.py --guard`, `paper_data_check.py`,
+`fwd_log_check.py`, `early_close_check.py`, `panel_date_check.py`,
+`era_cache_audit.py`, `forward_repro_check.py`, `gap_breadth_monitor.py`,
+`progress_check.py` and `ledger_check.py`. On 2026-12-19
+the `--no-fetch` run passed every step and changed no data file. On 2026-12-22
+it passed every step and all 10 checks in 141 s, rewriting only the
+`reports/progress.html` timestamp. `desk_followups.py`
 now caches each symbol's 5-minute bars per process: all its outputs are
 byte-identical (md5 checked) and the run took 62 s against 101 s on 2026-12-22.
 If a fetch is
