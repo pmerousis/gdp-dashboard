@@ -43,7 +43,7 @@ trade reproduces to the last digit. The current runbook is `nov_after25.sh`.
 |---|---|
 | `*.py` | The pipeline, studies, audits and checks. `fade_common.py` = shared data access; `fade_book_ext.py` = the book builder; `daily_panel.py` / `november_panels.py` = the panels; `streamlit_app.py` = the dashboard. |
 | `*.sh` | The harvest-then-verify-then-rebuild runbooks (`nov_after.sh` … `nov_after25.sh`). |
-| `docs/` | The design, study, pre-registration and check documents: `PAPERS.md`, `STRATEGY.md`, `REVISION.md`, `FOLLOWUPS.md`, `PAPER_ENGINE.md`, `PREREG_GE6.md`, `LOGIC_AND_FINDINGS.md`, `STRATEGIES_AND_CODE.md`, `DATA_MANIFEST.md`, `PANEL_REVIEW_QULLAMAGGIE.md`. |
+| `docs/` | The design, study, pre-registration and check documents: `PAPERS.md`, `STRATEGY.md`, `REVISION.md`, `FOLLOWUPS.md`, `PAPER_ENGINE.md`, `PREREG_GE6.md`, `LOGIC_AND_FINDINGS.md`, `STRATEGIES_AND_CODE.md`, `DATA_MANIFEST.md`, `PANEL_REVIEW_QULLAMAGGIE.md`, `GATE_DAY_RUNBOOK.md`. |
 | `data/` | The book, the other three books, every study output and report, the panels, `data/backups/` (timestamped pre-change copies) and the raw Polygon caches (`cache_ext/`, `pm_5m/`, `pm_hist/`, `pm_1m/`, …). |
 | `logs/` | Run logs for every harvest, rebuild and panel. |
 
@@ -87,7 +87,9 @@ or mean < −1.0% net at the floor), then the 40-trade / 20-session gate with a
 session-clustered 95% interval (10,000 draws, seed 20261222, fixed before the
 floor). On 2026-12-22: 13 trades over 9 sessions, kill switch not evaluable,
 gate COLLECTING (exit 3). The first PASS, FAIL or WITHDRAWN is locked to
-`data/g2_gate.txt`; `--selfcheck` passes.
+`data/g2_gate.txt`; `--selfcheck` passes. The day-by-day procedure, exit codes,
+lock files, early-close guard and data-stall rules are in
+[docs/GATE_DAY_RUNBOOK.md](docs/GATE_DAY_RUNBOOK.md).
 
 **Daily panel is the in-sample snapshot.** `data/daily_panel.csv` (and its
 HTML/TXT) ends 2026-11-24 because `daily_panel.py` reads the in-sample books
@@ -120,7 +122,7 @@ PASS/FAIL line each; `--heavy` adds `repro_check.py`, `era_repro_check.py` and
 `paper_5m_check.py`, `doc_check.py`, `paper_engine.py`, `f3_isotonic.py` and
 `g2_gate.py`). `python3 run_checks.py --list` prints all 18 checks, and
 `--only NAME` (a script name or check label) runs only the named checks, so
-the two slow checks can run inside the command time limit. `doc_check.py`
+the slow checks can run inside the command time limit. `doc_check.py`
 verifies these counts and lists against the code.
 `python3 f3_isotonic.py` runs the one-shot F3 test of `docs/PREREG_GE6.md` §4 once
 the forward ≥6% log (`data/ge6_forward_log.csv`, the sample §4/§6 name) reaches the

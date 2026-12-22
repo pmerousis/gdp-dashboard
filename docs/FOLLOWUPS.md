@@ -837,3 +837,13 @@ or RVOL change. Clean pooled book+era: 490 trades / 173 sessions, +0.236%
 [−0.181, +0.654]. This matches the §8.3 sensitivity to the third decimal; the
 era verdict (no replication, no refutation) does not change. The clean book is
 a new file; the old era book stays the record.
+
+### 8.6 Gate-day runbook (2026-12-22)
+
+`docs/GATE_DAY_RUNBOOK.md` is the day-by-day procedure for one forward session:
+the refresh order, the G2 / kill-switch / F3 commands and exit codes, the two
+lock files (`data/g2_gate.txt`, `data/f3_isotonic.txt`) and the no-second-look
+rules, the early-close guard for 2026-12-24, and the data-stall rules (no key
+preflight exit 3, an in-progress session never pulled, no hand edits). It
+changes no rule, threshold, book, log or ledger; it only puts the existing
+rules of `docs/PREREG_GE6.md` §§3, 4, 5, 7 in one place.

@@ -1,0 +1,205 @@
+# Gate-day runbook
+
+**Written:** 2026-12-22 (documentation only; it changes no rule, threshold, book,
+log or ledger). **Binding rules:** `docs/PREREG_GE6.md` §3 (G2 gate), §4 (F3
+one-shot test), §5 (kill switch), §7 (session calendar). **State at writing:**
+forward data to 2026-12-18; forward book 36 trades / 15 sessions; ≥6% forward
+log 13 trades / 9 sessions at −0.497% net; G2 `COLLECTING` (exit 3, 13/40
+trades, 9/20 sessions); kill switch not evaluable (13 < 20 trades); F3 NOT
+RUNNABLE (guard needs 40 trades / 20 sessions); neither lock file
+(`data/g2_gate.txt`, `data/f3_isotonic.txt`) exists.
+
+The runbook is the day-by-day procedure for one forward session. The rules are
+not changed here, and the runbook does not add a new way to score them.
+
+## 1. Normal day, in order
+
+Run all commands from the repository root.
+
+1. **Refresh the forward record.**
+   - Key usable: `python3 refresh_forward.py --end YYYY-MM-DD`
+   - Key missing or link-shaped (current state): `python3 refresh_forward.py --no-fetch`
+   - The fetch window always starts 2026-11-25; the end date is exclusive.
+   - Without `--end`, the end date is today (UTC) plus one day only when the
+     UTC hour is 22 or later, otherwise today. So an in-progress session is
+     never pulled. On 2026-12-22 the saved secret is link-shaped (142 chars):
+     `--no-fetch` rebuilds from the cache and runs the checks. To fetch, the
+     owner must save the bare key in Settings → Project settings → Secrets as
+     `POLYGON_API_KEY`. The preflight never prints the key.
+   - This one command does fetch (if requested) → `forward_cache.py --build` →
+     `forward_cache.py --run` → `desk_followups.py` → `progress_page.py` →
+     10 checks: `corporate_action_audit.py --guard`, `paper_data_check.py`,
+     `fwd_log_check.py`, `early_close_check.py`, `panel_date_check.py`,
+     `era_cache_audit.py`, `forward_repro_check.py`,
+     `gap_breadth_monitor.py`, `progress_check.py`, `ledger_check.py`.
+   - It stops at the first failed step and returns that step's exit code. If
+     the fetch preflight fails, it returns 3 and starts nothing.
+
+2. **Run the G2 gate and kill switch.**
+   `python3 g2_gate.py`
+   It reads `data/ge6_forward_log.csv`, checks net = gross − 2.86 bps, then
+   evaluates the §5 kill switch and the §3 gate, in that order. The kill
+   switch takes precedence over the gate.
+
+3. **Run the F3 test.**
+   `python3 f3_isotonic.py`
+   Before the guard (40 trades over 20 sessions) it prints NOT RUNNABLE and
+   exits 3. It computes and locks nothing before the guard.
+
+4. **Optional full check suite.** `python3 run_checks.py` runs the 15 fast
+   checks (about 50 s). `--only NAME` runs one check; `--list` prints all 18
+   (15 fast plus 3 slow: `repro_check.py`, `era_repro_check.py`,
+   `gap_inputs_probe_selfcheck.py`). The fast suite does not run the live gate
+   or F3; it runs their `--selfcheck` only.
+
+5. **Record.** Report the last session in `data/fade_book_fwd.csv` and
+   `data/ge6_forward_log.csv`, the G2 verdict and progress, the kill-switch
+   reading, the F3 state, and any failed check with its exit code and log.
+
+## 2. G2 gate, kill switch and F3: decisions and exit codes
+
+| script | state | exit | file written | meaning |
+|---|---|---|---|---|
+| `g2_gate.py` | PASS | 0 | `data/g2_gate.txt` (locked) | ≥ 40 trades and ≥ 20 sessions, session-clustered 95% interval on net per trade entirely above zero → promote the ≥6% cell to the primary forward book |
+| | FAIL or WITHDRAWN | 1 | `data/g2_gate.txt` (locked) | interval entirely below zero, or a §5 kill-switch window fired |
+| | input missing | 2 | none | `data/ge6_forward_log.csv` missing |
+| | COLLECTING | 3 | `logs/g2_gate_1222.log` only | floor not met, or interval spans zero; nothing locked, no interval computed before the floor |
+| | lock exists | 3 | none | a decision is already locked |
+| `f3_isotonic.py` | scored PASS | 0 | `data/f3_isotonic.txt` (locked) | both cells' p-values < 0.05 (two-sided 5%) |
+| | scored FAIL or INCONCLUSIVE | 1 | `data/f3_isotonic.txt` (locked) | FAIL: either cell interval entirely below zero; INCONCLUSIVE otherwise |
+| | input missing | 2 | none | log missing |
+| | NOT RUNNABLE or locked | 3 | none | guard not met (fewer than 40 trades or 20 sessions), or `data/f3_isotonic.txt` exists |
+
+- **G2 seed and draws (fixed before the floor):** session-clustered bootstrap,
+  sessions resampled with replacement, 10,000 draws, seed 20261222; each draw
+  is the mean net per trade over the drawn sessions' trades; 95% interval =
+  2.5% and 97.5% percentiles.
+- **Kill-switch timing:** the switch is evaluated on every rolling window of
+  20 consecutive trades in log order (session, then symbol as in the file),
+  and it becomes evaluable at the 20th row of the ≥6% log. It does not need
+  the 40/20 gate floor. It is checked on every `g2_gate.py` run, after each
+  refresh, before the gate. Trigger: any window with profit factor < 0.8 OR
+  mean < −1.0% per trade at the floor cost (net) → WITHDRAWN. It fires once
+  and locks `data/g2_gate.txt`.
+- **F3 seed and draws:** session-clustered bootstrap, 10,000 draws, seed
+  20261202, alpha 0.05; scored once on the ≥6% forward log after the 40/20
+  guard, at ≥6% and ≥10% without re-cutting.
+- **Do not** compute the G2 interval or the F3 score by hand before the gate
+  or guard is met, or with a different seed, draw count, net definition or
+  sample; do not filter the log for a gate reading. `early_close_check.py`
+  prints a sensitivity without the disclosed 2026-11-27 rows; that is a
+  disclosed reading, not the gate and not a filter.
+
+## 3. No second look
+
+- Lock files: `data/g2_gate.txt` (the first G2 PASS, FAIL or WITHDRAWN) and
+  `data/f3_isotonic.txt` (the first scored F3 result). A later run of
+  `g2_gate.py` or `f3_isotonic.py` exits 3 and does not overwrite the file.
+- Do not delete, edit or move a lock file. Do not pass `--overwrite` to get a
+  different reading. `--overwrite` exists only for a labelled data correction;
+  if a data correction happens, keep the old file and the old output, label
+  the correction and say what changed.
+- A COLLECTING run writes only `logs/g2_gate_1222.log` and locks nothing. Its
+  output is a status, not a result. Do not re-run the bootstrap with another
+  seed or more draws to seek a verdict.
+- A failed check is not cleared by changing a rule, threshold, seed, book,
+  log, rank or ledger. Fix only a code or parser fault, label the fix and keep
+  the first-run output; then rerun the same check.
+- Every result is reported against the rule as pre-registered, including a
+  FAIL, WITHDRAWN or INCONCLUSIVE.
+
+## 4. Declared early close: 2026-12-24
+
+- Declared 1 pm early closes: 2026-11-27 (disclosed inside the forward data)
+  and **2026-12-24** (Christmas Eve; next one). 2026-07-03 was a full closure.
+- Rule §7: on a declared early close **no new entries for either book**, and
+  the session is marked on the panels.
+- `early_close_check.py` is the guard and a `refresh_forward.py` step. It exits
+  1 (FLAGGED) if a declared early-close date on or after 2026-12-24 holds any
+  row in `data/fade_book_fwd.csv` or `data/ge6_forward_log.csv`; it exits 0
+  (CLEAR) otherwise. On 2026-12-22 it is CLEAR: 2026-12-24 is not yet in the
+  data, and 2026-11-27 holds 7 forward-book rows and 2 ≥6% log rows, which are
+  disclosed and never edited.
+- The 5-minute tape carries a full 78 bars on the early-close dates, so a bar
+  count cannot detect an early close. The exchange calendar in
+  `early_close_check.py` is the guard.
+- If the check returns FLAGGED: stop; do not promote, log or edit those rows;
+  report the rows; the filter or rule decision for forward early-close
+  sessions is the owner's.
+- A pull through 2026-12-24 still returns the short session's bars. The §7
+  guard above, not the bar count, must keep that session out of any new-entry
+  claim. If the pipeline writes rows there, the check flags it and the rows
+  stay disclosed pending the owner's decision.
+
+## 5. Data stall and missing data
+
+A stall is when the latest session does not reach the stored record. A stall is
+not a reason to change a rule or to type data in by hand.
+
+- **In-progress session:** the default fetch end excludes today until the UTC
+  hour is 22 or later (the US session is closed). Before that, the newest
+  session is absent by design. Do not pass a future `--end`; wait, or run with
+  `--no-fetch`, which rebuilds from the cache and checks only.
+- **Key missing or link-shaped:** preflight exits 3 and fetches nothing. The
+  last good record stays. Use `--no-fetch`. Do not substitute another feed,
+  another symbol source or hand-written rows.
+- **Fetch or a pipeline step fails:** `refresh_forward.py` stops at that step
+  and returns its exit code. Do not install a partial session, do not edit
+  `data/fade_book_fwd.csv` or `data/ge6_forward_log.csv` by hand, and do not
+  run the gate on a half-written book. Rerun the same command when the
+  service is back; the pull rewrites each symbol file from 2026-11-25.
+- **No ≥6% trade in a session:** that session adds no row to the ≥6% log. A
+  ge6 log whose last date is older than the forward book's last date is
+  normal. Freshness is checked by mtime: `fwd_log_check.py` exits 1 (STALE) if
+  `data/ge6_forward_log.csv` is older than `data/fade_book_fwd.csv`, and 0
+  (REBUILT) if not. A STALE log means `desk_followups.py` was not re-run after
+  the last pull: rerun the refresh, do not read the gate off stale rows.
+- **Missing input to a check or runner:** exit 2. Report it; do not create the
+  file by hand.
+- **Extra zero-trade or holiday sessions:** if no session traded, no new rows
+  appear; the state does not change. The gate progress counter stays where it
+  was.
+
+## 6. Exit codes at a glance
+
+| command | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| `refresh_forward.py` | all steps and checks passed | — (first failing step's code is returned) | — | fetch requested but key missing or link-shaped; nothing fetched |
+| `g2_gate.py` | PASS or selfcheck | FAIL, WITHDRAWN or selfcheck fail | log missing | COLLECTING or decision locked |
+| `f3_isotonic.py` | scored PASS or selfcheck | scored FAIL or INCONCLUSIVE, or selfcheck fail | log missing | NOT RUNNABLE (guard) or locked |
+| `early_close_check.py` | CLEAR | FLAGGED (rows from 2026-12-24 onward) | input missing | — |
+| `fwd_log_check.py` | REBUILT | STALE | input missing | — |
+| `panel_date_check.py` | SNAPSHOT | STALE | input missing | — |
+| `forward_repro_check.py` | reproduces (36 trades, md5 `c4cb55001d9511902f6157afc87fe937`, 13 log rows) | differs | rebuild failed | — |
+| `progress_check.py` | figures match | stale figure | input or page missing | — |
+| `ledger_check.py` | ledger matches prose and sources | mismatch or missing source | — | — |
+| `run_checks.py` | all selected checks pass | at least one check failed | script missing or unknown `--only` name | — |
+
+## 7. Files and what must not be touched
+
+- **Locks (one-shot):** `data/g2_gate.txt`, `data/f3_isotonic.txt`.
+- **Status outputs (rewritten by checks):** `data/early_close_check.txt`,
+  `data/panel_date_check.txt`, `data/gap_breadth_monitor.csv`,
+  `data/doc_check.txt`, logs under `logs/`, `reports/progress.html`.
+- **Never edited by hand:** `data/fade_book_ext.csv` (rebuild only through the
+  `nov_after*.sh` contract), `data/fade_book_oos.csv`,
+  `data/fade_book_oos_clean.csv`, `data/fade_book_fwd.csv`,
+  `data/ge6_forward_log.csv`, `data/fade_trial_ledger.csv`, old logs and old
+  results. The forward book and log are written by `forward_cache.py` and
+  `desk_followups.py` only.
+- **Scanner and cost code is frozen:** `relative_volume.py`, `orb_pnl.py`,
+  `filter_research.py`, `entry_cost.py`, `orb_stop.py`, `gap_band_scan.py`.
+- **Ledger edits are the owner's decision;** `ledger_check.py` only checks.
+
+## 8. Day checklist
+
+1. Confirm the date and whether it is a declared early close (2026-12-24 is).
+2. Run `python3 refresh_forward.py --no-fetch` (or with a usable key and
+   `--end`), and read its exit code.
+3. Read the last session and counts of the forward book and ≥6% log.
+4. Run `python3 g2_gate.py` and `python3 f3_isotonic.py`; record state and
+   exit codes. Do not use `--overwrite`.
+5. If any check failed, report it with its log; do not change a rule.
+6. If a lock file was just written, say so and quote the verdict and its rule.
+7. Report in simple words: what was checked, what failed, what was not
+   checked.
