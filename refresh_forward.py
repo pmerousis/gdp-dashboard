@@ -15,11 +15,12 @@ exclusive: by default it is today (UTC) plus one day when the UTC hour is 22 or
 later (the US session is closed), otherwise today, so an in-progress session is
 never pulled. Pass --end to set it yourself.
 
-Checks at the end: corporate_action_audit --guard, paper_data_check,
+Checks at the end (10): corporate_action_audit --guard, paper_data_check,
 fwd_log_check, early_close_check, panel_date_check, era_cache_audit,
 forward_repro_check, gap_breadth_monitor, progress_check, ledger_check. Each
 is printed with its exit code; the first nonzero code is the command's exit
-code. The same set (plus selfchecks) is available as `python3 run_checks.py`.
+code. The same 10 checks, plus paper_5m_check.py and the three selfchecks (14
+in all), are available as `python3 run_checks.py`.
 
 Usage:
     python3 refresh_forward.py                 # fetch, rebuild, check

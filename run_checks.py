@@ -8,7 +8,7 @@ book, threshold or ledger; checks that write output files write their own
 (the same files as when run alone).
 
 Decision rule, written before the first run (2026-12-22):
-  Fast suite (default), each run from the repo root with the current Python:
+  Fast suite (default, 14 checks), each run from the repo root with the current Python:
     corporate_action_audit.py --guard   forward tail has no >25% jump
     paper_data_check.py                 daily-cache nine-name fault guard
     paper_5m_check.py                   5-minute feed fault audit
@@ -34,8 +34,8 @@ Decision rule, written before the first run (2026-12-22):
   while a gate is not reached, by design.
 
 Usage:
-    python3 run_checks.py            # fast suite
-    python3 run_checks.py --heavy    # fast suite + repro_check.py
+    python3 run_checks.py            # fast suite (14 checks)
+    python3 run_checks.py --heavy    # fast suite + the 2 slow checks
 """
 
 from __future__ import annotations
