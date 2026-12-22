@@ -38,12 +38,21 @@ Usage:
     python3 fade_oos_pull.py --build                 # cache_oos from the pull
     python3 fade_oos_pull.py --run                   # the fade book on the era
     python3 fade_oos_pull.py --report                # era versus in-sample book
+    python3 fade_oos_pull.py --guard                 # audit cache_oos + daily cache
+
+Guard rule, written 2026-12-22 before the first run: `--guard` runs
+`era_cache_audit.py` and `corporate_action_audit.py --guard` from the repo root
+and prints each exit code. Exit 0 only if both exit 0; exit 1 if either fails;
+exit 2 if a script is missing. Run it after every era pull or `--build`, and
+treat a nonzero exit as a stop: the era cache must hold only the documented
+merge-boundary names, in-era corporate-action steps and exposed rows.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 import time
 from datetime import date, datetime, time as dtime, timedelta
@@ -355,6 +364,23 @@ def status(start: str = START, end: str = END) -> int:
     return 0
 
 
+def guard() -> int:
+    """Run the two cache audits after an era pull or build (rule in the docstring)."""
+    checks = [("era_cache_audit", ["era_cache_audit.py"]),
+              ("corporate_action_guard", ["corporate_action_audit.py", "--guard"])]
+    missing = [cmd[0] for _, cmd in checks if not (ROOT / cmd[0]).exists()]
+    if missing:
+        print(f"missing script(s): {', '.join(missing)}")
+        return 2
+    first = 0
+    for label, cmd in checks:
+        res = subprocess.run([sys.executable, *cmd], cwd=ROOT)
+        print(f"guard {label}: rc={res.returncode}", flush=True)
+        if res.returncode != 0 and first == 0:
+            first = res.returncode
+    return first
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--start", default=START)
@@ -367,7 +393,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--drop-first", type=int, default=0,
                     help="with --report: skip the era's first N sessions")
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--guard", action="store_true",
+                    help="run era_cache_audit.py and corporate_action_audit.py --guard")
     a = ap.parse_args(argv)
+    if a.guard:
+        return guard()
     if a.status:
         return status(a.start, a.end)
     if a.build:
