@@ -111,12 +111,12 @@ split, P3) and proposes a count for the owner; it also names P5
 `reports/progress.html` with the stored CSVs and exits 1 if any figure is stale.
 `python3 ledger_check.py` checks the trial ledger against the prose that quotes its
 total (P4 of `docs/TRIAL_LEDGER_POLICY.md`) and traces each ledger row's source file.
-`python3 run_checks.py` runs the fast check suite (13 checks: data guards,
-cache faults, era audit, forward rebuild and early-close checks, page, ledger
-and the runners' selfchecks) and prints one PASS/FAIL line each; `--heavy` adds
-`repro_check.py` and `gap_inputs_probe_selfcheck.py`. `refresh_forward.py` now
-also runs `paper_data_check.py`, `era_cache_audit.py` and
-`forward_repro_check.py` in its checks step.
+`python3 run_checks.py` runs the fast check suite (14 checks: data guards,
+cache faults, era audit, forward rebuild and early-close checks, P3 monitor,
+page, ledger and the runners' selfchecks) and prints one PASS/FAIL line each;
+`--heavy` adds `repro_check.py` and `gap_inputs_probe_selfcheck.py`.
+`refresh_forward.py` now also runs `paper_data_check.py`, `era_cache_audit.py`,
+`forward_repro_check.py` and `gap_breadth_monitor.py` in its checks step.
 `python3 f3_isotonic.py` runs the one-shot F3 test of `docs/PREREG_GE6.md` §4 once
 the forward ≥6% log (`data/ge6_forward_log.csv`, the sample §4/§6 name) reaches the
 G2 sample floor (40 trades over 20 sessions); before that it prints NOT RUNNABLE and
@@ -129,8 +129,12 @@ rebuilds `data/fade_book_fwd.csv` from `data/cache_fwd` with the pinned universe
 the forward book. It reproduces: 36 trades, md5 `c4cb55001d9511902f6157afc87fe937`,
 13 log rows, exit 0. `python3 refresh_forward.py` runs the daily refresh in one
 command — fetch (unless `--no-fetch`), cache build, book, follow-ups, progress
-page, then `fwd_log_check`, `progress_check` and `ledger_check`. On 2026-12-19
-the `--no-fetch` run passed every step and changed no data file. If a fetch is
+page, then the checks listed above and `fwd_log_check`, `progress_check` and
+`ledger_check`. On 2026-12-19
+the `--no-fetch` run passed every step and changed no data file. `desk_followups.py`
+now caches each symbol's 5-minute bars per process: all its outputs are
+byte-identical (md5 checked) and the run took 62 s against 101 s on 2026-12-22.
+If a fetch is
 requested, a preflight checks the key's shape before any request and exits 3
 with nothing fetched when the key is missing or link-shaped (it never prints the
 key). On 2026-12-20 the saved secret is link-shaped (142 chars): save the bare
@@ -171,7 +175,10 @@ tercile +0.451% vs rest +0.313%, Spearman rho +0.058). `gap_breadth_monitor.py`
 stores P3's 60-session decay monitor as a per-session series
 (`data/gap_breadth_monitor.csv`): trailing values reproduce the published ones
 (book 0.682, era 0.764, forward 0.773 over 15 sessions, top-20 0.550 / 6.52pp);
-no threshold and no trigger. Headline results:
+no threshold and no trigger. It is a step in `refresh_forward.py` and
+`run_checks.py`; the forward comparison applies while the forward book holds
+15 sessions and becomes an extended reading when the book grows (labelled rule
+amendment in the script). Headline results:
 residual vs conventional reversal not supported (22 monthly periods, both
 negative net), risk direction matches (vol 12.24% vs 16.36%, mean |net beta|
 0.245 vs 0.370), OU screen replication passes (98.68% bridge vs 77.97% random
@@ -180,7 +187,7 @@ fade book's gaps are idiosyncratic with a dynamic beta tilt on SPY gaps.
 
 ## Known artifacts in the data
 
-- **Era cache `data/cache_oos` carries corporate actions (found 2026-12-22).** `era_cache_audit.py` (PASS; first run FAIL on its step-date rule, corrected and kept in `logs/era_cache_audit_1222_firstrun.log`) finds a merge boundary at 2026-01-20 for 12 names (Yahoo-adjusted history vs raw Polygon era bars; none selected on the first era session) and two corporate actions inside the era window: BDX 2026-02-10 (factor 1.272) and BKNG 2026-04-06 (25:1 split). The era book holds two exposed rows, both LONG and both winners: BDX 2026-02-10 gap −19.97%, pnl +2.77%; BKNG 2026-04-06 gap −96.04%, pnl +4.28%. Without them the era is 146 trades / 59 sessions at −0.188% gross (from −0.138%) and pooled book+era is 490 trades at +0.236% (from +0.249%). Old books and results are not edited; see `docs/FOLLOWUPS.md` §8.3 and `data/era_cache_audit.txt`.
+- **Era cache `data/cache_oos` carries corporate actions (found 2026-12-22).** `era_cache_audit.py` (PASS; first run FAIL on its step-date rule, corrected and kept in `logs/era_cache_audit_1222_firstrun.log`) finds a merge boundary at 2026-01-20 for 12 names (Yahoo-adjusted history vs raw Polygon era bars; none selected on the first era session) and two corporate actions inside the era window: BDX 2026-02-10 (factor 1.272) and BKNG 2026-04-06 (25:1 split). The era book holds two exposed rows, both LONG and both winners: BDX 2026-02-10 gap −19.97%, pnl +2.77%; BKNG 2026-04-06 gap −96.04%, pnl +4.28%. Without them the era is 146 trades / 59 sessions at −0.188% gross (from −0.138%) and pooled book+era is 490 trades at +0.236% (from +0.249%). `python3 fade_oos_pull.py --guard` runs that audit and the daily-cache guard after any era pull or build (exit 0 both PASS). The open pool limitation is closed: `era_boundary_pool.py` (PASS) reconstructs the 2026-01-20 top-20 RVOL pick (APP, MS, TPL, EQT, MMM, EXE, SMCI, MU, LITE, NSC, DPZ, INCY, NFLX, MTD, GEV, AMAT, NOW, AMCR, ZTS, FAST), reproduces the five booked rows (AMAT, APP, EQT, MMM, TPL), and shows all 12 mismatch names rank 98th or lower by RVOL, so corrected prior closes change no trade. Old books and results are not edited; see `docs/FOLLOWUPS.md` §8.3–§8.4 and `data/era_cache_audit.txt`, `data/era_boundary_pool.txt`.
 
 - **Daily `cache_ext`/`cache_fwd` price segments (found 2026-12-20).** For nine
   names (APH, CRWD, CVNA, DD, FDX, HON, KLAC, MNST, SPGI) the raw daily bars

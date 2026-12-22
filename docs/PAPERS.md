@@ -214,7 +214,10 @@ SD 6.52pp at the book end. No rule, book, threshold or ledger changed. Sources:
 `data/gap_breadth_monitor.txt`) with P3's own formulas: traded-row breadth and
 signed share for book, era and forward, and the top-20 candidate directional
 share and gap SD where the ranks file covers the session (85 book sessions; no
-ranks file for era or forward). The last trailing values match the published
+ranks file for era or forward). It is a step in `refresh_forward.py` and
+`run_checks.py`; the forward cross-check applies while the forward book holds
+15 sessions and is printed as an extended reading when the book grows (labelled
+amendment in the script, no threshold or trigger). The last trailing values match the published
 P3 monitor to the printed decimal: book 0.682 / −0.109, era 0.764 / +0.146,
 forward (15 sessions) 0.773 / +0.062, top-20 candidates 0.550 / 6.52pp. It has
 no threshold and no trigger; it cannot change a trade.

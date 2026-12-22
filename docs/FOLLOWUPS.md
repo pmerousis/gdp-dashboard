@@ -741,7 +741,7 @@ The audit finds two layers:
    **prior close of the first era session** is affected for these names. None of
    the 12 was selected on 2026-01-20 (the five rows are AMAT, APP, EQT, MMM,
    TPL), so no booked row has a merge-boundary gap. The unselected ranking pool
-   that day is not reconstructed; that limitation stands.
+   that day is not reconstructed here; §8.4 closes that gap.
 2. **In-era steps.** Two corporate actions fall inside the era window:
    **BDX 2026-02-10** (factor 1.272, distribution/other) and **BKNG 2026-04-06**
    (factor 25.0, split-consistent, 25:1). The raw 5m bars are unadjusted, so
@@ -766,4 +766,44 @@ does not move; the two rows are two winners removed from a losing sample, so the
 era is slightly weaker without them. Old books, pages and results are not
 rewritten; `era_cache_audit.py` fails if a new mismatch name, step or exposed row
 appears. Guarding new era-style pulls is covered by the same rules: a new cache
-must pass `corporate_action_audit.py` and this audit.
+must pass `corporate_action_audit.py` and this audit, and `python3
+fade_oos_pull.py --guard` runs both after any pull or build (exit 0 both PASS).
+
+### 8.4 The first-session ranking pool is reconstructed: no boundary trade (2026-12-22)
+
+**Script:** `era_boundary_pool.py` (pre-registered 2026-12-22, before the first
+run; **PASS**, exit 0). **Outputs:** `data/era_boundary_pool.txt`,
+`logs/era_boundary_pool_1222.log`. It closes the open pool limitation of §8.3
+and changes no cache, book, rule, threshold or ledger.
+
+Reading `data/cache_oos` with the pipeline's own `filter_research.symbol_panel`
+and the pinned snapshot universe (503 stocks, 493 panel rows on 2026-01-20) gives
+the top-20 RVOL pick: APP, MS, TPL, EQT, MMM, EXE, SMCI, MU, LITE, NSC, DPZ,
+INCY, NFLX, MTD, GEV, AMAT, NOW, AMCR, ZTS, FAST. The fade filter (non-doji bar,
+body >= 0.25, gap opposed, |gap| >= 3%) on that pick reproduces the five booked
+rows exactly: **AMAT, APP, EQT, MMM, TPL**. The top-20 is ranked by RVOL only
+(volume, not price), so the boundary correction cannot change membership; it can
+only change whether a mismatch name already in the top 20 passes the gap filter.
+No mismatch name is close to the top 20:
+
+| name | RVOL rank | raw gap % | factor | corrected gap % | raw / corrected gap filter |
+|---|---:|---:|---:|---:|---|
+| APH | 303 | +95.09 | 2.000 | −2.45 | no / no |
+| BDX | 405 | +25.77 | 1.272 | −1.13 | yes / no |
+| BKNG | 489 | +2349.26 | 25.000 | −2.03 | no / no |
+| BNY | 493 | −91.62 | 0.085 | −1.18 | no / no |
+| CRWD | 470 | +290.43 | 4.000 | −2.39 | no / no |
+| CVNA | 487 | +389.51 | 5.000 | −2.10 | no / no |
+| DD | 98 | −67.12 | 0.333 | −1.34 | no / no |
+| FDX | 307 | +22.89 | 1.241 | −0.97 | no / no |
+| HON | 136 | −5.82 | 0.953 | −1.23 | no / no |
+| KLAC | 488 | +872.94 | 10.000 | −2.71 | no / no |
+| MNST | 461 | +100.56 | 2.000 | +0.28 | yes / no |
+| SPGI | 231 | +4.15 | 1.057 | −1.47 | no / no |
+
+Corrected prior close = Yahoo prior close × factor. The correction changes the
+gap filter for two names outside the top 20 (BDX, MNST; neither was a trade)
+and changes no booked row. **The 2026-01-20 merge boundary is clean for the era
+book: it touches neither the top-20 pick nor any booked trade.** The 12 names'
+corrected gaps are all between −2.7% and +0.3%, which is what the raw tape says
+once the adjustment is removed.
