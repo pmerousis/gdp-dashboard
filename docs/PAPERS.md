@@ -187,7 +187,7 @@ We are, without ever having said so, **long gap dispersion and short systematic 
 - Paper 2 gives a plausible multi-year erosion path for the long leg: homogenisation
   compresses the dispersion our edge feeds on.
 
-**P3, still open, pre-registered design (not run).** Per session compute gap breadth — the
+**P3, pre-registered design (written 2026-11-21; executed 2026-12-21 — result below).** Per session compute gap breadth — the
 signed net gap of the top-20 list, or the share gapping the same way — and test whether the
 book's per-session P&L is monotone in it. Decision rule: use for **sizing only**. If the top
 breadth tercile's mean is ≤ 0 while the rest is positive, cap total open risk at half in that
@@ -208,6 +208,16 @@ not met, so no sizing rule follows. Monitor (no trigger): trailing 60-session me
 breadth 0.682 (book), 0.764 (era); top-20 candidate directional share 0.550, gap
 SD 6.52pp at the book end. No rule, book, threshold or ledger changed. Sources:
 `data/gap_breadth_p3.txt`, `data/gap_breadth_p3.csv`, `logs/gap_breadth_p3_1221.log`.
+
+**P3 monitor series, 2026-12-22 (`gap_breadth_monitor.py`).** The design's
+60-session monitor is now a stored per-session series (`data/gap_breadth_monitor.csv`,
+`data/gap_breadth_monitor.txt`) with P3's own formulas: traded-row breadth and
+signed share for book, era and forward, and the top-20 candidate directional
+share and gap SD where the ranks file covers the session (85 book sessions; no
+ranks file for era or forward). The last trailing values match the published
+P3 monitor to the printed decimal: book 0.682 / −0.109, era 0.764 / +0.146,
+forward (15 sessions) 0.773 / +0.062, top-20 candidates 0.550 / 6.52pp. It has
+no threshold and no trigger; it cannot change a trade.
 
 ---
 

@@ -167,7 +167,11 @@ owner threshold options on the same simulation (null trigger 79.8% at PF < 0.8,
 63.0% at PF < 0.6, 55.6% at PF < 0.5, 52.8% at PF < 0.4; no threshold selected).
 `gap_breadth_p3.py` executes the
 P3 sizing test from `docs/PAPERS.md` §2.4: NO SIZING RULE (book top-breadth
-tercile +0.451% vs rest +0.313%, Spearman rho +0.058). Headline results:
+tercile +0.451% vs rest +0.313%, Spearman rho +0.058). `gap_breadth_monitor.py`
+stores P3's 60-session decay monitor as a per-session series
+(`data/gap_breadth_monitor.csv`): trailing values reproduce the published ones
+(book 0.682, era 0.764, forward 0.773 over 15 sessions, top-20 0.550 / 6.52pp);
+no threshold and no trigger. Headline results:
 residual vs conventional reversal not supported (22 monthly periods, both
 negative net), risk direction matches (vol 12.24% vs 16.36%, mean |net beta|
 0.245 vs 0.370), OU screen replication passes (98.68% bridge vs 77.97% random

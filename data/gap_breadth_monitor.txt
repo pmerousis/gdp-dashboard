@@ -1,0 +1,22 @@
+P3 decay monitor series (PAPERS.md section 2.4; descriptive only, no threshold, no trigger; pre-registered 2026-12-22)
+trailing window: last up to 60 sessions of each sample; forward has 15 sessions; top-20 candidate values exist only where data/fade_rvol_ranks.csv covers the session (85 sessions with >= 2 candidates)
+
+[book] 114 sessions, last 2026-11-24 (window 60)
+  breadth 1.000, trailing-60 mean 0.682; signed share -1.000, trailing mean -0.109
+
+[era] 60 sessions, last 2026-04-30 (window 60)
+  breadth 0.600, trailing-60 mean 0.764; signed share +0.600, trailing mean +0.146
+
+[forward] 15 sessions, last 2026-12-18 (window 15)
+  breadth 1.000, trailing-15 mean 0.773; signed share +1.000, trailing mean +0.062
+
+[top-20 candidates, book] 85 sessions, last 2026-11-23 (window 60)
+  directional share 0.846, trailing mean 0.550; gap SD 9.82pp, trailing mean 6.52pp
+
+Cross-check against data/gap_breadth_p3.txt (last trailing value):
+  book    series 0.682/-0.109  published 0.682/-0.109  MATCH
+  era     series 0.764/+0.146  published 0.764/+0.146  MATCH
+  forward series 0.773/+0.062  published 0.773/+0.062  MATCH
+  top-20  series 0.550/6.52pp  published 0.550/6.52pp  MATCH
+
+VERDICT: PASS - monitor series reproduces every published P3 monitor value. Monitor only: no threshold, no trigger, no sizing rule (P3 verdict: NO SIZING RULE), no book, rule or ledger changed.
