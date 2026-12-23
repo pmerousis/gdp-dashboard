@@ -257,3 +257,16 @@ evaluation rules are unchanged.
   first era reproduces `data/fade_book_oos.csv` byte for byte (148 trades, md5
   `1f5198605c071a1a0f34e62bc96045f1`), REPRODUCES in about 2 minutes; log
   `logs/era2_repro_check_selfcheck_20261223.log`.
+- `era2_report.py` (**pre-registered 2026-12-23**): executes the §5
+  evaluation rule on a clean block (`--block a|b|ab`). Prints eligibility
+  (reference symbol, short-bar sessions, declared early closes, excluded
+  rows), the primary clean eligible sample, the all-rows sensitivity, net at
+  2.86 and 18 bps, LONG/SHORT, mean minus the in-sample book with its
+  difference CI, gap bands, months, top 10 trades, the exposed rows left in
+  the raw and clean books, and the verdict label. `--block ab` adds the
+  pooled A+B sample, information only. Exit 0 report written, 2 missing
+  input. `--selfcheck` on the first era clean book reproduces every checked
+  value (146 trades / 59 sessions, −0.188% [−0.912, +0.603], win 51.4%, total
+  −27.49pp, LONG 61 at +0.369%, SHORT 85 at −0.588%, pooled 490 at +0.236%
+  [−0.181, +0.654], NO REPLICATION, NO REFUTATION, 0 exposed rows left), PASS
+  in about 14 s; log `logs/era2_report_selfcheck_20261223.log`.

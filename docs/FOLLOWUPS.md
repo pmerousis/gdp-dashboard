@@ -1039,3 +1039,15 @@ or ledger is changed and no old file is edited. New files:
   first era reproduces the committed era book byte for byte (148 trades, md5
   `1f5198605c071a1a0f34e62bc96045f1`), REPRODUCES (exit 0, about 2 minutes);
   log `logs/era2_repro_check_selfcheck_20261223.log`.
+- `era2_report.py` (**pre-registered 2026-12-23**): executes the
+  `docs/SECOND_ERA_PLAN.md` §5 evaluation report on a clean block (`--block
+  a|b|ab`): eligible sessions (reference symbol full session, no declared
+  early close, excluded rows listed), primary sample and all-rows
+  sensitivity, nets at 2.86 and 18 bps, LONG/SHORT, difference versus the
+  in-sample book (4,000 draws, seed 20261128), gap bands, months, top 10
+  trades, exposed rows, and the pre-registered label (lower bound > 0
+  REPLICATES, upper bound < 0 REFUTES, else NO REPLICATION, NO REFUTATION).
+  Its `--selfcheck` on the first-era clean book reproduces every checked
+  value (146 trades, −0.188% [−0.912, +0.603], LONG +0.369%, SHORT −0.588%,
+  pooled 490 at +0.236%, no exposed row left), PASS (exit 0, about 14 s); log
+  `logs/era2_report_selfcheck_20261223.log`.
