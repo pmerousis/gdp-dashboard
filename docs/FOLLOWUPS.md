@@ -1022,3 +1022,14 @@ or ledger is changed and no old file is edited. New files:
   only BDX and MNST change filter status outside the top 20, no boundary
   trade), PASS in about 38 s; log
   `logs/era2_boundary_pool_selfcheck_20261223.log`.
+- `era2_clean_rebuild.py` (**pre-registered 2026-12-23**): the §4.4 clean
+  rebuild of one block cache and book into new files
+  (`data/cache_era2_adj/{block}`, `data/fade_book_era2_{block}_clean.csv`);
+  the raw cache and raw book are not edited. Its `--selfcheck` on the first
+  era reproduces the reviewed clean rebuild byte for byte (`fade_book_oos_clean.csv`,
+  146 trades, md5 `7193dbb3c34d62d6d30d1045245e4096`), the two removed exposed
+  rows, the four shared rows whose gap moves by <=0.11 pp, the copied-name
+  worst single day (DOW 2026-03-30 1.48%), and the published summaries (clean
+  era −0.188% [−0.912, +0.603], LONG +0.369%, SHORT −0.588%, clean pooled
+  490 at +0.236% [−0.181, +0.654]), PASS (exit 0, about 2 minutes); log
+  `logs/era2_clean_rebuild_selfcheck_20261223.log`.

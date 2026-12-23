@@ -235,3 +235,18 @@ evaluation rules are unchanged.
   booked rows AMAT, APP, EQT, MMM, TPL, same 20-name pick, no boundary trade,
   PASS (exit 0, about 38 s); log
   `logs/era2_boundary_pool_selfcheck_20261223.log`.
+- `era2_clean_rebuild.py` (**pre-registered 2026-12-23**): the §4.4 clean
+  rebuild for one block (`--block a|b`). Mismatch names follow rule A of
+  `era2_cache_audit.py` and must be constant factors (within 5%); the per-date
+  factor is `data/cache` close / block cache close; non-mismatch files are
+  copied byte for byte; the clean-cache check runs over every symbol with
+  `data/cache` history (adjusted names <= 1% deviation, no copied name with
+  >= 2 block dates over 1%, no persistent >5% step); the clean book is built
+  with the pinned universe into `data/fade_book_era2_{block}_clean.csv`; the
+  difference report and summaries are printed. `--selfcheck` on the first era
+  reproduces the committed clean book byte for byte (146 trades, md5
+  `7193dbb3c34d62d6d30d1045245e4096`), the same two removed rows (BDX
+  2026-02-10, BKNG 2026-04-06), four gap changes and the published summaries
+  (clean era −0.188% [−0.912, +0.603], LONG +0.369%, SHORT −0.588%, clean
+  pooled 490 at +0.236% [−0.181, +0.654]), PASS in about 2 minutes; log
+  `logs/era2_clean_rebuild_selfcheck_20261223.log`.

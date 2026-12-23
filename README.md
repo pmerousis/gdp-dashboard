@@ -132,8 +132,10 @@ its `--selfcheck` reproduces the first era's known findings (12 mismatch
 names, 2 steps, 2 exposed rows, PASS). `era2_boundary_pool.py` rebuilds the
 block book's first-session top-20 RVOL pick and its `--selfcheck` reproduces
 the first era's 2026-01-20 pool and booked rows (no boundary trade, PASS).
-The full pull is not started (owner decision 6 in
-`docs/OWNER_DECISIONS.md`). No rule, book or ledger changes.
+`era2_clean_rebuild.py` writes the adjusted block cache and clean block book
+and its `--selfcheck` reproduces the committed first-era clean book byte for
+byte (146 trades, md5 `7193dbb3…`, PASS). The full pull is not started (owner
+decision 6 in `docs/OWNER_DECISIONS.md`). No rule, book or ledger changes.
 
 **Longer daily history (blocked).** `docs/LONGER_HISTORY_PLAN.md` records what
 the paper H1/H2 rerun needs (≥ 120 monthly periods, ~2,580 sessions, in a new
