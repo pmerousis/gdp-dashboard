@@ -1,0 +1,6 @@
+file,md5,bytes,note
+data/fade_book_ext.csv,2a78c24339dcf52e3653b13451e69a7e,51825,"in-sample book, never edited by hand"
+data/fade_book_oos.csv,1f5198605c071a1a0f34e62bc96045f1,22302,"first era book, raw"
+data/fade_book_oos_clean.csv,7193dbb3c34d62d6d30d1045245e4096,22056,"first era book, clean adjusted"
+data/sp500_symbols.csv,54e3a1fae79130a019ba12a95d06030d,9717,pinned rebuild universe
+data/fade_trial_ledger.csv,c0813b3975bfd8d9e3e448700952156c,873,trial ledger; owner edits only

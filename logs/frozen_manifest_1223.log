@@ -1,0 +1,9 @@
+Frozen record manifest check (rule written 2026-12-23)
+manifest: data/frozen_manifest.csv, 5 files
+  ok        data/fade_book_ext.csv: md5 2a78c24339dcf52e3653b13451e69a7e (51825 bytes)
+  ok        data/fade_book_oos.csv: md5 1f5198605c071a1a0f34e62bc96045f1 (22302 bytes)
+  ok        data/fade_book_oos_clean.csv: md5 7193dbb3c34d62d6d30d1045245e4096 (22056 bytes)
+  ok        data/sp500_symbols.csv: md5 54e3a1fae79130a019ba12a95d06030d (9717 bytes)
+  ok        data/fade_trial_ledger.csv: md5 c0813b3975bfd8d9e3e448700952156c (873 bytes)
+
+VERDICT: MATCH - all 5 frozen files match the manifest; no rule, book or ledger changed
