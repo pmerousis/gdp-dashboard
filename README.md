@@ -43,7 +43,7 @@ trade reproduces to the last digit. The current runbook is `nov_after25.sh`.
 |---|---|
 | `*.py` | The pipeline, studies, audits and checks. `fade_common.py` = shared data access; `fade_book_ext.py` = the book builder; `daily_panel.py` / `november_panels.py` = the panels; `streamlit_app.py` = the dashboard. |
 | `*.sh` | The harvest-then-verify-then-rebuild runbooks (`nov_after.sh` … `nov_after25.sh`). |
-| `docs/` | The design, study, pre-registration and check documents: `PAPERS.md`, `STRATEGY.md`, `REVISION.md`, `FOLLOWUPS.md`, `PAPER_ENGINE.md`, `PREREG_GE6.md`, `LOGIC_AND_FINDINGS.md`, `STRATEGIES_AND_CODE.md`, `DATA_MANIFEST.md`, `PANEL_REVIEW_QULLAMAGGIE.md`, `GATE_DAY_RUNBOOK.md`, `SECOND_ERA_PLAN.md`, `PREREG_LONG_FORWARD.md`. |
+| `docs/` | The design, study, pre-registration and check documents: `PAPERS.md`, `STRATEGY.md`, `REVISION.md`, `FOLLOWUPS.md`, `PAPER_ENGINE.md`, `PREREG_GE6.md`, `LOGIC_AND_FINDINGS.md`, `STRATEGIES_AND_CODE.md`, `DATA_MANIFEST.md`, `PANEL_REVIEW_QULLAMAGGIE.md`, `GATE_DAY_RUNBOOK.md`, `SECOND_ERA_PLAN.md`, `PREREG_LONG_FORWARD.md`, `OWNER_DECISIONS.md`. |
 | `data/` | The book, the other three books, every study output and report, the panels, `data/backups/` (timestamped pre-change copies) and the raw Polygon caches (`cache_ext/`, `pm_5m/`, `pm_hist/`, `pm_1m/`, …). |
 | `logs/` | Run logs for every harvest, rebuild and panel. |
 
@@ -94,9 +94,19 @@ forward ≥6% diagnostic is pre-registered in
 [docs/PREREG_LONG_FORWARD.md](docs/PREREG_LONG_FORWARD.md): ≥ 40 LONG trades /
 ≥ 20 sessions, floor cost, clustered 95% interval (10,000 draws, seed
 20261222) above zero PASS, below zero FAIL, else COLLECTING; rolling 20 LONG
-trades with PF < 0.8 or mean < −1.0% net WITHDRAWN. At writing it holds 5 LONG
-trades / 5 sessions (+0.671% gross, +0.642% net). It changes neither G2 nor F3
-and adds no ledger row.
+trades with PF < 0.8 or mean < −1.0% net WITHDRAWN. `long_gate.py` executes
+that rule on `data/ge6_forward_log.csv`: on 2026-12-23 it holds 5 LONG trades /
+5 sessions (+0.642% net), kill switch not evaluable, COLLECTING (exit 3, 5/40
+trades, 5/20 sessions); the first PASS, FAIL or WITHDRAWN locks
+`data/long_gate.txt`; `--selfcheck` passes. It changes neither G2 nor F3 and
+adds no ledger row.
+
+**Frozen-record manifest and owner decisions.** `frozen_manifest.py` checks
+the md5 of the frozen books (`fade_book_ext.csv`, `fade_book_oos.csv`,
+`fade_book_oos_clean.csv`), the pinned universe and the trial ledger against
+`data/frozen_manifest.csv` (MATCH, exit 0). Open owner calls and their
+deadlines are collected in
+[docs/OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md).
 
 **Daily panel is the in-sample snapshot.** `data/daily_panel.csv` (and its
 HTML/TXT) ends 2026-11-24 because `daily_panel.py` reads the in-sample books
@@ -105,13 +115,15 @@ mix in. Forward data to 2026-12-18 lives in the forward book, the ≥6% log and
 `reports/progress.html`. `panel_date_check.py` guards the split (SNAPSHOT,
 exit 0) and is a `refresh_forward.py` step.
 
-**Second era plan (blocked on key).** `docs/SECOND_ERA_PLAN.md` fixes the older
+**Second era plan (key available, fetch not started).** `docs/SECOND_ERA_PLAN.md` fixes the older
 5-minute blocks before 2026-01-20 (Block A 2025-07-01..2026-01-19, ~139
 sessions; Block B 2024-12-16..2025-06-30, ~133 sessions), the new caches and
 scripts, the audits before any book is read, and the pre-registered evaluation
 (same rule; primary label from Block A's clean eligible sample; declared early
-closes excluded). Nothing is fetched: the saved key is link-shaped. No rule,
-book or ledger changes.
+closes excluded; Block B starts at the first date the plan serves). On
+2026-12-23 the saved key is bare and serves 5-minute bars back to 2025-03-03
+(2024-12-16 returns HTTP 403), so Block B will be shorter (~83 sessions).
+Nothing is fetched yet. No rule, book or ledger changes.
 
 **Longer daily history (blocked).** `docs/LONGER_HISTORY_PLAN.md` records what
 the paper H1/H2 rerun needs (≥ 120 monthly periods, ~2,580 sessions, in a new
@@ -128,14 +140,15 @@ split, P3) and proposes a count for the owner; it also names P5
 `reports/progress.html` with the stored CSVs and exits 1 if any figure is stale.
 `python3 ledger_check.py` checks the trial ledger against the prose that quotes its
 total (P4 of `docs/TRIAL_LEDGER_POLICY.md`) and traces each ledger row's source file.
-`python3 run_checks.py` runs the fast check suite (15 checks: data guards,
-cache faults, era audit, forward rebuild and early-close checks, P3 monitor,
-page, ledger, doc-claim check and the runners' selfchecks) and prints one
-PASS/FAIL line each; `--heavy` adds `repro_check.py`, `era_repro_check.py` and
-`gap_inputs_probe_selfcheck.py`.
-`refresh_forward.py` runs 10 of those 15 checks at the end (all except
-`paper_5m_check.py`, `doc_check.py`, `paper_engine.py`, `f3_isotonic.py` and
-`g2_gate.py`). `python3 run_checks.py --list` prints all 18 checks, and
+`python3 run_checks.py` runs the fast check suite (17 checks: data guards,
+cache faults, era audit, forward rebuild and early-close checks, frozen-record
+manifest, P3 monitor, page, ledger, doc-claim check and the runners'
+selfchecks) and prints one PASS/FAIL line each; `--heavy` adds `repro_check.py`,
+`era_repro_check.py` and `gap_inputs_probe_selfcheck.py`.
+`refresh_forward.py` runs 10 of those 17 checks at the end (all except
+`paper_5m_check.py`, `doc_check.py`, `frozen_manifest.py`, `paper_engine.py`,
+`f3_isotonic.py`, `g2_gate.py` and `long_gate.py`). `python3 run_checks.py
+--list` prints all 20 checks, and
 `--only NAME` (a script name or check label) runs only the named checks, so
 the slow checks can run inside the command time limit. `doc_check.py`
 verifies these counts and lists against the code.
@@ -163,8 +176,9 @@ byte-identical (md5 checked) and the run took 62 s against 101 s on 2026-12-22.
 If a fetch is
 requested, a preflight checks the key's shape before any request and exits 3
 with nothing fetched when the key is missing or link-shaped (it never prints the
-key). On 2026-12-20 the saved secret is link-shaped (142 chars): save the bare
-key as `POLYGON_API_KEY` before using the fetch path. `early_close_check.py`
+key). On 2026-12-23 the saved secret is a bare 32-character key and
+`gap_inputs_probe.py` serves 5-minute bars (HTTP 200) while quotes return HTTP
+403 `NOT_AUTHORIZED` (no quotes entitlement). `early_close_check.py`
 applies the declared early-close rule to the forward data: the 2026-11-27 rows
 (7 book trades, 2 ≥6% log trades) are disclosed — excluding them moves the
 ≥6% forward log from −0.497% to +0.583% net at the floor — and any row on a

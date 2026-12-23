@@ -452,12 +452,26 @@ numbers above are the corrected full-session run.)*
 inputs were asked again. Run 7 (`--allow-url-key`, seven candidate sessions) is the current
 build: `/v3/quotes` returned HTTP 404 *"Unknown API Key"* and `/v2/aggs` returned HTTP 401
 on all seven dates, so the run exits 1 (BLOCKED). Run 8 is the same secret refused before
-any request, and it exits 3 (KEY); run 9, with `POLYGON_API_KEY` unset, exits 2. Runs 1–6
-come from earlier builds. The value
-saved in `POLYGON_API_KEY` is URL-shaped (142 characters, starts `ht`), so it is a link or
-a saved page rather than a key and the plan's state cannot be read at all. The quotes gap
-and the era horizon therefore stay open, for a credential reason, not a data one: one bare
-key in Settings → Secrets is enough to answer both.
+any request, and it exits 3 (KEY); run 9, with `POLYGON_API_KEY` unset, exits 2; run 10
+(2026-12-20) recorded the saved secret as 142 characters, link-shaped, and sent nothing.
+Runs 1–6 come from earlier builds.
+
+**Re-test 2026-12-23 (runs 11–12), bare key saved.** The saved secret is now a bare
+32-character key. Run 11 recorded HTTP 200 for 5-minute AAPL bars on 2025-03-03 (186
+bars, 78 in RTH) and HTTP 403 `NOT_AUTHORIZED` ("You are not entitled to this data.
+Please upgrade your plan") for quotes and for 2023-12-01, 2024-06-03 and 2024-12-16. The
+key works for price bars. Quotes are not on the plan, so T1 stays blocked on the
+entitlement, not on the key. The oldest candidate session served is 2025-03-03, 14.0
+months before the book, short of 21 months by 7.0. Under the original rule a 403 was
+labelled KEY; **labelled post-run correction (2026-12-23)**: a 403 whose body says
+"not entitled" / `NOT_AUTHORIZED` is BLOCKED (the plan lacks the endpoint), not KEY;
+401 stays KEY; the era scan treats a 403 date as not served. Run 11 was made under the
+old rule (exit 3) and is kept in the log; run 12 is the corrected probe and exits 1.
+
+This makes the older era pull runnable (Block A is inside the served range; Block B
+starts at the served date, about 2025-03-03). Two years of 5-minute history is still
+short of the 21-month target, and a multi-year daily feed for the paper H1/H2 rerun
+still needs a paid plan.
 
 The exit codes are the caller's contract: **0** every probe answered (quotes UNBLOCKED,
 era REACHES or SHORT), **1** a probe recorded BLOCKED, **2** no key, **3** a probe
@@ -465,10 +479,11 @@ recorded KEY or the secret is URL-shaped, **64** a bad argument. A run with both
 BLOCKED and a KEY result returns 3. The candidate dates now reach back to 2023-12-01: with the old four the oldest
 session was 2024-12-16, only 16.6 months before the book's 2026-05-04 start, so the
 REACHES branch could never fire. `gap_inputs_probe_selfcheck.py` runs the probe against a
-local stub and checks six cases without touching this log: all dates serve (era start
+local stub and checks seven cases without touching this log: all dates serve (era start
 2023-12-01, REACHES, exit 0), only 2025-06-02 and later serve (stops there, SHORT by
-10.0 m, exit 0), bars 401 with quotes 404 (exit 1), a URL-shaped key (exit 3), no key
-(exit 2) and a bad argument (exit 64). Last run: all six cases pass.
+10.0 m, exit 0), bars 401 with quotes 404 (exit 1), quotes 403 not entitled with bars
+served (BLOCKED, exit 1, added 2026-12-23), a URL-shaped key (exit 3), no key
+(exit 2) and a bad argument (exit 64).
 
 Every probe run appends its own header (`# run N`, UTC stamp, argv) and output to that
 log, and the secret is replaced by `<redacted>` before the write, so the file holds what
@@ -630,9 +645,9 @@ any of them that must match the committed file needs the same pin.
 
 1. **Quotes (T1)** — still blocked by the market-data entitlement; the *decision* is now
    shown invariant across every bar width the data holds (2.86–9.65 bps, all TRADABLE).
-   Note 2026-12-20: `gap_inputs_probe.py` run 10 recorded `VERDICT: KEY` and sent no
-   request, because the saved secret is 142 characters and link-shaped (not a bare API
-   key). Save the bare key as `POLYGON_API_KEY`; T1 stays blocked until then.
+   Note 2026-12-23: `gap_inputs_probe.py` runs 11–12 with the bare key return HTTP 200
+   for 5-minute price bars and HTTP 403 `NOT_AUTHORIZED` for quotes. T1 stays blocked
+   on the quotes entitlement, not on the key.
 2. **Screen separability** — closed: no effect in 3–6%, +0.95 pp inside 6–10%, rank
    slope −0.14 pp/100 at t=−1.89.
 3. **Zero-crossing interval** — closed for the ≥6% and ≥10% cells, open for the full
@@ -906,11 +921,12 @@ the primary sample as §7 declares, with an all-rows sensitivity. The
 pre-registered primary label comes from Block A's clean eligible sample with
 the same session-clustered interval (10,000 draws, seed 20261128): above zero
 REPLICATES, entirely below zero REFUTES, otherwise NO REPLICATION, NO
-REFUTATION; Block B and pooled A+B are reported beside. Nothing is fetched:
-the saved `POLYGON_API_KEY` is link-shaped, so the preflight stops with exit 3.
-Once a bare key is saved, each block costs about 3.5–5 hours of fetching at
-5 requests/minute (2–3 pages per symbol, resumable), then under an hour of
-local work. No rule, book, forward log, lock or ledger changes.
+REFUTATION; Block B and pooled A+B are reported beside. Nothing is fetched yet:
+on 2026-12-23 the key is bare and serves 5-minute bars back to 2025-03-03
+(2024-12-16 returns HTTP 403), so Block B is the served part (about 83 sessions).
+Each block costs about 3.5–5 hours of fetching at 5 requests/minute (2–3 pages
+per symbol, resumable), then under an hour of local work. No rule, book, forward
+log, lock or ledger changes.
 
 ### 8.9 LONG-only forward ≥6% diagnostic pre-registered (2026-12-22)
 
@@ -923,7 +939,41 @@ FAIL, otherwise COLLECTING; rolling 20 LONG trades with PF < 0.8 or mean <
 excluded from the primary sample (none is LONG on 2026-11-27 today). At writing
 the log holds 5 LONG trades over 5 sessions (+0.671% gross, +0.642% net) against
 8 SHORT at −1.180% gross; the floor is not reached and nothing is scored. The
-diagnostic is not yet a script; its runner must lock its first verdict to
-`data/long_gate.txt` when written. It changes neither G2 nor F3, no PREREG_GE6
-rule, book, log or lock, and no ledger row (the owner decides any count under
-`docs/TRIAL_ACCOUNTING_PROPOSAL.md`).
+runner `long_gate.py` (written 2026-12-23, pre-registered rule in its docstring,
+`--selfcheck` PASS) reads only `data/ge6_forward_log.csv`, prints counts only
+before the floor, and locks the first PASS, FAIL or WITHDRAWN to
+`data/long_gate.txt` (`--overwrite` only for a labelled data correction). On
+2026-12-23 it returns COLLECTING (exit 3): 5/40 LONG trades, 5/20 sessions,
+kill switch not evaluable; nothing is locked and `logs/long_gate_1223.log`
+holds the status. It adds a fast-suite selfcheck
+(check count now 17 fast / 3 heavy). It changes neither G2 nor F3, no
+PREREG_GE6 rule, book, log or lock, and no ledger row (the owner decides any
+count under `docs/TRIAL_ACCOUNTING_PROPOSAL.md`).
+
+### 8.10 Key state, probe correction, frozen manifest and owner page (2026-12-23)
+
+**Probe (`gap_inputs_probe.py` runs 11–12, `logs/gap_inputs_probe.log`).** The
+saved `POLYGON_API_KEY` is now a bare 32-character key. Run 11 recorded HTTP
+200 for 5-minute AAPL bars on 2025-03-03 (186 bars, 78 in RTH) and HTTP 403
+`NOT_AUTHORIZED` ("You are not entitled to this data") for quotes and for
+2023-12-01, 2024-06-03 and 2024-12-16. The key works; quotes are not on the
+plan and the served history starts at 2025-03-03, 14.0 months before the book
+(short of 21 months by 7.0). Labelled post-run correction: a 403 with an
+entitlement message is now BLOCKED, not KEY (401 stays KEY); run 11 used the
+old rule (exit 3), run 12 uses the new one (exit 1). The selfcheck now runs
+seven cases (all pass), including quotes 403 not entitled.
+
+**Frozen-record manifest (`frozen_manifest.py`).** Checks md5, size of the
+frozen files in `data/frozen_manifest.csv`: `fade_book_ext.csv`,
+`fade_book_oos.csv`, `fade_book_oos_clean.csv`, `sp500_symbols.csv` and
+`fade_trial_ledger.csv`. MATCH (exit 0); a mismatch exits 1; `--write`
+refreshes the manifest only for a labelled, documented change. Output
+`data/frozen_manifest.txt`, `logs/frozen_manifest_1223.log`. Added to the
+fast suite (17 fast / 3 heavy = 20 checks).
+
+**Owner decision page (`docs/OWNER_DECISIONS.md`).** One page with the open
+owner calls and deadlines: early-close entries before 2026-12-24 data arrives,
+kill-switch thresholds before the 20th ≥6% trade, the LONG diagnostic ledger
+count, trial accounting after N = 433 (P5 and the uncounted studies), the
+quotes entitlement, the older era pull, the longer daily history and live desk
+scope. No rule, book, log, lock or ledger changed.
