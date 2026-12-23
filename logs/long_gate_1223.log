@@ -1,0 +1,7 @@
+LONG-only forward >=6% diagnostic (docs/PREREG_LONG_FORWARD.md)
+LONG rows: 5 trades over 5 sessions (data/ge6_forward_log.csv, sessions after 2026-11-24, net of 2.86 bps floor)
+primary sample (declared early closes excluded): 5 trades over 5 sessions, mean net +0.642%
+kill switch: not evaluable (5 < 20 LONG trades in the primary sample)
+gate: collecting - 5/40 LONG trades, 5/20 sessions; no interval computed
+
+VERDICT: COLLECTING
