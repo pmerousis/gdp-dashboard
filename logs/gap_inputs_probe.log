@@ -82,3 +82,31 @@ No request was sent. This value is a link or a saved page, not a key.
 Copy the bare key from the Polygon dashboard (API keys) and save it
 as POLYGON_API_KEY in Settings -> Project settings -> Secrets.
    VERDICT: KEY - plan state unreadable, so quotes and era stay open.
+# run 11  2026-12-23T06:31:21Z  argv=[]  key_present=True
+Q1 /v3/quotes AAPL 2026-11-24 09:35 ET  -> HTTP 403
+   body: {"status":"NOT_AUTHORIZED","request_id":"eb24c7b84acc424a5d676a9c835e4f65","message":"You are not entitled to this data. Please upgrade your plan at https://mas
+   VERDICT: KEY - the request was refused before the plan was read.
+E1 earliest session the plan serves (AAPL, 5-minute):
+   2023-12-01: HTTP 403 {"status":"NOT_AUTHORIZED","request_id":"e1e57c0fa6cef29db3d1783e5f0b6a68","mess
+   2024-06-03: HTTP 403 {"status":"NOT_AUTHORIZED","request_id":"0464958864f666fc872f3f732d571193","mess
+   2024-12-16: HTTP 403 {"status":"NOT_AUTHORIZED","request_id":"d9cd9ffa0fecb40a5e327b2cd1f1202a","mess
+   2025-03-03: HTTP 200, 186 bars, 78 in RTH
+   stop: this is the oldest date that serves, so it is the era start
+   era start 2025-03-03: 14.0 months before the book's 2026-05-04
+   E1: SHORT by 7.0 m - 21 m is not on this plan.
+E2 cost: 4.1 windows of ~3.4 m at ~100 min per window, ~413 min total (~6.9 h).
+VERDICT: done
+# run 12  2026-12-23T06:40:30Z  argv=[]  key_present=True
+Q1 /v3/quotes AAPL 2026-11-24 09:35 ET  -> HTTP 403
+   body: {"status":"NOT_AUTHORIZED","request_id":"67aaeeaa6ad6f61b28e5f226135bd1d2","message":"You are not entitled to this data. Please upgrade your plan at https://mas
+   VERDICT: BLOCKED - the key is valid but quotes are not on this plan.
+E1 earliest session the plan serves (AAPL, 5-minute):
+   2023-12-01: HTTP 403 {"status":"NOT_AUTHORIZED","request_id":"8968965351cd904306145f713f93587b","mess
+   2024-06-03: HTTP 403 {"status":"NOT_AUTHORIZED","request_id":"33ea4e9df7d28ce5e6ae130302aaccf1","mess
+   2024-12-16: HTTP 403 {"status":"NOT_AUTHORIZED","request_id":"12c7174f5e949a7ebc740ad0e4006f11","mess
+   2025-03-03: HTTP 200, 186 bars, 78 in RTH
+   stop: this is the oldest date that serves, so it is the era start
+   era start 2025-03-03: 14.0 months before the book's 2026-05-04
+   E1: SHORT by 7.0 m - 21 m is not on this plan.
+E2 cost: 4.1 windows of ~3.4 m at ~100 min per window, ~413 min total (~6.9 h).
+VERDICT: done

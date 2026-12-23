@@ -27,9 +27,10 @@ paper but failed its formal rule on the `|mean net beta| > 0.10` clause.
    ledger.
 4. A **data plan** that serves more than two years of daily history. The local
    caches all start 2024-11-04; `data/pm_hist` starts 2026-05 and holds
-   intraday bars (about 15-minute spacing), not daily history. The saved
-   `POLYGON_API_KEY` is still link-shaped (142 characters), so no fetch can
-   run from this workspace (see `docs/FOLLOWUPS.md` §7.1).
+   intraday bars (about 15-minute spacing), not daily history. On 2026-12-23
+   the saved `POLYGON_API_KEY` is bare and serves price bars, but the free plan
+   serves only about two years of history (see `docs/FOLLOWUPS.md` §7.1), so
+   the ten-year daily feed still needs a paid plan.
 
 ## Guards before the rerun
 

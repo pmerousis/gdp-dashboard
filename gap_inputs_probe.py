@@ -9,10 +9,25 @@ Decision rules, written before the run (2026-12-13):
   Q1  quotes. One GET /v3/quotes for AAPL in a 20-second window around 09:35 ET on
       the book's last session (2026-11-24).
         HTTP 200 with >= 1 result  -> quotes are on the plan; T1 is runnable. UNBLOCKED.
-        HTTP 401/403               -> the key itself is refused. UNBLOCKED? no: KEY.
+        HTTP 401                   -> the key itself is refused. KEY.
+        HTTP 403 with an entitlement message ("not entitled" or
+                                      "NOT_AUTHORIZED") -> the key is valid but the
+                                      plan has no quotes. T1 stays blocked. BLOCKED.
         HTTP 404                   -> still "quotes are not on this key's plan".
                                       T1 stays blocked. Verdict BLOCKED.
+        any other HTTP 403         -> KEY (the request was refused before the plan
+                                      was read).
         anything else              -> report the code and treat as BLOCKED (unknown).
+
+  Post-run correction (2026-12-23, labelled): the original rule (2026-12-13) mapped
+  every HTTP 401/403 to KEY. Run 11 recorded a bare 32-character key: quotes
+  returned HTTP 403 with {"status":"NOT_AUTHORIZED","message":"You are not
+  entitled to this data. Please upgrade your plan ..."} while 5-minute bars on
+  2025-03-03 returned HTTP 200. That 403 is a plan limit, not a refused key. The
+  quotes 403 case now reads the message and returns BLOCKED; 401 stays KEY. Runs
+  1-11 were made under the original rule and are kept in the log. In the era
+  scan a 401 on any date returns KEY; a 403 on a date means that date is not
+  served and the oldest-first scan continues.
 
   E1  era horizon. GET 5-minute bars for AAPL on seven candidate sessions, oldest
       first: 2023-12-01, 2024-06-03, 2024-12-16, 2025-03-03, 2025-06-02,
@@ -151,6 +166,12 @@ def get(url: str) -> tuple[int, dict | str]:
         return e.code, body
 
 
+def not_entitled(body: dict | str) -> bool:
+    """True when a 403 body says the key is valid but the plan lacks the data."""
+    s = str(body).lower()
+    return "not entitled" in s or "not_authorized" in s
+
+
 def probe_quotes(k: str) -> str:
     """Ask for quotes. Returns UNBLOCKED, BLOCKED or KEY."""
     t = datetime.combine(BOOK_LAST, dtime(9, 35, 0), NY)
@@ -172,6 +193,9 @@ def probe_quotes(k: str) -> str:
         return "BLOCKED"
     if code in (401, 403):
         print(f"   body: {str(body)[:160]}")
+        if code == 403 and not_entitled(body):
+            print("   VERDICT: BLOCKED - the key is valid but quotes are not on this plan.")
+            return "BLOCKED"
         print("   VERDICT: KEY - the request was refused before the plan was read.")
         return "KEY"
     print(f"   body: {str(body)[:160]}")
@@ -184,6 +208,9 @@ def bars_5m(k: str, day: str) -> int:
            f"?adjusted=true&limit=50000&apiKey={k}")
     spaced()
     code, body = get(url)
+    if code == 401:
+        print(f"   {day}: HTTP 401 (key refused) {str(body)[:80]}")
+        return -2
     if code != 200 or not isinstance(body, dict):
         print(f"   {day}: HTTP {code} {str(body)[:80]}")
         return -1
@@ -203,6 +230,9 @@ def probe_era(k: str) -> str:
     for day in ("2023-12-01", "2024-06-03", "2024-12-16", "2025-03-03",
                 "2025-06-02", "2025-09-02", "2026-01-20"):
         n = bars_5m(k, day)
+        if n == -2:
+            print("   VERDICT: KEY - the key was refused before the era could be read.")
+            return "KEY"
         if n >= 60:
             earliest = day
             print("   stop: this is the oldest date that serves, so it is the era start")

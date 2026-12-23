@@ -17,15 +17,16 @@ not changed here, and the runbook does not add a new way to score them.
 Run all commands from the repository root.
 
 1. **Refresh the forward record.**
-   - Key usable: `python3 refresh_forward.py --end YYYY-MM-DD`
-   - Key missing or link-shaped (current state): `python3 refresh_forward.py --no-fetch`
+   - Key usable (current state on 2026-12-23: bare key, price bars served):
+     `python3 refresh_forward.py --end YYYY-MM-DD`
+   - Key missing or link-shaped: `python3 refresh_forward.py --no-fetch`
    - The fetch window always starts 2026-11-25; the end date is exclusive.
    - Without `--end`, the end date is today (UTC) plus one day only when the
      UTC hour is 22 or later, otherwise today. So an in-progress session is
-     never pulled. On 2026-12-22 the saved secret is link-shaped (142 chars):
-     `--no-fetch` rebuilds from the cache and runs the checks. To fetch, the
-     owner must save the bare key in Settings → Project settings → Secrets as
-     `POLYGON_API_KEY`. The preflight never prints the key.
+     never pulled. On 2026-12-23 the saved secret is a bare key: `gap_inputs_probe.py`
+     run 12 serves 5-minute bars (HTTP 200) and quotes return HTTP 403. A fetch
+     rebuilds the record; `--no-fetch` rebuilds from the cache and runs the
+     checks only. The preflight never prints the key.
    - This one command does fetch (if requested) → `forward_cache.py --build` →
      `forward_cache.py --run` → `desk_followups.py` → `progress_page.py` →
      10 checks: `corporate_action_audit.py --guard`, `paper_data_check.py`,
@@ -143,6 +144,9 @@ not a reason to change a rule or to type data in by hand.
 - **Key missing or link-shaped:** preflight exits 3 and fetches nothing. The
   last good record stays. Use `--no-fetch`. Do not substitute another feed,
   another symbol source or hand-written rows.
+- **Key valid, endpoint not entitled:** quotes return HTTP 403 `NOT_AUTHORIZED`
+  with the bare key (probe runs 11–12). That is a plan limit, not a key
+  failure: T1 stays blocked; price-bar pulls are unaffected.
 - **Fetch or a pipeline step fails:** `refresh_forward.py` stops at that step
   and returns its exit code. Do not install a partial session, do not edit
   `data/fade_book_fwd.csv` or `data/ge6_forward_log.csv` by hand, and do not

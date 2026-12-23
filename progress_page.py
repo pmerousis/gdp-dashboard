@@ -424,9 +424,9 @@ def build() -> str | None:
          "The decision is invariant across 2.86–9.65 bps (TRADABLE at both ends), but real "
          "spreads are not in this account. Without quotes, the honest statement is: the book "
          f"breaks even at ≈{breakeven_bps:.0f} bps and the paper's median spread is 56 bps.",
-         "Needs a quotes entitlement and a bare API key (owner decision). On 2026-12-20 the "
-         "saved secret was link-shaped, so save the bare key first. Until then 18 bps stays "
-         "the stress case."),
+         "Needs a quotes entitlement (owner decision). On 2026-12-23 the saved key is bare "
+         "and serves 5-minute bars; quotes return HTTP 403 (not entitled). Until then "
+         "18 bps stays the stress case."),
         ("5", "Respect the kill switch",
          "Any rolling 20 forward ≥6% trades with profit factor below 0.8, or a mean below "
          "−1.0% a trade at the floor cost, withdraws the cell. It is not re-cut or re-bucketed.",

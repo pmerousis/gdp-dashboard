@@ -1,13 +1,14 @@
 # Second era plan: an older 5-minute block before 2026-01-20 (blocked on key)
 
 **Written:** 2026-12-22, before any older data exists.
-**Status: blocked on the API key.** Nothing in this plan has been fetched or run.
-The saved `POLYGON_API_KEY` is link-shaped (142 characters), so the fetch
-preflight stops with exit 3 and sends nothing; the owner must save the bare key
-in Settings → Project settings → Secrets as `POLYGON_API_KEY` first. This file
-fixes the block boundaries, the new caches, the audits and the evaluation rule
-now, so no choice is made after seeing the older data. It changes no rule,
-threshold, book, forward log, lock or ledger.
+**Status: key available, fetch not started.** Nothing in this plan has been fetched
+or run. On 2026-12-23 the saved `POLYGON_API_KEY` is a bare key and serves
+5-minute bars; `gap_inputs_probe.py` run 12 returns HTTP 200 for 2025-03-03 and
+HTTP 403 (not served) for 2024-12-16. Block A is inside the served range; Block B
+starts at the first date that serves, per §2. This file fixes the block
+boundaries, the new caches, the audits and the evaluation rule now, so no choice
+is made after seeing the older data. It changes no rule, threshold, book, forward
+log, lock or ledger.
 
 ## 1. Why a second era
 
@@ -177,9 +178,10 @@ proposal, that is the owner's decision — this plan edits no ledger row.
 
 ## 6. Blocker and timing
 
-- **Blocker now:** bare `POLYGON_API_KEY`. The saved secret is link-shaped; the
-  preflight exits 3 and fetches nothing. T1 quotes remain blocked separately
-  (no quotes entitlement) and are not needed here.
+- **Blocker now:** none for Block A. On 2026-12-23 the key is bare and serves
+  5-minute bars from 2025-03-03 onward (2024-12-16 returns HTTP 403); quotes
+  stay blocked separately (HTTP 403, no quotes entitlement) and are not needed
+  here.
 - **After the key is saved:** smoke test 3 symbols (about 1 minute), then Block A
   in the background with a log (3.5–5 hours at 5/min, resumable); audit, clean,
   build and report (under an hour of local work: audits seconds, clean rebuild
@@ -188,4 +190,6 @@ proposal, that is the owner's decision — this plan edits no ledger row.
   both blocks need about one day of fetching.
 - **If the plan serves less than two years:** the probe date becomes the Block B
   start and the plan records the shorter window; nothing is inferred beyond
-  the served dates.
+  the served dates. Observed 2026-12-23: the oldest candidate served is
+  2025-03-03 (2024-12-16 returns HTTP 403), so Block B is about 83 sessions, not
+  133. The pull day re-probes the start date before Block B.

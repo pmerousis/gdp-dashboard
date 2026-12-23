@@ -11,10 +11,14 @@ Written before the run (2026-12-13), one rule per case:
   all dates serve        quotes 200, 7 dates 200 -> UNBLOCKED, era start 2023-12-01,
                          REACHES, exit 0
   only 2025-06-02+ serve quotes 200, scan stops at 2025-06-02 -> SHORT, exit 0
-  bars 401, quotes 404   -> BLOCKED, exit 1
+  bars 401, quotes 404   -> KEY, exit 3 (401 on bars is a key refusal)
   key is a URL           -> nothing sent, exit 3
   no key                 -> exit 2
   bad argument           -> exit 64
+
+Case added 2026-12-23 (post-run correction for the quotes 403 rule):
+  quotes 403 NOT_AUTHORIZED (not entitled), bars all 200 -> BLOCKED, exit 1
+  (the key is valid but quotes are not on the plan; not KEY).
 
 Exit 0 if every case matches, 1 if any case fails.
 """
@@ -48,13 +52,17 @@ def bars(day: str) -> dict:
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         if self.path.startswith("/v3/quotes/"):
-            body, code = ({"status": "OK", "results": [{"bid": 1.0}]}, 200) if MODE != "blocked" \
-                else ({"error": "Unknown API Key"}, 404)
+            if MODE == "entitled":
+                body, code = ({"status": "NOT_AUTHORIZED",
+                               "message": "You are not entitled to this data."}, 403)
+            else:
+                body, code = ({"status": "OK", "results": [{"bid": 1.0}]}, 200) \
+                    if MODE != "blocked" else ({"error": "Unknown API Key"}, 404)
         else:
             day = self.path.split("?")[0].rsplit("/", 1)[-1]
             if MODE == "blocked":
                 body, code = {"error": "Unknown API Key"}, 401
-            elif MODE == "all" or day >= MODE:
+            elif MODE == "entitled" or MODE == "all" or day >= MODE:
                 body, code = bars(day), 200
             else:
                 body, code = {"error": "not found"}, 404
@@ -92,7 +100,9 @@ def main() -> int:
         ("all dates serve", "all", base + log, TEST_KEY, 0, ("REACHES 21 m",)),
         ("only 2025-06-02+", "2025-06-02", base + log, TEST_KEY, 0,
          ("era start 2025-06-02", "SHORT by 10.0 m")),
-        ("bars 401, quotes 404", "blocked", base + log, TEST_KEY, 1, ("BLOCKED",)),
+        ("bars 401, quotes 404", "blocked", base + log, TEST_KEY, 3, ("VERDICT: KEY",)),
+        ("quotes 403 not entitled", "entitled", base + log, TEST_KEY, 1,
+         ("BLOCKED", "not on this plan", "REACHES 21 m")),
         ("url-shaped key", "all", base + log, "https://example.com/key", 3, ("VERDICT: KEY",)),
         ("no key", "all", base + log, None, 2, ("POLYGON_API_KEY is not set",)),
         ("bad argument", "all", ["--nope"], TEST_KEY, 64, ("unknown argument",)),
