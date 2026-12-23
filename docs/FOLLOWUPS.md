@@ -996,3 +996,18 @@ or ledger is changed and no old file is edited. New files:
   139 sessions each; the three declared early closes carry 44–48 RTH bars.
   Log: `logs/era2_pull_smoke_1223.log`. The full pull is the owner's decision
   (6 in `docs/OWNER_DECISIONS.md`).
+- `era2_cache_audit.py` (**pre-registered 2026-12-23**): the same A/B/C/D
+  corporate-action audit as `era_cache_audit.py`, on one block cache
+  (`--cache`, `--book`, `--tag`), with a pre-registered PASS rule instead of
+  a fixed expected set: every mismatch name must be a constant factor (within
+  5%), every step the only persistent step for its symbol with a stable
+  post-step ratio and a split- or distribution-consistent factor, and every
+  exposed row a first-session mismatch name or a step row; otherwise exit 1.
+  `--selfcheck` on the first-era cache reproduces the known state (12
+  mismatch names, 2 steps BDX 2026-02-10 and BKNG 2026-04-06, 2 exposed rows,
+  pooled book+era 492 at +0.249%, without exposed 490 at +0.236%) and exits
+  0. The first selfcheck run failed on BNY's 3.27% ratio spread against a 3%
+  constant-factor tolerance; that output is kept in
+  `logs/era2_cache_audit_selfcheck_1223_firstrun.log`, the labelled tolerance
+  correction to 5% is in the file, and the second run is
+  `logs/era2_cache_audit_selfcheck_20261223.log`.

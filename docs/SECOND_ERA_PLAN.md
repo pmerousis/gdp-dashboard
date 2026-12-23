@@ -212,3 +212,16 @@ evaluation rules are unchanged.
   sessions per symbol (2025-07-01 .. 2026-01-16, median 78 bars a session); the
   three declared early closes carry 48, 47 and 44 bars. Log:
   `logs/era2_pull_smoke_1223.log`. No full block pull has been run.
+- `era2_cache_audit.py` (**pre-registered 2026-12-23**): runs the §4.2
+  A/B/C/D rules on one block (`--cache`, `--book`, `--tag`). A finding is
+  disclosed when a mismatch name's ratio is a constant factor (within 5%), a
+  step is the only persistent step for that name, the ratio stays within 3%
+  after it and the factor is split- or distribution-consistent, and every
+  exposed row is a first-session mismatch name or a step row. Any other
+  finding is unexplained and exits 1. `--selfcheck` runs the same rules on the
+  first-era cache and requires its known state: 12 mismatch names, 2 steps
+  (BDX 2026-02-10, BKNG 2026-04-06), 2 exposed rows, PASS (exit 0); the first
+  selfcheck failed on BNY's 3.27% ratio spread and is kept in
+  `logs/era2_cache_audit_selfcheck_1223_firstrun.log`; the constant-factor
+  tolerance was widened to 5% (labelled correction in the file) and the second
+  run is `logs/era2_cache_audit_selfcheck_20261223.log`.

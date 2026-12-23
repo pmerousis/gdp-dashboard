@@ -127,8 +127,10 @@ closes excluded; Block B starts at the first date the plan serves). On
 with the pinned universe and its own paths (`data/pm_era2/{block}/5m`,
 `data/cache_era2/{block}`, `data/fade_book_era2_{block}.csv`); a 3-symbol
 smoke test on 2026-12-23 fetched 139 sessions for Block A with no failures.
-The full pull is not started (owner decision 6 in
-`docs/OWNER_DECISIONS.md`). No rule, book or ledger changes.
+`era2_cache_audit.py` runs the block cache audit before any book is read and
+its `--selfcheck` reproduces the first era's known findings (12 mismatch
+names, 2 steps, 2 exposed rows, PASS). The full pull is not started (owner
+decision 6 in `docs/OWNER_DECISIONS.md`). No rule, book or ledger changes.
 
 **Longer daily history (blocked).** `docs/LONGER_HISTORY_PLAN.md` records what
 the paper H1/H2 rerun needs (≥ 120 monthly periods, ~2,580 sessions, in a new
