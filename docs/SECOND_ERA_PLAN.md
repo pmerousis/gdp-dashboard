@@ -250,3 +250,10 @@ evaluation rules are unchanged.
   (clean era −0.188% [−0.912, +0.603], LONG +0.369%, SHORT −0.588%, clean
   pooled 490 at +0.236% [−0.181, +0.654]), PASS in about 2 minutes; log
   `logs/era2_clean_rebuild_selfcheck_20261223.log`.
+- `era2_repro_check.py` (**pre-registered 2026-12-23**): rebuilds a raw block
+  book from its block cache with the pinned universe into a temporary file and
+  compares md5 with `data/fade_book_era2_{block}.csv` (REPRODUCES exit 0,
+  DIFFERS exit 1, missing input or failed rebuild exit 2). `--selfcheck` on the
+  first era reproduces `data/fade_book_oos.csv` byte for byte (148 trades, md5
+  `1f5198605c071a1a0f34e62bc96045f1`), REPRODUCES in about 2 minutes; log
+  `logs/era2_repro_check_selfcheck_20261223.log`.

@@ -1,0 +1,5 @@
+Reproduction check, selfcheck on the first era (data/cache_oos) (pre-registered 2026-12-23)
+committed data/fade_book_oos.csv: 148 trades, md5 1f5198605c071a1a0f34e62bc96045f1
+rebuilt from data/cache_oos: 148 trades, md5 1f5198605c071a1a0f34e62bc96045f1
+
+VERDICT: REPRODUCES - the block book is byte-identical to the pinned-universe rebuild.
