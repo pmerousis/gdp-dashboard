@@ -1,0 +1,7 @@
+block A window 2025-07-01..2026-01-20 (end exclusive): 504 symbols in the pinned universe, 3 to fetch, 5/min
+  3/3 ABT bars=10746 elapsed=1m eta=0m
+done: 3 cached, 0 without RTH bars, 0 failed
+
+# partial --shape after the 3-symbol smoke test (not the block report; 501 of 504 symbols absent)
+# reference symbol: MMM; 139 sessions (2025-07-01 .. 2026-01-16); bars per session min 44, median 78, max 78
+# sessions with fewer than 78 RTH bars: 3: 2025-07-03 (48), 2025-11-28 (47), 2025-12-24 (44)

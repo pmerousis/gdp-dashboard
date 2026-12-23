@@ -1,11 +1,14 @@
 # Second era plan: an older 5-minute block before 2026-01-20 (blocked on key)
 
 **Written:** 2026-12-22, before any older data exists.
-**Status: key available, fetch not started.** Nothing in this plan has been fetched
-or run. On 2026-12-23 the saved `POLYGON_API_KEY` is a bare key and serves
-5-minute bars; `gap_inputs_probe.py` run 12 returns HTTP 200 for 2025-03-03 and
-HTTP 403 (not served) for 2024-12-16. Block A is inside the served range; Block B
-starts at the first date that serves, per §2. This file fixes the block
+**Status: key available, scripts ready, fetch not started.** No full block has
+been fetched or built. On 2026-12-23 the saved `POLYGON_API_KEY` is a bare key and
+serves 5-minute bars; `gap_inputs_probe.py` run 12 returns HTTP 200 for 2025-03-03
+and HTTP 403 (not served) for 2024-12-16. Block A is inside the served range;
+Block B starts at the first date that serves, per §2. `era2_pull.py` is written
+and its 3-symbol smoke test (Block A, 2026-12-23) returned 139 sessions per
+symbol with no failures; the full pull waits for the owner (decision 6 in
+`docs/OWNER_DECISIONS.md`). See §7. This file fixes the block
 boundaries, the new caches, the audits and the evaluation rule now, so no choice
 is made after seeing the older data. It changes no rule, threshold, book, forward
 log, lock or ledger.
@@ -48,14 +51,14 @@ and tests whether the LONG / SHORT split repeats.
 
 | path | what |
 |---|---|
-| `era2_pull.py` | new pull/build/run script for the older blocks; `fade_oos_pull.py` is not edited |
-| `data/pm_era2/5m/{SYM}.json` | raw RTH Polygon bars per symbol and block (`{"from","to","bars":[...]}`), resumable |
-| `data/cache_era2/5m_{SYM}.json` | flat columnar cache (`t` seconds, `o`, `h`, `l`, `c`, `v`) |
-| `data/cache_era2/1d_{SYM}.json` | `data/cache` Yahoo daily before the block's first bar, plus daily rows summed from the block's own 5m bars |
-| `data/fade_book_era2.csv` | raw-block era book from the unchanged pipeline |
+| `era2_pull.py` | new pull/build/run script for the older blocks (**written 2026-12-23**); `fade_oos_pull.py` is not edited |
+| `data/pm_era2/{block}/5m/{SYM}.json` | raw RTH Polygon bars per symbol and block (`{"from","to","bars":[...]}`), resumable |
+| `data/cache_era2/{block}/5m_{SYM}.json` | flat columnar cache (`t` seconds, `o`, `h`, `l`, `c`, `v`) |
+| `data/cache_era2/{block}/1d_{SYM}.json` | `data/cache` Yahoo daily before the block's first bar, plus daily rows summed from the block's own 5m bars |
+| `data/fade_book_era2_{block}.csv` | raw-block era book from the unchanged pipeline |
 | `era2_cache_audit.py` | audit of `data/cache_era2` (same rules A and B as `era_cache_audit.py`) |
 | `era2_boundary_pool.py` | first-session top-20 pool reconstruction (same as `era_boundary_pool.py`) |
-| `era2_clean_rebuild.py` | adjusted cache `data/cache_era2_adj/` and clean book `data/fade_book_era2_clean.csv` |
+| `era2_clean_rebuild.py` | adjusted cache `data/cache_era2_adj/{block}/` and clean book `data/fade_book_era2_{block}_clean.csv` |
 | `era2_repro_check.py` | pinned rebuild of the raw book from `data/cache_era2`, md5 compare |
 | `data/era2_*.txt`, `logs/era2_*` | outputs and logs |
 
@@ -193,3 +196,19 @@ proposal, that is the owner's decision — this plan edits no ledger row.
   the served dates. Observed 2026-12-23: the oldest candidate served is
   2025-03-03 (2024-12-16 returns HTTP 403), so Block B is about 83 sessions, not
   133. The pull day re-probes the start date before Block B.
+
+## 7. Implementation status (2026-12-23, before any full pull)
+
+**Path detail (labelled, 2026-12-23).** The two blocks have separate raw, cache
+and book paths (`{block}` = `a` or `b`) so that the samples stay separate; the
+table in §3 is updated to match. The `a`/`b` names, the windows and the
+evaluation rules are unchanged.
+
+- `era2_pull.py` (**written and pre-registered 2026-12-23**): pinned universe
+  (`data/sp500_symbols.csv` plus any index ticker with a Yahoo daily file, 504
+  symbols); key preflight (exit 3, never prints the key); resumable pull at
+  5 requests/minute; `--status`, `--shape` (pull-shape report of §4.1),
+  `--build`, `--run`, `--guard`. A 3-symbol smoke test on Block A returned 139
+  sessions per symbol (2025-07-01 .. 2026-01-16, median 78 bars a session); the
+  three declared early closes carry 48, 47 and 44 bars. Log:
+  `logs/era2_pull_smoke_1223.log`. No full block pull has been run.

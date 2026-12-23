@@ -115,7 +115,7 @@ mix in. Forward data to 2026-12-18 lives in the forward book, the ≥6% log and
 `reports/progress.html`. `panel_date_check.py` guards the split (SNAPSHOT,
 exit 0) and is a `refresh_forward.py` step.
 
-**Second era plan (key available, fetch not started).** `docs/SECOND_ERA_PLAN.md` fixes the older
+**Second era plan (key available, scripts ready, fetch not started).** `docs/SECOND_ERA_PLAN.md` fixes the older
 5-minute blocks before 2026-01-20 (Block A 2025-07-01..2026-01-19, ~139
 sessions; Block B 2024-12-16..2025-06-30, ~133 sessions), the new caches and
 scripts, the audits before any book is read, and the pre-registered evaluation
@@ -123,7 +123,12 @@ scripts, the audits before any book is read, and the pre-registered evaluation
 closes excluded; Block B starts at the first date the plan serves). On
 2026-12-23 the saved key is bare and serves 5-minute bars back to 2025-03-03
 (2024-12-16 returns HTTP 403), so Block B will be shorter (~83 sessions).
-Nothing is fetched yet. No rule, book or ledger changes.
+`era2_pull.py` (pre-registered 2026-12-23) pulls, builds and runs either block
+with the pinned universe and its own paths (`data/pm_era2/{block}/5m`,
+`data/cache_era2/{block}`, `data/fade_book_era2_{block}.csv`); a 3-symbol
+smoke test on 2026-12-23 fetched 139 sessions for Block A with no failures.
+The full pull is not started (owner decision 6 in
+`docs/OWNER_DECISIONS.md`). No rule, book or ledger changes.
 
 **Longer daily history (blocked).** `docs/LONGER_HISTORY_PLAN.md` records what
 the paper H1/H2 rerun needs (≥ 120 monthly periods, ~2,580 sessions, in a new

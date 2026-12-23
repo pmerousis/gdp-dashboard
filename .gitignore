@@ -168,6 +168,8 @@ cython_debug/
 /data/cache_fwd/
 /data/cache_oos/
 /data/cache_oos_adj/
+/data/cache_era2/
+/data/cache_era2_adj/
 /data/panel/
 /data/pm_*/
 /data/backups/

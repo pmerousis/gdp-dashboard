@@ -977,3 +977,22 @@ kill-switch thresholds before the 20th ≥6% trade, the LONG diagnostic ledger
 count, trial accounting after N = 433 (P5 and the uncounted studies), the
 quotes entitlement, the older era pull, the longer daily history and live desk
 scope. No rule, book, log, lock or ledger changed.
+
+### 8.11 Second-era pull and audit scripts (2026-12-23)
+
+Written before any full second-era pull, under `docs/SECOND_ERA_PLAN.md`'s
+fixed blocks and evaluation rule; no rule, threshold, book, forward log, lock
+or ledger is changed and no old file is edited. New files:
+
+- `era2_pull.py` (**pre-registered 2026-12-23**): pulls, builds and runs
+  Block A or B (`--block a|b`, windows fixed in the file; `--start/--end`
+  override). Universe pinned to `data/sp500_symbols.csv` plus index tickers
+  with a Yahoo daily file (504 symbols). Key preflight rejects a missing or
+  link-shaped key with exit 3 and prints no value. Paths are per block
+  (`data/pm_era2/{block}/5m`, `data/cache_era2/{block}`,
+  `data/fade_book_era2_{block}.csv`); `--shape` prints the §4.1 pull-shape
+  report; `--guard` runs the block cache audit and the daily-cache guard.
+  Smoke test 2026-12-23 (`--fetch --block a --limit 3`): 3 symbols, 0 failed,
+  139 sessions each; the three declared early closes carry 44–48 RTH bars.
+  Log: `logs/era2_pull_smoke_1223.log`. The full pull is the owner's decision
+  (6 in `docs/OWNER_DECISIONS.md`).

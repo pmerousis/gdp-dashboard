@@ -26,7 +26,7 @@ nothing: the pre-registered rule as written.
 | # | decision | cost / effect | default if silent | where |
 |---|---|---|---|---|
 | 5 | **Quotes entitlement (T1):** buy real NBBO quotes | needed for T1; the key is now bare and works for price bars, but `/v3/quotes` returns HTTP 403 `NOT_AUTHORIZED` | 18 bps stays the stress case; 2.86 bps stays a floor | `docs/REVISION.md` T1, `logs/gap_inputs_probe.log` runs 11–12 |
-| 6 | **Older era pull:** approve the second-era fetch and local build | key works; Block A 2025-07-01..2026-01-19 ~139 sessions costs 3.5–5 h of fetching at 5 req/min; Block B starts about 2025-03-03 (~83 sessions), because 2024-12-16 returns HTTP 403 | nothing fetched; no rule changes | `docs/SECOND_ERA_PLAN.md` |
+| 6 | **Older era pull:** approve the second-era fetch and local build | key works and `era2_pull.py` is ready (3-symbol smoke test passed 2026-12-23); Block A 2025-07-01..2026-01-19 ~139 sessions costs 3.5–5 h of fetching at 5 req/min; Block B starts about 2025-03-03 (~83 sessions), because 2024-12-16 returns HTTP 403 | nothing fetched; no rule changes | `docs/SECOND_ERA_PLAN.md` |
 | 7 | **Longer daily history:** buy a multi-year daily feed for the paper H1/H2 rerun | needs ≥ 120 monthly periods (~2,580 sessions); free plan serves about two years and no fetch can reach it | H1/H2 stay NOT RUNNABLE on 533 sessions / 22 periods | `docs/LONGER_HISTORY_PLAN.md` |
 | 8 | **Live desk scope:** trade the full fade book or only the ≥6% cell | changes what the desk does, not the record | both are reported; no live sizing | `reports/progress.html` step 6 |
 
