@@ -129,8 +129,11 @@ with the pinned universe and its own paths (`data/pm_era2/{block}/5m`,
 smoke test on 2026-12-23 fetched 139 sessions for Block A with no failures.
 `era2_cache_audit.py` runs the block cache audit before any book is read and
 its `--selfcheck` reproduces the first era's known findings (12 mismatch
-names, 2 steps, 2 exposed rows, PASS). The full pull is not started (owner
-decision 6 in `docs/OWNER_DECISIONS.md`). No rule, book or ledger changes.
+names, 2 steps, 2 exposed rows, PASS). `era2_boundary_pool.py` rebuilds the
+block book's first-session top-20 RVOL pick and its `--selfcheck` reproduces
+the first era's 2026-01-20 pool and booked rows (no boundary trade, PASS).
+The full pull is not started (owner decision 6 in
+`docs/OWNER_DECISIONS.md`). No rule, book or ledger changes.
 
 **Longer daily history (blocked).** `docs/LONGER_HISTORY_PLAN.md` records what
 the paper H1/H2 rerun needs (≥ 120 monthly periods, ~2,580 sessions, in a new

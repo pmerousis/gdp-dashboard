@@ -225,3 +225,13 @@ evaluation rules are unchanged.
   `logs/era2_cache_audit_selfcheck_1223_firstrun.log`; the constant-factor
   tolerance was widened to 5% (labelled correction in the file) and the second
   run is `logs/era2_cache_audit_selfcheck_20261223.log`.
+- `era2_boundary_pool.py` (**pre-registered 2026-12-23**): rebuilds the block
+  book's first-session top-20 RVOL pick with the pinned universe, prints every
+  mismatch name's rank, raw and corrected gap and fade-filter status, and
+  passes only when the reconstruction reproduces the booked first-session rows,
+  every mismatch name is a constant factor (within 5%) and the corrected prior
+  close changes no first-session fade trade (exit 1 otherwise). `--selfcheck`
+  on the first-era cache reproduces `era_boundary_pool.py`: 12 mismatch names,
+  booked rows AMAT, APP, EQT, MMM, TPL, same 20-name pick, no boundary trade,
+  PASS (exit 0, about 38 s); log
+  `logs/era2_boundary_pool_selfcheck_20261223.log`.

@@ -1011,3 +1011,14 @@ or ledger is changed and no old file is edited. New files:
   `logs/era2_cache_audit_selfcheck_1223_firstrun.log`, the labelled tolerance
   correction to 5% is in the file, and the second run is
   `logs/era2_cache_audit_selfcheck_20261223.log`.
+- `era2_boundary_pool.py` (**pre-registered 2026-12-23**): the first-session
+  top-20 RVOL pick reconstruction on a block cache with the pinned universe,
+  the mismatch factors, raw and corrected gaps and the fade filter for each
+  mismatch name. PASS (exit 0) when the reconstruction reproduces the block
+  book's first-session rows, the mismatch names are constant factors (within
+  5%) and the corrected prior close changes no first-session fade trade; exit
+  1 otherwise. `--selfcheck` on the first era reproduces `era_boundary_pool.py`
+  (12 mismatch names, booked AMAT, APP, EQT, MMM, TPL, the same 20-name pick,
+  only BDX and MNST change filter status outside the top 20, no boundary
+  trade), PASS in about 38 s; log
+  `logs/era2_boundary_pool_selfcheck_20261223.log`.
