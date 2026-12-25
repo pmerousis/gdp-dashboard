@@ -1,0 +1,9 @@
+Era 2 pull shape, block A (rule written 2026-12-23)
+window 2025-07-01..2026-01-20 (end exclusive); raw dir data/pm_era2/a/5m
+universe: 504 pinned symbols (sp500_symbols.csv)
+raw files: 494; with bars: 494; without bars: 0; universe symbols absent: 10
+  no bars: none
+  absent: BF-B, BRK-B, ECHO, FDXF, HONA, P, SKYD, VMRK, VYLR, _VIX
+reference symbol: AVGO; sessions: 139 (2025-07-01 .. 2026-01-16)
+bars per session: min 78, median 78, max 78
+sessions with fewer than 78 RTH bars: 0

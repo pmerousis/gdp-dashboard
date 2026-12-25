@@ -1,0 +1,6 @@
+skipped: {'doji': 626, 'empty bar': 1}
+
+candidates 2153 -> fade trades 254 over 112 sessions, 167 symbols
+baseline P&L: +0.476%/trade (total +121.0%), win 55.9%
+by side: LONG n=102 +0.54%, SHORT n=152 +0.43%
+-> /workspace/chats/7d785f54fd1d983928886389/data/fade_book_era2_a.csv

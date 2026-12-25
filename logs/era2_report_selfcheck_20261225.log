@@ -1,0 +1,38 @@
+Era 2 evaluation report, selfcheck on the first era (pre-registered rule: docs/SECOND_ERA_PLAN.md §5)
+Same rule, filters, top-20 RVOL screen, 09:35 entry, close exit, $10,000 notional; 2.86 bps floor and 18 bps stress; intervals 10,000 draws seed 20261128; difference CI 4,000 draws seed 20261128.
+
+=== First era (2026-01-20 .. 2026-04-30): clean eligible sample ===
+book fade_book_oos_clean.csv: 146 trades over 59 sessions
+reference symbol ZTS; cache sessions 71 (2026-01-20 .. 2026-04-30)
+short-bar sessions (0): none
+declared early closes in the window (0): none
+eligible sessions: 71; excluded rows: 0
+  primary (clean eligible)     n=146 sessions= 59 mean -0.188%  95% CI [-0.912, +0.603]  win 51.4%  total -27.49pp / $-2,749
+  all rows (descriptive)       n=146 sessions= 59 mean -0.188%  95% CI [-0.912, +0.603]  win 51.4%  total -27.49pp / $-2,749
+  net at 2.86 bps              n=146 sessions= 59 mean -0.217%  95% CI [-0.940, +0.575]  win 50.7%  total -31.66pp / $-3,166
+  net at 18.00 bps             n=146 sessions= 59 mean -0.368%  95% CI [-1.092, +0.423]  win 50.0%  total -53.77pp / $-5,377
+    LONG                       n= 61 sessions= 35 mean +0.369%  95% CI [-0.820, +1.691]  win 52.5%  total +22.49pp / $+2,249
+    SHORT                      n= 85 sessions= 43 mean -0.588%  95% CI [-1.404, +0.276]  win 50.6%  total -49.98pp / $-4,998
+  minus in-sample book: -0.604 pp  95% CI [-1.490, +0.329]
+  gap bands (descriptive):
+    3-6%   n= 78 mean -0.140%  win 53.8%
+    6-10%  n= 49 mean +0.271%  win 53.1%
+    10-15% n= 15 mean -2.532%  win 26.7%
+    >=15%  n=  4 mean +2.029%  win 75.0%
+  months (descriptive):
+    2026-01  n= 21 sessions=  9 mean -0.017%  total -0.37pp
+    2026-02  n= 36 sessions= 17 mean -0.240%  total -8.64pp
+    2026-03  n= 39 sessions= 16 mean -0.017%  total -0.67pp
+    2026-04  n= 50 sessions= 17 mean -0.356%  total -17.81pp
+  top 10 trades: +75.92pp of -27.49pp total
+    2026-04-02 LITE LONG +12.22%; 2026-02-06 RDDT SHORT +10.04%; 2026-03-30 SNDK SHORT +9.08%; 2026-02-05 COHR LONG +7.83%; 2026-04-02 SNDK LONG +7.29%; 2026-04-02 INTC LONG +6.71%; 2026-04-02 GLW LONG +6.09%; 2026-01-28 SBUX SHORT +5.88%; 2026-02-03 ADM LONG +5.58%; 2026-02-05 GOOGL LONG +5.20%
+  boundary names (12) and steps (2): APH, BDX, BKNG, BNY, CRWD, CVNA, DD, FDX, HON, KLAC, MNST, SPGI / BDX 2026-02-10, BKNG 2026-04-06
+  raw-book corporate-action exposed rows (2): 2026-02-10 BDX, 2026-04-06 BKNG
+  raw-book large-gap rows (>25%, two-feed confirmed, not corporate action) (0): none
+  clean-book corporate-action exposed rows remaining (0): none
+  clean-book large-gap rows (>25%, kept in the sample) (0): none
+  VERDICT (primary, clean eligible): NO REPLICATION, NO REFUTATION
+
+No rule, threshold, book, forward log, lock or ledger changed.
+
+VERDICT: PASS - selfcheck: the first-era clean report reproduces every checked value (n 146, mean -0.188%, CI [-0.912, +0.603], LONG 61 at +0.369%, SHORT 85 at -0.588%, pooled 490 at +0.236%, NO REPLICATION, NO REFUTATION).

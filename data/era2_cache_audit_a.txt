@@ -1,0 +1,50 @@
+Corporate-action audit of the block cache /workspace/chats/7d785f54fd1d983928886389/data/cache_era2/a (pre-registered 2026-12-23)
+book /workspace/chats/7d785f54fd1d983928886389/data/fade_book_era2_a.csv: 254 trades, sessions 2025-07-01 .. 2026-01-16
+reference: data/cache daily; ratio = block cache close / data/cache close
+
+A. merge-boundary mismatch (>= 2 block dates with |ratio - 1| > 1%)
+  AMCR  dates 137/139  median ratio 0.2000  split-consistent  max |ratio/factor-1| 0.82%  constant  2025-07-01 .. 2026-01-14
+  APH   dates 139/139  median ratio 2.0001  split-consistent  max |ratio/factor-1| 0.24%  constant  2025-07-01 .. 2026-01-16
+  BDX   dates 139/139  median ratio 1.2720  distribution/other-consistent  max |ratio/factor-1| 0.10%  constant  2025-07-01 .. 2026-01-16
+  BKNG  dates 139/139  median ratio 24.9983  split-consistent  max |ratio/factor-1| 1.34%  constant  2025-07-01 .. 2026-01-16
+  CMCSA dates 129/139  median ratio 1.0670  distribution/other-consistent  max |ratio/factor-1| 0.10%  constant  2025-07-01 .. 2026-01-02
+  CRWD  dates 139/139  median ratio 4.0000  split-consistent  max |ratio/factor-1| 0.19%  constant  2025-07-01 .. 2026-01-16
+  CTAS  dates   2/139  median ratio 0.9751  distribution/other-consistent  max |ratio/factor-1| 0.25%  constant  2025-07-03 .. 2025-12-24
+  CVNA  dates 139/139  median ratio 5.0000  split-consistent  max |ratio/factor-1| 0.23%  constant  2025-07-01 .. 2026-01-16
+  DD    level 1/2 dates  87/139  factor 0.7967  distribution/other-consistent  max |ratio/factor-1| 0.31%  constant  2025-07-01 .. 2025-10-31
+  DD    level 2/2 dates  52/139  factor 0.3334  split-consistent  max |ratio/factor-1| 0.29%  constant  2025-11-03 .. 2026-01-16
+  FDX   dates 139/139  median ratio 1.2411  distribution/other-consistent  max |ratio/factor-1| 0.15%  constant  2025-07-01 .. 2026-01-16
+  HON   level 1/2 dates  85/139  factor 1.0116  distribution/other-consistent  max |ratio/factor-1| 0.25%  constant  2025-07-01 .. 2025-10-29
+  HON   level 2/2 dates  54/139  factor 0.9535  distribution/other-consistent  max |ratio/factor-1| 0.78%  constant  2025-10-30 .. 2026-01-16
+  KLAC  dates 139/139  median ratio 10.0000  split-consistent  max |ratio/factor-1| 0.39%  constant  2025-07-01 .. 2026-01-16
+  MNST  dates 139/139  median ratio 2.0000  split-consistent  max |ratio/factor-1| 0.27%  constant  2025-07-01 .. 2026-01-16
+  NFLX  dates  97/139  median ratio 9.9999  split-consistent  max |ratio/factor-1| 0.17%  constant  2025-07-01 .. 2025-11-14
+  NOW   dates 119/139  median ratio 5.0000  split-consistent  max |ratio/factor-1| 0.16%  constant  2025-07-01 .. 2025-12-17
+  SPGI  dates 139/139  median ratio 1.0570  distribution/other-consistent  max |ratio/factor-1| 0.14%  constant  2025-07-01 .. 2026-01-16
+  TPL   dates 122/139  median ratio 3.0000  split-consistent  max |ratio/factor-1| 0.43%  constant  2025-07-01 .. 2025-12-22
+  mismatch names: 17: AMCR, APH, BDX, BKNG, CMCSA, CRWD, CTAS, CVNA, DD, FDX, HON, KLAC, MNST, NFLX, NOW, SPGI, TPL
+
+B. in-block corporate-action steps (persistent > 5% change in the ratio)
+  AMCR  2026-01-15  ratio 0.2002 -> 1.0000  raw factor 0.2002  split-consistent  post-step max drift 0.00%
+  CMCSA 2026-01-05  ratio 1.0667 -> 1.0000  raw factor 1.0667  distribution/other-consistent  post-step max drift 0.07%
+  DD    2025-11-03  ratio 0.7964 -> 0.3335  raw factor 2.3877  distribution/other-consistent  post-step max drift 0.24%
+  HON   2025-10-30  ratio 1.0117 -> 0.9531  raw factor 1.0615  distribution/other-consistent  post-step max drift 0.74%
+  NFLX  2025-11-17  ratio 10.0039 -> 1.0007  raw factor 9.9967  split-consistent  post-step max drift 0.35%
+  NOW   2025-12-18  ratio 5.0001 -> 0.9997  raw factor 5.0014  split-consistent  post-step max drift 0.13%
+  TPL   2025-12-23  ratio 3.0028 -> 0.9996  raw factor 3.0041  split-consistent  post-step max drift 0.29%
+  in-block steps: 7: AMCR 2026-01-15, CMCSA 2026-01-05, DD 2025-11-03, HON 2025-10-30, NFLX 2025-11-17, NOW 2025-12-18, TPL 2025-12-23
+
+C. block-book exposure
+  EXPOSED 2025-07-01 AMCR  LONG  gap   -79.93%  gross pnl  +2.10%  (merge-boundary mismatch name on first session)
+  DISCLOSED LARGE GAP 2025-09-18 INTC  SHORT gap   +27.68%  gross pnl  +1.91%  (two-feed confirmed, not a boundary name or step: prior close 24.89 vs 24.90, open 31.78 vs 31.78, close 30.57 vs 30.57)
+  DISCLOSED LARGE GAP 2025-10-06 AMD   SHORT gap   +37.54%  gross pnl  +5.70%  (two-feed confirmed, not a boundary name or step: prior close 164.64 vs 164.67, open 226.44 vs 226.45, close 203.64 vs 203.71)
+  EXPOSED 2025-12-23 TPL   LONG  gap   -66.40%  gross pnl  -3.84%  (in-block corporate-action step)
+  raw single-day moves > 20% in the block cache: 36; 31 are not step dates (descriptive): ALGN 2025-07-31 0.63, AMD 2025-10-06 1.24, BAX 2025-07-31 0.78, BE 2025-07-24 1.23, BE 2025-10-13 1.27, CIEN 2025-09-04 1.23, CNC 2025-07-02 0.60, DDOG 2025-11-06 1.23, ECHO 2025-08-26 1.70, FISV 2025-10-29 0.56, FIX 2025-07-25 1.22, FTNT 2025-08-07 0.78, IDXX 2025-08-04 1.27, ILMN 2025-10-31 1.25, INTC 2025-09-18 1.23, IT 2025-08-05 0.72, JBHT 2025-10-16 1.22, LITE 2025-11-05 1.24, ORCL 2025-09-10 1.36, P 2025-08-28 1.32, P 2025-12-03 0.73, SKYD 2025-08-13 1.37, SNDK 2025-11-20 0.80, SNDK 2026-01-06 1.28, SNPS 2025-09-10 0.64, TER 2025-10-29 1.21, VRTX 2025-08-05 0.80, WST 2025-07-24 1.23, _VIX 2025-08-01 1.22, _VIX 2025-10-10 1.32, _VIX 2025-10-16 1.23
+
+D. sensitivity (descriptive): with and without the exposed rows
+  block, all                     n=254 sessions=112 gross mean +0.476%  win 55.9%  total +120.97pp
+  block, without exposed         n=250 sessions=110 gross mean +0.460%  win 55.6%  total +115.09pp
+  book+block, all                n=598 sessions=226 gross mean +0.442%  win 54.8%  total +264.03pp
+  book+block, without exposed    n=594 sessions=224 gross mean +0.435%  win 54.7%  total +258.15pp
+
+VERDICT: PASS - block a raw cache: every merge-boundary name, step and exposed row is disclosed (17 mismatch, 7 step(s), 4 exposed row(s)); old books are not edited.

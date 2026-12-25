@@ -1,0 +1,125 @@
+block A window 2025-07-01..2026-01-20 (end exclusive): 504 symbols in the pinned universe, 501 to fetch, 5/min
+  5/501 AES bars=10761 elapsed=2m eta=205m
+  10/501 AKAM bars=10737 elapsed=4m eta=192m
+  15/501 LNT bars=10738 elapsed=6m eta=180m
+  20/501 AMZN bars=10839 elapsed=8m eta=183m
+  25/501 AIG bars=10744 elapsed=10m eta=184m
+  30/501 AMGN bars=10748 elapsed=11m eta=174m
+  35/501 APO bars=10751 elapsed=13m eta=172m
+  40/501 ACGL bars=10739 elapsed=15m eta=175m
+  45/501 AIZ bars=9890 elapsed=17m eta=171m
+  50/501 AZO bars=7765 elapsed=18m eta=167m
+  55/501 BAC bars=10791 elapsed=20m eta=163m
+  BRK-B: no bars returned
+  60/501 TECH bars=10736 elapsed=22m eta=161m
+  65/501 BE bars=10797 elapsed=24m eta=160m
+  70/501 BMY bars=10774 elapsed=25m eta=157m
+  BF-B: no bars returned
+  75/501 BG bars=10738 elapsed=27m eta=154m
+  80/501 COF bars=10749 elapsed=29m eta=150m
+  85/501 CASY bars=9809 elapsed=30m eta=149m
+  90/501 COR bars=10722 elapsed=32m eta=145m
+  95/501 SCHW bars=10757 elapsed=34m eta=144m
+  100/501 CHD bars=10739 elapsed=36m eta=143m
+  105/501 CSCO bars=10779 elapsed=37m eta=141m
+  110/501 CMS bars=10740 elapsed=39m eta=140m
+  115/501 CL bars=10743 elapsed=41m eta=139m
+  120/501 STZ bars=10752 elapsed=43m eta=137m
+  125/501 CPAY bars=10268 elapsed=45m eta=136m
+  130/501 CCI bars=10739 elapsed=47m eta=135m
+  135/501 DRI bars=10727 elapsed=49m eta=132m
+  140/501 DELL bars=10782 elapsed=51m eta=131m
+  145/501 DLR bars=10738 elapsed=53m eta=129m
+  150/501 DASH bars=10761 elapsed=55m eta=128m
+  155/501 DUK bars=10743 elapsed=56m eta=125m
+  ECHO: no bars returned
+  160/501 ECL bars=10737 elapsed=58m eta=123m
+  165/501 EMR bars=10742 elapsed=60m eta=122m
+  170/501 EQIX bars=10383 elapsed=61m eta=119m
+  175/501 EVRG bars=10741 elapsed=63m eta=117m
+  P: no bars returned
+  180/501 EXPE bars=10739 elapsed=65m eta=115m
+  185/501 FDS bars=10362 elapsed=66m eta=112m
+  FDXF: no bars returned
+  195/501 FE bars=10740 elapsed=69m eta=108m
+  200/501 FTV bars=10738 elapsed=71m eta=107m
+  205/501 GRMN bars=10624 elapsed=73m eta=105m
+=== resume after session pause at 2026-12-24T08:26:29Z, 206/504 covered ===
+block A window 2025-07-01..2026-01-20 (end exclusive): 504 symbols in the pinned universe, 298 to fetch, 5/min
+  BRK-B: no bars returned
+  BF-B: no bars returned
+  ECHO: no bars returned
+  P: no bars returned
+  FDXF: no bars returned
+  10/298 GIS bars=10749 elapsed=2m eta=71m
+  15/298 GL bars=10526 elapsed=4m eta=78m
+  20/298 HAS bars=10741 elapsed=6m eta=83m
+  25/298 HPE bars=10764 elapsed=8m eta=83m
+  HONA: no bars returned
+  30/298 HRL bars=10741 elapsed=9m eta=84m
+  35/298 HUM bars=10743 elapsed=11m eta=85m
+  40/298 IDXX bars=10336 elapsed=13m eta=82m
+  45/298 PODD bars=10560 elapsed=14m eta=81m
+  50/298 IP bars=10738 elapsed=17m eta=82m
+  55/298 IQV bars=10719 elapsed=18m eta=81m
+  60/298 J bars=10676 elapsed=19m eta=77m
+  65/298 KDP bars=10746 elapsed=22m eta=77m
+  70/298 KMI bars=10761 elapsed=23m eta=76m
+  75/298 LHX bars=10737 elapsed=25m eta=75m
+  80/298 LEN bars=10757 elapsed=27m eta=73m
+  85/298 LMT bars=10750 elapsed=29m eta=72m
+  90/298 LYB bars=10749 elapsed=31m eta=71m
+  95/298 MLM bars=10259 elapsed=32m eta=68m
+  100/298 MCD bars=10756 elapsed=34m eta=67m
+  105/298 MET bars=10742 elapsed=36m eta=66m
+  110/298 MSFT bars=10833 elapsed=38m eta=65m
+  115/298 MNST bars=10749 elapsed=40m eta=63m
+  120/298 MSCI bars=10563 elapsed=41m eta=61m
+  125/298 NWSA bars=10738 elapsed=43m eta=60m
+  130/298 NDSN bars=9936 elapsed=45m eta=58m
+  135/298 NRG bars=10742 elapsed=46m eta=56m
+  140/298 ORLY bars=10751 elapsed=48m eta=55m
+  145/298 OKE bars=10748 elapsed=50m eta=53m
+  150/298 PLTR bars=10836 elapsed=52m eta=52m
+  155/298 PNR bars=10729 elapsed=54m eta=50m
+  160/298 PSX bars=10740 elapsed=56m eta=48m
+  165/298 PFG bars=10731 elapsed=58m eta=47m
+  170/298 PTC bars=10658 elapsed=60m eta=45m
+  175/298 QCOM bars=10770 elapsed=61m eta=43m
+  180/298 RDDT bars=10793 elapsed=63m eta=41m
+  185/298 RSG bars=10734 elapsed=64m eta=39m
+  190/298 ROL bars=10739 elapsed=66m eta=37m
+  195/298 SPGI bars=10730 elapsed=67m eta=36m
+  200/298 STX bars=10749 elapsed=69m eta=34m
+  SKYD: no bars returned
+  210/298 SOLV bars=10709 elapsed=72m eta=30m
+  215/298 STT bars=10739 elapsed=74m eta=29m
+  220/298 SYF bars=10739 elapsed=76m eta=27m
+  225/298 TTWO bars=10732 elapsed=78m eta=25m
+  230/298 TDY bars=9586 elapsed=80m eta=24m
+  235/298 TXT bars=10733 elapsed=82m eta=22m
+  240/298 TT bars=10736 elapsed=83m eta=20m
+  245/298 TWLO bars=10746 elapsed=85m eta=18m
+  250/298 UDR bars=10738 elapsed=87m eta=17m
+  255/298 URI bars=10536 elapsed=88m eta=15m
+  260/298 VTR bars=10738 elapsed=90m eta=13m
+=== resume after runner restart at 2026-12-24T09:57:24Z, 459/504 covered ===
+block A window 2025-07-01..2026-01-20 (end exclusive): 504 symbols in the pinned universe, 45 to fetch, 5/min
+  BRK-B: no bars returned
+  BF-B: no bars returned
+  ECHO: no bars returned
+  P: no bars returned
+  FDXF: no bars returned
+  HONA: no bars returned
+  SKYD: no bars returned
+  10/45 VRSK bars=10719 elapsed=2m eta=7m
+  15/45 VICI bars=10758 elapsed=4m eta=8m
+  VMRK: no bars returned
+  VYLR: no bars returned
+  25/45 DIS bars=10772 elapsed=7m eta=6m
+  30/45 WELL bars=10742 elapsed=9m eta=4m
+  35/45 WMB bars=10747 elapsed=10m eta=3m
+  40/45 XYL bars=10722 elapsed=12m eta=2m
+  ^VIX: no bars returned
+done: 35 cached, 10 without RTH bars, 0 failed
+  no RTH bars: BRK-B, BF-B, ECHO, P, FDXF, HONA, SKYD, VMRK, VYLR, ^VIX
