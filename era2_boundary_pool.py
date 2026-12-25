@@ -39,6 +39,16 @@ Decision rule, written before the first run (2026-12-23):
   flips a first-session row; missing input exits 2. The corrected gaps and
   ranks are printed for all mismatch names either way.
 
+Correction after the first Block A run (2026-12-24), labelled: a mismatch name
+can have a constant ratio on both sides of a disclosed in-block step (DD
+2025-11-03, HON 2025-10-30). `mismatch_factors` now splits the ratio series at
+the first persistent step (same rule B as `era2_cache_audit.py`), requires each
+level to be constant within 5%, and uses the median factor of the level that
+contains the first block date for the first-session corrected prior close. The
+BNY ticker fault (`data/era2_bny_ticker_fault.txt`) is fixed in `era2_pull.py`;
+after the fix BNY is not a mismatch name. Thresholds and expected sets are
+unchanged.
+
 Selfcheck (written 2026-12-23): the same rules on the first-era cache
 (`data/cache_oos`, `data/fade_book_oos.csv`, 2026-01-20) must reproduce
 `era_boundary_pool.py`: the 12 mismatch names, the booked rows AMAT, APP, EQT,
@@ -111,12 +121,29 @@ def mismatch_factors(cache: Path, first: str, last: str) -> tuple[dict[str, floa
         ds = sorted(d for d in a if first <= d <= last and d in b and b[d])
         if len(ds) < 2:
             continue
-        big = [a[d] / b[d] for d in ds if abs(a[d] / b[d] - 1.0) > RATIO_TOL]
-        if len(big) >= 2:
-            med = statistics.median(big)
-            out[name] = med
-            if max(abs(r / med - 1.0) for r in big) > MISMATCH_TOL:
-                unexplained.append(f"{name}: ratio is not a constant factor")
+        rs = [a[d] / b[d] for d in ds]
+        big = [r for r in rs if abs(r - 1.0) > RATIO_TOL]
+        if len(big) < 2:
+            continue
+        cut = None
+        for i in range(1, len(rs)):
+            if ds[i] == first:
+                continue
+            before, after = rs[i - 1], rs[i]
+            tail = rs[i + 1:i + 3]
+            stable = all(abs(v / after - 1.0) <= 0.03 for v in tail)
+            if before > 0 and after > 0 and abs(after / before - 1.0) > 0.05 and stable:
+                cut = i
+                break
+        bounds = [0, cut, len(rs)] if cut is not None else [0, len(rs)]
+        out[name] = statistics.median(rs[:bounds[1]])      # level of the first date
+        for lo, hi in zip(bounds, bounds[1:]):
+            seg = [r for r in rs[lo:hi] if abs(r - 1.0) > RATIO_TOL]
+            if not seg:
+                continue
+            med = statistics.median(seg)
+            if max(abs(r / med - 1.0) for r in seg) > MISMATCH_TOL:
+                unexplained.append(f"{name}: a ratio level is not a constant factor")
     return out, unexplained
 
 

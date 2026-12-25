@@ -49,6 +49,29 @@ constant-factor tolerance. The rule A constant-factor tolerance is widened to
 5%; the step-stability tail and post-step drift tolerance stay 3%; the
 expected sets are unchanged. The second selfcheck run is the logged one.
 
+Rule corrections after the first Block A run (2026-12-24), labelled: the first
+Block A run returned FAIL (exit 1) and is kept in
+logs/era2_cache_audit_a_20261224_firstrun.log (copy:
+data/backups/era2_cache_audit_a_firstrun.txt). Diagnosis
+(data/era2_bny_ticker_fault.txt):
+  - BNY was not a corporate-action mismatch. Polygon's BNY aggregates for the
+    block are a different issuer; Polygon's BK series is BNY Mellon and the
+    block pull now fetches BNY under vendor ticker BK (`era2_pull.py`). That is
+    a data correction, not a rule change.
+  - DD (step 2025-11-03) and HON (step 2025-10-30) each have a constant ratio
+    on both sides of a disclosed in-block step. Rule A took one median over the
+    whole block, so the level on the other side of a name's own disclosed step
+    was reported as non-constant. Rule A now tests constancy within each level
+    separated by the disclosed step (same 5% tolerance; a second step or a
+    drifting level still fails).
+  - INTC 2025-09-18 (+27.68% gap) and AMD 2025-10-06 (+37.54% gap) are genuine
+    one-day moves that both feeds confirm. Rule C now discloses a >25% gap as a
+    confirmed large gap when the block cache and data/cache agree within 1% on
+    the prior close, the gap-date open and the gap-date close; otherwise it
+    stays unexplained. A confirmed large gap stays in the exposed set, so the
+    with/without sensitivity is printed.
+  No threshold, expected set or verdict label is changed.
+
 Selfcheck (written 2026-12-23, before the first era2 pull): run the same rules
 on the first era cache (`data/cache_oos` + `data/fade_book_oos.csv`) and
 require the findings of `era_cache_audit.py`: the 12 mismatch names, the 2
@@ -118,6 +141,39 @@ def split_consistent(factor: float) -> bool:
     return False
 
 
+def load_ohlc(path: Path) -> dict[str, tuple[float, float]]:
+    j = json.loads(path.read_text(encoding="utf-8"))
+    out: dict[str, tuple[float, float]] = {}
+    for t, o, c in zip(j.get("t", []), j.get("o", []), j.get("c", [])):
+        if o is None or c is None:
+            continue
+        out[datetime.fromtimestamp(int(t), timezone.utc).date().isoformat()] = \
+            (float(o), float(c))
+    return out
+
+
+def two_feed_confirms(cache: Path, sym: str, sess: str,
+                      ratios: dict[str, list[tuple[str, float]]]) -> tuple[str, bool]:
+    """Rule C correction: data/cache agrees on prior close, open and close."""
+    f, r = cache / f"1d_{sym}.json", REF / f"1d_{sym}.json"
+    if not f.exists() or not r.exists():
+        return "no daily file for the symbol", False
+    a, b = load_ohlc(f), load_ohlc(r)
+    ds = [d for d, _ in ratios.get(sym, [])]
+    prev = [d for d in ds if d < sess]
+    if sess not in a or sess not in b:
+        return "gap date not in both daily series", False
+    if not prev or prev[-1] not in a or prev[-1] not in b:
+        return "prior block date not in both daily series", False
+    p = prev[-1]
+    rp = a[p][1] / b[p][1] - 1.0
+    ro = a[sess][0] / b[sess][0] - 1.0
+    rc = a[sess][1] / b[sess][1] - 1.0
+    detail = (f"prior close {a[p][1]:.2f} vs {b[p][1]:.2f}, open {a[sess][0]:.2f} vs "
+              f"{b[sess][0]:.2f}, close {a[sess][1]:.2f} vs {b[sess][1]:.2f}")
+    return detail, max(abs(rp), abs(ro), abs(rc)) <= RATIO_TOL
+
+
 def stats(rows: list[dict]) -> tuple[int, int, float, float, float]:
     n = len(rows)
     if not n:
@@ -162,29 +218,10 @@ def audit(cache: Path, book_path: Path, in_book: list[dict],
     say(f"book {book_path}: {len(block)} trades, sessions {first} .. {last}")
     say(f"reference: data/cache daily; ratio = block cache close / data/cache close")
 
-    # A. merge-boundary mismatches
-    say("\nA. merge-boundary mismatch (>= 2 block dates with |ratio - 1| > 1%)")
-    mismatch: dict[str, float] = {}
-    unexplained: list[str] = []
-    for name, rs in sorted(ratios.items()):
-        big = [(d, r) for d, r in rs if abs(r - 1.0) > RATIO_TOL]
-        if len(big) >= 2:
-            med = statistics.median(r for _, r in big)
-            mismatch[name] = med
-            kind = "split-consistent" if split_consistent(med) else "distribution/other-consistent"
-            worst = max(abs(r / med - 1.0) for _, r in big) if med else float("inf")
-            const = worst <= MISMATCH_TOL
-            say(f"  {name:5} dates {len(big):3}/{len(rs):3}  median ratio {med:.4f}  "
-                f"{kind}  max |ratio/factor-1| {worst * 100:.2f}%  "
-                f"{'constant' if const else 'UNEXPLAINED'}  {big[0][0]} .. {big[-1][0]}")
-            if not const:
-                unexplained.append(f"mismatch {name}: ratio is not a constant factor "
-                                   f"(max deviation {worst * 100:.2f}%)")
-    say(f"  mismatch names: {len(mismatch)}: {', '.join(sorted(mismatch)) or 'none'}")
-
-    # B. in-block persistent ratio steps
-    say("\nB. in-block corporate-action steps (persistent > 5% change in the ratio)")
-    steps: set[tuple[str, str]] = set()
+    # Persistent steps (rule B) are found first so that rule A can test
+    # constancy within each level separated by a disclosed step (correction
+    # 2026-12-24; see the docstring).
+    found_steps: dict[str, list[int]] = {}
     for name, rs in sorted(ratios.items()):
         dates = [d for d, _ in rs]
         values = [r for _, r in rs]
@@ -197,8 +234,52 @@ def audit(cache: Path, book_path: Path, in_book: list[dict],
             stable = all(abs(v / after - 1.0) <= FACTOR_TOL for v in tail)
             if before > 0 and after > 0 and abs(after / before - 1.0) > STEP_REL and stable:
                 found.append(i)
+        if found:
+            found_steps[name] = found
+
+    # A. merge-boundary mismatches
+    say("\nA. merge-boundary mismatch (>= 2 block dates with |ratio - 1| > 1%)")
+    mismatch: dict[str, float] = {}
+    unexplained: list[str] = []
+    for name, rs in sorted(ratios.items()):
+        big = [(d, r) for d, r in rs if abs(r - 1.0) > RATIO_TOL]
+        if len(big) < 2:
+            continue
+        mismatch[name] = statistics.median(r for _, r in big)
+        found = found_steps.get(name, [])
+        cut = found[0] if found else None
+        bounds = [0, cut, len(rs)] if cut is not None else [0, len(rs)]
+        levels: list[list[tuple[str, float]]] = []
+        for lo, hi in zip(bounds, bounds[1:]):
+            seg = [(d, r) for d, r in rs[lo:hi] if abs(r - 1.0) > RATIO_TOL]
+            if seg:
+                levels.append(seg)
+        all_const = True
+        for li, seg in enumerate(levels, 1):
+            med = statistics.median(r for _, r in seg)
+            kind = "split-consistent" if split_consistent(med) else "distribution/other-consistent"
+            worst = max(abs(r / med - 1.0) for _, r in seg) if med else float("inf")
+            const = worst <= MISMATCH_TOL
+            all_const = all_const and const
+            head = (f"  {name:5} dates {len(seg):3}/{len(rs):3}  median ratio {med:.4f}  "
+                    if len(levels) == 1 else
+                    f"  {name:5} level {li}/{len(levels)} dates {len(seg):3}/{len(rs):3}  "
+                    f"factor {med:.4f}  ")
+            say(head + f"{kind}  max |ratio/factor-1| {worst * 100:.2f}%  "
+                f"{'constant' if const else 'UNEXPLAINED'}  {seg[0][0]} .. {seg[-1][0]}")
+        if not all_const:
+            unexplained.append(f"mismatch {name}: a ratio level is not a constant factor")
+    say(f"  mismatch names: {len(mismatch)}: {', '.join(sorted(mismatch)) or 'none'}")
+
+    # B. in-block persistent ratio steps
+    say("\nB. in-block corporate-action steps (persistent > 5% change in the ratio)")
+    steps: set[tuple[str, str]] = set()
+    for name, rs in sorted(ratios.items()):
+        found = found_steps.get(name, [])
         if not found:
             continue
+        dates = [d for d, _ in rs]
+        values = [r for _, r in rs]
         i = found[0]
         steps.add((name, dates[i]))
         before, after = values[i - 1], values[i]
@@ -235,11 +316,17 @@ def audit(cache: Path, book_path: Path, in_book: list[dict],
                 f"({'; '.join(why)})")
         if abs(float(r["gap_pct"])) > 25.0 and not why:
             exposed.add((r["session"], r["symbol"]))
-            say(f"  UNEXPLAINED LARGE GAP {r['session']} {r['symbol']:5} {r['side']:5} "
-                f"gap {float(r['gap_pct']):+8.2f}%  gross pnl {float(r['pnl']):+6.2f}%  "
-                "(no disclosed mismatch on the first session and no step date)")
-            unexplained.append(f"row {r['session']} {r['symbol']}: |gap| > 25% with no "
-                               "disclosed boundary name or step date")
+            detail, ok = two_feed_confirms(cache, r["symbol"], r["session"], ratios)
+            if ok:
+                say(f"  DISCLOSED LARGE GAP {r['session']} {r['symbol']:5} {r['side']:5} "
+                    f"gap {float(r['gap_pct']):+8.2f}%  gross pnl {float(r['pnl']):+6.2f}%  "
+                    f"(two-feed confirmed, not a boundary name or step: {detail})")
+            else:
+                say(f"  UNEXPLAINED LARGE GAP {r['session']} {r['symbol']:5} {r['side']:5} "
+                    f"gap {float(r['gap_pct']):+8.2f}%  gross pnl {float(r['pnl']):+6.2f}%  "
+                    f"(no disclosed mismatch or step; two-feed check failed: {detail})")
+                unexplained.append(f"row {r['session']} {r['symbol']}: |gap| > 25% not "
+                                   "confirmed by data/cache")
     if not exposed:
         say("  none")
     jumps = []

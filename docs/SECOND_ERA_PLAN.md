@@ -33,7 +33,16 @@ and tests whether the LONG / SHORT split repeats.
 | block | sessions (exclusive end) | sessions (approx.) | declared 1 pm early closes |
 |---|---|---|---|
 | **A (first)** | 2025-07-01 .. 2026-01-19 (end 2026-01-20) | 139 | 2025-07-03, 2025-11-28, 2025-12-24 |
-| **B (second, only after A is audited and built)** | 2024-12-16 .. 2025-06-30 (end 2025-07-01) | 133 | 2024-12-24 |
+| **B (second, only after A is audited and built)** | 2025-03-03 .. 2025-06-30 (end 2025-07-01) | 83 | none (2024-12-24 is before the served start) |
+
+**Table correction (2026-12-23, labelled).** The original table gave Block B as
+2024-12-16 .. 2025-06-30 (~133 sessions) with declared early close 2024-12-24.
+The probe on 2026-12-23 (`gap_inputs_probe.py` run 12) returned HTTP 200 for
+2025-03-03 and HTTP 403 for 2024-12-16, and §6 already says Block B starts at
+the first date that serves. The row is corrected to the served start and its
+session count and early closes; the rule, the thresholds and the evaluation
+rule are unchanged. `era2_report.py` keeps `2024-12-24` in its Block B early-close
+list; it falls outside the window and excludes nothing.
 
 - Block A ends the session before the first era starts (2026-01-20), so the two
   are adjacent. Block B ends the session before Block A starts (2025-07-01).

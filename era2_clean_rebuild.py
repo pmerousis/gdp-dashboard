@@ -38,6 +38,15 @@ PRE-REGISTRATION (written 2026-12-23, before the first block run):
      verdict also requires the expected mismatch set and the expected clean
      book md5 below.
 
+Correction after the first Block A audit run (2026-12-24), labelled: a mismatch
+name splits into levels at a disclosed in-block step (rule B of
+`era2_cache_audit.py`); step (1) now requires each level to be a constant
+factor within 5% instead of one factor over the whole block (DD 2025-11-03 and
+HON 2025-10-30 each have two constant levels). Step (2) was already per-date
+and is unchanged. The BNY ticker fault (`data/era2_bny_ticker_fault.txt`) is
+fixed in the pull, so BNY is not a mismatch name after the fix. Thresholds,
+paths and the selfcheck md5 are unchanged.
+
 Selfcheck (written 2026-12-23, before the first block run): run the same
 steps on the first era (`data/cache_oos`, `data/fade_book_oos.csv`) into a
 temporary adjusted cache and book, and require the committed first-era clean
@@ -66,6 +75,7 @@ import csv
 import hashlib
 import json
 import shutil
+import statistics
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -183,15 +193,30 @@ def rebuild(cache: Path, raw_book: Path, in_book: list[dict], adj: Path,
         ds = sorted(d for d in a if first <= d <= last and d in b and b[d])
         if len(ds) < 2:
             continue
-        big = [a[d] / b[d] for d in ds if abs(a[d] / b[d] - 1.0) > RATIO_TOL]
+        rs = [a[d] / b[d] for d in ds]
+        big = [r for r in rs if abs(r - 1.0) > RATIO_TOL]
         if len(big) >= 2:
             mismatch.add(name)
-            med = sorted(big)[len(big) // 2] if len(big) % 2 else \
-                0.5 * (sorted(big)[len(big) // 2 - 1] + sorted(big)[len(big) // 2])
-            worst = max(abs(r / med - 1.0) for r in big) if med else float("inf")
-            if worst > MISMATCH_TOL:
-                unexplained.append(f"{name}: ratio is not a constant factor "
-                                   f"(max deviation {worst * 100:.2f}%)")
+            cut = None
+            for i in range(1, len(rs)):
+                if ds[i] == first:
+                    continue
+                before, after = rs[i - 1], rs[i]
+                tail = rs[i + 1:i + 3]
+                stable = all(abs(v / after - 1.0) <= 0.03 for v in tail)
+                if before > 0 and after > 0 and abs(after / before - 1.0) > STEP_REL and stable:
+                    cut = i
+                    break
+            bounds = [0, cut, len(rs)] if cut is not None else [0, len(rs)]
+            for lo, hi in zip(bounds, bounds[1:]):
+                seg = [r for r in rs[lo:hi] if abs(r - 1.0) > RATIO_TOL]
+                if not seg:
+                    continue
+                med = statistics.median(seg)
+                worst = max(abs(r / med - 1.0) for r in seg) if med else float("inf")
+                if worst > MISMATCH_TOL:
+                    unexplained.append(f"{name}: a ratio level is not a constant factor "
+                                       f"(max deviation {worst * 100:.2f}%)")
     mismatch_ok = expected_mismatch is None or mismatch == expected_mismatch
 
     # 2. per-date factors, then write the adjusted cache

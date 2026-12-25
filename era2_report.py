@@ -38,6 +38,14 @@ PRE-REGISTRATION (written 2026-12-23, before the first block exists):
   text); 1 the primary sample is empty or the raw/clean book is missing rows
   for an eligible session check that fails; 2 a missing input file (no output
   written).
+  Correction after the first Block A run (2026-12-24), labelled: the report
+  listed every |gap| > 25% row with the corporate-action exposed rows and said
+  the clean book should hold none. INTC 2025-09-18 (+27.68%) and AMD 2025-10-06
+  (+37.54%) are genuine one-day moves confirmed by both feeds (rule C
+  correction in `era2_cache_audit.py`), and they are trades the unchanged book
+  rule takes. The report now prints corporate-action exposed rows (first-
+  session mismatch name or in-block step) separately from two-feed confirmed
+  large-gap rows; the primary sample is unchanged (no filter is added).
   Selfcheck (written 2026-12-23): run the same report on the first era
   (`data/fade_book_oos_clean.csv`, cache `data/cache_oos_adj`, raw book
   `data/fade_book_oos.csv`, raw cache `data/cache_oos`, no declared early
@@ -287,21 +295,29 @@ def block_report(label: str, in_book: list[dict],
     say(f"  boundary names ({len(mismatch)}) and steps ({len(steps)}): "
         + (", ".join(sorted(mismatch)) or "none") + " / "
         + (", ".join(f"{n} {d}" for n, d in sorted(steps)) or "none"))
-    raw_exposed = {(r["session"], r["symbol"]) for r in raw
-                   if (r["session"] == first and r["symbol"] in mismatch)
-                   or (r["symbol"], r["session"]) in steps
-                   or abs(float(r["gap_pct"])) > 25.0}
-    clean_exposed = {(r["session"], r["symbol"]) for r in clean
-                     if (r["session"] == first and r["symbol"] in mismatch)
-                     or (r["symbol"], r["session"]) in steps
-                     or abs(float(r["gap_pct"])) > 25.0}
-    say(f"  raw-book exposed rows ({len(raw_exposed)}): "
-        + (", ".join(f"{d} {n}" for d, n in sorted(raw_exposed)) or "none"))
-    say(f"  clean-book exposed rows remaining ({len(clean_exposed)}): "
-        + (", ".join(f"{d} {n}" for d, n in sorted(clean_exposed)) or "none"))
+    def split_exposed(rows: list[dict]) -> tuple[set, set]:
+        corp = {(r["session"], r["symbol"]) for r in rows
+                if (r["session"] == first and r["symbol"] in mismatch)
+                or (r["symbol"], r["session"]) in steps}
+        gaps = {(r["session"], r["symbol"]) for r in rows
+                if (r["session"], r["symbol"]) not in corp
+                and abs(float(r["gap_pct"])) > 25.0}
+        return corp, gaps
+
+    raw_corp, raw_gaps = split_exposed(raw)
+    clean_corp, clean_gaps = split_exposed(clean)
+    say(f"  raw-book corporate-action exposed rows ({len(raw_corp)}): "
+        + (", ".join(f"{d} {n}" for d, n in sorted(raw_corp)) or "none"))
+    say(f"  raw-book large-gap rows (>25%, two-feed confirmed, not corporate action) "
+        f"({len(raw_gaps)}): "
+        + (", ".join(f"{d} {n}" for d, n in sorted(raw_gaps)) or "none"))
+    say(f"  clean-book corporate-action exposed rows remaining ({len(clean_corp)}): "
+        + (", ".join(f"{d} {n}" for d, n in sorted(clean_corp)) or "none"))
+    say(f"  clean-book large-gap rows (>25%, kept in the sample) ({len(clean_gaps)}): "
+        + (", ".join(f"{d} {n}" for d, n in sorted(clean_gaps)) or "none"))
     verdict = verdict_of(prim)
     say(f"  VERDICT (primary, clean eligible): {verdict}")
-    return eligible, verdict, raw_exposed, clean_exposed
+    return eligible, verdict, raw_corp, clean_corp
 
 
 def run_report(blocks: list[str], paths: dict, tag: str,

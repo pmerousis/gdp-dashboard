@@ -1,0 +1,42 @@
+BNY ticker-history fault in the older blocks (evidence, written 2026-12-24)
+========================================================================
+
+Symptom: the first Block A cache audit (logs/era2_cache_audit_a_20261224_firstrun.log)
+flagged BNY as a merge-boundary mismatch whose ratio (block cache close /
+data/cache close) is not a constant factor: 0.1074 on 2025-07-01 falling to
+0.0824 on 2026-01-14 (14.99% max deviation around median 0.0934).
+
+Checks on local files (data/pm_era2/a/5m/BNY.json, data/cache_era2/a,
+data/cache/1d_BNY.json, data/pm_fwd/5m/BNY.json):
+  - Block A BNY 5m bars: price $9.6-$10.4, volume ~20-100k shares/day, sparse
+    (15-56 bars a day; 35 bars on 2025-07-01, 15 on 2026-01-15).
+  - data/cache BNY (reference): 2025-07-01 O 90.74 C 90.65 V 4,343,100;
+    2026-01-16 O 123.78 C 121.33 V 4,721,000.
+  - Daily return correlation between block BNY and data/cache BNY over the 138
+    session changes: -0.06. Monthly sums 2025-07: block -3.8%, reference
+    +11.3%; 2025-08: +2.0% vs +4.1%; 2025-09: +5.1% vs +3.2%.
+  - First-era BNY cache (data/cache_oos/5m_BNY.json) covers 14 sessions only,
+    2026-01-20..2026-02-06, at $10.12-$10.32; it has 0 trades in
+    data/fade_book_oos.csv and data/fade_book_oos_clean.csv.
+  - Forward pull (data/pm_fwd/5m/BNY.json): 17 sessions 2026-11-25..2026-12-18
+    at $139-$147, volume ~1.8-2.4M shares/day (BNY Mellon).
+
+Checks against the vendor (Polygon aggregates, 1-day bars, paced at 5/min):
+  - ticker BNY: 2025-07-01 O 9.65 C 9.74 V 37,460; 2026-02-02 C 10.21;
+    2026-03-02 and 2026-04-15: no bars; 2026-06-01 O 138.60 C 142.59
+    V 3,270,121; 2026-11-02 C 147.78 V 3,222,947.
+  - ticker BK: 2025-07-01 O 90.74 C 90.65 V 4,343,324; 2025-07-15 C 95.16;
+    2025-10-15 C 108.93; 2025-12-15 C 116.96; 2026-01-15 O 125.23 C 123.97;
+    2026-01-21 C 119.76; 2026-02-02 C 121.61; 2026-03-02 C 119.47;
+    2026-04-01 C 120.97; 2026-04-15 C 131.96; 2026-05-01 O 134.77 C 133.78
+    V 2,600,749; 2026-06-01 and 2026-11-02: no bars.
+  - vendor reference ticker BNY: name "Bank of New York Mellon Corporation".
+
+Conclusion: Bank of New York Mellon traded under BK on Polygon until late May
+2026 and under BNY from June 2026. Polygon's BNY aggregates before the switch
+belong to a different issuer that used the ticker earlier. Blocks a and b end
+before the switch, so `era2_pull.py` fetches BNY through vendor ticker BK for
+those blocks (BLOCK_TICKER_ALIAS) and stores it as BNY; the forward window
+(2026-11-25 onward) uses BNY directly. The original wrong-issuer raw and cache
+files and the first raw book are kept in data/backups/. No old book, cache or
+rule value is edited.
