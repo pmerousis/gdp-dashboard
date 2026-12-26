@@ -37,6 +37,13 @@ Decision rule, written before the first run (2026-12-20):
     SNDK return on 2026-11-20 is within +/-10% (split adjusted)    -> PASS
       otherwise                                                    -> FAIL
 
+Correction (2026-12-26): the forward refresh of 2026-12-25 added
+2026-12-21..2026-12-23 to data/cache_fwd and grew paper_engine.load_panel() to
+536 dates; this check failed on the shape (kept in
+logs/refresh_forward_20261225.log). paper_engine.load_panel() now freezes the
+calendar at PANEL_END = 2026-12-18. The expected shape stays 533 x 505; no
+check was weakened.
+
 Exit codes: 0 no FAIL, 1 at least one FAIL, 2 missing input.
 
 Usage:

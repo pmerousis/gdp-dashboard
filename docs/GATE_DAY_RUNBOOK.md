@@ -124,9 +124,11 @@ Run all commands from the repository root.
 - The 5-minute tape carries a full 78 bars on the early-close dates, so a bar
   count cannot detect an early close. The exchange calendar in
   `early_close_check.py` is the guard.
-- If the check returns FLAGGED: stop; do not promote, log or edit those rows;
-  report the rows; the filter or rule decision for forward early-close
-  sessions is the owner's.
+- **Owner decision 1 (2026-12-26): no trades after 1 pm on declared early
+  closes.** Forward rows on a declared 1 pm early close from 2026-12-24 onward
+  are filtered by `forward_cache.py --run` (and by `forward_repro_check.py`).
+  If the check still returns FLAGGED on such a date: stop; do not promote, log
+  or edit those rows; report the rows.
 - A pull through 2026-12-24 still returns the short session's bars. If the
   pipeline writes rows there, `early_close_check.py` returns FLAGGED; stop, do
   not promote those rows, and leave them disclosed pending the owner's

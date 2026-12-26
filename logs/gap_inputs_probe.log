@@ -110,3 +110,17 @@ E1 earliest session the plan serves (AAPL, 5-minute):
    E1: SHORT by 7.0 m - 21 m is not on this plan.
 E2 cost: 4.1 windows of ~3.4 m at ~100 min per window, ~413 min total (~6.9 h).
 VERDICT: done
+# run 13  2026-12-25T07:47:58Z  argv=[]  key_present=True
+Q1 /v3/quotes AAPL 2026-11-24 09:35 ET  -> HTTP 403
+   body: {"status":"NOT_AUTHORIZED","request_id":"12c9bffbbadc59331d76b79c857ce40c","message":"You are not entitled to this data. Please upgrade your plan at https://mas
+   VERDICT: BLOCKED - the key is valid but quotes are not on this plan.
+E1 earliest session the plan serves (AAPL, 5-minute):
+   2023-12-01: HTTP 403 {"status":"NOT_AUTHORIZED","request_id":"738453d86ec9b3befabb929615677ad7","mess
+   2024-06-03: HTTP 403 {"status":"NOT_AUTHORIZED","request_id":"4babb4c6f47101511ca9dddd53c10eac","mess
+   2024-12-16: HTTP 403 {"status":"NOT_AUTHORIZED","request_id":"e7c7167bdfbae39f9faa236d59b784cc","mess
+   2025-03-03: HTTP 200, 186 bars, 78 in RTH
+   stop: this is the oldest date that serves, so it is the era start
+   era start 2025-03-03: 14.0 months before the book's 2026-05-04
+   E1: SHORT by 7.0 m - 21 m is not on this plan.
+E2 cost: 4.1 windows of ~3.4 m at ~100 min per window, ~413 min total (~6.9 h).
+VERDICT: done

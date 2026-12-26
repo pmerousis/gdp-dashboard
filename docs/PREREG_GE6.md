@@ -147,6 +147,14 @@ after that date holds forward rows, and is a step in `refresh_forward.py`. The
 rule in §7 and the gate and kill-switch thresholds do not change; whether to
 filter forward entries on early-close sessions is an owner decision.
 
+**Owner decision 1 (2026-12-26).** No trades after 1 pm on declared early
+closes. From 2026-12-24 onward, forward rows on a declared 1 pm early close are
+not allowed: `forward_cache.py --run` drops them after the build (`--run`
+reports the count) and `forward_repro_check.py` applies the same filter to its
+rebuild. The disclosed 2026-11-27 rows stay in the book and log, not edited;
+`early_close_check.py` stays the guard and must return CLEAR. The rule in §7,
+the gate and the kill-switch thresholds do not change.
+
 ## 8. What this document is not
 
 It is not a promotion of the fade. The raw book's clustered interval spans zero

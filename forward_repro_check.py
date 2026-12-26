@@ -11,6 +11,10 @@ holds exactly the >=6% rows of the forward book.
 The universe pin matters for the same reason as `repro_check.py`: without it
 `entry_cost.build_candidates` fetches the S&P 500 list live from Wikipedia.
 
+Correction (2026-12-26): the rebuild now applies the same early-close filter as
+forward_cache.py --run (owner decision 1: no forward rows on declared early
+closes from 2026-12-24 onward). The rule below is unchanged.
+
 Decision rule, written before the first run (2026-12-19):
   md5 of the rebuilt book == md5 of data/fade_book_fwd.csv  -> book REPRODUCES
   the two files differ                                      -> book DIFFERS
@@ -86,7 +90,11 @@ def main() -> int:
         "from pathlib import Path\n"
         "entry_cost.load_universe = lambda path=None: snap\n"
         f"fb.EXT = Path({str(CACHE)!r})\n"
-        "sys.exit(fb.build(None, sys.argv[1]))\n")
+        "rc = fb.build(None, sys.argv[1])\n"
+        "if rc != 0: sys.exit(rc)\n"
+        "import forward_cache\n"
+        "forward_cache.filter_early_close_entries(Path(sys.argv[1]))\n"
+        "sys.exit(0)\n")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "fwd_repro.csv"
         res = subprocess.run([sys.executable, "-c", runner, str(out)],

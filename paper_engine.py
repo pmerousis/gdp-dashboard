@@ -25,7 +25,13 @@ Data adaptation (fixed before any test was run)
 
   * Daily prices come from data/cache (split-adjusted; 2024-11-04..2026-11-02)
     plus a tail from data/cache_fwd (2026-11-03..2026-12-18) scaled to the last
-    data/cache close for each symbol. The reason: the raw data/cache_ext and
+    data/cache close for each symbol.
+    Panel calendar freeze (labelled correction, 2026-12-26): the forward refresh
+    of 2026-12-25 added 2026-12-21..2026-12-23 to data/cache_fwd, which grew the
+    engine panel from 533 to 536 sessions and made paper_data_check.py fail
+    (first failing log: logs/refresh_forward_20261225.log). load_panel() now cuts
+    the calendar at PANEL_END = 2026-12-18, so later forward refreshes do not
+    change the paper-study sample. The 533-session results are unchanged. The reason: the raw data/cache_ext and
     data/cache_fwd daily bars differ from data/cache by near-constant factors
     (ratio 0.10 to 3.00) over multi-day segments in 2026-05-04..2026-09-03 for
     nine names: APH, CRWD, CVNA, DD, FDX, HON, KLAC, MNST, SPGI. The cause is
@@ -73,6 +79,7 @@ UNIVERSE_CSV = DATA / "sp500_symbols.csv"
 BOOK = DATA / "fade_book_ext.csv"
 
 LAST_CACHE_DATE = pd.Timestamp("2026-11-02")
+PANEL_END = pd.Timestamp("2026-12-18")   # fixed paper-panel end (2026-12-26)
 TAIL_SPLITS = {"SNDK": (pd.Timestamp("2026-11-20"), 9.5)}
 SCREEN_KAPPA = 252.0 / 30.0          # 8.4, Avellaneda-Lee convention
 SCREEN_B_CUTOFF = math.exp(-SCREEN_KAPPA / 252.0)   # 0.9672
@@ -122,7 +129,7 @@ def load_panel() -> Panel:
     if spy_c is None or spy_f is None:
         raise FileNotFoundError("SPY daily cache is missing")
     cache_cal = spy_c.index
-    cal = spy_f.index
+    cal = spy_f.index[spy_f.index <= PANEL_END]
     if not cache_cal.isin(cal).all():
         raise ValueError("data/cache dates are not a subset of data/cache_fwd dates")
     last = min(LAST_CACHE_DATE, cache_cal.max())

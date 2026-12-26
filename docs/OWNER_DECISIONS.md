@@ -2,12 +2,15 @@
 
 **Written:** 2026-12-23 (documentation only; it changes no rule, threshold, book,
 forward log, lock or ledger). One page for every open call that belongs to the
-owner, with the deadline that makes it urgent. State at writing: forward data
-to 2026-12-18 (sessions 2026-12-21 and 2026-12-22 are not yet pulled); forward
-book 36 trades / 15 sessions; ≥6% forward log 13 trades / 9 sessions at
-−0.497% net; LONG rows 5 trades / 5 sessions at +0.642% net; the key is now
-bare and serves 5-minute bars back to 2025-03-03; quotes return HTTP 403
-(no quotes entitlement); trial ledger N = 433.
+owner, with the deadline that makes it urgent. **Updated 2026-12-26:** decision
+1 is made (no trades after 1 pm on declared early closes from 2026-12-24; rows
+from that date are filtered, 2026-11-27 rows disclosed and not edited). State
+at that update: forward data to 2026-12-23; forward book 38 trades / 16
+sessions; ≥6% forward log 13 trades / 9 sessions at −0.497% net; LONG rows 5
+trades / 5 sessions at +0.642% net; the key is bare and serves 5-minute bars
+back to 2025-03-03; quotes return HTTP 403 (no quotes entitlement); trial
+ledger N = 433. Block A is done (verdict REPLICATES); Block B is pulled and
+processed (see `docs/SECOND_ERA_PLAN.md` §7).
 
 The desk does not decide these. Each row gives the default if the owner says
 nothing: the pre-registered rule as written.
@@ -16,7 +19,7 @@ nothing: the pre-registered rule as written.
 
 | # | decision | deadline | default if silent | where |
 |---|---|---|---|---|
-| 1 | **Early-close entries:** filter forward entries on declared 1 pm early closes before the session is pulled, or allow and disclose them | **before 2026-12-24 data is pulled** (next declared early close) | pipeline writes any rows; `early_close_check.py` returns FLAGGED (exit 1); stop, report, do not promote or edit | `docs/PREREG_GE6.md` §7, `docs/GATE_DAY_RUNBOOK.md` §4 |
+| 1 | **Early-close entries — DECIDED 2026-12-26:** no trades after 1 pm on declared early closes. Forward rows on a declared 1 pm early close are not allowed from 2026-12-24 onward; `forward_cache.py --run` drops them and `early_close_check.py` stays the guard. The disclosed 2026-11-27 rows are not edited | done | decided | `docs/PREREG_GE6.md` §7, `docs/GATE_DAY_RUNBOOK.md` §4 |
 | 2 | **Kill-switch thresholds:** keep PF < 0.8 or mean < −1.0% net on a rolling 20-trade window, or change before the 20th ≥6% trade | before the ≥6% log reaches 20 trades (13 now, 7 to go) | §5 unchanged; any later change is a new trial | `docs/PREREG_GE6.md` §5, `data/g2_conditional.txt` |
 | 3 | **LONG-only diagnostic trial count:** add 1 to the trial ledger for the LONG ≥6% diagnostic or record it as uncounted | before the LONG floor (5/40 trades) or the first lock `data/long_gate.txt` | N = 433 unchanged; the diagnostic locks its own verdict only | `docs/PREREG_LONG_FORWARD.md` §4 |
 | 4 | **Trial ledger after N = 433:** make policy P5 (`momentum_universe.py`) binding, and whether the studies run after the ledger closed enter the count | before the next study is counted (no fixed date) | N = 433 unchanged; `ledger_check.py` warns only | `docs/TRIAL_ACCOUNTING_PROPOSAL.md`, `docs/TRIAL_LEDGER_POLICY.md` |

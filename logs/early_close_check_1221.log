@@ -1,6 +1,6 @@
 Early-close check on the forward book and >=6% log (PREREG_GE6 section 7)
 declared early closes: 2026-11-27 (1 pm close, day after Thanksgiving), 2026-12-24 (1 pm close, Christmas Eve)
-forward book: 36 trades, last session 2026-12-18; >=6% log: 13 trades, last session 2026-12-18
+forward book: 38 trades, last session 2026-12-21; >=6% log: 13 trades, last session 2026-12-18
 
 2026-11-27 (1 pm close, day after Thanksgiving): DISCLOSED
   forward book rows: 7 (gross sum -24.912%); >=6% log rows: 2 (net sum -12.865%)
@@ -12,7 +12,7 @@ forward book: 36 trades, last session 2026-12-18; >=6% log: 13 trades, last sess
   not yet in the forward data
 
 Sensitivity (descriptive, no verdict): forward numbers with all rows vs excluding the disclosed 2026-11-27 rows
-  forward book: all 36 trades / 15 sessions, mean gross +0.069%, win 44.4%  |  without 2026-11-27: 29 / 14, mean gross +0.945%, win 55.2%
+  forward book: all 38 trades / 16 sessions, mean gross +0.047%, win 44.7%  |  without 2026-11-27: 31 / 15, mean gross +0.861%, win 54.8%
   >=6% log gross mean: all -0.468%  |  without 2026-11-27: +0.611%
   >=6% log net at floor: all 13 trades / 9 sessions, mean -0.497%  |  without 2026-11-27: 11 / 8, mean +0.583%
   G2 progress (needs 40 trades / 20 sessions): all 13/9  |  without 2026-11-27: 11/8

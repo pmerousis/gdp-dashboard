@@ -21,6 +21,12 @@ Outputs:
 The universe for --run is pinned to data/sp500_symbols.csv, as in the book's
 reproducibility check. No rule, threshold or old file is changed.
 
+Owner decision 1 (2026-12-26): no trades on declared 1 pm early closes, from
+2026-12-24 onward. --run drops any forward row on a declared early close on or
+after 2026-12-24 (early_close_check.ENFORCED_FROM) before the book is kept.
+The disclosed 2026-11-27 rows are not edited. early_close_check.py stays the
+guard.
+
 Usage:
     python3 forward_pull.py --fetch --start 2026-11-25 --end 2026-12-18
     python3 forward_cache.py --build
@@ -96,6 +102,30 @@ def build() -> int:
     return 0 if written else 1
 
 
+def filter_early_close_entries(path: Path) -> int:
+    """Drop forward rows on declared early closes from 2026-12-24 onward.
+
+    Owner decision 1 (2026-12-26). Returns the number of rows removed. The
+    declared early-close calendar is early_close_check.EARLY_CLOSES.
+    """
+    import csv
+    import early_close_check as ecc
+
+    dates = {d for d in ecc.EARLY_CLOSES if d >= ecc.ENFORCED_FROM}
+    with path.open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        header = reader.fieldnames
+        rows = list(reader)
+    keep = [r for r in rows if r["session"] not in dates]
+    if len(keep) == len(rows):
+        return 0
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=header, lineterminator="\n")
+        w.writeheader()
+        w.writerows(keep)
+    return len(rows) - len(keep)
+
+
 def run() -> int:
     import pandas as pd
     import entry_cost
@@ -108,7 +138,14 @@ def run() -> int:
     snap = pd.read_csv(tv.FALLBACK_LIST).fillna("").to_dict("records")
     entry_cost.load_universe = lambda path=None: snap
     fbe.EXT = OUT
-    return fbe.build(None, str(BOOK))
+    rc = fbe.build(None, str(BOOK))
+    if rc != 0:
+        return rc
+    dropped = filter_early_close_entries(BOOK)
+    if dropped:
+        print(f"owner decision 1 (2026-12-26): removed {dropped} forward row(s) on a "
+              "declared early close from 2026-12-24 onward")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

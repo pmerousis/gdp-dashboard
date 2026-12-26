@@ -279,3 +279,54 @@ evaluation rules are unchanged.
   −27.49pp, LONG 61 at +0.369%, SHORT 85 at −0.588%, pooled 490 at +0.236%
   [−0.181, +0.654], NO REPLICATION, NO REFUTATION, 0 exposed rows left), PASS
   in about 14 s; log `logs/era2_report_selfcheck_20261223.log`.
+
+### Block A run (2026-12-24/25): pulled, audited, cleaned, evaluated
+
+- **Pull:** started 2026-12-23 07:53 UTC, finished 2026-12-24 10:10 UTC (paused
+  twice by session/runner stops and resumed from the cached symbols). 494 of
+  504 pinned symbols returned bars for 139 sessions (2025-07-01 .. 2026-01-16);
+  10 returned no bars: BF-B, BRK-B, ECHO, FDXF, HONA, P, SKYD, VMRK, VYLR and
+  `_VIX`. Shape report `data/era2_pull_shape_a.txt`, log
+  `logs/era2_pull_a_20261223.log`. The reference symbol had 78 RTH bars on every
+  session: liquid symbols carry 78 bars on the three declared early closes too
+  (AVGO does; thin symbols carry 44-48), so the declared calendar, not a bar
+  count, marks early closes as §5 says.
+- **BNY ticker fault (data correction, labelled):** Polygon's BNY aggregates
+  for the block are a different issuer (`data/era2_bny_ticker_fault.txt`);
+  `era2_pull.py` now fetches BNY under vendor ticker BK for blocks a and b and
+  stores it as BNY. The first audit failed on this (kept in
+  `logs/era2_cache_audit_a_20261224_firstrun.log`); the cache and raw book were
+  rebuilt from the corrected pull (254 trades; 8 more candidates, same 254 fade
+  trades, BNY not traded).
+- **Cache audit (corrected rules, labelled in the file):** PASS: 17 mismatch
+  names (AMCR, APH, BDX, BKNG, CMCSA, CRWD, CTAS, CVNA, DD, FDX, HON, KLAC,
+  MNST, NFLX, NOW, SPGI, TPL), 7 in-block steps (AMCR 2026-01-15, CMCSA
+  2026-01-05, DD 2025-11-03, HON 2025-10-30, NFLX 2025-11-17, NOW 2025-12-18,
+  TPL 2025-12-23) and 4 exposed rows: AMCR 2025-07-01 (boundary name, gap
+  −79.93%) and TPL 2025-12-23 (step, gap −66.40%) are corporate-action rows;
+  INTC 2025-09-18 (+27.68%) and AMD 2025-10-06 (+37.54%) are two-feed confirmed
+  large gaps. Output `data/era2_cache_audit_a.txt`.
+- **Boundary pool:** FAIL as a true finding (`data/era2_boundary_pool_a.txt`):
+  AMCR ranked 4th by RVOL on 2025-07-01 and its raw gap (−79.93%, the 1:5
+  reverse split of 2026-01-15 in the reference series) makes a spurious SHORT
+  row; the corrected gap is +0.33% (no trade). The pinned-universe
+  reconstruction reproduces the booked rows (AMCR, DXCM) and the clean rebuild
+  removes the AMCR row. The pre-registered PASS rule required no change to the
+  first-session trade set; it is not changed, and the raw row stays in the raw
+  book as built.
+- **Clean rebuild:** PASS, 252 trades over 111 sessions; 2 rows removed (AMCR
+  2025-07-01, TPL 2025-12-23); 0 persistent ratio steps; max single-day copied
+  difference 3.44% (ZBRA 2025-07-03); clean cache `data/cache_era2_adj/a`,
+  clean book `data/fade_book_era2_a_clean.csv`, output
+  `data/era2_clean_rebuild_a.txt`.
+- **Reproduction check:** REPRODUCES, raw book md5
+  `c66c331ca954b9111172403ed522b1c3` (254 trades); output
+  `data/era2_repro_check_a.txt`.
+- **Evaluation report (pre-registered §5 rule):** clean eligible sample 250
+  trades over 109 sessions (139 sessions less 3 declared early closes; 2
+  excluded rows: 2025-11-28 COIN, 2025-12-24 INTC), mean +0.489% gross, 95% CI
+  [+0.132, +0.845], win 56.0%, total +122.37pp ($+12,237 on $10,000 notional);
+  net at 2.86 bps +0.461% [+0.104, +0.816], net at 18 bps +0.309% [−0.048,
+  +0.665]; LONG 99 trades +0.564% [−0.176, +1.240], SHORT 151 trades +0.441%
+  [−0.036, +0.910]; minus in-sample book +0.074 pp [−0.513, +0.678]. Primary
+  verdict: **REPLICATES**. Output `data/era2_report_a.txt`.

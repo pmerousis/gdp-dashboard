@@ -1,0 +1,347 @@
+
+== fetch: /usr/bin/python3 forward_pull.py --fetch --start 2026-11-25 --end 2026-12-24 --rpm 5
+Universe: 503 S&P 500 constituents (Wikipedia)
+511 symbols in the universe, 511 to fetch, window 2026-11-25..2026-12-24 at 5/min
+  5/511 ACN bars=1525 elapsed=1m eta=84m
+  10/511 APD bars=1526 elapsed=2m eta=93m
+  15/511 ALLE bars=1519 elapsed=3m eta=95m
+  20/511 MO bars=1535 elapsed=4m eta=96m
+  25/511 AXP bars=1530 elapsed=5m eta=96m
+  30/511 AME bars=1525 elapsed=6m eta=95m
+  35/511 APA bars=1528 elapsed=7m eta=95m
+  40/511 APTV bars=1525 elapsed=8m eta=94m
+  45/511 AJG bars=1526 elapsed=9m eta=94m
+  50/511 ADP bars=1529 elapsed=10m eta=93m
+  55/511 BALL bars=1525 elapsed=11m eta=92m
+  BRK-B: no bars returned
+  60/511 BBY bars=1528 elapsed=12m eta=91m
+  65/511 BE bars=1560 elapsed=13m eta=90m
+  70/511 BMY bars=1535 elapsed=14m eta=89m
+  BF-B: no bars returned
+  75/511 BG bars=1526 elapsed=15m eta=88m
+  80/511 COF bars=1530 elapsed=16m eta=87m
+  85/511 CASY bars=1524 elapsed=17m eta=86m
+  90/511 COR bars=1525 elapsed=18m eta=85m
+  95/511 SCHW bars=1528 elapsed=19m eta=85m
+  100/511 CB bars=1529 elapsed=20m eta=84m
+  105/511 CTAS bars=1526 elapsed=21m eta=83m
+  110/511 CME bars=1526 elapsed=22m eta=82m
+  115/511 COIN bars=1552 elapsed=23m eta=81m
+  120/511 ED bars=1526 elapsed=24m eta=80m
+  125/511 GLW bars=1540 elapsed=25m eta=79m
+  130/511 CRWD bars=1552 elapsed=27m eta=78m
+  135/511 DHR bars=1526 elapsed=28m eta=77m
+  140/511 DE bars=1527 elapsed=29m eta=76m
+  145/511 FANG bars=1525 elapsed=30m eta=75m
+  150/511 DPZ bars=1525 elapsed=31m eta=74m
+  155/511 DTE bars=1525 elapsed=32m eta=73m
+  160/511 ECHO bars=1530 elapsed=33m eta=72m
+  165/511 EME bars=1522 elapsed=34m eta=71m
+  170/511 EFX bars=1524 elapsed=35m eta=70m
+  175/511 EG bars=1525 elapsed=36m eta=69m
+  180/511 EXE bars=1526 elapsed=37m eta=68m
+  185/511 FFIV bars=1525 elapsed=38m eta=67m
+  190/511 FDX bars=1526 elapsed=39m eta=66m
+  195/511 FSLR bars=1535 elapsed=40m eta=65m
+  200/511 FTNT bars=1534 elapsed=41m eta=64m
+  205/511 FCX bars=1534 elapsed=42m eta=63m
+  210/511 GEV bars=1536 elapsed=43m eta=62m
+  215/511 GM bars=1530 elapsed=44m eta=61m
+  220/511 GDDY bars=1526 elapsed=45m eta=60m
+  225/511 HCA bars=1525 elapsed=46m eta=59m
+  230/511 HLT bars=1528 elapsed=47m eta=58m
+  235/511 HST bars=1531 elapsed=48m eta=56m
+  240/511 HBAN bars=1525 elapsed=49m eta=55m
+  245/511 ITW bars=1525 elapsed=50m eta=54m
+  250/511 INTC bars=1560 elapsed=51m eta=53m
+  255/511 INTU bars=1544 elapsed=52m eta=52m
+  260/511 IRM bars=1525 elapsed=53m eta=51m
+  265/511 JNJ bars=1539 elapsed=54m eta=50m
+  270/511 KEYS bars=1528 elapsed=55m eta=49m
+  275/511 KLAC bars=1539 elapsed=56m eta=48m
+  280/511 LRCX bars=1549 elapsed=57m eta=47m
+  285/511 LLY bars=1548 elapsed=58m eta=46m
+  290/511 LOW bars=1528 elapsed=59m eta=45m
+  295/511 MPC bars=1527 elapsed=60m eta=44m
+  300/511 MAS bars=1526 elapsed=61m eta=43m
+  305/511 MDT bars=1532 elapsed=62m eta=42m
+  310/511 MGM bars=1528 elapsed=63m eta=41m
+  315/511 MRNA bars=1554 elapsed=64m eta=40m
+  320/511 MS bars=1531 elapsed=65m eta=39m
+  325/511 NFLX bars=1560 elapsed=66m eta=38m
+  330/511 NKE bars=1552 elapsed=68m eta=37m
+  335/511 NOC bars=1528 elapsed=69m eta=36m
+  340/511 NVR bars=1440 elapsed=70m eta=35m
+  345/511 ODFL bars=1526 elapsed=71m eta=34m
+  350/511 OTIS bars=1525 elapsed=72m eta=33m
+  355/511 PH bars=1528 elapsed=73m eta=32m
+  360/511 PFE bars=1551 elapsed=74m eta=31m
+  365/511 PNC bars=1526 elapsed=75m eta=30m
+  370/511 PGR bars=1525 elapsed=76m eta=29m
+  375/511 PSA bars=1525 elapsed=77m eta=28m
+  380/511 DGX bars=1522 elapsed=78m eta=27m
+  385/511 REG bars=1526 elapsed=79m eta=26m
+  390/511 RVTY bars=1524 elapsed=80m eta=25m
+  395/511 ROL bars=1525 elapsed=81m eta=24m
+  400/511 SPGI bars=1525 elapsed=82m eta=23m
+  405/511 STX bars=1543 elapsed=83m eta=22m
+  410/511 SPG bars=1526 elapsed=84m eta=21m
+  415/511 SNA bars=1520 elapsed=85m eta=20m
+  420/511 SBUX bars=1529 elapsed=86m eta=19m
+  425/511 SMCI bars=1559 elapsed=87m eta=18m
+  430/511 TROW bars=1527 elapsed=88m eta=17m
+  435/511 TEL bars=1526 elapsed=89m eta=16m
+  440/511 TPL bars=1527 elapsed=90m eta=15m
+  445/511 TSCO bars=1528 elapsed=91m eta=14m
+  450/511 TFC bars=1526 elapsed=92m eta=12m
+  455/511 UBER bars=1549 elapsed=93m eta=11m
+  460/511 UPS bars=1532 elapsed=94m eta=10m
+  465/511 VEEV bars=1528 elapsed=95m eta=9m
+  470/511 VZ bars=1543 elapsed=96m eta=8m
+  475/511 V bars=1534 elapsed=97m eta=7m
+  480/511 WRB bars=1526 elapsed=98m eta=6m
+  485/511 WM bars=1526 elapsed=99m eta=5m
+  490/511 WST bars=1529 elapsed=100m eta=4m
+  495/511 WTW bars=1523 elapsed=101m eta=3m
+  500/511 YUM bars=1525 elapsed=102m eta=2m
+  505/511 ARE bars=1527 elapsed=103m eta=1m
+  KVUE: no bars returned
+  510/511 TECH bars=279 elapsed=104m eta=0m
+  ^VIX: no bars returned
+done: 507 cached, 4 without RTH bars, 0 failed
+  no RTH bars: BRK-B, BF-B, KVUE, ^VIX
+== fetch: rc=0
+
+== cache: /usr/bin/python3 forward_cache.py --build
+cache_fwd: 502 symbols written, 0 without forward bars (502 seen)
+== cache: rc=0
+
+== book: /usr/bin/python3 forward_cache.py --run
+skipped: {'doji': 88, 'empty bar': 1}
+
+candidates 311 -> fade trades 38 over 16 sessions, 35 symbols
+baseline P&L: +0.047%/trade (total +1.8%), win 44.7%
+by side: LONG n=14 +1.46%, SHORT n=24 -0.78%
+-> /workspace/chats/7d785f54fd1d983928886389/data/fade_book_fwd.csv
+== book: rc=0
+
+== followups: /usr/bin/python3 desk_followups.py
+fade 382 · burst 390 · era 148
+wrote reports/followups.html · 33,861 bytes
+== followups: rc=0
+
+== progress: /usr/bin/python3 progress_page.py
+wrote reports/progress.html  (18,305 bytes)
+== progress: rc=0
+
+== corporate_action_guard: /usr/bin/python3 corporate_action_audit.py --guard
+CLEAR - no forward-tail day after 2026-11-24 has |open/prev or close/prev| > 25%
+== corporate_action_guard: rc=0
+
+== paper_data_check: /usr/bin/python3 paper_data_check.py
+paper data check - daily cache_ext/cache_fwd fault guard (2026-12-20)
+==============================================================================
+
+cache_ext vs data/cache: 9 segment symbol(s), 6 single-day symbol(s)
+  SEGMENT APH   n  85 factor 0.5000 2026-05-04 .. 2026-09-02
+  SEGMENT CRWD  n  41 factor 0.2500 2026-05-04 .. 2026-07-01
+  SEGMENT CVNA  n   4 factor 0.2000 2026-05-04 .. 2026-05-07
+  SEGMENT DD    n  35 factor 3.0000 2026-05-04 .. 2026-06-23
+  SEGMENT FDX   n  19 factor 0.8058 2026-05-04 .. 2026-05-29
+  SEGMENT HON   n  38 factor 1.0487 2026-05-04 .. 2026-06-26
+  SEGMENT KLAC  n  28 factor 0.1000 2026-05-04 .. 2026-06-11
+  SEGMENT MNST  n  68 factor 0.5000 2026-05-04 .. 2026-08-10
+  SEGMENT SPGI  n  40 factor 0.9459 2026-05-04 .. 2026-06-30
+  single-day: AEE 1.0162 2026-06-26, AMD 0.9859 2026-08-04, DELL 1.0138 2026-06-26, HONA 0.9788 2026-06-29, KEYS 0.9853 2026-06-26, ORCL 0.9876 2026-06-10
+  -> matches the nine documented names, factors and dates: PASS
+  -> no new single-day names: PASS
+
+cache_fwd vs data/cache: 9 segment symbol(s), 6 single-day symbol(s)
+  SEGMENT APH   n  85 factor 0.5000 2026-05-04 .. 2026-09-02
+  SEGMENT CRWD  n  41 factor 0.2500 2026-05-04 .. 2026-07-01
+  SEGMENT CVNA  n   4 factor 0.2000 2026-05-04 .. 2026-05-07
+  SEGMENT DD    n  35 factor 3.0000 2026-05-04 .. 2026-06-23
+  SEGMENT FDX   n  19 factor 0.8058 2026-05-04 .. 2026-05-29
+  SEGMENT HON   n  38 factor 1.0487 2026-05-04 .. 2026-06-26
+  SEGMENT KLAC  n  28 factor 0.1000 2026-05-04 .. 2026-06-11
+  SEGMENT MNST  n  68 factor 0.5000 2026-05-04 .. 2026-08-10
+  SEGMENT SPGI  n  40 factor 0.9459 2026-05-04 .. 2026-06-30
+  single-day: AEE 1.0162 2026-06-26, AMD 0.9859 2026-08-04, DELL 1.0138 2026-06-26, HONA 0.9788 2026-06-29, KEYS 0.9853 2026-06-26, ORCL 0.9876 2026-06-10
+  -> matches the nine documented names, factors and dates: PASS
+  -> no new single-day names: PASS
+
+engine panel (paper_engine.load_panel):
+  dates 536 (2024-11-04 .. 2026-12-23), symbols 505
+  panel vs data/cache on shared dates: max abs close diff 0 (SNDK pre-split/9.5 diff 0)
+  -> panel uses the clean cache on shared dates (SNDK pre-split/9.5): PASS
+  stock moves >45%: [('2024-11-07', 'APP'), ('2024-11-15', 'BE'), ('2025-06-16', 'ECHO'), ('2025-08-26', 'ECHO'), ('2026-08-19', 'MRNA')]
+  -> exactly the five recorded events: PASS
+  SPY max |daily return| 10.50%, QQQ 12.00%
+  SNDK return on 2026-11-20 after split adjustment: -0.24%
+  -> SNDK split day is continuous: PASS
+
+==============================================================================
+VERDICT: FAIL - 1 problem(s)
+  - panel shape dates=536 symbols=505, expected 533/505
+== paper_data_check: rc=1
+
+== fwd_log_check: /usr/bin/python3 fwd_log_check.py
+file                             rows  sessions  last session  mtime (UTC)
+data/fade_book_ext.csv             344       114  2026-11-24    2026-11-25T21:27
+data/fade_book_fwd.csv              38        16  2026-12-21    2026-12-25T09:35
+data/ge6_forward_log.csv            13         9  2026-12-18    2026-12-25T09:35
+data/daily_panel.csv              3009       143  2026-11-24    2026-12-01T20:01
+
+G2 progress: 13 trades over 9 sessions of 40/20 needed (at the floor cost, per PREREG_GE6 §3).
+note: the ge6 log ends 2026-12-18, the forward book ends 2026-12-21. A session with no >=6% trade adds no row, so this alone is not staleness.
+
+VERDICT: REBUILT - the ge6 log is not older than the forward book.
+== fwd_log_check: rc=0
+
+== early_close_check: /usr/bin/python3 early_close_check.py
+Early-close check on the forward book and >=6% log (PREREG_GE6 section 7)
+declared early closes: 2026-11-27 (1 pm close, day after Thanksgiving), 2026-12-24 (1 pm close, Christmas Eve)
+forward book: 38 trades, last session 2026-12-21; >=6% log: 13 trades, last session 2026-12-18
+
+2026-11-27 (1 pm close, day after Thanksgiving): DISCLOSED
+  forward book rows: 7 (gross sum -24.912%); >=6% log rows: 2 (net sum -12.865%)
+    2026-11-27 MRVL SHORT gap +6.454% gross -3.176% net -3.205%
+    2026-11-27 SNDK SHORT gap +8.668% gross -9.632% net -9.660%
+
+2026-12-24 (1 pm close, Christmas Eve): clear
+  forward book rows: 0; >=6% log rows: 0
+  not yet in the forward data
+
+Sensitivity (descriptive, no verdict): forward numbers with all rows vs excluding the disclosed 2026-11-27 rows
+  forward book: all 38 trades / 16 sessions, mean gross +0.047%, win 44.7%  |  without 2026-11-27: 31 / 15, mean gross +0.861%, win 54.8%
+  >=6% log gross mean: all -0.468%  |  without 2026-11-27: +0.611%
+  >=6% log net at floor: all 13 trades / 9 sessions, mean -0.497%  |  without 2026-11-27: 11 / 8, mean +0.583%
+  G2 progress (needs 40 trades / 20 sessions): all 13/9  |  without 2026-11-27: 11/8
+  kill switch on >=6% log net: all not evaluable (13 trades < 20)  |  without 2026-11-27: not evaluable (11 trades < 20)
+
+The disclosed 2026-11-27 rows are not edited here; a filter or rule decision for forward early-close sessions is the owner's.
+
+VERDICT: CLEAR - no forward rows on a declared early close from 2026-12-24 onward; the 2026-11-27 rows are disclosed above.
+
+wrote data/early_close_check.txt and logs/early_close_check_1221.log
+== early_close_check: rc=0
+
+== panel_date_check: /usr/bin/python3 panel_date_check.py
+Daily panel date check (in-sample snapshot rule, 2026-12-21)
+daily_panel.csv last session: 2026-11-24
+in-sample sources: fade_book_ext 2026-11-24, orb_record_ext 2026-11-24, burst_book_trades 2026-11-24, nov_top20_candidates 2026-11-24
+forward fade book last session: 2026-12-21 (not expected in the panel; see reports/progress.html)
+
+VERDICT: SNAPSHOT - daily_panel.csv matches the in-sample books through 2026-11-24; forward data to 2026-12-21 is shown on progress.html.
+== panel_date_check: rc=0
+
+== era_cache_audit: /usr/bin/python3 era_cache_audit.py
+Corporate-action audit of the era cache data/cache_oos (pre-registered 2026-12-22)
+era window 2026-01-20 .. 2026-04-30; cache_oos daily compared with data/cache daily
+disclosure: the need for this audit came from a 2026-12-22 scan that saw the merge ratios and the BKNG row; rule fixed before this formal run
+rule correction (labelled): the first run of this rule returned FAIL and is kept in logs/era_cache_audit_1222_firstrun.log; rules A and B were corrected (step date; median over mismatched dates) and the expected sets are unchanged
+
+A. merge-boundary mismatch (>= 2 era dates with |cache_oos/cache - 1| > 1%)
+  APH   dates  71/ 71  median ratio 2.0000  split-consistent  2026-01-20 .. 2026-04-30
+  BDX   dates  15/ 71  median ratio 1.2720  distribution/other-consistent  2026-01-20 .. 2026-02-09
+  BKNG  dates  52/ 71  median ratio 25.0000  split-consistent  2026-01-20 .. 2026-04-02
+  BNY   dates  14/ 14  median ratio 0.0848  split-consistent  2026-01-20 .. 2026-02-06
+  CRWD  dates  71/ 71  median ratio 4.0000  split-consistent  2026-01-20 .. 2026-04-30
+  CVNA  dates  71/ 71  median ratio 5.0001  split-consistent  2026-01-20 .. 2026-04-30
+  DD    dates  71/ 71  median ratio 0.3333  split-consistent  2026-01-20 .. 2026-04-30
+  FDX   dates  71/ 71  median ratio 1.2410  distribution/other-consistent  2026-01-20 .. 2026-04-30
+  HON   dates  71/ 71  median ratio 0.9535  distribution/other-consistent  2026-01-20 .. 2026-04-30
+  KLAC  dates  71/ 71  median ratio 10.0000  split-consistent  2026-01-20 .. 2026-04-30
+  MNST  dates  71/ 71  median ratio 2.0000  split-consistent  2026-01-20 .. 2026-04-30
+  SPGI  dates  71/ 71  median ratio 1.0570  distribution/other-consistent  2026-01-20 .. 2026-04-30
+  mismatch names: 12: APH, BDX, BKNG, BNY, CRWD, CVNA, DD, FDX, HON, KLAC, MNST, SPGI
+
+B. in-era corporate-action steps (persistent > 5% change in the ratio)
+  BDX   2026-02-10  ratio 1.2721 -> 0.9997  raw factor 1.2724  distribution/other-consistent
+  BKNG  2026-04-06  ratio 25.0000 -> 1.0001  raw factor 24.9972  split-consistent
+  in-era steps: 2: BDX 2026-02-10, BKNG 2026-04-06
+
+C. era-book exposure
+  EXPOSED 2026-02-10 BDX   LONG  gap   -19.97%  gross pnl  +2.77%  (in-era corporate-action step)
+  EXPOSED 2026-04-06 BKNG  LONG  gap   -96.04%  gross pnl  +4.28%  (in-era corporate-action step; |gap| > 25%)
+  raw single-day moves > 20% in cache_oos inside the era: 17; 16 are not step dates (the same move is in data/cache, i.e. a real price move): BE 2026-04-14 1.24, BE 2026-04-29 1.27, CHTR 2026-04-24 0.74, DELL 2026-02-27 1.22, DVA 2026-02-03 1.21, HUM 2026-01-27 0.79, INTC 2026-04-24 1.24, IT 2026-02-03 0.79, KEYS 2026-02-24 1.23, NXPI 2026-04-29 1.26, PYPL 2026-02-03 0.79, SKYD 2026-02-27 1.21, SMCI 2026-03-20 0.67, URI 2026-04-23 1.23, VRT 2026-02-11 1.24, _VIX 2026-03-06 1.24
+
+D. sensitivity (descriptive): with and without the exposed rows
+  era, all                    n=148 sessions= 60 gross mean -0.138%  win 52.0%  total -20.43pp
+  era, without exposed        n=146 sessions= 59 gross mean -0.188%  win 51.4%  total -27.49pp
+  book+era, all               n=492 sessions=174 gross mean +0.249%  win 53.5%  total +122.63pp
+  book+era, without exposed   n=490 sessions=173 gross mean +0.236%  win 53.3%  total +115.58pp
+
+VERDICT: PASS - merge and step findings match the expected state; 2 era row(s) exposed and disclosed (not edited). The era is out-of-sample evidence in earlier studies; the sensitivity above is printed beside them and no old book or result is rewritten.
+== era_cache_audit: rc=0
+
+== forward_repro_check: /usr/bin/python3 forward_repro_check.py
+committed data/fade_book_fwd.csv : 38 trades, md5 a9dc7d93e9e35d83a2bf8971b582f452
+rebuilt from data/cache_fwd      : 38 trades, md5 a9dc7d93e9e35d83a2bf8971b582f452
+ge6 log: 13 rows, forward book >=6%: 13 rows; only in log: none; only in book: none; value mismatches: none
+
+VERDICT: REPRODUCES - forward book is byte-identical and the >=6% log matches it.
+== forward_repro_check: rc=0
+
+== gap_breadth_monitor: /usr/bin/python3 gap_breadth_monitor.py
+P3 decay monitor series (PAPERS.md section 2.4; descriptive only, no threshold, no trigger; pre-registered 2026-12-22)
+trailing window: last up to 60 sessions of each sample; forward has 16 sessions; top-20 candidate values exist only where data/fade_rvol_ranks.csv covers the session (85 sessions with >= 2 candidates)
+
+[book] 114 sessions, last 2026-11-24 (window 60)
+  breadth 1.000, trailing-60 mean 0.682; signed share -1.000, trailing mean -0.109
+
+[era] 60 sessions, last 2026-04-30 (window 60)
+  breadth 0.600, trailing-60 mean 0.764; signed share +0.600, trailing mean +0.146
+
+[forward] 16 sessions, last 2026-12-21 (window 16)
+  breadth 1.000, trailing-16 mean 0.787; signed share +1.000, trailing mean +0.121
+
+[top-20 candidates, book] 85 sessions, last 2026-11-23 (window 60)
+  directional share 0.846, trailing mean 0.550; gap SD 9.82pp, trailing mean 6.52pp
+
+Cross-check against data/gap_breadth_p3.txt (last trailing value):
+  book    series 0.682/-0.109  published 0.682/-0.109  MATCH
+  era     series 0.764/+0.146  published 0.764/+0.146  MATCH
+  forward extended 0.787/+0.121 over 16 sessions (published value was 15 sessions; not compared - monitor only)
+  top-20  series 0.550/6.52pp  published 0.550/6.52pp  MATCH
+
+VERDICT: PASS - monitor series reproduces every published P3 monitor value. Monitor only: no threshold, no trigger, no sizing rule (P3 verdict: NO SIZING RULE), no book, rule or ledger changed.
+== gap_breadth_monitor: rc=0
+
+== progress_check: /usr/bin/python3 progress_check.py
+progress.html: 23 checks, 0 missing
+
+VERDICT: MATCH - every checked figure on progress.html matches the stored data
+== progress_check: rc=0
+
+== ledger_check: /usr/bin/python3 ledger_check.py
+source traceability (P1)
+  OK          9  severity cut ladder (3..20%)           data/fade_severity_ladder.csv
+  OK          4  cut/band policies R0-R3                data/fade_band_vs_cut_rules.csv
+  OK          1  >=12% rule                             data/fade_cut12_rules.csv
+  OK         10  severity bands                         data/fade_severity_bands.csv
+  OK        345  subset combinations                    data/subset_study_combos.csv
+  OK          7  entry variants A-J                     data/variant_comparison_summary.csv
+  OK          4  exit clocks                            data/fade_exit_study.txt
+  OK          5  stop ladder                            data/fade_stop_study.txt
+  OK         12  pre-market cells (volume, price, controls) docs/STRATEGY.md §9.7
+  OK         10  burst overlay features                 data/burst_report.txt
+  OK          8  index kill-switch settings             docs/STRATEGY.md §9.6
+  OK          5  entry timing / fill rules              gap_go_check.py, fade_entry_fills.csv
+  OK          8  VWAP exit and stop variants            fade_vwap_1m.py, fade_vwap_volume.py
+  OK          2  gap-floor scans                        data/gap_floor_scan.txt, data/gap_floor_holdout.txt
+  OK          3  adaptive cut selection                 fade_severity_screen.py (S7), fade_band_vs_cut.py
+
+count check (P4): ledger total N = 433 over 20 citations
+  OTHER    docs/FOLLOWUPS.md:18  1  | | 5 | what is the Sharpe worth after 433 trials? | DSR ≈ 0.00; two-sample t=1.47, DSR 0.000 even at N=1 |
+  OTHER    docs/FOLLOWUPS.md:399  1  | | DSR, N=1 | 0.982 | **0.929** |
+  OTHER    docs/FOLLOWUPS.md:400  88  | | DSR, N=88 / N=433 | 0.004 / 0.000 | 0.000 / 0.000 |
+  NOTE     docs/TRIAL_LEDGER_POLICY.md:11  434  | (DSR ≈ 0.00 at N = 433) and MinBTL (434 trials, `docs/FOLLOWUPS.md` §7.4). That
+  OTHER    docs/TRIAL_LEDGER_POLICY.md:22  3  | `fade_band_vs_cut.py`, so its 3 trials now trace to code. The count did not
+  OTHER    docs/TRIAL_LEDGER_POLICY.md:52  1  | `momentum_universe.py` as 1 trial (making it 434, and changing a published DSR) is
+  citations equal to N: 14; N+1: 1; smaller: 5; mismatch: 0
+
+VERDICT: PASS - no cited count exceeds N+1 and every ledger source path exists
+== ledger_check: rc=0
+
+refresh_forward: a check failed (rc=1)
