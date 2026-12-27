@@ -29,6 +29,30 @@ Decision rule, written 2026-12-22 before the first run:
   mismatch printed. Missing input file -> exit 2. A claim that cannot be
   parsed is a FAIL.
 
+Extended 2026-12-27 (labelled; the rule above is unchanged): claims 7-12
+check the README's own numeric claims against the stored files:
+    7. Book line: `data/fade_book_ext.csv` — trades, sessions, date range and
+       md5 equal the file on disk (counted and hashed here).
+    8. State table fade row: trades, sessions, net at 18 bps (mean pnl - 0.18,
+       three decimals with sign) and total dollars on $10k/trade equal the
+       book's own columns.
+    9. Known-artifact names: "For nine names (...)" equals the nine names in
+       paper_data_check.EXPECTED_SEGMENTS (count word and sorted list).
+   10. Known-artifact names: "six more names (...)" equals
+       paper_data_check.EXPECTED_SINGLE_DAY.
+   11. 5-minute fault row counts: the fade book touches 4 rows (2 boundary,
+       2 interior) equal paper_5m_check.EXPECTED_BOUNDARY and
+       EXPECTED_INTERIOR, with the named pairs and dates quoted.
+   12. Era audit summary: data/era_cache_audit.txt (mismatch name count, step
+       names and factor, exposed rows with gap/pnl, clean-era and pooled
+       sensitivity n, sessions and mean) agrees with the README paragraph.
+      Each mismatch or unparsed claim is a FAIL; no check above is weakened.
+  Extension first run (2026-12-27): claim 12 compared the era mismatch count
+  as a word ("twelve") while the README writes "12 names"; that FAIL is kept in
+  logs/doc_check_1227_firstrun.log. It was a parser word-form fault, not a doc
+  error: word() now uses digits above nine.
+
+
 Parser correction after the first run (2026-12-22), labelled: the first run
 returned FAIL (exit 1) and is kept byte for byte in
 logs/doc_check_1222_firstrun.log. Cause: the README matcher did not allow the
@@ -42,6 +66,8 @@ Outputs: data/doc_check.txt; copy in logs/doc_check_1222.log.
 
 from __future__ import annotations
 
+import csv
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -50,6 +76,8 @@ ROOT = Path(__file__).resolve().parent
 README = ROOT / "README.md"
 RUN_CHECKS = ROOT / "run_checks.py"
 REFRESH = ROOT / "refresh_forward.py"
+BOOK = ROOT / "data" / "fade_book_ext.csv"
+ERA_AUDIT = ROOT / "data" / "era_cache_audit.txt"
 OUT = ROOT / "data" / "doc_check.txt"
 LOG = ROOT / "logs" / "doc_check_1222.log"
 
@@ -69,8 +97,153 @@ def backticked(segment: str) -> list[str]:
     return [t.strip() for t in re.findall(r"`([^`]+)`", segment)]
 
 
+def flat(text: str) -> str:
+    """Normalised text with the typographic minus read as an ASCII minus."""
+    return norm(text).replace("\u2212", "-")
+
+
+def word(n: int) -> str:
+    words = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+             6: "six", 7: "seven", 8: "eight", 9: "nine"}
+    return words.get(n, str(n))
+
+
+def numeric_claims(flat_readme: str, problems: list[str]) -> list[str]:
+    """Claims 7-12: README numeric claims against the stored files (2026-12-27)."""
+    from paper_5m_check import EXPECTED_BOUNDARY, EXPECTED_INTERIOR
+    from paper_data_check import EXPECTED_SEGMENTS, EXPECTED_SINGLE_DAY
+
+    done: list[str] = []
+    with BOOK.open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    n, sess = len(rows), len({r["session"] for r in rows})
+    first, last = min(r["session"] for r in rows), max(r["session"] for r in rows)
+    digest = hashlib.md5(BOOK.read_bytes()).hexdigest()
+
+    # 7. book line
+    m = re.search(r"`data/fade_book_ext\.csv` — (\d+) trades, (\d+) sessions, "
+                  r"(\d{4}-\d{2}-\d{2}) \.\. (\d{4}-\d{2}-\d{2}), md5 `([0-9a-f]{32})`",
+                  flat_readme)
+    if not m:
+        problems.append("README: fade book line not found")
+    else:
+        got = list(m.groups())
+        want = [str(n), str(sess), first, last, digest]
+        if got != want:
+            problems.append(f"README book line {got} != disk {want}")
+        else:
+            done.append("book line (trades/sessions/dates/md5)")
+
+    # 8. state table fade row
+    mean = sum(float(r["pnl"]) for r in rows) / n
+    net_s = f"{mean - 0.18:+.3f}%"
+    total = (mean - 0.18) / 100.0 * 10_000.0 * n
+    tot_s = f"{'+' if total >= 0 else '-'}${abs(total):,.0f}"
+    m = re.search(r"\| \*\*fade\*\* — gap-opposed 09:35 entry, close exit \| "
+                  r"(\d+) \| (\d+) \| \*\*([^*]+)\*\* \| \*\*([^*]+)\*\* \|",
+                  flat_readme)
+    if not m:
+        problems.append("README: fade state-table row not found")
+    else:
+        got = list(m.groups())
+        want = [str(n), str(sess), net_s, tot_s]
+        if got != want:
+            problems.append(f"README fade state row {got} != disk {want}")
+        else:
+            done.append("fade state row (trades/sessions/net/total)")
+
+    # 9-10. known-artifact name lists
+    for label, names in (("nine-name fault", sorted(EXPECTED_SEGMENTS)),
+                         ("single-day names", sorted(EXPECTED_SINGLE_DAY))):
+        kind = "For" if label == "nine-name fault" else "more"
+        head = (f"For {word(len(names))} names ({', '.join(names)})" if kind == "For"
+                else f"{word(len(names))} more names ({', '.join(names)})")
+        if head not in flat_readme:
+            problems.append(f"README: {label} list is not '{head}'")
+        else:
+            done.append(f"{label} list")
+
+    # 11. 5-minute fault row counts and names
+    bnd, intr = sorted(EXPECTED_BOUNDARY), sorted(EXPECTED_INTERIOR)
+    needles = [f"touches {len(bnd) + len(intr)} rows on these names:",
+               f"{len(bnd)} boundary rows",
+               f"{len(intr)} interior {intr[0][0]} rows"]
+    needles += [f"{sym} {date}" for sym, date in bnd]
+    needles.append("(" + ", ".join(d for _, d in intr) + ")")
+    missing_needles = [x for x in needles if x not in flat_readme]
+    if missing_needles:
+        problems.append(f"README: 5-minute fault row claims missing {missing_needles}")
+    else:
+        done.append("5-minute fault row counts")
+
+    # 12. era audit summary against data/era_cache_audit.txt
+    audit = ERA_AUDIT.read_text(encoding="utf-8")
+    m = re.search(r"mismatch names: (\d+):", audit)
+    if not m:
+        problems.append("era_cache_audit: mismatch name count not found")
+    else:
+        need = f"merge boundary at 2026-01-20 for {word(int(m.group(1)))} names"
+        if need not in flat_readme:
+            problems.append(f"README: era mismatch claim is not '{need}'")
+        else:
+            done.append("era mismatch name count")
+    m = re.search(r"in-era steps: (\d+): (.*)", audit)
+    if not m:
+        problems.append("era_cache_audit: step line not found")
+    else:
+        cnt, items = int(m.group(1)), [x.strip() for x in m.group(2).split(",")]
+        need = f"{word(cnt)} corporate actions inside the era window"
+        if need not in flat_readme:
+            problems.append(f"README: era action count is not '{need}'")
+        for item in items:
+            if item not in flat_readme:
+                problems.append(f"README: era step '{item}' not quoted")
+        for ln in audit.splitlines():
+            sm = re.match(r"\s+(\w+)\s+(\d{4}-\d{2}-\d{2})\s+ratio ([0-9.]+) -> "
+                          r"[0-9.]+\s+raw factor [0-9.]+\s+([a-z/]+)-consistent", ln)
+            if sm and sm.group(4).startswith("distribution"):
+                fac = float(sm.group(3))
+                if f"(factor {fac:.3f})" not in flat_readme:
+                    problems.append(f"README: era step {sm.group(1)} factor "
+                                    f"'{fac:.3f}' not quoted")
+        if not any("era step" in p for p in problems):
+            done.append("era step names/count/factor")
+    exposed = re.findall(r"EXPOSED (\d{4}-\d{2}-\d{2}) (\w+)\s+(?:LONG|SHORT)\s+gap\s+"
+                         r"([+-]?[0-9.]+)%\s+gross pnl\s+([+-][0-9.]+)%", audit)
+    need = f"holds {word(len(exposed))} exposed rows"
+    if need not in flat_readme:
+        problems.append(f"README: era exposed count is not '{need}'")
+    for date, sym, gap, pnl in exposed:
+        needle = f"{sym} {date} gap {gap}%, pnl {pnl}%"
+        if needle not in flat_readme:
+            problems.append(f"README: exposed row '{needle}' not quoted")
+    if not any("exposed" in p for p in problems):
+        done.append("era exposed rows")
+    m = re.search(r"era, without exposed\s+n=(\d+) sessions=\s*(\d+) gross mean "
+                  r"([+-][0-9.]+)%", audit)
+    if not m:
+        problems.append("era_cache_audit: clean era summary not found")
+    else:
+        need = f"{m.group(1)} trades / {m.group(2)} sessions at {m.group(3)}% gross"
+        if need not in flat_readme:
+            problems.append(f"README: clean era summary is not '{need}'")
+        else:
+            done.append("clean era summary")
+    m = re.search(r"book\+era, without exposed\s+n=(\d+) sessions=\s*\d+ gross mean "
+                  r"([+-][0-9.]+)%", audit)
+    if not m:
+        problems.append("era_cache_audit: pooled summary not found")
+    else:
+        need = f"{m.group(1)} trades at {m.group(2)}%"
+        if need not in flat_readme:
+            problems.append(f"README: pooled book+era summary is not '{need}'")
+        else:
+            done.append("pooled book+era summary")
+    return done
+
+
 def main() -> int:
-    for p in (README, RUN_CHECKS, REFRESH):
+    for p in (README, RUN_CHECKS, REFRESH, BOOK, ERA_AUDIT):
         if not p.exists():
             print(f"missing input: {p.relative_to(ROOT)}")
             return 2
@@ -179,8 +352,10 @@ def main() -> int:
         if f"the {want_word} selfchecks" not in m.group(2):
             problems.append(f"refresh_forward docstring should say 'the {want_word} selfchecks'")
 
+    done = numeric_claims(flat(readme), problems)
     say(f"claims checked: README fast count, --heavy additions, refresh count/exceptions, "
-        f"refresh list, run_checks docstring, refresh_forward docstring")
+        f"refresh list, run_checks docstring, refresh_forward docstring; "
+        f"numeric claims ok: {', '.join(done) if done else 'none'}")
     if problems:
         say("")
         for p in problems:
@@ -190,7 +365,8 @@ def main() -> int:
     else:
         say(f"\nVERDICT: PASS - the README, run_checks.py and refresh_forward.py state the "
             f"same counts and lists as the code: {len(fast)} fast checks, {len(heavy)} heavy "
-            f"checks, {len(refresh)} refresh checks, {len(excluded)} fast checks not in refresh. "
+            f"checks, {len(refresh)} refresh checks, {len(excluded)} fast checks not in refresh; "
+            f"and the README numeric claims match the stored files. "
             "No rule, book or ledger changed.")
         rc_out = 0
     text = "\n".join(_lines) + "\n"

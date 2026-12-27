@@ -2,8 +2,8 @@
 
 **Written:** 2026-12-27 (UTC) for a fresh AI coding session.
 **Repo:** `pmerousis/gdp-dashboard` (GitHub), local clone at `/workspace/chats/7d785f54fd1d983928886389`.
-**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `fea0ccf` (pushed to `origin`).
-**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-23; the one failing check is fixed; the owner early-close decision is applied. Only routine forward refreshes and the remaining owner decisions are left.
+**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `7406c5f` (pushed to `origin`).
+**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-23 (a refresh to 2026-12-24 is running, see §2); the owner early-close decision is applied. The three open follow-up suggestions (#6 clean rebuild for the nine-name fault, #8 forward freshness guard, #10 numeric doc claims) are being committed one by one, each with this file updated. **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.**
 
 This file is self-contained. Read it fully before you run anything. Deeper
 project docs are in `docs/` (start with `docs/SECOND_ERA_PLAN.md` §7,
@@ -88,6 +88,14 @@ Command that ran (background, log kept): `setsid nohup python3 -u refresh_forwar
   failed (rc=1, panel shape 536 vs 533). Kept in
   `logs/refresh_forward_20261225.log`.
 
+### Forward refresh to 2026-12-24 (running on 2026-12-27)
+
+Command (background): `setsid nohup python3 -u refresh_forward.py --end 2026-12-25 > logs/refresh_forward_20261227.log 2>&1 &`
+(started 09:32 UTC; 511 symbols at 5/min; log `logs/refresh_forward_20261227.log`).
+`--end 2026-12-25` is exclusive, so the window includes 2026-12-24, a declared
+1 pm early close; owner decision 1 filters its rows and `early_close_check.py`
+must stay CLEAR. Its outputs and checks are filled in here when it finishes.
+
 ### Fixes made on 2026-12-26/27 (all labelled in the files)
 
 1. **Paper panel freeze (labelled correction, 2026-12-26).** The new forward
@@ -105,14 +113,25 @@ Command that ran (background, log kept): `setsid nohup python3 -u refresh_forwar
    log, not edited. `early_close_check.py` stays the guard and must return
    CLEAR. Recorded in `docs/OWNER_DECISIONS.md` #1, `docs/PREREG_GE6.md` §7
    and `docs/GATE_DAY_RUNBOOK.md` §4.
+3. **Suggestion #10 (2026-12-27): `doc_check.py` numeric claims.** Claims 7–12
+   added (labelled extension, original rule unchanged): README book line
+   (trades/sessions/dates/md5), fade state-table row (trades/sessions/net at
+   18 bps/total), the nine-name fault list and the six single-day names
+   against `paper_data_check.EXPECTED_SEGMENTS` / `EXPECTED_SINGLE_DAY`, the
+   5-minute fault row counts/names against `paper_5m_check.EXPECTED_BOUNDARY` /
+   `EXPECTED_INTERIOR`, and the era audit summary against
+   `data/era_cache_audit.txt`. Extension first run failed only on the word
+   form "twelve" vs "12 names" (kept in `logs/doc_check_1227_firstrun.log`);
+   `word()` now uses digits above nine; now PASS (18 fast / 3 heavy / 11
+   refresh / 7 not in refresh).
 
 ### Docs updated
 
 - `docs/SECOND_ERA_PLAN.md` top status + §7 (Block A, Block B, pooled A+B).
 - `docs/FOLLOWUPS.md` §8.12 (Block A/B, forward refresh, panel freeze, owner decision).
 - `docs/OWNER_DECISIONS.md` top state, #1 decided, #6 done.
-- `docs/GATE_DAY_RUNBOOK.md` update paragraph + forward rebuild md5.
-- `README.md` second-era paragraph, forward numbers, early-close paragraph.
+- `docs/GATE_DAY_RUNBOOK.md` update paragraph, forward rebuild md5, check counts (11 refresh / 18 fast / 21 list) and freshness row.
+- `README.md` second-era paragraph, forward numbers, early-close paragraph, check counts (18 fast / 11 refresh / 21 list) and forward-freshness mention.
 
 ---
 
@@ -120,13 +139,10 @@ Command that ran (background, log kept): `setsid nohup python3 -u refresh_forwar
 
 The task is complete. What remains is routine and owner-gated:
 
-1. **Normal forward refresh.** On the next refresh, 2026-12-24 can now be
-   pulled (owner decision 1 is made). It is a declared 1 pm early close, so
-   `forward_cache.py --run` will drop any row on it and `early_close_check.py`
-   must stay CLEAR. Use e.g.
-   `setsid nohup python3 -u refresh_forward.py --end 2026-12-25 > logs/refresh_forward_<date>.log 2>&1 &`
-   (the fetch window always starts 2026-11-25; `--end` is exclusive). Check the
-   log; all 10 refresh checks must pass.
+1. **Normal forward refresh.** The 2026-12-27 refresh is running (see §2).
+   Each refresh must end with `forward_freshness.py` FRESH (exit 0): the
+   record must hold the latest completed declared session. Check the log; all
+   11 refresh checks must pass.
 2. **Open owner decisions** (`docs/OWNER_DECISIONS.md`): #2 kill-switch
    thresholds (before the 20th ≥6% trade; 13 now), #3 LONG diagnostic trial
    count, #4 trial ledger after N=433, #5 quotes entitlement (HTTP 403), #7
@@ -142,11 +158,12 @@ The task is complete. What remains is routine and owner-gated:
 Run from the repo root; `python3` only.
 
 ```bash
-# Checks (fast suite: 17 checks)
+# Checks (fast suite: 18 checks; 21 with --heavy)
 python3 run_checks.py
 python3 doc_check.py
 python3 progress_check.py
 python3 frozen_manifest.py
+python3 forward_freshness.py            # FRESH 0 / BEHIND 1 / missing 2 / calendar ended 4
 
 # Forward refresh (background; --end is exclusive; log file kept)
 setsid nohup python3 -u refresh_forward.py --end YYYY-MM-DD > logs/refresh_forward_<date>.log 2>&1 &
@@ -185,7 +202,7 @@ stays in the raw book. Do not change the rule or drop the block.
   are fine.
 - Runner restarts can kill background processes (Block B stopped once at
   205/504 and was resumed). On resume: check `date -u`, the log tail,
-  `ps -eo pid,etime,args | grep -E '[e]ra2_pull|[r]efresh_forward|[f]orward_pull'`,
+  `ps -eo pid,etime,args | grep -E '[e]ra2_pull|[r]efresh_forward|[f]orward_pull|[f]ault_clean_rebuild'`,
   then **rerun the same resumable command** if it stopped. Never use `pgrep -f`
   or `pkill -f`; kill by exact PID only.
 
@@ -203,6 +220,8 @@ Commit rules (from the owner):
   ```
 - Push only through the `cloud_git` tool (`operation: "push"`, branch
   `freebuff/7d785f54fd1d983928886389`). Never use plain `git push`.
+- **Update `HANDOFF.md` in every commit and after every refresh** (owner rule,
+  2026-12-27).
 - Never force-push, never rewrite history.
 - Never edit old books, caches, logs, results or the trial ledger by hand. A
   rule change is allowed only if labelled (date, what, why) and the first-run
@@ -220,7 +239,8 @@ Do-not-edit list also includes `data/cache`, `data/cache_oos`,
 `data/f3_isotonic.txt`, `data/long_gate.txt`), `data/ge6_forward_log.csv` by
 hand (it is regenerated by the pipeline), and any first-era file.
 `data/backups/` is gitignored and holds the removed wrong-issuer BNY files and
-the first Block A raw book.
+the first Block A raw book. `data/cache_ext_adj/` (fault clean rebuild) is
+gitignored and rebuilt by `fault_clean_rebuild.py`.
 
 ---
 
@@ -252,7 +272,11 @@ the first Block A raw book.
 7. **Owner decision 1 (2026-12-26).** No trades after 1 pm on declared early
    closes; forward rows on a declared early close from 2026-12-24 onward are
    dropped by `forward_cache.py --run` and by `forward_repro_check.py`.
-8. **Earlier first-era corrections** — history in `docs/FOLLOWUPS.md` §8.10–8.12.
+8. **Freshness guard calendar (2026-12-27).** `forward_freshness.py` holds the
+   declared NYSE calendar 2026-11-25..2027-12-31 (12 closures, early closes
+   2026-11-27, 2026-12-24, 2027-11-26); a session counts as complete at 22:00
+   UTC on its day. `--asof ISO` reproduces a past check.
+9. **Earlier first-era corrections** — history in `docs/FOLLOWUPS.md` §8.10–8.12.
 
 When in doubt: read the docstring at the top of the script you are about to
 change. Each one states its pre-registered rule and any labelled correction.
@@ -277,6 +301,27 @@ Second-era scripts (new, in repo root):
 - `era2_report.py` — §5 evaluation report; `--block a|b|ab`; `--selfcheck`;
   writes `data/era2_report_{block}.txt`, `logs/era2_report_{block}_YYYYMMDD.log`.
 
+Fault clean rebuild (suggestion #6, new, not in `run_checks.py`, about 7 min):
+- `fault_clean_rebuild.py` — PASS (2026-12-27). Builds `data/cache_ext_adj`
+  (copy of `cache_ext`; the nine names' 5m and 1d o/h/l/c on fault dates scaled
+  by data/cache close / cache_ext close; max deviation 2.2e-16) and rebuilds
+  ATR (`data/atr_book_trades_clean.csv`, `data/atr_book_clean.txt`), ORB
+  (`data/orb_record_ext_clean.csv`) and the daily panel
+  (`data/daily_panel_clean.{csv,txt,html}`). Output `data/fault_clean_rebuild.txt`,
+  log `logs/fault_clean_rebuild_1227.log`; per-step `logs/fault_clean_rebuild_{atr,orb,panel}_1227.log`;
+  earlier runs kept: `logs/fault_clean_rebuild_1227_firstrun.log` (comparison
+  helper bug), `..._run2_universe.log` and `..._run3_frozen_universe.log`
+  (ORB universe drift: live Wikipedia list vs frozen `data/sp500_symbols.csv`).
+
+Forward freshness guard (suggestion #8):
+- `forward_freshness.py` — declared NYSE calendar 2026-11-25..2027-12-31;
+  `record_last` = max date in `data/cache_fwd/1d_SPY.json`; behind = declared
+  sessions in `(record_last, latest_completed]`; exit 0 FRESH / 1 BEHIND n /
+  2 missing input / 4 CALENDAR ENDED; `--asof ISO` for reproduction.
+  Output `data/forward_freshness.txt`, log `logs/forward_freshness_1227.log`.
+  Shown on progress page (`progress_page.py`, checked by `progress_check.py`),
+  in `run_checks.py` fast suite and in `refresh_forward.py` checks.
+
 Second-era outputs now on disk:
 - `data/era2_pull_shape_{a,b}.txt`, `data/era2_cache_audit_{a,b}.txt`,
   `data/era2_boundary_pool_{a,b}.txt`, `data/era2_clean_rebuild_{a,b}.txt`,
@@ -290,49 +335,57 @@ Second-era outputs now on disk:
 
 Forward pipeline: `refresh_forward.py` (one command: optional fetch →
 `forward_cache.py --build` → `forward_cache.py --run` → `desk_followups.py` →
-`progress_page.py` → 10 checks), `forward_pull.py`, `forward_cache.py`,
+`progress_page.py` → 11 checks), `forward_pull.py`, `forward_cache.py`,
 `forward_repro_check.py`, `fwd_log_check.py`, `early_close_check.py`,
 `panel_date_check.py`, `gap_breadth_monitor.py`, `progress_check.py`,
 `progress_page.py`, `corporate_action_audit.py`, `paper_data_check.py`,
 `paper_engine.py`, `paper_5m_check.py`, `ledger_check.py`, `doc_check.py`,
-`frozen_manifest.py`, `run_checks.py`.
+`frozen_manifest.py`, `forward_freshness.py`, `run_checks.py`.
 
 Check suites:
-- `python3 run_checks.py` — fast suite 17 checks: corporate_action_audit
+- `python3 run_checks.py` — fast suite 18 checks: corporate_action_audit
   --guard, paper_data_check, paper_5m_check, era_cache_audit, fwd_log_check,
   early_close_check, panel_date_check, progress_check, ledger_check,
   forward_repro_check, gap_breadth_monitor, doc_check, paper_engine
   --selfcheck, f3_isotonic --selfcheck, g2_gate --selfcheck, long_gate
-  --selfcheck, frozen_manifest.
+  --selfcheck, frozen_manifest, forward_freshness.
 - `--heavy` adds 3 slow: `repro_check.py` (~8 min), `era_repro_check.py`
   (~2.5 min), `gap_inputs_probe_selfcheck.py` (~160 s).
-- `--only NAMES` runs selected checks (for the 295 s cap). `--list` prints the 20.
+- `--only NAMES` runs selected checks (for the 295 s cap). `--list` prints the 21.
 - `doc_check.py` parses exact count/list sentences in README, `run_checks.py`
-  docstring, and `refresh_forward.py` docstring: 17 fast, 3 heavy, 10 refresh
-  checks, 7 fast not in refresh. Update those sentences in the same commit if
-  you change the check list.
-- `refresh_forward.py` check list (10): corporate_action_guard,
+  docstring, and `refresh_forward.py` docstring: 18 fast, 3 heavy, 11 refresh
+  checks, 7 fast not in refresh, plus numeric claims 7–12 in README.
+  Update those sentences in the same commit if you change the check list.
+- `refresh_forward.py` check list (11): corporate_action_guard,
   paper_data_check, fwd_log_check, early_close_check, panel_date_check,
   era_cache_audit, forward_repro_check, gap_breadth_monitor, progress_check,
-  ledger_check.
+  ledger_check, forward_freshness.
 
 ---
 
 ## 9. Checks run and what was not checked
 
-On 2026-12-26 after the fixes: `python3 paper_data_check.py` PASS (533 dates,
-505 symbols); `python3 run_checks.py` PASS 17/17; `python3 doc_check.py` PASS;
-`python3 paper_long_history_check.py` NOT RUNNABLE (533 sessions / 22 periods,
-as intended).
+On 2026-12-27 for the numeric doc check: `python3 doc_check.py` PASS (18 fast,
+3 heavy, 11 refresh, 7 not in refresh; numeric claims 7–12 pass).
 
-On 2026-12-27 after Block B and the docs: `python3 run_checks.py`,
-`python3 doc_check.py`, `python3 progress_check.py` are run in the final
-commit check. The Block B reports and audits above are the recorded outputs.
+On 2026-12-27 for the fault clean rebuild: `python3 fault_clean_rebuild.py`
+PASS (adjusted cache matches `data/cache` on every fault date, max deviation
+2.2e-16; clean ATR 2915 trades at −0.488% / −1422.1pp vs old 2906 at −0.518%
+/ −1506.1pp, md5 `fdbae54cdd61a8a84bbcfa24460fd74d`; clean ORB 2075 filled
+stops, mean +0.119% gross, net −0.061%, $−12,631, same picks as old, only 20
+stored exit prices change, md5 `6bc2041425c67baf0d484b02468ea587`; clean
+daily panel 3009 rows with the same net dollars per strategy; old files
+byte-identical before and after).
 
-Not checked or not possible: the live 2026-12-24 session has not been pulled
-yet (owner decision 1 is now recorded, so the next refresh can pull it); the
-heavy checks (`--heavy`) were not re-run this session; quotes remain HTTP 403
-(owner decision 5); a longer daily history needs a paid feed (owner decision 7).
+On 2026-12-27 after the forward refresh: `python3 run_checks.py` PASS 18/18,
+`python3 doc_check.py` PASS, `python3 progress_check.py` MATCH,
+`python3 frozen_manifest.py` MATCH, `forward_freshness.py` FRESH (record_last
+2026-12-24) are run in the refresh commit check.
+
+Not checked or not possible: the heavy checks (`--heavy`) were not re-run this
+session; quotes remain HTTP 403 (owner decision 5); a longer daily history
+needs a paid feed (owner decision 7); `paper_long_history_check.py` is NOT
+RUNNABLE at 533 sessions / 22 periods, as intended.
 
 ---
 
@@ -344,13 +397,15 @@ python3 run_checks.py
 python3 doc_check.py
 python3 progress_check.py
 python3 frozen_manifest.py
-tail -2 logs/refresh_forward_20261225.log   # last refresh transcript
+python3 forward_freshness.py
+tail -2 logs/refresh_forward_20261227.log   # last refresh transcript
 ```
 
 1. If you are refreshing the forward record: check `date -u`, then run
    `setsid nohup python3 -u refresh_forward.py --end YYYY-MM-DD > logs/refresh_forward_<date>.log 2>&1 &`
-   and poll the log every ~280 s. All 10 checks must pass; `early_close_check`
-   must stay CLEAR.
+   and poll the log every ~280 s. All 11 checks must pass; `early_close_check`
+   must stay CLEAR and `forward_freshness` must say FRESH. Update `HANDOFF.md`
+   after every refresh and every commit.
 2. Read `docs/OWNER_DECISIONS.md` before touching any threshold, lock, ledger
    or live-scope question; those are the owner's calls.
 3. If anything fails, fix only code or parser faults with a labelled
