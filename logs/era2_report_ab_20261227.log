@@ -1,0 +1,78 @@
+Era 2 evaluation report, block AB (pre-registered rule: docs/SECOND_ERA_PLAN.md §5)
+Same rule, filters, top-20 RVOL screen, 09:35 entry, close exit, $10,000 notional; 2.86 bps floor and 18 bps stress; intervals 10,000 draws seed 20261128; difference CI 4,000 draws seed 20261128.
+
+=== Block A: clean eligible sample ===
+book fade_book_era2_a_clean.csv: 252 trades over 111 sessions
+reference symbol TSLA; cache sessions 139 (2025-07-01 .. 2026-01-16)
+short-bar sessions (0): none
+declared early closes in the window (3): 2025-07-03, 2025-11-28, 2025-12-24
+eligible sessions: 136; excluded rows: 2: 2025-11-28 COIN, 2025-12-24 INTC
+  primary (clean eligible)     n=250 sessions=109 mean +0.489%  95% CI [+0.132, +0.845]  win 56.0%  total +122.37pp / $+12,237
+  all rows (descriptive)       n=252 sessions=111 mean +0.487%  95% CI [+0.123, +0.833]  win 56.0%  total +122.70pp / $+12,270
+  net at 2.86 bps              n=250 sessions=109 mean +0.461%  95% CI [+0.104, +0.816]  win 56.0%  total +115.22pp / $+11,522
+  net at 18.00 bps             n=250 sessions=109 mean +0.309%  95% CI [-0.048, +0.665]  win 54.4%  total +77.37pp / $+7,737
+    LONG                       n= 99 sessions= 61 mean +0.564%  95% CI [-0.176, +1.240]  win 55.6%  total +55.81pp / $+5,581
+    SHORT                      n=151 sessions= 93 mean +0.441%  95% CI [-0.036, +0.910]  win 56.3%  total +66.56pp / $+6,656
+  minus in-sample book: +0.074 pp  95% CI [-0.513, +0.678]
+  gap bands (descriptive):
+    3-6%   n=156 mean +0.537%  win 55.8%
+    6-10%  n= 67 mean +0.322%  win 53.7%
+    10-15% n= 15 mean +0.405%  win 53.3%
+    >=15%  n= 12 mean +0.913%  win 75.0%
+  months (descriptive):
+    2025-07  n= 37 sessions= 19 mean -0.047%  total -1.76pp
+    2025-08  n= 38 sessions= 14 mean +0.285%  total +10.82pp
+    2025-09  n= 31 sessions= 16 mean +0.047%  total +1.45pp
+    2025-10  n= 49 sessions= 21 mean +0.699%  total +34.27pp
+    2025-11  n= 44 sessions= 14 mean +1.786%  total +78.56pp
+    2025-12  n= 29 sessions= 16 mean -0.216%  total -6.28pp
+    2026-01  n= 22 sessions=  9 mean +0.241%  total +5.30pp
+  top 10 trades: +65.21pp of +122.37pp total
+    2025-11-25 ADI LONG +7.63%; 2025-11-14 AMAT LONG +7.41%; 2025-08-08 XYZ SHORT +7.31%; 2025-10-29 FTV SHORT +6.68%; 2025-12-05 HPE LONG +6.58%; 2025-11-20 NVDA SHORT +6.17%; 2025-08-07 DDOG SHORT +6.16%; 2025-08-08 TTWO SHORT +6.11%; 2025-10-06 AMD SHORT +5.70%; 2025-11-07 CEG LONG +5.45%
+  boundary names (17) and steps (7): AMCR, APH, BDX, BKNG, CMCSA, CRWD, CTAS, CVNA, DD, FDX, HON, KLAC, MNST, NFLX, NOW, SPGI, TPL / AMCR 2026-01-15, CMCSA 2026-01-05, DD 2025-11-03, HON 2025-10-30, NFLX 2025-11-17, NOW 2025-12-18, TPL 2025-12-23
+  raw-book corporate-action exposed rows (2): 2025-07-01 AMCR, 2025-12-23 TPL
+  raw-book large-gap rows (>25%, two-feed confirmed, not corporate action) (2): 2025-09-18 INTC, 2025-10-06 AMD
+  clean-book corporate-action exposed rows remaining (0): none
+  clean-book large-gap rows (>25%, kept in the sample) (2): 2025-09-18 INTC, 2025-10-06 AMD
+  VERDICT (primary, clean eligible): REPLICATES
+
+=== Block B: clean eligible sample ===
+book fade_book_era2_b_clean.csv: 180 trades over 59 sessions
+reference symbol ZTS; cache sessions 83 (2025-03-03 .. 2025-06-30)
+short-bar sessions (0): none
+declared early closes in the window (0): none
+eligible sessions: 83; excluded rows: 0
+  primary (clean eligible)     n=180 sessions= 59 mean +0.589%  95% CI [-0.028, +1.190]  win 57.8%  total +106.07pp / $+10,607
+  all rows (descriptive)       n=180 sessions= 59 mean +0.589%  95% CI [-0.028, +1.190]  win 57.8%  total +106.07pp / $+10,607
+  net at 2.86 bps              n=180 sessions= 59 mean +0.561%  95% CI [-0.056, +1.162]  win 57.8%  total +100.92pp / $+10,092
+  net at 18.00 bps             n=180 sessions= 59 mean +0.409%  95% CI [-0.208, +1.010]  win 53.3%  total +73.67pp / $+7,367
+    LONG                       n= 85 sessions= 40 mean +0.310%  95% CI [-0.554, +1.223]  win 55.3%  total +26.35pp / $+2,635
+    SHORT                      n= 95 sessions= 44 mean +0.839%  95% CI [-0.071, +1.735]  win 60.0%  total +79.72pp / $+7,972
+  minus in-sample book: +0.173 pp  95% CI [-0.638, +0.954]
+  gap bands (descriptive):
+    3-6%   n=104 mean +0.219%  win 53.8%
+    6-10%  n= 54 mean +1.274%  win 66.7%
+    10-15% n= 18 mean -0.180%  win 50.0%
+    >=15%  n=  4 mean +4.420%  win 75.0%
+  months (descriptive):
+    2025-03  n= 33 sessions= 15 mean +0.078%  total +2.57pp
+    2025-04  n= 83 sessions= 17 mean +0.947%  total +78.58pp
+    2025-05  n= 41 sessions= 16 mean -0.063%  total -2.59pp
+    2025-06  n= 23 sessions= 11 mean +1.196%  total +27.52pp
+  top 10 trades: +75.19pp of +106.07pp total
+    2025-03-03 HOOD SHORT +12.30%; 2025-03-03 COIN SHORT +10.65%; 2025-04-30 SMCI LONG +7.97%; 2025-04-08 NCLH SHORT +7.23%; 2025-04-10 DXCM SHORT +6.75%; 2025-04-08 AMZN SHORT +6.46%; 2025-06-17 LEN SHORT +6.46%; 2025-04-07 AMZN LONG +6.01%; 2025-06-03 CEG SHORT +5.78%; 2025-04-17 STT LONG +5.59%
+  boundary names (21) and steps (4): AMCR, APH, BDX, BKNG, CMCSA, CRWD, CVNA, DD, FAST, FDX, FTV, HON, IBKR, J, KLAC, MNST, NFLX, NOW, ORLY, SPGI, TPL / FAST 2025-05-22, FTV 2025-06-30, IBKR 2025-06-18, ORLY 2025-06-10
+  raw-book corporate-action exposed rows (1): 2025-03-03 AMCR
+  raw-book large-gap rows (>25%, two-feed confirmed, not corporate action) (0): none
+  clean-book corporate-action exposed rows remaining (0): none
+  clean-book large-gap rows (>25%, kept in the sample) (0): none
+  VERDICT (primary, clean eligible): NO REPLICATION, NO REFUTATION
+
+=== Pooled A+B (information only; does not replace either block) ===
+  pooled clean eligible        n=430 sessions=168 mean +0.531%  95% CI [+0.199, +0.862]  win 56.7%  total +228.44pp / $+22,844
+    LONG                       n=184 sessions=101 mean +0.446%  95% CI [-0.131, +1.002]  win 55.4%  total +82.16pp / $+8,216
+    SHORT                      n=246 sessions=137 mean +0.595%  95% CI [+0.137, +1.060]  win 57.7%  total +146.28pp / $+14,628
+  minus in-sample book: +0.115 pp  95% CI [-0.483, +0.710]
+  VERDICT (pooled, information only): REPLICATES
+
+No rule, threshold, book, forward log, lock or ledger changed.

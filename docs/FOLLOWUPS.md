@@ -1051,3 +1051,65 @@ or ledger is changed and no old file is edited. New files:
   value (146 trades, −0.188% [−0.912, +0.603], LONG +0.369%, SHORT −0.588%,
   pooled 490 at +0.236%, no exposed row left), PASS (exit 0, about 14 s); log
   `logs/era2_report_selfcheck_20261223.log`.
+
+### 8.12 Second-era Block A/B and the 2026-12-25 forward refresh (2026-12-24..26)
+
+**Block A (2026-12-24/25, committed at `c0cc48b`).** Pulled 494 of 504 symbols
+for 139 sessions (2025-07-01 .. 2026-01-16); the BNY vendor ticker was a
+different issuer and is fetched under `BK` (labelled correction in
+`era2_pull.py`). Raw book 254 trades / 112 sessions, md5
+`c66c331ca954b9111172403ed522b1c3`. Cache audit PASS (17 mismatch names, 7
+steps, 4 exposed rows; rules A and C corrected and labelled in the file, first
+failing log `logs/era2_cache_audit_a_20261224_firstrun.log`). Boundary pool
+FAIL as a true finding (AMCR 2025-07-01, raw gap −79.93%, corrected gap
++0.33%, no trade; rule not changed). Clean rebuild PASS: 252 trades / 111
+sessions, 2 rows removed (AMCR 2025-07-01, TPL 2025-12-23). Reproduction:
+REPRODUCES. Report: primary clean eligible 250 trades / 109 sessions, mean
++0.489% [+0.132, +0.845], net 2.86 bps +0.461% [+0.104, +0.816], net 18 bps
++0.309% [−0.048, +0.665]; verdict **REPLICATES**. Outputs
+`data/era2_*_a.txt`, full write-up in `docs/SECOND_ERA_PLAN.md` §7.
+
+**Forward refresh (2026-12-25).** `refresh_forward.py --end 2026-12-24` (window
+stops at 2026-12-23) fetched 507/511 symbols, 0 failed; book 38 trades / 16
+sessions / 35 symbols, last session 2026-12-21, mean +0.047% gross, win 44.7%,
+md5 `a9dc7d93e9e35d83a2bf8971b582f452`; ≥6% log unchanged at 13 trades / 9
+sessions (last 2026-12-18). All checks passed except `paper_data_check.py`
+(rc=1, panel 536 vs 533); the full transcript is kept in
+`logs/refresh_forward_20261225.log`.
+
+**Paper panel freeze (labelled correction, 2026-12-26).** The new forward
+sessions (2026-12-21..23) extended `data/cache_fwd`, and
+`paper_engine.load_panel()` used its full calendar, growing the paper panel
+from 533 to 536 sessions and failing `paper_data_check.py` (first failing log
+`logs/refresh_forward_20261225.log`, kept). `paper_engine.load_panel()` now
+cuts the calendar at `PANEL_END = 2026-12-18`, so later forward refreshes do
+not change the paper-study sample. The expected shape stays 533 x 505; no
+check was weakened. `paper_long_history_check.py` reports 533 sessions / 22
+periods again (NOT RUNNABLE, unchanged).
+
+**Owner decision 1 (2026-12-26): no trades after 1 pm on declared early
+closes.** Forward rows on a declared 1 pm early close from 2026-12-24 onward
+are dropped by `forward_cache.py --run` (and by the `forward_repro_check.py`
+rebuild); the disclosed 2026-11-27 rows stay in the book and log, not edited.
+`early_close_check.py` stays the guard and must return CLEAR. The rule in
+`docs/PREREG_GE6.md` §7, the gate and the kill-switch thresholds do not change.
+
+**Block B (2026-12-26/27).** Pulled 491 of 504 symbols for 83 sessions
+(2025-03-03 .. 2025-06-30); 13 pinned symbols had no bars (BF-B, BRK-B, ECHO,
+FDXF, FISV, HONA, MRSH, P, Q, SKYD, VMRK, VYLR, `_VIX`). Raw book 182 trades /
+59 sessions / 142 symbols, md5 `532d7cb272aa5c0fbc7b6339e012bfc5`. Cache audit
+PASS: 21 mismatch names, 4 in-block steps (FAST 2025-05-22, IBKR 2025-06-18,
+ORLY 2025-06-10, FTV 2025-06-30), 1 exposed row: AMCR 2025-03-03 LONG, raw gap
+−79.88%, gross −1.22%. Boundary pool FAIL as a true finding: AMCR rank 1 on
+2025-03-03, raw gap −79.88% makes a spurious LONG row; corrected gap +0.59%
+(no trade); rule not changed, raw row kept. Clean rebuild PASS: 180 trades / 59
+sessions, 2 rows removed (AMCR 2025-03-03, BKNG 2025-04-04), md5
+`1e9782b576be98b64a57bd4bcea8a946`. Reproduction: REPRODUCES. Report: clean
+eligible 180 trades / 59 sessions, mean +0.589% [−0.028, +1.190], net 2.86 bps
++0.561% [−0.056, +1.162], net 18 bps +0.409% [−0.208, +1.010], LONG 85 +0.310%
+[−0.554, +1.223], SHORT 95 +0.839% [−0.071, +1.735]; verdict **NO REPLICATION,
+NO REFUTATION**. Pooled A+B (information only): 430 trades / 168 sessions,
++0.531% [+0.199, +0.862], win 56.7%, minus book +0.115 pp [−0.483, +0.710],
+**REPLICATES** (information only). Outputs `data/era2_*_b.txt`,
+`data/fade_book_era2_b*.csv`, `data/era2_report_ab.txt`; details in
+`docs/SECOND_ERA_PLAN.md` §7.

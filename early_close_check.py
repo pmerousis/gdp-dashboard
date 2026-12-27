@@ -20,6 +20,11 @@ Decision rule, written before the first run (2026-12-21):
     2026-11-27 rows. No rule, book, threshold or ledger is changed.
   - Missing input -> exit 2.
 
+Owner decision 1 (2026-12-26): no trades after 1 pm on declared early closes.
+`forward_cache.py --run` (and `forward_repro_check.py`) drops forward rows on a
+declared early close from 2026-12-24 onward, so this check should return CLEAR;
+if it still flags a row, stop and report. No rule in this check is changed.
+
 Outputs: data/early_close_check.txt; copy in logs/early_close_check_1221.log.
 
 Usage:
@@ -145,8 +150,10 @@ def main() -> int:
         f"{gg['n']}/{gg['sessions']}  |  without {DISCLOSED}: {ggk['n']}/{ggk['sessions']}")
     say(f"  kill switch on >=6% log net: all {kill_switch([float(r['net']) for r in ge6])}"
         f"  |  without {DISCLOSED}: {kill_switch([float(r['net']) for r in g_keep])}")
-    say("\nThe disclosed 2026-11-27 rows are not edited here; a filter or rule decision "
-        "for forward early-close sessions is the owner's.")
+    say("\nThe disclosed 2026-11-27 rows are not edited here. Owner decision 1 "
+        "(2026-12-26): no trades after 1 pm on declared early closes; forward rows "
+        "on a declared early close from 2026-12-24 onward are dropped by "
+        "forward_cache.py --run.")
 
     say("")
     if flagged:

@@ -9,6 +9,17 @@ trades, 9/20 sessions); kill switch not evaluable (13 < 20 trades); F3 NOT
 RUNNABLE (guard needs 40 trades / 20 sessions); neither lock file
 (`data/g2_gate.txt`, `data/f3_isotonic.txt`) exists.
 
+**Update, 2026-12-26.** Forward data now runs to 2026-12-23; the forward book
+holds 38 trades / 16 sessions (last session 2026-12-21), the ≥6% log 13 trades /
+9 sessions (last 2026-12-18, −0.497% net). G2 COLLECTING (13/40 trades, 9/20
+sessions), kill switch not evaluable, F3 NOT RUNNABLE. Owner decision 1 is
+made: no trades after 1 pm on declared early closes; forward rows on a
+declared early close from 2026-12-24 onward are dropped by
+`forward_cache.py --run`. The paper panel is frozen at 2026-12-18 (533
+sessions). Second-era Block A result: REPLICATES; Block B is pulled and
+processed (see `docs/SECOND_ERA_PLAN.md` §7). Details in
+`docs/FOLLOWUPS.md` §8.12.
+
 The runbook is the day-by-day procedure for one forward session. The rules are
 not changed here, and the runbook does not add a new way to score them.
 
@@ -176,7 +187,7 @@ not a reason to change a rule or to type data in by hand.
 | `early_close_check.py` | CLEAR | FLAGGED (rows from 2026-12-24 onward) | input missing | — |
 | `fwd_log_check.py` | REBUILT | STALE | input missing | — |
 | `panel_date_check.py` | SNAPSHOT | STALE | input missing | — |
-| `forward_repro_check.py` | reproduces (36 trades, md5 `c4cb55001d9511902f6157afc87fe937`, 13 log rows) | differs | rebuild failed | — |
+| `forward_repro_check.py` | reproduces (38 trades, md5 `a9dc7d93e9e35d83a2bf8971b582f452`, 13 log rows) | differs | rebuild failed | — |
 | `progress_check.py` | figures match | stale figure | input or page missing | — |
 | `ledger_check.py` | ledger matches prose and sources | mismatch or missing source | — | — |
 | `run_checks.py` | all selected checks pass | at least one check failed | script missing or unknown `--only` name | — |

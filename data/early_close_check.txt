@@ -18,6 +18,6 @@ Sensitivity (descriptive, no verdict): forward numbers with all rows vs excludin
   G2 progress (needs 40 trades / 20 sessions): all 13/9  |  without 2026-11-27: 11/8
   kill switch on >=6% log net: all not evaluable (13 trades < 20)  |  without 2026-11-27: not evaluable (11 trades < 20)
 
-The disclosed 2026-11-27 rows are not edited here; a filter or rule decision for forward early-close sessions is the owner's.
+The disclosed 2026-11-27 rows are not edited here. Owner decision 1 (2026-12-26): no trades after 1 pm on declared early closes; forward rows on a declared early close from 2026-12-24 onward are dropped by forward_cache.py --run.
 
 VERDICT: CLEAR - no forward rows on a declared early close from 2026-12-24 onward; the 2026-11-27 rows are disclosed above.

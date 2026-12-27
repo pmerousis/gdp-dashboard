@@ -1,0 +1,5 @@
+Reproduction check, block b (pre-registered 2026-12-23)
+committed data/fade_book_era2_b.csv: 182 trades, md5 532d7cb272aa5c0fbc7b6339e012bfc5
+rebuilt from data/cache_era2/b: 182 trades, md5 532d7cb272aa5c0fbc7b6339e012bfc5
+
+VERDICT: REPRODUCES - the block book is byte-identical to the pinned-universe rebuild.

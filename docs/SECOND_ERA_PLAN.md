@@ -1,14 +1,16 @@
 # Second era plan: an older 5-minute block before 2026-01-20 (blocked on key)
 
 **Written:** 2026-12-22, before any older data exists.
-**Status: key available, scripts ready, fetch not started.** No full block has
-been fetched or built. On 2026-12-23 the saved `POLYGON_API_KEY` is a bare key and
-serves 5-minute bars; `gap_inputs_probe.py` run 12 returns HTTP 200 for 2025-03-03
-and HTTP 403 (not served) for 2024-12-16. Block A is inside the served range;
-Block B starts at the first date that serves, per §2. `era2_pull.py` is written
-and its 3-symbol smoke test (Block A, 2026-12-23) returned 139 sessions per
-symbol with no failures; the full pull waits for the owner (decision 6 in
-`docs/OWNER_DECISIONS.md`). See §7. This file fixes the block
+**Status (2026-12-27): both blocks pulled, audited, cleaned and evaluated.**
+Block A (2025-07-01..2026-01-16): 250 clean eligible trades / 109 sessions,
++0.489% [+0.132, +0.845], verdict **REPLICATES**. Block B
+(2025-03-03..2025-06-30): 180 clean eligible trades / 59 sessions, +0.589%
+[−0.028, +1.190], verdict **NO REPLICATION, NO REFUTATION**. Pooled A+B
+(information only): 430 trades / 168 sessions, +0.531% [+0.199, +0.862],
+**REPLICATES**. Details in §7. Earlier state, kept for the record: on
+2026-12-23 the saved `POLYGON_API_KEY` served 5-minute bars back to 2025-03-03
+(2024-12-16 returns HTTP 403), and `era2_pull.py` passed a 3-symbol smoke test
+(Block A, 139 sessions per symbol). This file fixes the block
 boundaries, the new caches, the audits and the evaluation rule now, so no choice
 is made after seeing the older data. It changes no rule, threshold, book, forward
 log, lock or ledger.
@@ -330,3 +332,54 @@ evaluation rules are unchanged.
   +0.665]; LONG 99 trades +0.564% [−0.176, +1.240], SHORT 151 trades +0.441%
   [−0.036, +0.910]; minus in-sample book +0.074 pp [−0.513, +0.678]. Primary
   verdict: **REPLICATES**. Output `data/era2_report_a.txt`.
+
+### Block B and pooled A+B run (2026-12-26/27): pulled, audited, cleaned, evaluated
+
+- **Pull:** started 2026-12-26 09:05 UTC, paused once by a runner stop at
+  205/504 and resumed from the saved files, done 10:57 UTC. 491 of 504 pinned
+  symbols returned bars for 83 sessions (2025-03-03 .. 2025-06-30); 13
+  returned no bars: BF-B, BRK-B, ECHO, FDXF, FISV, HONA, MRSH, P, Q, SKYD,
+  VMRK, VYLR and `_VIX`. Reference symbol A had 78 RTH bars on every session;
+  0 failed. Shape report `data/era2_pull_shape_b.txt`, logs
+  `logs/era2_pull_b_20261226.log`, `logs/era2_pull_shape_b_20261226.log`,
+  `logs/era2_build_b_20261226.log`, `logs/era2_run_b_20261226.log`.
+- **Raw book:** 182 trades / 59 sessions / 142 symbols (candidates 1268),
+  gross mean +0.568%, win 57.1%, LONG 87 +0.27%, SHORT 95 +0.84%; md5
+  `532d7cb272aa5c0fbc7b6339e012bfc5`. Output `data/fade_book_era2_b.csv`.
+- **Cache audit (rules as now stand; no new rule change):** PASS: 21 mismatch
+  names (AMCR, APH, BDX, BKNG, CMCSA, CRWD, CVNA, DD, FAST, FDX, FTV, HON,
+  IBKR, J, KLAC, MNST, NFLX, NOW, ORLY, SPGI, TPL), 4 in-block steps (FAST
+  2025-05-22, IBKR 2025-06-18, ORLY 2025-06-10, FTV 2025-06-30) and 1 exposed
+  row: AMCR 2025-03-03 LONG, gap −79.88%, gross −1.22% (boundary name, rank 1).
+  Output `data/era2_cache_audit_b.txt`.
+- **Boundary pool:** FAIL as a true finding (`data/era2_boundary_pool_b.txt`):
+  AMCR ranked 1st by RVOL on 2025-03-03 and its raw gap (−79.88%, the 0.200
+  merge-boundary ratio in the block cache) makes a spurious LONG row; the
+  corrected gap is +0.59% (no trade). Six boundary names change gap-filter
+  status (AMCR, APH, BDX, FDX, KLAC, ORLY); only AMCR is in the top 20, so only
+  its trade status changes. The pinned-universe reconstruction reproduces the
+  booked 2025-03-03 rows (AES, AMCR, COIN, HOOD, KR, MCHP). The pre-registered
+  PASS rule is not changed; the raw row stays in the raw book as built.
+- **Clean rebuild:** PASS, 180 trades / 59 sessions / 142 symbols; 2 rows
+  removed (AMCR 2025-03-03, BKNG 2025-04-04); 0 persistent ratio steps; max
+  copied single-day difference 1.49% (CRL 2025-04-10); clean cache
+  `data/cache_era2_adj/b`, clean book `data/fade_book_era2_b_clean.csv` (md5
+  `1e9782b576be98b64a57bd4bcea8a946`), output `data/era2_clean_rebuild_b.txt`.
+- **Reproduction check:** REPRODUCES, raw book md5
+  `532d7cb272aa5c0fbc7b6339e012bfc5` (182 trades); output
+  `data/era2_repro_check_b.txt`.
+- **Evaluation report (pre-registered §5 rule):** reference symbol ZTS; 83
+  sessions, no short-bar sessions, no declared early close in the window, 0
+  excluded rows. Primary clean eligible sample 180 trades / 59 sessions, mean
+  +0.589% gross, 95% CI [−0.028, +1.190], win 57.8%, total +106.07pp
+  ($+10,607); net at 2.86 bps +0.561% [−0.056, +1.162], net at 18 bps +0.409%
+  [−0.208, +1.010]; LONG 85 +0.310% [−0.554, +1.223], SHORT 95 +0.839%
+  [−0.071, +1.735]; minus in-sample book +0.173 pp [−0.638, +0.954]. Top 10
+  trades +75.19pp of the total. Primary verdict: **NO REPLICATION, NO
+  REFUTATION**. Output `data/era2_report_b.txt`.
+- **Pooled A+B (information only; does not replace either block's label):**
+  clean eligible 430 trades / 168 sessions, mean +0.531% [+0.199, +0.862], win
+  56.7%, total +228.44pp ($+22,844); LONG 184 +0.446% [−0.131, +1.002], SHORT
+  246 +0.595% [+0.137, +1.060]; minus in-sample book +0.115 pp [−0.483,
+  +0.710]. Pooled verdict: **REPLICATES** (information only). Output
+  `data/era2_report_ab.txt`.

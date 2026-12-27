@@ -1,0 +1,33 @@
+Clean adjusted rebuild, block b (pre-registered 2026-12-23)
+window 2025-03-03 .. 2025-06-30; raw book 182 trades
+mismatch names (21): AMCR, APH, BDX, BKNG, CMCSA, CRWD, CVNA, DD, FAST, FDX, FTV, HON, IBKR, J, KLAC, MNST, NFLX, NOW, ORLY, SPGI, TPL
+adjusted files: 997; missing ratio dates: 0
+clean-cache check (501 symbols compared with data/cache):
+  adjusted names: max |adjusted/cache - 1| = 0.00000
+  copied names:   max |adjusted/cache - 1| = 1.491% on CRL 2025-04-10; names with >= 2 block dates > 1%: 0
+  persistent >5% ratio steps inside the window: 0
+
+clean book: 180 trades over 59 sessions, 142 symbols, md5 1e9782b576be98b64a57bd4bcea8a946
+
+differences vs raw block book (keyed on session, symbol):
+  only in raw book (2): 2025-03-03 AMCR, 2025-04-04 BKNG
+  only in clean book (0): none
+  shared rows with gap change > 0.01 pp (6):
+    2025-03-25 CVNA  gap    +3.86% ->    +3.80%
+    2025-04-07 CRWD  gap    -6.66% ->    -6.71%
+    2025-04-16 IBKR  gap    -8.08% ->    -8.05%
+    2025-04-23 APH   gap   +15.60% ->   +15.64%
+    2025-04-24 CMCSA gap    -7.03% ->    -7.25%
+    2025-04-30 BKNG  gap    -3.74% ->    -3.59%
+  shared rows with side / pnl / rvol change (0):
+
+summaries (gross, session-clustered 95% CI, 10,000 draws, seed 20261128):
+  raw block                  n=182 sessions= 59 mean +0.568%  95% CI [-0.044, +1.161]  win 57.1%  total +103.36pp
+  clean block                n=180 sessions= 59 mean +0.589%  95% CI [-0.028, +1.190]  win 57.8%  total +106.07pp
+  in-sample book             n=344 sessions=114 mean +0.416%  95% CI [-0.078, +0.902]  win 54.1%  total +143.06pp
+  raw pooled book+block      n=526 sessions=173 mean +0.468%  95% CI [+0.083, +0.841]  win 55.1%  total +246.42pp
+  clean pooled book+block    n=524 sessions=173 mean +0.475%  95% CI [+0.087, +0.848]  win 55.3%  total +249.14pp
+    clean block LONG         n= 85 sessions= 40 mean +0.310%  95% CI [-0.554, +1.223]  win 55.3%  total +26.35pp
+    clean block SHORT        n= 95 sessions= 44 mean +0.839%  95% CI [-0.071, +1.735]  win 60.0%  total +79.72pp
+
+VERDICT: PASS - block b: 21 mismatch name(s) are constant factors; adjusted names match data/cache (max deviation 0.00000); no copied name has >= 2 block dates over 1% (max single-day copied difference 1.49% on CRL 2025-04-10); 0 persistent >5% ratio steps; the clean book builds (180 trades). The raw cache and raw book are unchanged; the clean cache and book are new files. Differences above are descriptive and no verdict on replication is given here.

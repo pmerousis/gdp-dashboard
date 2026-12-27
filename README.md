@@ -75,9 +75,9 @@ and enters the pick. Any rebuild compared against the committed book must use th
 snapshot. See `docs/FOLLOWUPS.md` §7.6.
 
 **Progress page.** `python3 progress_page.py` writes `reports/progress.html`: the
-record in three samples (book, era, forward to 2026-12-18), the gap cells, the
+record in three samples (book, era, forward to 2026-12-23), the gap cells, the
 forward gates, an honest review and the walkthrough ahead. The forward book is
-pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-18) and built
+pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-23) and built
 with `forward_cache.py --build/--run`, which takes the daily volume baseline from
 the book's own feed so RVOL matches the book. See `reports/README.md`.
 
@@ -111,36 +111,26 @@ deadlines are collected in
 **Daily panel is the in-sample snapshot.** `data/daily_panel.csv` (and its
 HTML/TXT) ends 2026-11-24 because `daily_panel.py` reads the in-sample books
 only (fade, ORB, doji, burst); there is no forward ORB, doji or burst book to
-mix in. Forward data to 2026-12-18 lives in the forward book, the ≥6% log and
+mix in. Forward data to 2026-12-23 lives in the forward book, the ≥6% log and
 `reports/progress.html`. `panel_date_check.py` guards the split (SNAPSHOT,
 exit 0) and is a `refresh_forward.py` step.
 
-**Second era plan (key available, scripts ready, fetch not started).** `docs/SECOND_ERA_PLAN.md` fixes the older
-5-minute blocks before 2026-01-20 (Block A 2025-07-01..2026-01-19, ~139
-sessions; Block B 2024-12-16..2025-06-30, ~133 sessions), the new caches and
-scripts, the audits before any book is read, and the pre-registered evaluation
-(same rule; primary label from Block A's clean eligible sample; declared early
-closes excluded; Block B starts at the first date the plan serves). On
-2026-12-23 the saved key is bare and serves 5-minute bars back to 2025-03-03
-(2024-12-16 returns HTTP 403), so Block B will be shorter (~83 sessions).
-`era2_pull.py` (pre-registered 2026-12-23) pulls, builds and runs either block
-with the pinned universe and its own paths (`data/pm_era2/{block}/5m`,
-`data/cache_era2/{block}`, `data/fade_book_era2_{block}.csv`); a 3-symbol
-smoke test on 2026-12-23 fetched 139 sessions for Block A with no failures.
-`era2_cache_audit.py` runs the block cache audit before any book is read and
-its `--selfcheck` reproduces the first era's known findings (12 mismatch
-names, 2 steps, 2 exposed rows, PASS). `era2_boundary_pool.py` rebuilds the
-block book's first-session top-20 RVOL pick and its `--selfcheck` reproduces
-the first era's 2026-01-20 pool and booked rows (no boundary trade, PASS).
-`era2_clean_rebuild.py` writes the adjusted block cache and clean block book
-and its `--selfcheck` reproduces the committed first-era clean book byte for
-byte (146 trades, md5 `7193dbb3…`, PASS). `era2_repro_check.py` rebuilds a
-block book from its cache and its `--selfcheck` reproduces the committed era
-book byte for byte (148 trades, md5 `1f519860…`, REPRODUCES). `era2_report.py`
-runs the pre-registered evaluation report on a clean block and its
-`--selfcheck` reproduces the first-era clean result (146 trades, −0.188%,
-PASS). The full pull is not started (owner decision 6 in
-`docs/OWNER_DECISIONS.md`). No rule, book or ledger changes.
+**Second era (both older blocks done, 2026-12-26/27).** `docs/SECOND_ERA_PLAN.md`
+fixes the older 5-minute blocks before 2026-01-20 (Block A 2025-07-01..2026-01-16,
+139 sessions; Block B 2025-03-03..2025-06-30, 83 sessions; the served history
+starts 2025-03-03, 2024-12-16 returns HTTP 403), the new caches and scripts, the
+audits before any book is read, and the pre-registered evaluation (same rule;
+primary label from the block's clean eligible sample; declared early closes
+excluded). `era2_pull.py`, `era2_cache_audit.py`, `era2_boundary_pool.py`,
+`era2_clean_rebuild.py`, `era2_repro_check.py` and `era2_report.py` are the new
+scripts; each `--selfcheck` reproduces the first-era state. Block A: 250 clean
+eligible trades / 109 sessions, +0.489% [+0.132, +0.845], verdict REPLICATES.
+Block B: 180 clean eligible trades / 59 sessions, +0.589% [−0.028, +1.190],
+verdict NO REPLICATION, NO REFUTATION. Pooled A+B (information only): 430 trades
+/ 168 sessions, +0.531% [+0.199, +0.862], REPLICATES. The BNY vendor ticker
+fault and the audit rule corrections are labelled in the files; see
+`docs/SECOND_ERA_PLAN.md` §7 and `docs/FOLLOWUPS.md` §8.12. No rule, book or
+ledger changes.
 
 **Longer daily history (blocked).** `docs/LONGER_HISTORY_PLAN.md` records what
 the paper H1/H2 rerun needs (≥ 120 monthly periods, ~2,580 sessions, in a new
@@ -178,7 +168,7 @@ that file against a second look. None of the three changes a rule, book or ledge
 **Forward rebuild check and one-command refresh.** `python3 forward_repro_check.py`
 rebuilds `data/fade_book_fwd.csv` from `data/cache_fwd` with the pinned universe
 (~20 s) and checks that `data/ge6_forward_log.csv` holds exactly the ≥6% rows of
-the forward book. It reproduces: 36 trades, md5 `c4cb55001d9511902f6157afc87fe937`,
+the forward book. It reproduces: 38 trades, md5 `a9dc7d93e9e35d83a2bf8971b582f452`,
 13 log rows, exit 0. `python3 refresh_forward.py` runs the daily refresh in one
 command — fetch (unless `--no-fetch`), cache build, book, follow-ups, progress
 page, then 10 checks: `corporate_action_audit.py --guard`, `paper_data_check.py`,
@@ -197,10 +187,10 @@ key). On 2026-12-23 the saved secret is a bare 32-character key and
 `gap_inputs_probe.py` serves 5-minute bars (HTTP 200) while quotes return HTTP
 403 `NOT_AUTHORIZED` (no quotes entitlement). `early_close_check.py`
 applies the declared early-close rule to the forward data: the 2026-11-27 rows
-(7 book trades, 2 ≥6% log trades) are disclosed — excluding them moves the
-≥6% forward log from −0.497% to +0.583% net at the floor — and any row on a
-declared early close from 2026-12-24 onward returns exit 1 (FLAGGED). It is
-part of `refresh_forward.py`.
+are disclosed and not edited, and any row on a declared early close from
+2026-12-24 onward returns exit 1 (FLAGGED). Owner decision 1 (2026-12-26): no
+trades after 1 pm on declared early closes, so `forward_cache.py --run` drops
+such rows from 2026-12-24 onward. It is part of `refresh_forward.py`.
 
 **Paper backtest engine.** `paper_engine.py` (library + `--selfcheck`) and
 `paper_backtests.py` (pre-registered tests) apply four mean-reversion papers

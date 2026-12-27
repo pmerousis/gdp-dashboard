@@ -1,0 +1,36 @@
+Era 2 evaluation report, block B (pre-registered rule: docs/SECOND_ERA_PLAN.md §5)
+Same rule, filters, top-20 RVOL screen, 09:35 entry, close exit, $10,000 notional; 2.86 bps floor and 18 bps stress; intervals 10,000 draws seed 20261128; difference CI 4,000 draws seed 20261128.
+
+=== Block B: clean eligible sample ===
+book fade_book_era2_b_clean.csv: 180 trades over 59 sessions
+reference symbol ZTS; cache sessions 83 (2025-03-03 .. 2025-06-30)
+short-bar sessions (0): none
+declared early closes in the window (0): none
+eligible sessions: 83; excluded rows: 0
+  primary (clean eligible)     n=180 sessions= 59 mean +0.589%  95% CI [-0.028, +1.190]  win 57.8%  total +106.07pp / $+10,607
+  all rows (descriptive)       n=180 sessions= 59 mean +0.589%  95% CI [-0.028, +1.190]  win 57.8%  total +106.07pp / $+10,607
+  net at 2.86 bps              n=180 sessions= 59 mean +0.561%  95% CI [-0.056, +1.162]  win 57.8%  total +100.92pp / $+10,092
+  net at 18.00 bps             n=180 sessions= 59 mean +0.409%  95% CI [-0.208, +1.010]  win 53.3%  total +73.67pp / $+7,367
+    LONG                       n= 85 sessions= 40 mean +0.310%  95% CI [-0.554, +1.223]  win 55.3%  total +26.35pp / $+2,635
+    SHORT                      n= 95 sessions= 44 mean +0.839%  95% CI [-0.071, +1.735]  win 60.0%  total +79.72pp / $+7,972
+  minus in-sample book: +0.173 pp  95% CI [-0.638, +0.954]
+  gap bands (descriptive):
+    3-6%   n=104 mean +0.219%  win 53.8%
+    6-10%  n= 54 mean +1.274%  win 66.7%
+    10-15% n= 18 mean -0.180%  win 50.0%
+    >=15%  n=  4 mean +4.420%  win 75.0%
+  months (descriptive):
+    2025-03  n= 33 sessions= 15 mean +0.078%  total +2.57pp
+    2025-04  n= 83 sessions= 17 mean +0.947%  total +78.58pp
+    2025-05  n= 41 sessions= 16 mean -0.063%  total -2.59pp
+    2025-06  n= 23 sessions= 11 mean +1.196%  total +27.52pp
+  top 10 trades: +75.19pp of +106.07pp total
+    2025-03-03 HOOD SHORT +12.30%; 2025-03-03 COIN SHORT +10.65%; 2025-04-30 SMCI LONG +7.97%; 2025-04-08 NCLH SHORT +7.23%; 2025-04-10 DXCM SHORT +6.75%; 2025-04-08 AMZN SHORT +6.46%; 2025-06-17 LEN SHORT +6.46%; 2025-04-07 AMZN LONG +6.01%; 2025-06-03 CEG SHORT +5.78%; 2025-04-17 STT LONG +5.59%
+  boundary names (21) and steps (4): AMCR, APH, BDX, BKNG, CMCSA, CRWD, CVNA, DD, FAST, FDX, FTV, HON, IBKR, J, KLAC, MNST, NFLX, NOW, ORLY, SPGI, TPL / FAST 2025-05-22, FTV 2025-06-30, IBKR 2025-06-18, ORLY 2025-06-10
+  raw-book corporate-action exposed rows (1): 2025-03-03 AMCR
+  raw-book large-gap rows (>25%, two-feed confirmed, not corporate action) (0): none
+  clean-book corporate-action exposed rows remaining (0): none
+  clean-book large-gap rows (>25%, kept in the sample) (0): none
+  VERDICT (primary, clean eligible): NO REPLICATION, NO REFUTATION
+
+No rule, threshold, book, forward log, lock or ledger changed.

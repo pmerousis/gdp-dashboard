@@ -1,0 +1,36 @@
+block b merge-boundary pool audit, 2025-03-03 (pre-registered 2026-12-23)
+cache /workspace/chats/7d785f54fd1d983928886389/data/cache_era2/b; book /workspace/chats/7d785f54fd1d983928886389/data/fade_book_era2_b.csv
+universe: 503 stocks from sp500_symbols.csv; panel rows on 2025-03-03: 489
+book rows on 2025-03-03: 6 (AES, AMCR, COIN, HOOD, KR, MCHP)
+top-20 picks by RVOL: AMCR, SYF, COIN, PAYX, KHC, PYPL, AES, GOOG, FSLR, MA, HOOD, RTX, GOOGL, MCHP, KO, APP, PEP, KR, LLY, TGT
+raw-gap fade trades from top-20: AES, AMCR, COIN, HOOD, KR, MCHP
+
+Merge-boundary names on 2025-03-03 (rank = RVOL rank among stocks; corrected prior = Yahoo prior * factor; raw_filt/corr_filt = fade gap filter before/after correction - a row trades only if it also ranks in the top 20):
+  sym   rank  in20    rvol  raw gap%    fact corr gap% raw_filt corr_filt
+  AMCR     1  True   0.180    -79.88   0.200     +0.59     True     False
+  APH    447 False   0.011   +100.15   2.000     +0.09     True     False
+  BDX    407 False   0.014    +27.75   1.272     +0.44     True     False
+  BKNG   489 False   0.001  +2400.00  25.000     -0.00    False     False
+  CMCSA  214 False   0.025     +6.67   1.067     -0.03    False     False
+  CRWD   360 False   0.017   +309.59   4.000     +2.40    False     False
+  CVNA   479 False   0.007   +403.00   5.000     +0.61    False     False
+  DD     377 False   0.016    -19.96   0.797     +0.46    False     False
+  FAST   430 False   0.012   +100.77   2.000     +0.40    False     False
+  FDX    435 False   0.012    +24.44   1.241     +0.30     True     False
+  FTV    235 False   0.024    +33.45   1.327     +0.57    False     False
+  HON    250 False   0.023     +1.56   1.012     +0.39    False     False
+  IBKR   481 False   0.007   +309.30   4.000     +2.32    False     False
+  J      271 False   0.022     +1.50   1.010     +0.53    False     False
+  KLAC   488 False   0.002   +908.03  10.000     +0.80     True     False
+  MNST   375 False   0.016    +99.18   2.000     -0.40    False     False
+  NFLX   484 False   0.004   +902.49   9.999     +0.26    False     False
+  NOW    485 False   0.004   +403.36   5.000     +0.67    False     False
+  ORLY   487 False   0.003  +1409.29  14.997     +0.64     True     False
+  SPGI   260 False   0.023     +5.70   1.057     -0.00    False     False
+  TPL    450 False   0.011   +201.57   3.000     +0.53    False     False
+
+boundary names whose top-20 trade status changes: AMCR True->False
+gap-filter changes outside the top 20 (no trade effect): AMCR rank 1 True->False, APH rank 447 True->False, BDX rank 407 True->False, FDX rank 435 True->False, KLAC rank 488 True->False, ORLY rank 487 True->False
+corrected-gap fade trades from top-20: AES, COIN, HOOD, KR, MCHP
+
+VERDICT: FAIL - block b: trade set changed: ['AES', 'AMCR', 'COIN', 'HOOD', 'KR', 'MCHP'] -> ['AES', 'COIN', 'HOOD', 'KR', 'MCHP']
