@@ -1,0 +1,48 @@
+Clean rebuild for the nine-name daily price-segment fault (rule 2026-12-27)
+fault names: 9; windows from paper_data_check.EXPECTED_SEGMENTS
+reversion days: APH 2026-09-03, CRWD 2026-07-02, CVNA 2026-05-08, DD 2026-06-24, FDX 2026-06-01, HON 2026-06-29, KLAC 2026-06-12, MNST 2026-08-11, SPGI 2026-07-01
+1. adjusted cache data/cache_ext_adj (copy of cache_ext, nine names rescaled)
+  APH    85 dates 2026-05-04..2026-09-02  factor 0.499969 (recorded 0.500)  max |factor/median-1| 0.128%
+  CRWD   41 dates 2026-05-04..2026-07-01  factor 0.250043 (recorded 0.250)  max |factor/median-1| 0.074%
+  CVNA    4 dates 2026-05-04..2026-05-07  factor 0.200046 (recorded 0.200)  max |factor/median-1| 0.056%
+  DD     35 dates 2026-05-04..2026-06-23  factor 3.000000 (recorded 3.000)  max |factor/median-1| 0.083%
+  FDX    19 dates 2026-05-04..2026-05-29  factor 0.805824 (recorded 0.806)  max |factor/median-1| 0.053%
+  HON    38 dates 2026-05-04..2026-06-26  factor 1.048722 (recorded 1.049)  max |factor/median-1| 0.398%
+  KLAC   28 dates 2026-05-04..2026-06-11  factor 0.100001 (recorded 0.100)  max |factor/median-1| 0.073%
+  MNST   68 dates 2026-05-04..2026-08-10  factor 0.500000 (recorded 0.500)  max |factor/median-1| 0.229%
+  SPGI   40 dates 2026-05-04..2026-06-30  factor 0.945958 (recorded 0.946)  max |factor/median-1| 0.145%
+
+2. verification: max relative deviation of adjusted close vs data/cache on fault dates = 2.22e-16 (PASS limit 1e-6); OK
+
+3. ATR book rebuild on the adjusted cache
+  rc 0; wrote /workspace/chats/7d785f54fd1d983928886389/data/atr_book_clean.txt | wrote /workspace/chats/7d785f54fd1d983928886389/data/atr_book_trades_clean.csv
+
+4. ORB book rebuild on the adjusted cache
+  rc 0; picks with no bias fill (no touch / no colour): 779 | -> data/orb_record_ext_clean.csv
+
+5. Daily panel rebuild (clean ORB book; fade, top-20, burst inputs unchanged)
+  rc 0; -> /tmp/tmpp4q6yseb/daily_panel.txt | -> /tmp/tmpp4q6yseb/daily_panel.csv
+
+6. old vs clean (information only; no book conclusion is changed)
+  ATR book: old 2906 trades, mean -0.518%, total -1506.1pp, md5 aab2c880  |  clean 2915 trades, mean -0.488%, total -1422.1pp, md5 fdbae54c
+    nine-name rows: old boundary 5 (sum -83.58pp), interior 11 (sum -6.51pp)  |  clean boundary 1 (sum +3.58pp), interior 18 (sum +9.53pp)
+    trade keys: only old 8, only clean 17, shared 2898
+    only old (first 12): APH 2026-05-04, CVNA 2026-05-04, KLAC 2026-05-04, SPGI 2026-05-04, HON 2026-05-11, CVNA 2026-07-06, KLAC 2026-08-07, APH 2026-10-01
+    only clean (first 12): DD 2026-05-05, HON 2026-05-06, KLAC 2026-05-08, MNST 2026-05-08, FDX 2026-05-20, KLAC 2026-05-22, CVNA 2026-05-26, DD 2026-05-26, APH 2026-06-09, FDX 2026-06-11, KLAC 2026-06-29, CVNA 2026-07-02
+Traceback (most recent call last):
+  File "/workspace/chats/7d785f54fd1d983928886389/fault_clean_rebuild.py", line 401, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/chats/7d785f54fd1d983928886389/fault_clean_rebuild.py", line 332, in main
+    for k in common if abs(float(shared_o.loc[k, "pnl"]) - float(shared_n.loc[k, "pnl"])) > 1e-9]
+                                 ~~~~~~~~~~~~^^^^^^^^^^
+  File "/workspace/homes/7d785f54fd1d983928886389/.local/lib/python3.12/site-packages/pandas/core/indexing.py", line 1335, in __getitem__
+    return self._getitem_tuple(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/homes/7d785f54fd1d983928886389/.local/lib/python3.12/site-packages/pandas/core/indexing.py", line 1880, in _getitem_tuple
+    return self._getitem_tuple_same_dim(tup)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/homes/7d785f54fd1d983928886389/.local/lib/python3.12/site-packages/pandas/core/indexing.py", line 1180, in _getitem_tuple_same_dim
+    assert retval.ndim == self.ndim
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

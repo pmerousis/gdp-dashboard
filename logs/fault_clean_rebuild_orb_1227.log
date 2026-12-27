@@ -1,0 +1,9 @@
+ORB universe: frozen data/sp500_symbols.csv minus KVUE (502 names; old run panelled 502 symbols)
+cache: 502 symbols, 143 sessions (2026-05-04 .. 2026-11-24), 2860 top-20 picks, 2075 filled bias stops
+record: 2075 trades, -0.06% net/trade, $-12,631, win 46.1%
+November slice: 240 trades, -0.13% net/trade, $-3,133
+November matches data/orb_nov_ext.csv row for row: True (240 vs 240 rows, 240 matched, 0 side differences, max pnl difference 0.0e+00)
+
+vintage overlap on 21 sessions (2026-10-05 .. 2026-11-02): Yahoo 305 trades -0.07% gross  |  Polygon 308 trades -0.01% gross (different ranking, not a discrepancy)
+picks with no bias fill (no touch / no colour): 785
+-> data/orb_record_ext_clean.csv

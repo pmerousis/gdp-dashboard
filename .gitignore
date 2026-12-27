@@ -179,3 +179,6 @@ logs/*.pid
 !/logs/*.log
 # the reports preview server log is not evidence
 logs/reports_server.log
+
+# clean cache for the nine-name fault rebuild (2026-12-27)
+/data/cache_ext_adj/

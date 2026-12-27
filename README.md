@@ -147,15 +147,15 @@ split, P3) and proposes a count for the owner; it also names P5
 `reports/progress.html` with the stored CSVs and exits 1 if any figure is stale.
 `python3 ledger_check.py` checks the trial ledger against the prose that quotes its
 total (P4 of `docs/TRIAL_LEDGER_POLICY.md`) and traces each ledger row's source file.
-`python3 run_checks.py` runs the fast check suite (17 checks: data guards,
-cache faults, era audit, forward rebuild and early-close checks, frozen-record
-manifest, P3 monitor, page, ledger, doc-claim check and the runners'
-selfchecks) and prints one PASS/FAIL line each; `--heavy` adds `repro_check.py`,
-`era_repro_check.py` and `gap_inputs_probe_selfcheck.py`.
-`refresh_forward.py` runs 10 of those 17 checks at the end (all except
+`python3 run_checks.py` runs the fast check suite (18 checks: data guards,
+cache faults, era audit, forward rebuild, early-close and forward-freshness
+checks, frozen-record manifest, P3 monitor, page, ledger, doc-claim check and
+the runners' selfchecks) and prints one PASS/FAIL line each; `--heavy` adds
+`repro_check.py`, `era_repro_check.py` and `gap_inputs_probe_selfcheck.py`.
+`refresh_forward.py` runs 11 of those 18 checks at the end (all except
 `paper_5m_check.py`, `doc_check.py`, `frozen_manifest.py`, `paper_engine.py`,
 `f3_isotonic.py`, `g2_gate.py` and `long_gate.py`). `python3 run_checks.py
---list` prints all 20 checks, and
+--list` prints all 21 checks, and
 `--only NAME` (a script name or check label) runs only the named checks, so
 the slow checks can run inside the command time limit. `doc_check.py`
 verifies these counts and lists against the code.
@@ -171,10 +171,10 @@ rebuilds `data/fade_book_fwd.csv` from `data/cache_fwd` with the pinned universe
 the forward book. It reproduces: 38 trades, md5 `a9dc7d93e9e35d83a2bf8971b582f452`,
 13 log rows, exit 0. `python3 refresh_forward.py` runs the daily refresh in one
 command — fetch (unless `--no-fetch`), cache build, book, follow-ups, progress
-page, then 10 checks: `corporate_action_audit.py --guard`, `paper_data_check.py`,
+page, then 11 checks: `corporate_action_audit.py --guard`, `paper_data_check.py`,
 `fwd_log_check.py`, `early_close_check.py`, `panel_date_check.py`,
 `era_cache_audit.py`, `forward_repro_check.py`, `gap_breadth_monitor.py`,
-`progress_check.py` and `ledger_check.py`. On 2026-12-19
+`progress_check.py`, `ledger_check.py` and `forward_freshness.py`. On 2026-12-19
 the `--no-fetch` run passed every step and changed no data file. On 2026-12-22
 it passed every step and all 10 checks in 141 s, rewriting only the
 `reports/progress.html` timestamp. `desk_followups.py`
@@ -262,6 +262,25 @@ fade book's gaps are idiosyncratic with a dynamic beta tilt on SPY gaps.
   distinct session-symbol-class rows: 13 boundary, 40 interior). Boundary
   exposure: ATR book 5 rows summing −83.6 pp, ORB 5 rows, daily panel 7 rows;
   interior rows have valid percentage returns. Old outputs are not edited.
+  `fault_clean_rebuild.py` (2026-12-27, PASS; earlier runs kept in
+  `logs/fault_clean_rebuild_1227_firstrun.log`, `..._run2_universe.log` and
+  `..._run3_frozen_universe.log`) builds a corrected cache `data/cache_ext_adj`
+  (a copy of `cache_ext`; the nine names' 5-minute and daily o/h/l/c on fault
+  dates are scaled to the `data/cache` close, factors constant within 0.40%,
+  max relative deviation 0.00000) and rebuilds the ATR book, ORB book and
+  daily panel beside the old files. ATR: old 2906 trades at −0.518% /
+  −1506.1pp, clean 2915 trades at −0.488% / −1422.1pp
+  (`data/atr_book_trades_clean.csv`, md5 `fdbae54cdd61a8a84bbcfa24460fd74d`);
+  the nine-name boundary exposure of 5 rows / −83.58pp becomes 1 row /
+  +3.58pp, with 8 trades old-only, 17 clean-only and 10 shared date-symbol
+  groups changed. ORB: the same 2860 picks and 2075 filled bias stops, mean
+  +0.119% gross, net −0.061%, $−12,631 (`data/orb_record_ext_clean.csv`, md5
+  `6bc2041425c67baf0d484b02468ea587`); only the stored exit price on 20 rows
+  on the nine names changes. Daily panel: the same 3009 rows and net dollars
+  (fade $+8,114, ORB $−12,631, top-20 $−1,305, burst $+588), 14 nine-name
+  price rows rescaled (`data/daily_panel_clean.csv`). The fault therefore
+  moves the ATR book's totals and leaves the ORB and daily-panel P&L
+  unchanged. No rule, verdict or ledger changes.
 - **The 5-minute feed carries the same nine-name fault (checked 2026-12-20).**
   `paper_5m_check.py` confirms 5-minute last-bar closes equal the `cache_ext`
   daily closes on all fault dates. The fade book touches 4 rows on these names:

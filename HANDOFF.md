@@ -2,7 +2,7 @@
 
 **Written:** 2026-12-27 (UTC) for a fresh AI coding session.
 **Repo:** `pmerousis/gdp-dashboard` (GitHub), local clone at `/workspace/chats/7d785f54fd1d983928886389`.
-**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `7406c5f` (pushed to `origin`).
+**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `98b6d9e` (pushed to `origin`).
 **State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-23 (a refresh to 2026-12-24 is running, see §2); the owner early-close decision is applied. The three open follow-up suggestions (#6 clean rebuild for the nine-name fault, #8 forward freshness guard, #10 numeric doc claims) are being committed one by one, each with this file updated. **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.**
 
 This file is self-contained. Read it fully before you run anything. Deeper
@@ -123,7 +123,10 @@ must stay CLEAR. Its outputs and checks are filled in here when it finishes.
    `data/era_cache_audit.txt`. Extension first run failed only on the word
    form "twelve" vs "12 names" (kept in `logs/doc_check_1227_firstrun.log`);
    `word()` now uses digits above nine; now PASS (18 fast / 3 heavy / 11
-   refresh / 7 not in refresh).
+   refresh / 7 not in refresh). Committed at `98b6d9e`.
+4. **Suggestion #6 (2026-12-27): clean rebuild for the nine-name fault.**
+   `fault_clean_rebuild.py` PASS; details in §8 and §9. Old books and cache
+   unchanged; no rule, verdict or ledger changed.
 
 ### Docs updated
 
