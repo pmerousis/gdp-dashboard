@@ -1,9 +1,9 @@
 # Handoff: gdp-dashboard, second-era data work and forward record
 
-**Written:** 2026-12-27 (UTC) for a fresh AI coding session.
+**Written:** 2026-12-28 (UTC) for a fresh AI coding session.
 **Repo:** `pmerousis/gdp-dashboard` (GitHub), local clone at `/workspace/chats/7d785f54fd1d983928886389`.
-**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `98b6d9e` (pushed to `origin`).
-**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-23 (a refresh to 2026-12-24 is running, see §2); the owner early-close decision is applied. The three open follow-up suggestions (#6 clean rebuild for the nine-name fault, #8 forward freshness guard, #10 numeric doc claims) are being committed one by one, each with this file updated. **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.**
+**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `ada04ff` (pushed to `origin`).
+**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-24 (pulled 2026-12-27, see §2); the owner early-close decision is applied. Follow-up suggestions #6 (clean rebuild) and #10 (numeric doc claims) are committed; #8 (forward freshness guard) is in this commit. **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.**
 
 This file is self-contained. Read it fully before you run anything. Deeper
 project docs are in `docs/` (start with `docs/SECOND_ERA_PLAN.md` §7,
@@ -88,13 +88,29 @@ Command that ran (background, log kept): `setsid nohup python3 -u refresh_forwar
   failed (rc=1, panel shape 536 vs 533). Kept in
   `logs/refresh_forward_20261225.log`.
 
-### Forward refresh to 2026-12-24 (running on 2026-12-27)
+### Forward refresh to 2026-12-24 (ran 2026-12-27, committed now)
 
 Command (background): `setsid nohup python3 -u refresh_forward.py --end 2026-12-25 > logs/refresh_forward_20261227.log 2>&1 &`
-(started 09:32 UTC; 511 symbols at 5/min; log `logs/refresh_forward_20261227.log`).
+(started 09:32 UTC 2026-12-27; 511 symbols at 5/min; log `logs/refresh_forward_20261227.log`).
 `--end 2026-12-25` is exclusive, so the window includes 2026-12-24, a declared
-1 pm early close; owner decision 1 filters its rows and `early_close_check.py`
-must stay CLEAR. Its outputs and checks are filled in here when it finishes.
+1 pm early close.
+
+- Fetch: 507/511 cached, 4 without RTH bars (BRK-B, BF-B, KVUE, `^VIX`), 0 failed.
+- Book run: candidates 327 -> 39 fade trades / 17 sessions before the early-close
+  filter; owner decision 1 removed 1 row on 2026-12-24. Final book unchanged:
+  38 trades / 16 sessions / 35 symbols, last session 2026-12-21, md5
+  `a9dc7d93e9e35d83a2bf8971b582f452`. `data/ge6_forward_log.csv` unchanged:
+  13 rows / 9 sessions (last 2026-12-18).
+- Checks: the refresh process was started before the freshness guard existed, so
+  it ran the old 10-check list; all 10 passed in the log (`early_close_check`
+  CLEAR, `paper_data_check` PASS at 533 x 505, `forward_repro_check`
+  REPRODUCES, `progress_check` MATCH, `ledger_check` PASS).
+- Freshness (11th refresh check, run after the refresh):
+  `python3 forward_freshness.py` FRESH - record pulled to 2026-12-24, declared
+  calendar through 2026-12-24, 0 sessions behind (`data/forward_freshness.txt`,
+  `logs/forward_freshness_1227.log`).
+- `reports/progress.html` rebuilt: forward data to 2026-12-21, freshness line
+  added (committed with #8).
 
 ### Fixes made on 2026-12-26/27 (all labelled in the files)
 
@@ -142,10 +158,11 @@ must stay CLEAR. Its outputs and checks are filled in here when it finishes.
 
 The task is complete. What remains is routine and owner-gated:
 
-1. **Normal forward refresh.** The 2026-12-27 refresh is running (see §2).
-   Each refresh must end with `forward_freshness.py` FRESH (exit 0): the
-   record must hold the latest completed declared session. Check the log; all
-   11 refresh checks must pass.
+1. **Normal forward refresh.** The 2026-12-27 refresh to 2026-12-24 is done
+   (see §2) and `forward_freshness.py` is FRESH. Each refresh must end with
+   `forward_freshness.py` FRESH (exit 0): the record must hold the latest
+   completed declared session. Check the log; all 11 refresh checks must pass.
+   The next normal session to pull is 2026-12-28 (complete at 22:00 UTC).
 2. **Open owner decisions** (`docs/OWNER_DECISIONS.md`): #2 kill-switch
    thresholds (before the 20th ≥6% trade; 13 now), #3 LONG diagnostic trial
    count, #4 trial ledger after N=433, #5 quotes entitlement (HTTP 403), #7
@@ -380,10 +397,12 @@ stored exit prices change, md5 `6bc2041425c67baf0d484b02468ea587`; clean
 daily panel 3009 rows with the same net dollars per strategy; old files
 byte-identical before and after).
 
-On 2026-12-27 after the forward refresh: `python3 run_checks.py` PASS 18/18,
-`python3 doc_check.py` PASS, `python3 progress_check.py` MATCH,
-`python3 frozen_manifest.py` MATCH, `forward_freshness.py` FRESH (record_last
-2026-12-24) are run in the refresh commit check.
+On 2026-12-28 UTC after the 2026-12-27 forward refresh finished:
+`python3 run_checks.py` PASS 18/18, `python3 doc_check.py` PASS,
+`python3 progress_check.py` MATCH, `python3 frozen_manifest.py` MATCH,
+`python3 forward_freshness.py` FRESH (record_last 2026-12-24, 0 sessions
+behind; exit 0). The refresh transcript `logs/refresh_forward_20261227.log`
+ends with `refresh_forward: all checks passed`.
 
 Not checked or not possible: the heavy checks (`--heavy`) were not re-run this
 session; quotes remain HTTP 403 (owner decision 5); a longer daily history
