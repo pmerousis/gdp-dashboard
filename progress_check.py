@@ -13,7 +13,8 @@ Decision rule, written before the first run (2026-12-19):
     2. the four gap-cell rows (book, era, pooled and forward counts and gross
        means);
     3. the forward window: last session date, the >=6% forward cell count and
-       session count (G2 progress);
+       session count (G2 progress), and the freshness guard line (pulled-to
+       session, declared-calendar session, sessions behind);
     4. the trial total from data/fade_trial_ledger.csv, quoted in the review.
   All present -> exit 0. Any missing -> exit 1, with each missing item printed.
   An input file or the page is missing -> exit 2.
@@ -29,6 +30,7 @@ import re
 import sys
 from pathlib import Path
 
+import forward_freshness as ff
 import progress_page as pp
 
 ROOT = Path(__file__).resolve().parent
@@ -85,6 +87,10 @@ def main() -> int:
 
     ge6 = pp.stats([r for r in fwd if abs(float(r["gap_pct"])) >= 6.0])
     checks.append(("forward last session", max(r["session"] for r in fwd)))
+    fr = ff.freshness()
+    checks.append((f"forward freshness behind {fr['behind']}",
+                   f"pulled to {fr['record_last']}; declared calendar through "
+                   f"{fr['latest']}; forward record {fr['behind']} session(s) behind"))
     checks.append(("G2 forward >=6% trades/sessions",
                    f"{ge6['n']} trades over {ge6['sessions']} sessions"))
     trials = sum(int(r["variants"]) for r in ledger)

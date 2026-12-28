@@ -35,6 +35,8 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+import forward_freshness as ff
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 OUT = ROOT / "reports" / "progress.html"
@@ -157,6 +159,7 @@ def build() -> str | None:
     book_first, book_last = min(r["session"] for r in book), max(r["session"] for r in book)
     fwd_first, fwd_last = min(r["session"] for r in fwd), max(r["session"] for r in fwd)
     era_first, era_last = (min(r["session"] for r in era), max(r["session"] for r in era)) if era else ("", "")
+    fr = ff.freshness()
 
     # the >=6% pre-registered cell, forward, from the stored log; fall back to the book
     fwd_ge6 = [r for r in fwd if abs(float(r["gap_pct"])) >= 6.0]
@@ -314,6 +317,9 @@ def build() -> str | None:
         "It is the only "
         "new evidence left. The forward run pins the universe to the same snapshot as the "
         "book (<code>data/sp500_symbols.csv</code>), so the ranking pool is the same.</p>")
+    add(f"<p class='small muted'>Freshness guard (forward_freshness.py): pulled to "
+        f"{fr['record_last']}; declared calendar through {fr['latest']}; forward "
+        f"record {fr['behind']} session(s) behind.</p>")
     add("<div class='scroll'><table><tr><th>gate</th><th>rule, fixed in advance</th>"
         "<th>status now</th><th>state</th></tr>")
     add("<tr><td><b>G2</b> · promote the ≥6% cell</td>"

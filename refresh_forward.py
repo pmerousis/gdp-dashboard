@@ -15,12 +15,13 @@ exclusive: by default it is today (UTC) plus one day when the UTC hour is 22 or
 later (the US session is closed), otherwise today, so an in-progress session is
 never pulled. Pass --end to set it yourself.
 
-Checks at the end (10): corporate_action_audit --guard, paper_data_check,
+Checks at the end (11): corporate_action_audit --guard, paper_data_check,
 fwd_log_check, early_close_check, panel_date_check, era_cache_audit,
-forward_repro_check, gap_breadth_monitor, progress_check, ledger_check. Each
+forward_repro_check, gap_breadth_monitor, progress_check, ledger_check,
+forward_freshness. Each
 is printed with its exit code; the first nonzero code is the command's exit
-code. The same 10 checks, plus paper_5m_check.py, doc_check.py,
-frozen_manifest.py and the four selfchecks (17 in all), are available as
+code. The same 11 checks, plus paper_5m_check.py, doc_check.py,
+frozen_manifest.py and the four selfchecks (18 in all), are available as
 `python3 run_checks.py`.
 
 Usage:
@@ -111,6 +112,7 @@ def main(argv: list[str] | None = None) -> int:
         ("gap_breadth_monitor", [py, "gap_breadth_monitor.py"]),
         ("progress_check", [py, "progress_check.py"]),
         ("ledger_check", [py, "ledger_check.py"]),
+        ("forward_freshness", [py, "forward_freshness.py"]),
     ]
     first = 0
     for label, cmd in checks:

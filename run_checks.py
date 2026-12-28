@@ -8,7 +8,7 @@ book, threshold or ledger; checks that write output files write their own
 (the same files as when run alone).
 
 Decision rule, written before the first run (2026-12-22):
-  Fast suite (default, 17 checks), each run from the repo root with the current Python:
+  Fast suite (default, 18 checks), each run from the repo root with the current Python:
     corporate_action_audit.py --guard   forward tail has no >25% jump
     paper_data_check.py                 daily-cache nine-name fault guard
     paper_5m_check.py                   5-minute feed fault audit
@@ -26,6 +26,7 @@ Decision rule, written before the first run (2026-12-22):
     g2_gate.py --selfcheck              G2/kill-switch runner selfcheck
     long_gate.py --selfcheck            LONG-only diagnostic runner selfcheck
     frozen_manifest.py                  frozen books and ledger match md5 manifest
+    forward_freshness.py                forward record vs declared trading calendar
   Heavy suite (--heavy): the fast suite plus the three slow checks
     repro_check.py                      rebuilds the 344-trade book (~8 min)
     era_repro_check.py                  rebuilds the 148-trade era book (~2.5 min)
@@ -46,9 +47,9 @@ Decision rule, written before the first run (2026-12-22):
     command time limit.
 
 Usage:
-    python3 run_checks.py            # fast suite (17 checks)
+    python3 run_checks.py            # fast suite (18 checks)
     python3 run_checks.py --heavy    # fast suite + the 3 slow checks
-    python3 run_checks.py --list     # print the 20 checks and exit
+    python3 run_checks.py --list     # print the 21 checks and exit
     python3 run_checks.py --only repro_check.py
     python3 run_checks.py --only "doc claims,ledger_check.py"
 """
@@ -81,6 +82,7 @@ FAST: list[tuple[str, list[str]]] = [
     ("G2 runner selfcheck", ["g2_gate.py", "--selfcheck"]),
     ("LONG runner selfcheck", ["long_gate.py", "--selfcheck"]),
     ("frozen record manifest", ["frozen_manifest.py"]),
+    ("forward freshness", ["forward_freshness.py"]),
 ]
 HEAVY: list[tuple[str, list[str]]] = [
     ("book rebuild (slow)", ["repro_check.py"]),

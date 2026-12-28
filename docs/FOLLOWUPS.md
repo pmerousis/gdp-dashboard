@@ -1113,3 +1113,48 @@ NO REFUTATION**. Pooled A+B (information only): 430 trades / 168 sessions,
 **REPLICATES** (information only). Outputs `data/era2_*_b.txt`,
 `data/fade_book_era2_b*.csv`, `data/era2_report_ab.txt`; details in
 `docs/SECOND_ERA_PLAN.md` §7.
+
+### 8.13 Three follow-up commitments (2026-12-27): #6, #8, #10
+
+**#10 numeric doc claims.** `doc_check.py` extended (labelled) with claims
+7-12: README book line (trades/sessions/dates/md5), fade state-table row
+(trades/sessions/net at 18 bps/total), the nine-name fault list and six
+single-day names against `paper_data_check.EXPECTED_SEGMENTS` /
+`EXPECTED_SINGLE_DAY`, 5-minute fault row counts/names against
+`paper_5m_check.EXPECTED_BOUNDARY` / `EXPECTED_INTERIOR`, and the era audit
+summary against `data/era_cache_audit.txt`. Extension first run failed only on
+the word form "twelve" vs "12 names" (kept in
+`logs/doc_check_1227_firstrun.log`); `word()` now uses digits above nine; PASS.
+
+**#8 forward freshness guard.** `forward_freshness.py` (new) holds the declared
+NYSE calendar 2026-11-25..2027-12-31 (12 closures; early closes 2026-11-27,
+2026-12-24, 2027-11-26) and a session complete at 22:00 UTC on its day.
+`record_last` = max date in `data/cache_fwd/1d_SPY.json`; behind = declared
+sessions in `(record_last, latest_completed]`. Exit 0 FRESH / 1 BEHIND n /
+2 missing input / 4 CALENDAR ENDED; `--asof ISO` reproduces a past check. It is
+a fast check (18 fast, 21 total) and a refresh check (11 in `refresh_forward.py`),
+and the progress page shows a freshness line. It failed BEHIND 1 (missing
+2026-12-24) before the 2026-12-27 refresh and passes FRESH after it.
+
+**#6 clean rebuild for the nine-name fault.** `fault_clean_rebuild.py` (new)
+builds `data/cache_ext_adj` (copy of `cache_ext`; the nine names' 5m and 1d
+o/h/l/c on fault dates scaled by data/cache close / cache_ext close; factors
+constant within 0.40%; adjusted close equals data/cache to 2.2e-16) and
+rebuilds beside the old files:
+- ATR: old 2906 trades at -0.518% / -1506.1pp, clean 2915 at -0.488% /
+  -1422.1pp (`data/atr_book_trades_clean.csv`, md5
+  `fdbae54cdd61a8a84bbcfa24460fd74d`); nine-name boundary exposure 5 rows /
+  -83.58pp becomes 1 row / +3.58pp; 8 trades old-only, 17 clean-only, 10
+  shared date-symbol groups changed. The fault moves the ATR totals.
+- ORB: same 2860 picks and 2075 filled bias stops, mean +0.119% gross, net
+  -0.061%, $-12,631 (`data/orb_record_ext_clean.csv`, md5
+  `6bc2041425c67baf0d484b02468ea587`); only the stored exit price on 20 rows on
+  the nine names changes. ORB P&L is not affected.
+- Daily panel: same 3009 rows and net dollars (fade +$8,114, ORB -$12,631,
+  top-20 -$1,305, burst +$588); 14 nine-name price rows rescaled
+  (`data/daily_panel_clean.csv`). P&L not affected.
+The ORB rebuild pins the universe to the frozen `data/sp500_symbols.csv`
+without KVUE to match the old 2026-11-25 run (502 panelled symbols); earlier
+runs kept in `logs/fault_clean_rebuild_1227_firstrun.log`,
+`..._run2_universe.log`, `..._run3_frozen_universe.log`. Old books, cache,
+verdicts and ledger are unchanged.

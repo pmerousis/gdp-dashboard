@@ -40,10 +40,11 @@ Run all commands from the repository root.
      checks only. The preflight never prints the key.
    - This one command does fetch (if requested) → `forward_cache.py --build` →
      `forward_cache.py --run` → `desk_followups.py` → `progress_page.py` →
-     10 checks: `corporate_action_audit.py --guard`, `paper_data_check.py`,
+     11 checks: `corporate_action_audit.py --guard`, `paper_data_check.py`,
      `fwd_log_check.py`, `early_close_check.py`, `panel_date_check.py`,
      `era_cache_audit.py`, `forward_repro_check.py`,
-     `gap_breadth_monitor.py`, `progress_check.py`, `ledger_check.py`.
+     `gap_breadth_monitor.py`, `progress_check.py`, `ledger_check.py`,
+     `forward_freshness.py`.
    - It stops at the first failed step and returns that step's exit code. If
      the fetch preflight fails, it returns 3 and starts nothing.
 
@@ -58,9 +59,9 @@ Run all commands from the repository root.
    Before the guard (40 trades over 20 sessions) it prints NOT RUNNABLE and
    exits 3. It computes and locks nothing before the guard.
 
-4. **Optional full check suite.** `python3 run_checks.py` runs the 15 fast
-   checks (about 50 s). `--only NAME` runs one check; `--list` prints all 18
-   (15 fast plus 3 slow: `repro_check.py`, `era_repro_check.py`,
+4. **Optional full check suite.** `python3 run_checks.py` runs the 18 fast
+   checks (about 60 s). `--only NAME` runs one check; `--list` prints all 21
+   (18 fast plus 3 slow: `repro_check.py`, `era_repro_check.py`,
    `gap_inputs_probe_selfcheck.py`). The fast suite does not run the live gate
    or F3; it runs their `--selfcheck` only.
 
@@ -185,6 +186,7 @@ not a reason to change a rule or to type data in by hand.
 | `g2_gate.py` | PASS or selfcheck | FAIL, WITHDRAWN or selfcheck fail | log missing | COLLECTING or decision locked |
 | `f3_isotonic.py` | scored PASS or selfcheck | scored FAIL or INCONCLUSIVE, or selfcheck fail | log missing | NOT RUNNABLE (guard) or locked |
 | `early_close_check.py` | CLEAR | FLAGGED (rows from 2026-12-24 onward) | input missing | — |
+| `forward_freshness.py` | FRESH | BEHIND n (lists missing sessions) | input missing | — (exit 4: declared calendar ended; extend it) |
 | `fwd_log_check.py` | REBUILT | STALE | input missing | — |
 | `panel_date_check.py` | SNAPSHOT | STALE | input missing | — |
 | `forward_repro_check.py` | reproduces (38 trades, md5 `a9dc7d93e9e35d83a2bf8971b582f452`, 13 log rows) | differs | rebuild failed | — |

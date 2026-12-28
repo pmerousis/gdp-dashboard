@@ -2,8 +2,8 @@
 
 **Written:** 2026-12-28 (UTC) for a fresh AI coding session.
 **Repo:** `pmerousis/gdp-dashboard` (GitHub), local clone at `/workspace/chats/7d785f54fd1d983928886389`.
-**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `ada04ff` (pushed to `origin`).
-**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-24 (pulled 2026-12-27, see §2); the owner early-close decision is applied. Follow-up suggestions #6 (clean rebuild) and #10 (numeric doc claims) are committed; #8 (forward freshness guard) is in this commit. **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.**
+**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `da2faf7` (pushed to `origin`).
+**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-24 (pulled 2026-12-27, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.**
 
 This file is self-contained. Read it fully before you run anything. Deeper
 project docs are in `docs/` (start with `docs/SECOND_ERA_PLAN.md` §7,
@@ -142,7 +142,14 @@ Command (background): `setsid nohup python3 -u refresh_forward.py --end 2026-12-
    refresh / 7 not in refresh). Committed at `98b6d9e`.
 4. **Suggestion #6 (2026-12-27): clean rebuild for the nine-name fault.**
    `fault_clean_rebuild.py` PASS; details in §8 and §9. Old books and cache
-   unchanged; no rule, verdict or ledger changed.
+   unchanged; no rule, verdict or ledger changed. Committed at `ada04ff`.
+5. **Suggestion #8 (2026-12-27): forward freshness guard.** `forward_freshness.py`
+   (new), the progress page line and check, `run_checks.py` fast suite (18
+   checks), `refresh_forward.py` checks (11), README and `docs/GATE_DAY_RUNBOOK.md`.
+   Before the 2026-12-27 refresh it returned BEHIND 1 (missing 2026-12-24);
+   after the refresh it returns FRESH. `logs/refresh_forward_20261227.log` ran
+   the old 10-check list because the refresh process started before this code
+   was added; the guard passes as the 11th check.
 
 ### Docs updated
 
@@ -387,6 +394,11 @@ Check suites:
 
 On 2026-12-27 for the numeric doc check: `python3 doc_check.py` PASS (18 fast,
 3 heavy, 11 refresh, 7 not in refresh; numeric claims 7–12 pass).
+
+On 2026-12-27 for the freshness guard: `forward_freshness.py --asof 2026-12-27T09:30`
+BEHIND 1 (missing 2026-12-24, exit 1) and the `--asof` boundary cases
+(2026-12-24T21:59 -> latest 2026-12-23; 2026-12-24T22:00 -> latest 2026-12-24)
+were correct before the refresh; after the refresh it is FRESH (exit 0).
 
 On 2026-12-27 for the fault clean rebuild: `python3 fault_clean_rebuild.py`
 PASS (adjusted cache matches `data/cache` on every fault date, max deviation
