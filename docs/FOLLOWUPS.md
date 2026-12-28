@@ -1158,3 +1158,24 @@ without KVUE to match the old 2026-11-25 run (502 panelled symbols); earlier
 runs kept in `logs/fault_clean_rebuild_1227_firstrun.log`,
 `..._run2_universe.log`, `..._run3_frozen_universe.log`. Old books, cache,
 verdicts and ledger are unchanged.
+
+### 8.14 Two doc suggestions (2026-12-28): refresh-state sync and forward doc claims
+
+**Refresh-state sync.** After the 2026-12-27 refresh to 2026-12-24, README,
+`docs/GATE_DAY_RUNBOOK.md` and `docs/OWNER_DECISIONS.md` still named
+2026-12-23 as the forward data end. They now state the refreshed record:
+forward data to 2026-12-24, `forward_freshness.py` FRESH (exit 0), forward book
+38 trades / 16 sessions (last trade 2026-12-21), ≥6% log 13 trades / 9 sessions
+(last 2026-12-18), LONG 5 trades / 5 sessions at +0.642% net. Runbook §4 names
+2027-11-26 as the next early close and records the 2026-12-28 CLEAR reading
+(no row on 2026-12-24). No rule, book, log or ledger changed.
+
+**Forward doc claims.** `doc_check.py` extended (labelled) with claims 13-15:
+the three README forward pulled-to dates vs `data/cache_fwd/1d_SPY.json`; the
+LONG diagnostic trades/sessions/net vs `data/ge6_forward_log.csv`; the forward
+rebuild line (trades, md5, log rows) vs `data/fade_book_fwd.csv` and the log.
+The extension first run failed only on a parser fault (claim 14 regex read
+"+0.642" without the % sign); the output is kept in
+`logs/doc_check_1228_firstrun.log`. The matcher was fixed, the claim was not
+changed; PASS (18 fast / 3 heavy / 11 refresh / 7 not in refresh; numeric
+claims 7-15 pass). No check was weakened.

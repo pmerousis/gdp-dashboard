@@ -52,6 +52,28 @@ check the README's own numeric claims against the stored files:
   logs/doc_check_1227_firstrun.log. It was a parser word-form fault, not a doc
   error: word() now uses digits above nine.
 
+Extended 2026-12-28 (labelled; the rule above is unchanged): claims 13-15
+check the README's forward-record claims against the stored files:
+   13. Forward data pulled-to date: the three README dates ("forward record
+       to DATE", window "2026-11-25 .. DATE", "Forward data to DATE lives")
+       equal the last daily SPY session in `data/cache_fwd/1d_SPY.json`.
+   14. LONG forward diagnostic line ("holds N LONG trades / S sessions
+       (+X% net)") equals the LONG rows of `data/ge6_forward_log.csv`.
+       First run (2026-12-28) FAILED: the matcher took the % sign outside the
+       captured group ("+0.642" vs "+0.642%"); the output is kept in
+       logs/doc_check_1228_firstrun.log. Parser-only fix, labelled below; the
+       claim is unchanged.
+   15. Forward rebuild line ("It reproduces: N trades, md5 `...`, L log rows")
+       equals `data/fade_book_fwd.csv` (trades and md5) and the `data/ge6_forward_log.csv`
+       row count.
+      Each mismatch or unparsed claim is a FAIL; no check above is weakened.
+
+
+Parser correction after the first run (2026-12-28), labelled: claim 14's first
+run returned FAIL (exit 1) and is kept byte for byte in
+logs/doc_check_1228_firstrun.log. Cause: the regex captured "+0.642" with the
+% sign outside the group. The claim and its expected value are unchanged; the
+corrected run is the second run.
 
 Parser correction after the first run (2026-12-22), labelled: the first run
 returned FAIL (exit 1) and is kept byte for byte in
@@ -78,6 +100,8 @@ RUN_CHECKS = ROOT / "run_checks.py"
 REFRESH = ROOT / "refresh_forward.py"
 BOOK = ROOT / "data" / "fade_book_ext.csv"
 ERA_AUDIT = ROOT / "data" / "era_cache_audit.txt"
+FWD_BOOK = ROOT / "data" / "fade_book_fwd.csv"
+GE6_LOG = ROOT / "data" / "ge6_forward_log.csv"
 OUT = ROOT / "data" / "doc_check.txt"
 LOG = ROOT / "logs" / "doc_check_1222.log"
 
@@ -242,8 +266,68 @@ def numeric_claims(flat_readme: str, problems: list[str]) -> list[str]:
     return done
 
 
+def forward_claims(flat_readme: str, problems: list[str]) -> list[str]:
+    """Claims 13-15: README forward-record claims against the stored files (2026-12-28)."""
+    import forward_freshness as ff
+
+    done: list[str] = []
+    pulled = ff.record_last_session().isoformat()
+
+    # 13. pulled-to date in the three README forward sentences
+    date_patterns = (
+        r"forward record to (\d{4}-\d{2}-\d{2})",
+        r"window 2026-11-25 \.\. (\d{4}-\d{2}-\d{2})",
+        r"Forward data to (\d{4}-\d{2}-\d{2}) lives",
+    )
+    for pat in date_patterns:
+        m = re.search(pat, flat_readme)
+        if not m:
+            problems.append(f"README: forward date claim /{pat}/ not found")
+        elif m.group(1) != pulled:
+            problems.append(f"README: forward date /{pat}/ says {m.group(1)}, "
+                            f"record pulled to {pulled}")
+    if not any("forward date" in p for p in problems):
+        done.append("forward pulled-to date")
+
+    with FWD_BOOK.open(newline="", encoding="utf-8") as fh:
+        fb = list(csv.DictReader(fh))
+    with GE6_LOG.open(newline="", encoding="utf-8") as fh:
+        ge6 = list(csv.DictReader(fh))
+
+    # 14. LONG forward diagnostic line
+    long_rows = [r for r in ge6 if r["side"] == "LONG"]
+    mean = sum(float(r["net"]) for r in long_rows) / len(long_rows)
+    m = re.search(r"on \d{4}-\d{2}-\d{2} it holds (\d+) LONG trades / "
+                  r"(\d+) sessions \(([+-][0-9.]+% net)\)", flat_readme)
+    if not m:
+        problems.append("README: LONG diagnostic claim not found")
+    else:
+        got = list(m.groups())
+        want = [str(len(long_rows)), str(len({r["session"] for r in long_rows})),
+                f"{mean:+.3f}% net"]
+        if got != want:
+            problems.append(f"README LONG claim {got} != log {want}")
+        else:
+            done.append("LONG trades/sessions/net")
+
+    # 15. forward rebuild line (trades / md5 / log rows)
+    digest = hashlib.md5(FWD_BOOK.read_bytes()).hexdigest()
+    m = re.search(r"It reproduces: (\d+) trades, md5 `([0-9a-f]{32})`, "
+                  r"(\d+) log rows, exit 0\.", flat_readme)
+    if not m:
+        problems.append("README: forward rebuild line not found")
+    else:
+        got = list(m.groups())
+        want = [str(len(fb)), digest, str(len(ge6))]
+        if got != want:
+            problems.append(f"README forward rebuild line {got} != disk {want}")
+        else:
+            done.append("forward rebuild (trades/md5/log rows)")
+    return done
+
+
 def main() -> int:
-    for p in (README, RUN_CHECKS, REFRESH, BOOK, ERA_AUDIT):
+    for p in (README, RUN_CHECKS, REFRESH, BOOK, ERA_AUDIT, FWD_BOOK, GE6_LOG):
         if not p.exists():
             print(f"missing input: {p.relative_to(ROOT)}")
             return 2
@@ -353,6 +437,7 @@ def main() -> int:
             problems.append(f"refresh_forward docstring should say 'the {want_word} selfchecks'")
 
     done = numeric_claims(flat(readme), problems)
+    done += forward_claims(flat(readme), problems)
     say(f"claims checked: README fast count, --heavy additions, refresh count/exceptions, "
         f"refresh list, run_checks docstring, refresh_forward docstring; "
         f"numeric claims ok: {', '.join(done) if done else 'none'}")

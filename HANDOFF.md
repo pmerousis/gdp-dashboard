@@ -2,8 +2,8 @@
 
 **Written:** 2026-12-28 (UTC) for a fresh AI coding session.
 **Repo:** `pmerousis/gdp-dashboard` (GitHub), local clone at `/workspace/chats/7d785f54fd1d983928886389`.
-**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `0b8d170` (pushed to `origin`).
-**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-24 (pulled 2026-12-27, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.**
+**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `395319f` (pushed to `origin`).
+**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-24 (pulled 2026-12-27, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (`395319f`), and `doc_check.py` now guards the README forward-record claims (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.**
 
 This file is self-contained. Read it fully before you run anything. Deeper
 project docs are in `docs/` (start with `docs/SECOND_ERA_PLAN.md` §7,
@@ -156,7 +156,17 @@ Command (background): `setsid nohup python3 -u refresh_forward.py --end 2026-12-
    book 38 trades / 16 sessions (last trade 2026-12-21), ≥6% log 13 trades /
    9 sessions, LONG 5 trades / 5 sessions at +0.642% net. Runbook §4 names
    2027-11-26 as the next early close and records the 2026-12-28 CLEAR
-   reading. No rule, book, log or ledger changed.
+   reading. No rule, book, log or ledger changed. Committed at `395319f`.
+7. **Forward-state doc claims (2026-12-28).** `doc_check.py` extended
+   (labelled) with claims 13–15: the three README forward pulled-to dates
+   against `data/cache_fwd/1d_SPY.json`; the LONG diagnostic trades, sessions
+   and net against `data/ge6_forward_log.csv`; the forward rebuild line
+   (trades, md5, log rows) against `data/fade_book_fwd.csv` and the log.
+   First run FAILED only on a parser fault (the LONG regex took the % sign
+   outside the captured group: "+0.642" vs "+0.642%"); kept in
+   `logs/doc_check_1228_firstrun.log`. The matcher was fixed, the claim was
+   not changed; now PASS (18 fast / 3 heavy / 11 refresh / 7 not in refresh;
+   numeric claims 7–15 pass). No rule, book, log or ledger changed.
 
 ### Docs updated
 

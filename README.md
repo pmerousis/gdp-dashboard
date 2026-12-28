@@ -159,7 +159,9 @@ the runners' selfchecks) and prints one PASS/FAIL line each; `--heavy` adds
 --list` prints all 21 checks, and
 `--only NAME` (a script name or check label) runs only the named checks, so
 the slow checks can run inside the command time limit. `doc_check.py`
-verifies these counts and lists against the code.
+verifies these counts and lists against the code, and the README numeric claims
+(including the forward record date, LONG diagnostic count and forward rebuild
+line) against the stored files.
 `python3 f3_isotonic.py` runs the one-shot F3 test of `docs/PREREG_GE6.md` §4 once
 the forward ≥6% log (`data/ge6_forward_log.csv`, the sample §4/§6 name) reaches the
 G2 sample floor (40 trades over 20 sessions); before that it prints NOT RUNNABLE and

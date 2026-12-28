@@ -1,5 +1,5 @@
 Documentation claims check (pre-registered 2026-12-22)
 code: run_checks FAST 18 checks, HEAVY 3; refresh_forward checks 11
-claims checked: README fast count, --heavy additions, refresh count/exceptions, refresh list, run_checks docstring, refresh_forward docstring; numeric claims ok: book line (trades/sessions/dates/md5), fade state row (trades/sessions/net/total), nine-name fault list, single-day names list, 5-minute fault row counts, era mismatch name count, era step names/count/factor, era exposed rows, clean era summary, pooled book+era summary
+claims checked: README fast count, --heavy additions, refresh count/exceptions, refresh list, run_checks docstring, refresh_forward docstring; numeric claims ok: book line (trades/sessions/dates/md5), fade state row (trades/sessions/net/total), nine-name fault list, single-day names list, 5-minute fault row counts, era mismatch name count, era step names/count/factor, era exposed rows, clean era summary, pooled book+era summary, forward pulled-to date, LONG trades/sessions/net, forward rebuild (trades/md5/log rows)
 
 VERDICT: PASS - the README, run_checks.py and refresh_forward.py state the same counts and lists as the code: 18 fast checks, 3 heavy checks, 11 refresh checks, 7 fast checks not in refresh; and the README numeric claims match the stored files. No rule, book or ledger changed.
