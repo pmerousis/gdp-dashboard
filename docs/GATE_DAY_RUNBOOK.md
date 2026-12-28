@@ -20,6 +20,15 @@ sessions). Second-era Block A result: REPLICATES; Block B is pulled and
 processed (see `docs/SECOND_ERA_PLAN.md` §7). Details in
 `docs/FOLLOWUPS.md` §8.12.
 
+**Update, 2026-12-28.** The forward record is refreshed to 2026-12-24 and
+`forward_freshness.py` is FRESH (exit 0, 0 sessions behind). The forward book
+still holds 38 trades / 16 sessions (last trade session 2026-12-21); the ≥6%
+log still holds 13 trades / 9 sessions (last 2026-12-18, −0.497% net). G2
+COLLECTING (13/40 trades, 9/20 sessions), kill switch not evaluable, F3 NOT
+RUNNABLE. The 2026-12-24 pull added no row to either file (owner decision 1;
+`early_close_check.py` CLEAR). Open owner decisions: #2, #3, #4, #5, #7, #8.
+Details in `docs/FOLLOWUPS.md` §8.13 and `HANDOFF.md` §2.
+
 The runbook is the day-by-day procedure for one forward session. The rules are
 not changed here, and the runbook does not add a new way to score them.
 
@@ -123,15 +132,17 @@ Run all commands from the repository root.
 
 ## 4. Declared early close: 2026-12-24
 
-- Declared 1 pm early closes: 2026-11-27 (disclosed inside the forward data)
-  and **2026-12-24** (Christmas Eve; next one). 2026-07-03 was a full closure.
+- Declared 1 pm early closes: 2026-11-27 (disclosed inside the forward data),
+  **2026-12-24** (Christmas Eve, now inside the forward record) and next
+  2027-11-26. 2026-07-03 was a full closure.
 - Rule §7: on a declared early close **no new entries for either book**, and
   the session is marked on the panels.
 - `early_close_check.py` is the guard and a `refresh_forward.py` step. It exits
   1 (FLAGGED) if a declared early-close date on or after 2026-12-24 holds any
   row in `data/fade_book_fwd.csv` or `data/ge6_forward_log.csv`; it exits 0
-  (CLEAR) otherwise. On 2026-12-22 it is CLEAR: 2026-12-24 is not yet in the
-  data, and 2026-11-27 holds 7 forward-book rows and 2 ≥6% log rows, which are
+  (CLEAR) otherwise. On 2026-12-28 it is CLEAR: the record runs through
+  2026-12-24 and holds no forward row on that date (decision 1 filter);
+  2026-11-27 holds 7 forward-book rows and 2 ≥6% log rows, which are
   disclosed and never edited.
 - The 5-minute tape carries a full 78 bars on the early-close dates, so a bar
   count cannot detect an early close. The exchange calendar in

@@ -2,8 +2,8 @@
 
 **Written:** 2026-12-28 (UTC) for a fresh AI coding session.
 **Repo:** `pmerousis/gdp-dashboard` (GitHub), local clone at `/workspace/chats/7d785f54fd1d983928886389`.
-**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `da2faf7` (pushed to `origin`).
-**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-24 (pulled 2026-12-27, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.**
+**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `0b8d170` (pushed to `origin`).
+**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-24 (pulled 2026-12-27, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.**
 
 This file is self-contained. Read it fully before you run anything. Deeper
 project docs are in `docs/` (start with `docs/SECOND_ERA_PLAN.md` §7,
@@ -88,7 +88,7 @@ Command that ran (background, log kept): `setsid nohup python3 -u refresh_forwar
   failed (rc=1, panel shape 536 vs 533). Kept in
   `logs/refresh_forward_20261225.log`.
 
-### Forward refresh to 2026-12-24 (ran 2026-12-27, committed now)
+### Forward refresh to 2026-12-24 (ran 2026-12-27, committed at `da2faf7`)
 
 Command (background): `setsid nohup python3 -u refresh_forward.py --end 2026-12-25 > logs/refresh_forward_20261227.log 2>&1 &`
 (started 09:32 UTC 2026-12-27; 511 symbols at 5/min; log `logs/refresh_forward_20261227.log`).
@@ -150,6 +150,13 @@ Command (background): `setsid nohup python3 -u refresh_forward.py --end 2026-12-
    after the refresh it returns FRESH. `logs/refresh_forward_20261227.log` ran
    the old 10-check list because the refresh process started before this code
    was added; the guard passes as the 11th check.
+6. **Doc sync after the 2026-12-24 refresh (2026-12-28).** README,
+   `docs/GATE_DAY_RUNBOOK.md` and `docs/OWNER_DECISIONS.md` now state the
+   refreshed record: forward data to 2026-12-24, freshness FRESH, forward
+   book 38 trades / 16 sessions (last trade 2026-12-21), ≥6% log 13 trades /
+   9 sessions, LONG 5 trades / 5 sessions at +0.642% net. Runbook §4 names
+   2027-11-26 as the next early close and records the 2026-12-28 CLEAR
+   reading. No rule, book, log or ledger changed.
 
 ### Docs updated
 

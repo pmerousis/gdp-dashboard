@@ -13,6 +13,13 @@ ledger N = 433. Block A is done (verdict REPLICATES); Block B is done (verdict
 NO REPLICATION, NO REFUTATION); pooled A+B REPLICATES (information only); see
 `docs/SECOND_ERA_PLAN.md` §7.
 
+**Updated 2026-12-28:** the forward record is refreshed to 2026-12-24 (pulled
+2026-12-27) and `forward_freshness.py` is FRESH (exit 0). Forward data to
+2026-12-24; forward book 38 trades / 16 sessions (last trade 2026-12-21);
+≥6% forward log 13 trades / 9 sessions at −0.497% net; LONG rows 5 trades /
+5 sessions at +0.642% net; quotes still HTTP 403 (no quotes entitlement);
+trial ledger N = 433. Open decisions: #2, #3, #4, #5, #7, #8.
+
 The desk does not decide these. Each row gives the default if the owner says
 nothing: the pre-registered rule as written.
 

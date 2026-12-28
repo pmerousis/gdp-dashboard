@@ -75,9 +75,9 @@ and enters the pick. Any rebuild compared against the committed book must use th
 snapshot. See `docs/FOLLOWUPS.md` §7.6.
 
 **Progress page.** `python3 progress_page.py` writes `reports/progress.html`: the
-record in three samples (book, era, forward to 2026-12-23), the gap cells, the
+record in three samples (book, era, forward record to 2026-12-24), the gap cells, the
 forward gates, an honest review and the walkthrough ahead. The forward book is
-pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-23) and built
+pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-24) and built
 with `forward_cache.py --build/--run`, which takes the daily volume baseline from
 the book's own feed so RVOL matches the book. See `reports/README.md`.
 
@@ -95,7 +95,7 @@ forward ≥6% diagnostic is pre-registered in
 ≥ 20 sessions, floor cost, clustered 95% interval (10,000 draws, seed
 20261222) above zero PASS, below zero FAIL, else COLLECTING; rolling 20 LONG
 trades with PF < 0.8 or mean < −1.0% net WITHDRAWN. `long_gate.py` executes
-that rule on `data/ge6_forward_log.csv`: on 2026-12-23 it holds 5 LONG trades /
+that rule on `data/ge6_forward_log.csv`: on 2026-12-28 it holds 5 LONG trades /
 5 sessions (+0.642% net), kill switch not evaluable, COLLECTING (exit 3, 5/40
 trades, 5/20 sessions); the first PASS, FAIL or WITHDRAWN locks
 `data/long_gate.txt`; `--selfcheck` passes. It changes neither G2 nor F3 and
@@ -111,8 +111,9 @@ deadlines are collected in
 **Daily panel is the in-sample snapshot.** `data/daily_panel.csv` (and its
 HTML/TXT) ends 2026-11-24 because `daily_panel.py` reads the in-sample books
 only (fade, ORB, doji, burst); there is no forward ORB, doji or burst book to
-mix in. Forward data to 2026-12-23 lives in the forward book, the ≥6% log and
-`reports/progress.html`. `panel_date_check.py` guards the split (SNAPSHOT,
+mix in. Forward data to 2026-12-24 lives in the forward record (the forward
+book's last trade is 2026-12-21), the ≥6% log and `reports/progress.html`; the
+freshness guard `forward_freshness.py` is FRESH (exit 0). `panel_date_check.py` guards the split (SNAPSHOT,
 exit 0) and is a `refresh_forward.py` step.
 
 **Second era (both older blocks done, 2026-12-26/27).** `docs/SECOND_ERA_PLAN.md`
