@@ -75,9 +75,9 @@ and enters the pick. Any rebuild compared against the committed book must use th
 snapshot. See `docs/FOLLOWUPS.md` §7.6.
 
 **Progress page.** `python3 progress_page.py` writes `reports/progress.html`: the
-record in three samples (book, era, forward record to 2026-12-24), the gap cells, the
+record in three samples (book, era, forward record to 2026-12-28), the gap cells, the
 forward gates, an honest review and the walkthrough ahead. The forward book is
-pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-24) and built
+pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-28) and built
 with `forward_cache.py --build/--run`, which takes the daily volume baseline from
 the book's own feed so RVOL matches the book. See `reports/README.md`.
 
@@ -111,8 +111,8 @@ deadlines are collected in
 **Daily panel is the in-sample snapshot.** `data/daily_panel.csv` (and its
 HTML/TXT) ends 2026-11-24 because `daily_panel.py` reads the in-sample books
 only (fade, ORB, doji, burst); there is no forward ORB, doji or burst book to
-mix in. Forward data to 2026-12-24 lives in the forward record (the forward
-book's last trade is 2026-12-21), the ≥6% log and `reports/progress.html`; the
+mix in. Forward data to 2026-12-28 lives in the forward record (the forward
+book's last trade is 2026-12-28), the ≥6% log and `reports/progress.html`; the
 freshness guard `forward_freshness.py` is FRESH (exit 0). `panel_date_check.py` guards the split (SNAPSHOT,
 exit 0) and is a `refresh_forward.py` step.
 
@@ -171,7 +171,7 @@ that file against a second look. None of the three changes a rule, book or ledge
 **Forward rebuild check and one-command refresh.** `python3 forward_repro_check.py`
 rebuilds `data/fade_book_fwd.csv` from `data/cache_fwd` with the pinned universe
 (~20 s) and checks that `data/ge6_forward_log.csv` holds exactly the ≥6% rows of
-the forward book. It reproduces: 38 trades, md5 `a9dc7d93e9e35d83a2bf8971b582f452`,
+the forward book. It reproduces: 43 trades, md5 `0e3fb9be3f80b8593bfdde4edd96e810`,
 13 log rows, exit 0. `python3 refresh_forward.py` runs the daily refresh in one
 command — fetch (unless `--no-fetch`), cache build, book, follow-ups, progress
 page, then 11 checks: `corporate_action_audit.py --guard`, `paper_data_check.py`,
