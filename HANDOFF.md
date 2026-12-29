@@ -2,7 +2,7 @@
 
 **Written:** 2026-12-28 (UTC), updated 2026-12-29 (UTC) for a fresh AI coding session.
 **Repo:** `pmerousis/gdp-dashboard` (GitHub), local clone at `/workspace/chats/7d785f54fd1d983928886389`.
-**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `3657c9a` (pushed to `origin`).
+**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `c250f48` (pushed to `origin`; `main` is at the same commit).
 **State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-28 (pulled 2026-12-29, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (`395319f`), and `doc_check.py` now guards the README forward-record claims (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.** **New on 2026-12-28/29 (committed in this commit):** the pre-registered mechanical Martin Luk long pullback proxy (`mluk_pullback_study.py`, `docs/PREREG_MLUK_PULLBACK.md`) and the gap-up short into a declining 9/21 EMA (`ema_bounce_short_study.py`, `docs/PREREG_EMA_BOUNCE_SHORT.md`), after code review and one labelled reporting correction; see §2. **New on 2026-12-29 (committed in this commit):** the panel review of the Martin Luk playbook and both studies (`docs/PANEL_REVIEW_MLUK.md`); see §2.
 
 This file is self-contained. Read it fully before you run anything. Deeper
@@ -124,7 +124,7 @@ window includes 2026-12-28.
 - Book run: candidates 345 -> 44 fade trades / 18 sessions / 38 symbols before
   the early-close filter; early-close filter removed 1 row on 2026-12-24.
   Final book 43 trades / 17 sessions / 38 symbols, last session 2026-12-28,
-  mean gross +0.153%, win 46.5%; LONG 19 at +1.33%, SHORT 24 at −0.80%; md5
+  mean gross +0.153%, win 46.5%; LONG 19 at +1.33%, SHORT 24 at −0.78%; md5
   `0e3fb9be3f80b8593bfdde4edd96e810`. `data/ge6_forward_log.csv` unchanged:
   13 rows / 9 sessions (last 2026-12-18).
 - Checks: all 11 refresh checks passed in the log (`early_close_check` CLEAR,
@@ -144,9 +144,10 @@ window includes 2026-12-28.
   174 were updated to the 2026-12-28 state; run `python3 run_checks.py` to
   confirm 18/18 (log `logs/run_checks_20261229_final.log`). No rule, book,
   cache, log or ledger was changed by hand.
-- Other docs (`docs/GATE_DAY_RUNBOOK.md`, `docs/OWNER_DECISIONS.md`) still show
-  the 2026-12-24 refresh numbers in their update paragraphs; they are not
-  checked by `doc_check.py`.
+- Other docs (`docs/GATE_DAY_RUNBOOK.md`, `docs/OWNER_DECISIONS.md`) were
+  synced to the 2026-12-28 state on 2026-12-29 (new dated update paragraphs,
+  runbook §4 CLEAR reading and §6 `forward_repro_check` row; see §9); they are
+  not checked by `doc_check.py`.
 - `docs/DOWNLOAD_INPUTS.md` (new, 2026-12-29): the download inputs of every
   data pull in the project for transfer - the forward refresh of 2026-12-28,
   and also the Yahoo first cache, `pm_5m`/`pm_hist` with the November
@@ -656,6 +657,17 @@ rebuilt pages and check texts, the 2026-12-29 logs) and
 `docs/DOWNLOAD_INPUTS.md` were committed and pushed together. Fast suite on
 the committed state: 18/18 PASS (`logs/run_checks_20261229_final.log`);
 `doc_check.py` PASS. The heavy suite (`--heavy`) was not run.
+
+On 2026-12-29 after the merge into `main`, `docs/GATE_DAY_RUNBOOK.md` and
+`docs/OWNER_DECISIONS.md` were updated so their refresh numbers match the
+2026-12-28 state (new "Update/Updated 2026-12-29" paragraphs; runbook §4
+CLEAR reading to 2026-12-28; §6 `forward_repro_check` row 43 trades / md5
+`0e3fb9be3f80b8593bfdde4edd96e810`). The HANDOFF §2 side figure for the
+2026-12-28 book was corrected from −0.80% to −0.78% (SHORT 24; mean from
+`data/fade_book_fwd.csv`). Doc-only change: no code, rule, book, cache, log,
+result or ledger changed; the earlier dated updates were kept as history.
+`doc_check.py` was run after the edit and passed; the rest of the fast suite
+and `--heavy` were not re-run for this doc-only change.
 
 Not checked or not possible: the heavy checks (`--heavy`) were not re-run this
 session; quotes remain HTTP 403 (owner decision 5); a longer daily history

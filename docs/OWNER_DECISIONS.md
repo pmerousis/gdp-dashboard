@@ -20,6 +20,13 @@ NO REPLICATION, NO REFUTATION); pooled A+B REPLICATES (information only); see
 5 sessions at +0.642% net; quotes still HTTP 403 (no quotes entitlement);
 trial ledger N = 433. Open decisions: #2, #3, #4, #5, #7, #8.
 
+**Updated 2026-12-29:** the forward record is refreshed to 2026-12-28 (pulled
+2026-12-29) and `forward_freshness.py` is FRESH (exit 0). Forward data to
+2026-12-28; forward book 43 trades / 17 sessions (last trade 2026-12-28);
+≥6% forward log 13 trades / 9 sessions at −0.497% net; LONG rows 5 trades /
+5 sessions at +0.642% net; quotes still HTTP 403 (no quotes entitlement);
+trial ledger N = 433. Open decisions: #2, #3, #4, #5, #7, #8.
+
 The desk does not decide these. Each row gives the default if the owner says
 nothing: the pre-registered rule as written.
 

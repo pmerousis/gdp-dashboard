@@ -29,6 +29,17 @@ RUNNABLE. The 2026-12-24 pull added no row to either file (owner decision 1;
 `early_close_check.py` CLEAR). Open owner decisions: #2, #3, #4, #5, #7, #8.
 Details in `docs/FOLLOWUPS.md` §8.13 and `HANDOFF.md` §2.
 
+**Update, 2026-12-29.** The forward record is refreshed to 2026-12-28 (pulled
+2026-12-29) and `forward_freshness.py` is FRESH (exit 0, 0 sessions behind).
+The forward book holds 43 trades / 17 sessions (last trade session
+2026-12-28; mean gross +0.153%, win 46.5%); the ≥6% log still holds 13 trades
+/ 9 sessions (last 2026-12-18, −0.497% net). G2 COLLECTING (13/40 trades,
+9/20 sessions), kill switch not evaluable, F3 NOT RUNNABLE. The refresh wrote
+6 new forward-book rows (1 on 2026-12-24, 5 on 2026-12-28) and none to the
+≥6% log; the decision 1 filter removed the 2026-12-24 row, so the book went
+from 38 to 43 trades (`early_close_check.py` CLEAR). Open owner decisions:
+#2, #3, #4, #5, #7, #8. Details in `HANDOFF.md` §2.
+
 The runbook is the day-by-day procedure for one forward session. The rules are
 not changed here, and the runbook does not add a new way to score them.
 
@@ -140,8 +151,9 @@ Run all commands from the repository root.
 - `early_close_check.py` is the guard and a `refresh_forward.py` step. It exits
   1 (FLAGGED) if a declared early-close date on or after 2026-12-24 holds any
   row in `data/fade_book_fwd.csv` or `data/ge6_forward_log.csv`; it exits 0
-  (CLEAR) otherwise. On 2026-12-28 it is CLEAR: the record runs through
-  2026-12-24 and holds no forward row on that date (decision 1 filter);
+  (CLEAR) otherwise. On 2026-12-29 it is CLEAR: the record runs through
+  2026-12-28 and holds no forward row on 2026-12-24 (the decision 1 filter
+  removed the single row written there by the 2026-12-29 refresh);
   2026-11-27 holds 7 forward-book rows and 2 ≥6% log rows, which are
   disclosed and never edited.
 - The 5-minute tape carries a full 78 bars on the early-close dates, so a bar
@@ -200,7 +212,7 @@ not a reason to change a rule or to type data in by hand.
 | `forward_freshness.py` | FRESH | BEHIND n (lists missing sessions) | input missing | — (exit 4: declared calendar ended; extend it) |
 | `fwd_log_check.py` | REBUILT | STALE | input missing | — |
 | `panel_date_check.py` | SNAPSHOT | STALE | input missing | — |
-| `forward_repro_check.py` | reproduces (38 trades, md5 `a9dc7d93e9e35d83a2bf8971b582f452`, 13 log rows) | differs | rebuild failed | — |
+| `forward_repro_check.py` | reproduces (43 trades, md5 `0e3fb9be3f80b8593bfdde4edd96e810`, 13 log rows) | differs | rebuild failed | — |
 | `progress_check.py` | figures match | stale figure | input or page missing | — |
 | `ledger_check.py` | ledger matches prose and sources | mismatch or missing source | — | — |
 | `run_checks.py` | all selected checks pass | at least one check failed | script missing or unknown `--only` name | — |
