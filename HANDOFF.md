@@ -3,7 +3,7 @@
 **Written:** 2026-12-28 (UTC) for a fresh AI coding session.
 **Repo:** `pmerousis/gdp-dashboard` (GitHub), local clone at `/workspace/chats/7d785f54fd1d983928886389`.
 **Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `395319f` (pushed to `origin`).
-**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-24 (pulled 2026-12-27, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (`395319f`), and `doc_check.py` now guards the README forward-record claims (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.** **New on 2026-12-28/29 (committed in this commit):** the pre-registered mechanical Martin Luk long pullback proxy (`mluk_pullback_study.py`, `docs/PREREG_MLUK_PULLBACK.md`) and the gap-up short into a declining 9/21 EMA (`ema_bounce_short_study.py`, `docs/PREREG_EMA_BOUNCE_SHORT.md`), after code review and one labelled reporting correction; see §2.
+**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-24 (pulled 2026-12-27, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (`395319f`), and `doc_check.py` now guards the README forward-record claims (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.** **New on 2026-12-28/29 (committed in this commit):** the pre-registered mechanical Martin Luk long pullback proxy (`mluk_pullback_study.py`, `docs/PREREG_MLUK_PULLBACK.md`) and the gap-up short into a declining 9/21 EMA (`ema_bounce_short_study.py`, `docs/PREREG_EMA_BOUNCE_SHORT.md`), after code review and one labelled reporting correction; see §2. **New on 2026-12-29 (committed in this commit):** the panel review of the Martin Luk playbook and both studies (`docs/PANEL_REVIEW_MLUK.md`); see §2.
 
 This file is self-contained. Read it fully before you run anything. Deeper
 project docs are in `docs/` (start with `docs/SECOND_ERA_PLAN.md` §7,
@@ -218,6 +218,24 @@ docstring.
   #4 is open, so N = 433 is unchanged and `data/fade_trial_ledger.csv` was not
   edited.
 
+### Panel review: Martin Luk playbook and both studies (2026-12-29, committed in this commit)
+
+New doc `docs/PANEL_REVIEW_MLUK.md` (318 lines). It reviews the 20-page
+TraderLion podcast summary of Martin Luk, the old daily long pullback proxy, the
+new gap-up short into a declining 9/21 EMA, the code review and the reporting
+correction. Panel: Head of Research, Strategy, Statistics/Risk, Execution.
+
+- **Key conclusions:** the source playbook evidence is 1/5 and design input is
+  4/5; contest 2025 +969.8% verified, 2026 +2,115.4% interim, the 3,625% cover
+  claim unverified; old daily long proxy NEGATIVE (marginal and not
+  distinguishable from SPY); new short rule NO ADD (both primary cells negative,
+  21 EMA clearly negative, added combined-book dollars negative).
+- **Status:** paper-trade. No rule, book, cache, log, lock or trial ledger
+  changed; owner decision #4 keeps N = 433. No new study was run.
+- **Checks:** the doc was read through after writing; no code, book or check
+  script changed, so `run_checks.py`, `run_checks.py --heavy` and
+  `frozen_manifest.py` were not re-run for this commit.
+
 ### Fixes made on 2026-12-26/27 (all labelled in the files)
 
 1. **Paper panel freeze (labelled correction, 2026-12-26).** The new forward
@@ -281,6 +299,7 @@ docstring.
 - `docs/OWNER_DECISIONS.md` top state, #1 decided, #6 done.
 - `docs/GATE_DAY_RUNBOOK.md` update paragraph, forward rebuild md5, check counts (11 refresh / 18 fast / 21 list) and freshness row.
 - `README.md` second-era paragraph, forward numbers, early-close paragraph, check counts (18 fast / 11 refresh / 21 list) and forward-freshness mention.
+- `docs/PANEL_REVIEW_MLUK.md` — panel review of the Martin Luk playbook and both studies (2026-12-29).
 
 ---
 
@@ -560,6 +579,11 @@ correction was rerun: `python3 ema_bounce_short_study.py` exit 0, log
 `logs/ema_bounce_short_20261229.log`; primary cells unchanged; trade CSV md5
 unchanged; `python3 frozen_manifest.py` MATCH. The long pullback study needed
 no code change. Both studies were committed together after the review.
+
+On 2026-12-29 for the panel review: `docs/PANEL_REVIEW_MLUK.md` was written and
+read through; no code, book, cache, log or check script changed. `run_checks.py`,
+`run_checks.py --heavy` and `frozen_manifest.py` were not re-run for this
+doc-only commit.
 
 Not checked or not possible: the heavy checks (`--heavy`) were not re-run this
 session; quotes remain HTTP 403 (owner decision 5); a longer daily history
