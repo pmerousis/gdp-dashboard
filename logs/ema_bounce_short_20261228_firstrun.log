@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/chats/7d785f54fd1d983928886389/ema_bounce_short_study.py", line 570, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/chats/7d785f54fd1d983928886389/ema_bounce_short_study.py", line 424, in main
+    spy5 = load_5m("SPY")
+           ^^^^^^^^^^^^^^
+  File "/workspace/chats/7d785f54fd1d983928886389/ema_bounce_short_study.py", line 140, in load_5m
+    t = pd.to_datetime(ts, unit=unit, utc=True).dt.tz_convert(NY)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DatetimeIndex' object has no attribute 'dt'

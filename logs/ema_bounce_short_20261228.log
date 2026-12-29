@@ -1,0 +1,78 @@
+Shorting gap-ups that bounce into a declining 9 or 21 EMA
+==============================================================================
+PRE-REGISTERED in docs/PREREG_EMA_BOUNCE_SHORT.md before the first run.
+No threshold or label is moved after the result is seen.
+
+sample: 143 sessions, 2026-05-04 .. 2026-11-24
+universe: 503 S&P names; 501 with a 5-minute cache; missing: BRK-B, BF-B
+existing fade book: 344 trades, 114 sessions
+cost 18 bps round trip, stop slip 10 bps, floor 2.86 bps; seed 20261228, 10000 draws
+daily EMAs from data/cache + data/cache_fwd; 5m bars scaled to the daily open of the same session
+
+Data and signal counts
+  skipped incomplete 5m sessions: 32 | missing daily: 126 | no 5m session: 406 | warm-up: 0
+  excluded (already in fade book): 9 EMA 3 (gap>=3%: 3); 21 EMA 7 (gap>=3%: 7)
+  skipped entry/stop already breached: 9 EMA 40 (gap>=3%: 0); 21 EMA 41 (gap>=3%: 1)
+
+PRIMARY (gap-up >= 3%, same gap floor as the fade book; existing fade-book pairs excluded)
+  declining 9 EMA            n= 111 sess= 35 net -0.180% 95% [-0.604, +0.436] 97.5% [-0.653, +0.543] win 26.1% med -0.77% PF 0.78
+  declining 21 EMA           n= 105 sess= 46 net -0.631% 95% [-0.931, -0.250] 97.5% [-0.972, -0.179] win 19.0% med -0.74% PF 0.32
+VERDICT: NO ADD (in-sample): no cell clears mean > 0 with 97.5% lower bound > 0
+
+SECONDARIES (pre-declared, no separate verdict)
+  no gap floor (all gap-ups > 0%, same rule):
+  all gap-ups, 9 EMA         n=2637 sess=143 net -0.248% 95% [-0.313, -0.177] 97.5% [-0.321, -0.164] win 26.2% med -0.46% PF 0.53
+  all gap-ups, 21 EMA        n=1977 sess=141 net -0.251% 95% [-0.312, -0.187] 97.5% [-0.321, -0.178] win 25.5% med -0.45% PF 0.52
+  primary cells at 2.86 bps cost floor and vs short SPY:
+     9 EMA: floor net -0.029% [-0.452, +0.588] | short-SPY excess +0.053% [-0.292, +0.430]
+    21 EMA: floor net -0.480% [-0.780, -0.098] | short-SPY excess -0.309% [-0.646, +0.015]
+  exits and timing (primary cells):
+     9 EMA: stop 66.7% | close exits 33.3% | median trigger 09:50 | median bars held 9 | mean bars 28.1 | sum net -20.0pp
+    21 EMA: stop 64.8% | close exits 35.2% | median trigger 10:00 | median bars held 10 | mean bars 27.5 | sum net -66.3pp
+  primary cell symbol-session overlap (9 EMA and 21 EMA): 22
+
+COMBINED-BOOK EFFECT (primary scope; equal $10,000 notional per trade; fade net = pnl - 18 bps)
+  declining 9 EMA:
+    new trades n=111 | active sessions 35 | new trades per active session 3.17
+    all 143 sessions: fade $+8,114 (mean $+57/day) | new $-1,998 (mean $-14/day) | combined $+6,117 (mean $+43/day)
+    combined positive days 62/143 | worst day $-2,496 | best day $+3,076
+    114 fade-book sessions: fade $+8,114 | new $-1,585 | combined $+6,529
+    shared active sessions 29 | daily dollar corr (new vs fade) -0.03
+  declining 21 EMA:
+    new trades n=105 | active sessions 46 | new trades per active session 2.28
+    all 143 sessions: fade $+8,114 (mean $+57/day) | new $-6,627 (mean $-46/day) | combined $+1,488 (mean $+10/day)
+    combined positive days 59/143 | worst day $-2,311 | best day $+3,270
+    114 fade-book sessions: fade $+8,114 | new $-6,208 | combined $+1,907
+    shared active sessions 39 | daily dollar corr (new vs fade) -0.03
+  (broad all-gap scope, information only):
+  all gap-ups, 9 EMA:
+    new trades n=2637 | active sessions 143 | new trades per active session 18.44
+    all 143 sessions: fade $+8,114 (mean $+57/day) | new $-65,504 (mean $-458/day) | combined $-57,390 (mean $-401/day)
+    combined positive days 38/143 | worst day $-3,579 | best day $+2,813
+    114 fade-book sessions: fade $+8,114 | new $-48,585 | combined $-40,470
+    shared active sessions 114 | daily dollar corr (new vs fade) -0.11
+  all gap-ups, 21 EMA:
+    new trades n=1977 | active sessions 141 | new trades per active session 14.02
+    all 143 sessions: fade $+8,114 (mean $+57/day) | new $-49,580 (mean $-347/day) | combined $-41,465 (mean $-290/day)
+    combined positive days 55/143 | worst day $-2,975 | best day $+3,030
+    114 fade-book sessions: fade $+8,114 | new $-35,069 | combined $-26,954
+    shared active sessions 112 | daily dollar corr (new vs fade) -0.07
+
+Reading and limits
+  * All 143 sessions are in-sample; no out-of-sample claim.
+  * Daily EMAs and the gap use adjusted daily prices; 5-minute bars are
+    scaled to the daily open of the same session.
+  * Long-only market drift can make a short-only rule lose; the short-SPY
+    line separates market direction from stock selection as far as this
+    data allows. No borrow or short-locate cost is included.
+  * Primary scope uses the fade book's 3% gap floor and excludes existing
+    fade-book pairs. The all-gap version is a broader, separate rule.
+  * The daily EMA and 5-minute entry are proxies for Luk's discretionary
+    short pullback; sector weakness, VWAP, 50 EMA resistance, 1-minute
+    breakdowns and scale-outs are not tested.
+  * One pre-registered family with two cells. Owner decision #4 is open,
+    so N=433 is unchanged and the trial ledger is not edited.
+
+
+-> /workspace/chats/7d785f54fd1d983928886389/data/ema_bounce_short_study.txt
+-> /workspace/chats/7d785f54fd1d983928886389/data/ema_bounce_short_trades.csv

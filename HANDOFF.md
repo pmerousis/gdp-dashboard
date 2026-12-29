@@ -3,7 +3,7 @@
 **Written:** 2026-12-28 (UTC) for a fresh AI coding session.
 **Repo:** `pmerousis/gdp-dashboard` (GitHub), local clone at `/workspace/chats/7d785f54fd1d983928886389`.
 **Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `395319f` (pushed to `origin`).
-**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-24 (pulled 2026-12-27, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (`395319f`), and `doc_check.py` now guards the README forward-record claims (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.**
+**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-24 (pulled 2026-12-27, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (`395319f`), and `doc_check.py` now guards the README forward-record claims (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.** **New on 2026-12-28/29 (committed in this commit):** the pre-registered mechanical Martin Luk long pullback proxy (`mluk_pullback_study.py`, `docs/PREREG_MLUK_PULLBACK.md`) and the gap-up short into a declining 9/21 EMA (`ema_bounce_short_study.py`, `docs/PREREG_EMA_BOUNCE_SHORT.md`), after code review and one labelled reporting correction; see §2.
 
 This file is self-contained. Read it fully before you run anything. Deeper
 project docs are in `docs/` (start with `docs/SECOND_ERA_PLAN.md` §7,
@@ -111,6 +111,112 @@ Command (background): `setsid nohup python3 -u refresh_forward.py --end 2026-12-
   `logs/forward_freshness_1227.log`).
 - `reports/progress.html` rebuilt: forward data to 2026-12-21, freshness line
   added (committed with #8).
+
+### New pre-registered study: Martin Luk long pullback proxy (2026-12-28, committed in this commit)
+
+A new standalone study, not a change to any old rule, book, cache, log, result,
+lock or ledger. Rule written before the first run in
+`docs/PREREG_MLUK_PULLBACK.md` and the `mluk_pullback_study.py` docstring.
+
+- **Data:** the frozen daily panel from `paper_engine.py` (503 S&P names + SPY,
+  `data/cache` + scaled `data/cache_fwd` tail, SNDK split adjusted, 2024-11-04..
+  2026-12-18, 533 sessions; `data/cache_ext` daily bars not used). Signals start
+  at index 160.
+- **Rule (daily-bar proxy, long only):** at close t, leading (`C[t] > EMA50[t]`
+  and `C[t] > EMA150[t]`), rising 21 EMA (`EMA21[t] > EMA21[t-5]`), prior close
+  above EMA21, and today's low `<= EMA21[t]` with close `>= EMA21[t]`. Enter at
+  next open; skip if next open `<= L[t]`. Stop at `L[t]` (gap through fills at
+  the open); exit at the first close below EMA9. One open position per symbol.
+  Cost 18 bps round trip, plus 10 bps stop slip; 2.86 bps floor as sensitivity.
+- **Result:** 7,607 signals, 6,086 trades, 491 symbols, 371 entry sessions.
+  Mean gross +0.027%, mean net −0.197%, median net −0.885%, win 24.3%, PF 0.83.
+  Raw net 18 bps: −0.197% [−0.357, −0.033] (10,000 draws, seed 20261228,
+  clustered by entry session). Same-window SPY net mean −0.145%; excess vs SPY
+  −0.052% [−0.209, +0.101]. Net at 2.86 bps floor −0.046% [−0.206, +0.116].
+  Week-clustered raw −0.197% [−0.395, +0.003]. Entry year 2025 n=2,279 raw
+  −0.111% [−0.337, +0.132]; 2026 n=3,807 raw −0.249% [−0.462, −0.027].
+  Pre-registered verdict: **NEGATIVE** (raw net interval below zero); the rule
+  shows no edge over SPY in this in-sample daily proxy.
+- **Why it is negative (post-run observation, not a rule change):** 51.4% of
+  trades exit on the entry day; 72.6% of stop exits are on the entry day. The
+  signal-day low is a tight stop, and a stock pulling back is often already
+  below the 9 EMA at entry, so the pre-registered “first close below EMA9” exit
+  fires immediately. This is a limitation of the daily proxy, not a test of
+  Luk's discretionary entries. Sector strength, index support, volume gap,
+  intraday entry, scale-outs and the short version were not tested.
+- **Files:** `mluk_pullback_study.py`, `docs/PREREG_MLUK_PULLBACK.md`,
+  `data/mluk_pullback_study.txt`, `data/mluk_pullback_study_trades.csv`,
+  `logs/mluk_pullback_20261228_firstrun.log` (kept first run) and
+  `logs/mluk_pullback_20261228.log` (display-corrected rerun). Labelled display
+  correction: the first run printed `0.18 bps` / `0.10 bps` for 18 bps / 10 bps;
+  only the label changed, the trade CSV is byte-identical.
+- **Checks:** `python3 frozen_manifest.py` MATCH (all 5 frozen files unchanged);
+  first trade AMT 2025-06-27 and first tail trade ABBV 2026-11-04 rechecked by
+  hand against the daily panel. No old file was edited.
+- **Trial accounting:** one pre-registered family/cell; owner decision #4 is
+  open, so N = 433 is unchanged and `data/fade_trial_ledger.csv` was not edited.
+
+### New pre-registered study: gap-up short into declining 9/21 EMA (2026-12-28; code review correction 2026-12-29; committed in this commit)
+
+A new standalone study, not a change to any old rule, book, cache, log, result,
+lock or ledger. Rule written before the first run in
+`docs/PREREG_EMA_BOUNCE_SHORT.md` and the `ema_bounce_short_study.py`
+docstring.
+
+- **Data:** 503 S&P names; 501 with a `data/cache_ext` 5m cache (BRK-B and BF-B
+  missing); 143 sessions 2026-05-04..2026-11-24 (same window as the fade book).
+  Daily EMAs and gaps use the adjusted `data/cache` + `data/cache_fwd` panel;
+  each session's 5m OHLC is scaled to its daily open. Existing fade-book
+  symbol-sessions are excluded (3 for 9 EMA, 7 for 21 EMA).
+- **Rule (short only, 5m proxy):** prior close below EMA50; prior EMA9 or EMA21
+  lower than five sessions earlier; 09:30 open above the prior close and below
+  that EMA; at least one 5m bar reaches the EMA; first later 5m close below it
+  triggers a short at the next bar's open; stop at the high of the day so far;
+  cover at the 15:55 bar close if not stopped. Cost 18 bps round trip, plus
+  10 bps stop slip; 2.86 bps floor. One trade per symbol-session per cell.
+- **Primary scope:** gap-up >= 3% (the fade book's gap floor), two cells (9 and
+  21 EMA), 10,000 session-clustered draws, seed 20261228, 97.5% interval bound
+  for the two-test family.
+  - Declining 9 EMA: n=111, 35 sessions, net **−0.180%** [−0.604, +0.436] 95%
+    ([−0.653, +0.543] 97.5%), win 26.1%, PF 0.78, stop 66.7%.
+  - Declining 21 EMA: n=105, 46 sessions, net **−0.631%** [−0.931, −0.250] 95%
+    ([−0.972, −0.179] 97.5%), win 19.0%, PF 0.32, stop 64.8%.
+  - Pre-registered verdict: **NO ADD** (no cell has mean > 0 with a 97.5%
+    interval lower bound > 0).
+- **Secondaries (no verdict):** all gap-ups > 0% (after the 2026-12-29
+  label correction): 9 EMA n=2,748 net −0.246% [−0.317, −0.163], 21 EMA
+  n=2,082 net −0.270% [−0.332, −0.205]. Primary floor: 9 EMA −0.029%
+  [−0.452, +0.588], 21 EMA −0.480% [−0.780, −0.098]. Short-SPY excess:
+  9 EMA +0.053% [−0.292, +0.430], 21 EMA −0.309% [−0.646, +0.015]. Combined
+  book with equal $10k per trade over 143 sessions: fade alone $+8,114; plus
+  9 EMA $+6,117; plus 21 EMA $+1,488. Daily dollar correlation with the fade
+  book on shared active sessions: −0.03 for both. Broad all-gap combined book
+  (information only, after correction): 9 EMA $−59,387; 21 EMA $−48,092.
+  Median trigger 09:50 (9 EMA) / 10:00 (21 EMA); median bars held 9 / 10.
+- **Files:** `ema_bounce_short_study.py`, `docs/PREREG_EMA_BOUNCE_SHORT.md`,
+  `data/ema_bounce_short_study.txt`, `data/ema_bounce_short_trades.csv`,
+  `logs/ema_bounce_short_20261228_firstrun.log` (kept first run),
+  `logs/ema_bounce_short_20261228.log` (successful rerun before code review),
+  `data/ema_bounce_short_study_20261228_initial.txt` (old output kept) and
+  `logs/ema_bounce_short_20261229.log` (corrected rerun after code review).
+- **Labelled parser fault:** the first run stopped before reading data because
+  the 5m loader called `.dt` on a `DatetimeIndex`; the loader now wraps it as a
+  Series. Rule, sample, costs and decision labels did not change; first-run log
+  kept.
+- **Labelled reporting correction (2026-12-29, code review):** the 2026-12-28
+  output printed rows with `gap_ge_3 == False` (gap below 3%) under "all
+  gap-ups", in both the no-floor secondary and the broad combined-book block.
+  The pre-registered secondary is all gap-ups > 0%; both now select every trade
+  for the span. Primary cells, rule, sample, costs and decision labels did not
+  change. `data/ema_bounce_short_trades.csv` is byte-identical (md5
+  `31859a40df7ac1cde2ccace9b3411e12`); the old output and log are kept.
+- **Checks:** `python3 frozen_manifest.py` MATCH (all 5 frozen files unchanged);
+  BKNG 2026-05-06 and DECK 2026-05-06 primary 21 EMA trades rechecked by hand
+  against the daily/5m bars; combined-book arithmetic rechecked by hand. No old
+  file was edited.
+- **Trial accounting:** one pre-registered family with two cells; owner decision
+  #4 is open, so N = 433 is unchanged and `data/fade_trial_ledger.csv` was not
+  edited.
 
 ### Fixes made on 2026-12-26/27 (all labelled in the files)
 
@@ -432,6 +538,28 @@ On 2026-12-28 UTC after the 2026-12-27 forward refresh finished:
 `python3 forward_freshness.py` FRESH (record_last 2026-12-24, 0 sessions
 behind; exit 0). The refresh transcript `logs/refresh_forward_20261227.log`
 ends with `refresh_forward: all checks passed`.
+
+On 2026-12-28 for the new Martin Luk pullback study: `python3 mluk_pullback_study.py`
+ran (exit 0) and wrote `data/mluk_pullback_study.txt` and
+`data/mluk_pullback_study_trades.csv`; `python3 frozen_manifest.py` MATCH; a
+hand check of AMT (2025-06-27) and ABBV (2026-11-04) matched the daily panel.
+The first-run log is `logs/mluk_pullback_20261228_firstrun.log`; the rerun
+changed only the cost-unit label.
+
+On 2026-12-28 for the new gap-up EMA-bounce short study:
+`python3 ema_bounce_short_study.py` ran (exit 0) and wrote
+`data/ema_bounce_short_study.txt` and `data/ema_bounce_short_trades.csv`;
+`python3 frozen_manifest.py` MATCH; BKNG and DECK primary trades and the
+combined-book arithmetic were rechecked by hand. The first run failed on a
+loader parser fault (`logs/ema_bounce_short_20261228_firstrun.log`, kept); the
+rule was not changed and the rerun log is `logs/ema_bounce_short_20261228.log`.
+
+On 2026-12-29, code review of both new studies found the EMA study's "all
+gap-ups" selector (`gap_ge_3 == False` instead of all rows). The labelled
+correction was rerun: `python3 ema_bounce_short_study.py` exit 0, log
+`logs/ema_bounce_short_20261229.log`; primary cells unchanged; trade CSV md5
+unchanged; `python3 frozen_manifest.py` MATCH. The long pullback study needed
+no code change. Both studies were committed together after the review.
 
 Not checked or not possible: the heavy checks (`--heavy`) were not re-run this
 session; quotes remain HTTP 403 (owner decision 5); a longer daily history

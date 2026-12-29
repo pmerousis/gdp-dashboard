@@ -1,0 +1,48 @@
+Mechanical Martin Luk long pullback rule (daily-bar proxy)
+==============================================================================
+PRE-REGISTERED in docs/PREREG_MLUK_PULLBACK.md before the first run.
+Sample and rules are fixed; no threshold is chosen from the result.
+
+panel: 533 sessions, 2024-11-04 .. 2026-12-18, 503 names + SPY
+names with at least one missing OHLC day: 10 (AES, BRK-B, TECH, BF-B, FDXF, HONA, KVUE, Q, SNDK, VYLR)
+warm-up: signals start at index 160; cost 18 bps, stop slip 10 bps; seed 20261228, 10000 draws
+
+Signals and fills
+  signals: 7607 | trades taken: 6086 | skipped overlap: 1019 | skipped entry/stop already breached: 502
+  symbols traded: 491 | entry sessions: 371
+  exit reasons: data_gap=2, ema9=3379, end=19, stop=2686
+
+PRIMARY TEST (one cell, 18 bps, clustered by entry session)
+  trades 6086 | mean gross +0.027% | mean net -0.197% | median net -0.885% | win 24.3%
+  profit factor 0.83 | worst trade -16.918% | best trade +119.773% | median days 1
+  raw net 18 bps:    -0.197% [-0.357, -0.033]
+  SPY same window:   mean -0.145% net
+  excess vs SPY:     -0.052% [-0.209, +0.101]
+  raw net 2.86 bps:  -0.046% [-0.206, +0.116]
+  excess vs SPY 2.86 bps: -0.052% [-0.208, +0.104]
+  raw net, week clusters: -0.197% [-0.395, +0.003]
+  excess, week clusters:  -0.052% [-0.254, +0.161]
+
+VERDICT: NEGATIVE (raw interval below zero)
+
+Secondaries (pre-declared, no separate verdict)
+  entry year 2025: n=2279 raw -0.111% [-0.337, +0.132] | excess -0.116% [-0.314, +0.086]
+  entry year 2026: n=3807 raw -0.249% [-0.462, -0.027] | excess -0.014% [-0.227, +0.208]
+  by exit reason:
+    data_gap  n=   2 mean net +4.440% win 100.0% median days 13
+    ema9      n=3379 mean net +1.016% win 43.2% median days 3
+    end       n=  19 mean net +3.181% win 89.5% median days 2
+    stop      n=2686 mean net -1.751% win 0.0% median days 1
+  sum of net % across trades -1200.0pp | best 10 / all: n/a
+  SPY buy-and-hold 2024-11-04 open to 2026-12-18 close: +27.33%
+
+Reading and limits
+  * All 533 sessions are in-sample for this rule; no out-of-sample claim.
+  * This is a daily-bar proxy for the long pullback version only.
+    Sector strength, index support, volume gap, intraday entry,
+    scale-outs and the short version are not tested.
+  * The universe is today's S&P 500 list; survivorship bias remains.
+  * Trades overlap and are not a portfolio equity curve.
+  * One pre-registered family/cell. Owner decision #4 is open, so
+    N=433 is unchanged and the trial ledger is not edited.
+
