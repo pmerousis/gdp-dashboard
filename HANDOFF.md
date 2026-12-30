@@ -2,8 +2,8 @@
 
 **Written:** 2026-12-28 (UTC), updated 2026-12-29 (UTC) for a fresh AI coding session.
 **Repo:** `pmerousis/gdp-dashboard` (GitHub), local clone at `/workspace/chats/7d785f54fd1d983928886389`.
-**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `c250f48` (pushed to `origin`; `main` is at the same commit).
-**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-28 (pulled 2026-12-29, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (`395319f`), and `doc_check.py` now guards the README forward-record claims (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.** **New on 2026-12-28/29 (committed in this commit):** the pre-registered mechanical Martin Luk long pullback proxy (`mluk_pullback_study.py`, `docs/PREREG_MLUK_PULLBACK.md`) and the gap-up short into a declining 9/21 EMA (`ema_bounce_short_study.py`, `docs/PREREG_EMA_BOUNCE_SHORT.md`), after code review and one labelled reporting correction; see §2. **New on 2026-12-29 (committed in this commit):** the panel review of the Martin Luk playbook and both studies (`docs/PANEL_REVIEW_MLUK.md`); see §2.
+**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `877d633` (pushed to `origin`; `main` is at the same commit).
+**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-28 (pulled 2026-12-29, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (`395319f`), and `doc_check.py` now guards the README forward-record claims (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.** **New on 2026-12-28/29 (committed in this commit):** the pre-registered mechanical Martin Luk long pullback proxy (`mluk_pullback_study.py`, `docs/PREREG_MLUK_PULLBACK.md`) and the gap-up short into a declining 9/21 EMA (`ema_bounce_short_study.py`, `docs/PREREG_EMA_BOUNCE_SHORT.md`), after code review and one labelled reporting correction; see §2. **New on 2026-12-29 (committed in this commit):** the panel review of the Martin Luk playbook and both studies (`docs/PANEL_REVIEW_MLUK.md`); see §2. **New on 2026-12-30 (committed in this commit, doc only):** the panel review of the project progress so far (`docs/PANEL_REVIEW_PROGRESS.md`); see §2.
 
 This file is self-contained. Read it fully before you run anything. Deeper
 project docs are in `docs/` (start with `docs/SECOND_ERA_PLAN.md` §7,
@@ -155,6 +155,22 @@ window includes 2026-12-28.
   `pm_5m_vol`, `pm_volume`, the small Yahoo pulls, the derived caches, the
   universes (full 511 list), limits/blocks, size on disk and repeat commands.
   No key value is in the file.
+
+### Panel review of the progress so far (2026-12-30, doc only, committed in this commit)
+
+`docs/PANEL_REVIEW_PROGRESS.md` (new, 2026-12-30) is a panel review of the whole
+stored record at 2026-12-30 (forward data to 2026-12-28): the in-sample book,
+the older era, second-era Blocks A and B, the forward record and its gates
+(G2 COLLECTING 13/40 trades, 9/20 sessions; F3 not run; T1 blocked; kill switch
+not evaluable), the cost and data checks, the two new null studies, the open
+owner decisions and the operating rules. It re-reads the stored outputs and
+docs only: no new study, price pull, rule, book, cache, log, lock or ledger
+change. Panel scores: research process 4/5, live strategy 1/5. It records one
+operational gap: the refresh scheduled for 22:02 UTC on 2026-12-29 did not run
+(the VM went down and the background job was lost; nothing in the record
+changed), so the next refresh must pull 2026-12-29 and end with
+`forward_freshness.py` FRESH. `doc_check.py` passed after the edit; the rest of
+the fast suite and `--heavy` were not re-run for this doc-only change.
 
 ### New pre-registered study: Martin Luk long pullback proxy (2026-12-28, committed in this commit)
 
@@ -344,6 +360,7 @@ correction. Panel: Head of Research, Strategy, Statistics/Risk, Execution.
 - `docs/GATE_DAY_RUNBOOK.md` update paragraph, forward rebuild md5, check counts (11 refresh / 18 fast / 21 list) and freshness row.
 - `README.md` second-era paragraph, forward numbers, early-close paragraph, check counts (18 fast / 11 refresh / 21 list) and forward-freshness mention.
 - `docs/PANEL_REVIEW_MLUK.md` — panel review of the Martin Luk playbook and both studies (2026-12-29).
+- `docs/PANEL_REVIEW_PROGRESS.md` — panel review of the project progress so far (2026-12-30).
 
 ---
 
