@@ -1,9 +1,9 @@
 # Handoff: gdp-dashboard, second-era data work and forward record
 
-**Written:** 2026-12-28 (UTC), updated 2026-12-29 (UTC) for a fresh AI coding session.
+**Written:** 2026-12-28 (UTC), updated 2027-01-01 (UTC) for a fresh AI coding session.
 **Repo:** `pmerousis/gdp-dashboard` (GitHub), local clone at `/workspace/chats/7d785f54fd1d983928886389`.
-**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `877d633` (pushed to `origin`; `main` is at the same commit).
-**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-28 (pulled 2026-12-29, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (`395319f`), and `doc_check.py` now guards the README forward-record claims (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.** **New on 2026-12-28/29 (committed in this commit):** the pre-registered mechanical Martin Luk long pullback proxy (`mluk_pullback_study.py`, `docs/PREREG_MLUK_PULLBACK.md`) and the gap-up short into a declining 9/21 EMA (`ema_bounce_short_study.py`, `docs/PREREG_EMA_BOUNCE_SHORT.md`), after code review and one labelled reporting correction; see §2. **New on 2026-12-29 (committed in this commit):** the panel review of the Martin Luk playbook and both studies (`docs/PANEL_REVIEW_MLUK.md`); see §2. **New on 2026-12-30 (committed in this commit, doc only):** the panel review of the project progress so far (`docs/PANEL_REVIEW_PROGRESS.md`); see §2.
+**Branch:** `freebuff/7d785f54fd1d983928886389`. HEAD before this handoff commit: `5fc5336` (pushed to `origin`; `main` is at the same commit).
+**State:** the two-day second-era task is **finished**. Block A and Block B are pulled, audited, cleaned and evaluated; the forward record is refreshed to 2026-12-28 (pulled 2026-12-29, see §2); the owner early-close decision is applied. All three follow-up suggestions are committed: #10 numeric doc claims (`98b6d9e`), #6 clean rebuild (`ada04ff`), and #8 forward freshness guard (`0b8d170`). New 2026-12-28: the docs are synced to the 2026-12-24 refresh state (`395319f`), and `doc_check.py` now guards the README forward-record claims (this commit). **Standing rule from the owner (2026-12-27): update `HANDOFF.md` on every commit and every refresh.** **New on 2026-12-28/29 (committed in this commit):** the pre-registered mechanical Martin Luk long pullback proxy (`mluk_pullback_study.py`, `docs/PREREG_MLUK_PULLBACK.md`) and the gap-up short into a declining 9/21 EMA (`ema_bounce_short_study.py`, `docs/PREREG_EMA_BOUNCE_SHORT.md`), after code review and one labelled reporting correction; see §2. **New on 2026-12-29 (committed in this commit):** the panel review of the Martin Luk playbook and both studies (`docs/PANEL_REVIEW_MLUK.md`); see §2. **New on 2026-12-30 (committed in this commit, doc only):** the panel review of the project progress so far (`docs/PANEL_REVIEW_PROGRESS.md`); see §2. **New on 2026-12-31 / 2027-01-01 (committed in this commit):** the full heavy suite was run again, the forward record was refreshed through 2026-12-31, and the panel review of every strategy tested was written (`docs/PANEL_REVIEW_ALL_STRATEGIES.md`); see §2.
 
 This file is self-contained. Read it fully before you run anything. Deeper
 project docs are in `docs/` (start with `docs/SECOND_ERA_PLAN.md` §7,
@@ -23,7 +23,7 @@ Key vocabulary (needed for the code):
 - **Book**: a CSV of simulated trades (`data/fade_book_*.csv`). Columns include
   `session`, `symbol`, `side`, `gap_pct`, `rvol`, `price`, `pnl`, etc. built
   by `fade_book_ext.build` / `forward_cache.py --run`.
-- **In-sample book** (`data/fade_book_ext.csv`, 344 trades, 2024-11-04..2026-11-24,
+- **In-sample book** (`data/fade_book_ext.csv`, 344 trades, 2026-05-04..2026-11-24,
   md5 `2a78c24339dcf52e3653b13451e69a7e`) — never edit.
 - **First era** (`data/fade_book_oos.csv` raw 148 trades / clean
   `data/fade_book_oos_clean.csv` 146 trades, 2026-01-20..2026-04-30) — never edit.
@@ -171,6 +171,55 @@ operational gap: the refresh scheduled for 22:02 UTC on 2026-12-29 did not run
 changed), so the next refresh must pull 2026-12-29 and end with
 `forward_freshness.py` FRESH. `doc_check.py` passed after the edit; the rest of
 the fast suite and `--heavy` were not re-run for this doc-only change.
+
+### Heavy re-run and forward refresh to 2026-12-31 (2026-12-31 / 2027-01-01; committed in this commit)
+
+User request: run the heavy checks again, find blind spots and mistakes, and write
+a panel review of every strategy tested. No rule, book, threshold, lock or ledger
+was edited by hand. New doc `docs/PANEL_REVIEW_ALL_STRATEGIES.md`.
+
+- **Heavy suite, first run** (`python3 run_checks.py --heavy`, started 19:42 UTC
+  2026-12-31, log `logs/run_checks_20261231_heavy.log`): **19 of 21 PASS, 2 FAIL** -
+  `progress page` STALE (freshness line) and `forward freshness` BEHIND 2 (missing
+  2026-12-29 and 2026-12-30). Both caused by the stale forward record, not by a
+  book. The three heavy checks passed: `repro_check.py` 437.7 s (344 trades, md5
+  `2a78c24339dcf52e3653b13451e69a7e`), `era_repro_check.py` 126.6 s (148 trades,
+  md5 `1f5198605c071a1a0f34e62bc96045f1`), `gap_inputs_probe_selfcheck.py` 99.8 s.
+- **Independent recomputation** (`logs/panel_audit_20261231.log`): every headline
+  figure from the stored books recomputed with `fade_common.clustered` (seed
+  20261128, 10,000 draws) matches the stored reports and docs; daily-panel totals
+  match the README; the ledger holds 15 families summing to N = 433.
+- **Mistake found and fixed (doc only):** HANDOFF said the in-sample book started
+  2024-11-04; it starts 2026-05-04 (2024-11-04 is the daily-cache start). Fixed in
+  §1 on 2026-12-31. No check covers HANDOFF; `doc_check.py` covers the README.
+- **Refresh to 2026-12-30** (started 19:43 UTC 2026-12-31, finished 21:31 UTC,
+  log `logs/refresh_forward_20261231.log`): 507 of 511 symbols cached, 4 without
+  RTH bars (BRK-B, BF-B, KVUE, ^VIX), 0 failed; candidates 378 -> 44 rows -> the
+  decision 1 filter removed 1 row on 2026-12-24 -> book unchanged at 43 trades /
+  17 sessions, md5 `0e3fb9be3f80b8593bfdde4edd96e810`; ≥6% log unchanged 13 / 9;
+  all 11 refresh checks passed; FRESH at 21:31 UTC.
+- **Refresh to 2026-12-31** (started 22:01 UTC 2026-12-31, interrupted twice when
+  the machine went down, resumed 09:51 UTC 2027-01-01 with 271 symbols left,
+  finished 10:50 UTC, log `logs/refresh_forward_20270101_2.log`): 11 of 11 checks
+  passed; record pulled to 2026-12-31; book unchanged at 43 trades / 17 sessions
+  (no fade trade qualified on 2026-12-29 .. 2026-12-31; the candidate build made
+  44 rows and the decision 1 filter removed 1 on 2026-12-24); ≥6% log 13 / 9;
+  LONG diagnostic 5 / 5, +0.642% net; G2 COLLECTING 13 / 40 trades, 9 / 20
+  sessions; F3 NOT RUNNABLE; kill switch not evaluable; `forward_freshness.py`
+  FRESH, 0 sessions behind. The fetch is resumable: an interrupted run refetches
+  only the symbols not yet covered.
+- **Doc sync after the refresh:** README forward dates updated 2026-12-28 ->
+  2026-12-31 (three strings; the forward book's last trade stays 2026-12-28) and
+  `doc_check.py` PASS; `docs/OWNER_DECISIONS.md` and `docs/GATE_DAY_RUNBOOK.md`
+  got dated 2027-01-01 update paragraphs (runbook §4 CLEAR reading refreshed).
+- **Further check runs:** a second heavy run after the first refresh
+  (`logs/run_checks_20261231_heavy_after.log`) passed 20 of 21; only `doc claims`
+  failed because the README dates still said 2026-12-28, as expected after a pull.
+  Final heavy run after the README sync (`logs/run_checks_20270101_heavy_final.log`,
+  10:52-11:05 UTC 2027-01-01): **all 21 checks PASS** (18 fast + 3 heavy:
+  `repro_check.py` 477.9 s, `era_repro_check.py` 151.5 s, inputs probe 100.6 s),
+  `doc_check.py` PASS, `progress_check.py` MATCH, `forward_freshness.py` FRESH
+  (pulled to 2026-12-31, 0 behind).
 
 ### New pre-registered study: Martin Luk long pullback proxy (2026-12-28, committed in this commit)
 
@@ -361,6 +410,7 @@ correction. Panel: Head of Research, Strategy, Statistics/Risk, Execution.
 - `README.md` second-era paragraph, forward numbers, early-close paragraph, check counts (18 fast / 11 refresh / 21 list) and forward-freshness mention.
 - `docs/PANEL_REVIEW_MLUK.md` — panel review of the Martin Luk playbook and both studies (2026-12-29).
 - `docs/PANEL_REVIEW_PROGRESS.md` — panel review of the project progress so far (2026-12-30).
+- `docs/PANEL_REVIEW_ALL_STRATEGIES.md` — panel review of every strategy tested, after the heavy re-run (2026-12-31 / 2027-01-01).
 
 ---
 
@@ -368,12 +418,12 @@ correction. Panel: Head of Research, Strategy, Statistics/Risk, Execution.
 
 The task is complete. What remains is routine and owner-gated:
 
-1. **Normal forward refresh.** The 2026-12-29 refresh to 2026-12-28 is done
-   (see §2) and `forward_freshness.py` is FRESH. Each refresh must end with
-   `forward_freshness.py` FRESH (exit 0): the record must hold the latest
-   completed declared session. Check the log; all 11 refresh checks must pass.
-   The next normal session to pull is 2026-12-29 (complete at 22:00 UTC on
-   2026-12-29), then `python3 refresh_forward.py --end 2026-12-30`.
+1. **Normal forward refresh.** The record is refreshed through 2026-12-31
+   (pulled 2026-12-31 and 2027-01-01; see §2) and `forward_freshness.py` is
+   FRESH. Each refresh must end with `forward_freshness.py` FRESH (exit 0): the
+   record must hold the latest completed declared session. Check the log; all
+   11 refresh checks must pass. 2027-01-01 is a full closure; the next normal
+   session to pull is 2027-01-04 (complete at 22:00 UTC on 2027-01-04).
 2. **Open owner decisions** (`docs/OWNER_DECISIONS.md`): #2 kill-switch
    thresholds (before the 20th ≥6% trade; 13 now), #3 LONG diagnostic trial
    count, #4 trial ledger after N=433, #5 quotes entitlement (HTTP 403), #7
@@ -686,8 +736,21 @@ result or ledger changed; the earlier dated updates were kept as history.
 `doc_check.py` was run after the edit and passed; the rest of the fast suite
 and `--heavy` were not re-run for this doc-only change.
 
-Not checked or not possible: the heavy checks (`--heavy`) were not re-run this
-session; quotes remain HTTP 403 (owner decision 5); a longer daily history
+On 2027-01-01 the heavy re-run, the forward refresh to 2026-12-31, the
+`docs/PANEL_REVIEW_ALL_STRATEGIES.md` review, the README/HANDOFF/runbook/
+owner-decisions doc sync and the refresh outputs were committed and pushed
+together (all 21 checks passed in `logs/run_checks_20270101_heavy_final.log`;
+`doc_check.py` PASS; `progress_check.py` MATCH; `forward_freshness.py` FRESH).
+`gdp_data.tar.gz`, its 41 split parts and `logs/tar_data.log` were not staged.
+
+Not checked or not possible: after the 2027-01-01 commit no check was re-run
+(the commit changed HANDOFF text only, added logs and added the new doc);
+quotes remain HTTP 403 (owner decision 5); a longer daily history needs a paid
+feed (owner decision 7); `paper_long_history_check.py` is NOT RUNNABLE at 533
+sessions / 22 periods, as intended.
+
+Earlier session, not re-run now: the heavy checks (`--heavy`) were not run on
+2026-12-29; quotes remain HTTP 403 (owner decision 5); a longer daily history
 needs a paid feed (owner decision 7); `paper_long_history_check.py` is NOT
 RUNNABLE at 533 sessions / 22 periods, as intended.
 

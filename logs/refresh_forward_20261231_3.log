@@ -1,0 +1,5 @@
+
+== fetch: /usr/bin/python3 forward_pull.py --fetch --start 2026-11-25 --end 2027-01-01 --rpm 5
+Universe: 503 S&P 500 constituents (Wikipedia)
+511 symbols in the universe, 511 to fetch, window 2026-11-25..2027-01-01 at 5/min
+  5/511 ACN bars=1804 elapsed=1m eta=85m

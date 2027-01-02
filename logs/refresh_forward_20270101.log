@@ -1,0 +1,53 @@
+
+== fetch: /usr/bin/python3 forward_pull.py --fetch --start 2026-11-25 --end 2027-01-01 --rpm 5
+Universe: 503 S&P 500 constituents (Wikipedia)
+511 symbols in the universe, 506 to fetch, window 2026-11-25..2027-01-01 at 5/min
+  5/506 APD bars=1881 elapsed=1m eta=83m
+  10/506 ALLE bars=1862 elapsed=2m eta=92m
+  15/506 MO bars=1912 elapsed=3m eta=94m
+  20/506 AXP bars=1898 elapsed=4m eta=95m
+  25/506 AME bars=1879 elapsed=5m eta=95m
+  30/506 APA bars=1889 elapsed=6m eta=95m
+  35/506 APTV bars=1880 elapsed=7m eta=94m
+  40/506 AJG bars=1874 elapsed=8m eta=93m
+  45/506 ADP bars=1886 elapsed=9m eta=92m
+  50/506 BALL bars=1880 elapsed=10m eta=92m
+  BRK-B: no bars returned
+  55/506 BBY bars=1883 elapsed=11m eta=91m
+  60/506 BE bars=1950 elapsed=12m eta=90m
+  65/506 BMY bars=1903 elapsed=13m eta=89m
+  BF-B: no bars returned
+  70/506 BG bars=1881 elapsed=14m eta=88m
+  75/506 COF bars=1889 elapsed=15m eta=87m
+  80/506 CASY bars=1876 elapsed=16m eta=86m
+  85/506 COR bars=1883 elapsed=17m eta=85m
+  90/506 SCHW bars=1887 elapsed=18m eta=84m
+  95/506 CB bars=1885 elapsed=19m eta=83m
+  100/506 CTAS bars=1880 elapsed=20m eta=82m
+  105/506 CME bars=1883 elapsed=21m eta=81m
+  110/506 COIN bars=1937 elapsed=22m eta=80m
+  115/506 ED bars=1882 elapsed=23m eta=79m
+  120/506 GLW bars=1910 elapsed=24m eta=78m
+  125/506 CRWD bars=1929 elapsed=25m eta=78m
+  130/506 DHR bars=1883 elapsed=26m eta=77m
+  135/506 DE bars=1886 elapsed=27m eta=76m
+  140/506 FANG bars=1880 elapsed=29m eta=75m
+  145/506 DPZ bars=1880 elapsed=30m eta=74m
+  150/506 DTE bars=1879 elapsed=31m eta=73m
+  155/506 ECHO bars=1887 elapsed=32m eta=72m
+  160/506 EME bars=1869 elapsed=33m eta=71m
+  165/506 EFX bars=1878 elapsed=34m eta=70m
+  170/506 EG bars=1874 elapsed=35m eta=69m
+  175/506 EXE bars=1883 elapsed=36m eta=68m
+  180/506 FFIV bars=1882 elapsed=37m eta=67m
+  185/506 FDX bars=1882 elapsed=38m eta=65m
+  190/506 FSLR bars=1895 elapsed=39m eta=64m
+  195/506 FTNT bars=1897 elapsed=40m eta=63m
+  200/506 FCX bars=1899 elapsed=41m eta=62m
+  205/506 GEV bars=1896 elapsed=42m eta=61m
+  210/506 GM bars=1890 elapsed=43m eta=60m
+  215/506 GDDY bars=1881 elapsed=44m eta=59m
+  220/506 HCA bars=1880 elapsed=45m eta=58m
+  225/506 HLT bars=1884 elapsed=46m eta=57m
+  230/506 HST bars=1888 elapsed=47m eta=56m
+  235/506 HBAN bars=1894 elapsed=48m eta=55m

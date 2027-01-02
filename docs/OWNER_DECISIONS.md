@@ -27,6 +27,15 @@ trial ledger N = 433. Open decisions: #2, #3, #4, #5, #7, #8.
 5 sessions at +0.642% net; quotes still HTTP 403 (no quotes entitlement);
 trial ledger N = 433. Open decisions: #2, #3, #4, #5, #7, #8.
 
+**Updated 2027-01-01:** the forward record is refreshed through 2026-12-31
+(pulled 2026-12-31 and 2027-01-01) and `forward_freshness.py` is FRESH (exit
+0, 0 sessions behind). Forward data to 2026-12-31; forward book 43 trades /
+17 sessions (last trade 2026-12-28; no fade trade qualified on 2026-12-29 ..
+2026-12-31); ≥6% forward log 13 trades / 9 sessions at −0.497% net; LONG rows
+5 trades / 5 sessions at +0.642% net; quotes still HTTP 403 (no quotes
+entitlement); trial ledger N = 433. G2 COLLECTING (13/40 trades, 9/20
+sessions). Open decisions: #2, #3, #4, #5, #7, #8.
+
 The desk does not decide these. Each row gives the default if the owner says
 nothing: the pre-registered rule as written.
 

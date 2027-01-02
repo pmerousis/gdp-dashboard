@@ -75,9 +75,9 @@ and enters the pick. Any rebuild compared against the committed book must use th
 snapshot. See `docs/FOLLOWUPS.md` §7.6.
 
 **Progress page.** `python3 progress_page.py` writes `reports/progress.html`: the
-record in three samples (book, era, forward record to 2026-12-28), the gap cells, the
+record in three samples (book, era, forward record to 2026-12-31), the gap cells, the
 forward gates, an honest review and the walkthrough ahead. The forward book is
-pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-28) and built
+pulled with `forward_pull.py --fetch` (window 2026-11-25 .. 2026-12-31) and built
 with `forward_cache.py --build/--run`, which takes the daily volume baseline from
 the book's own feed so RVOL matches the book. See `reports/README.md`.
 
@@ -111,8 +111,9 @@ deadlines are collected in
 **Daily panel is the in-sample snapshot.** `data/daily_panel.csv` (and its
 HTML/TXT) ends 2026-11-24 because `daily_panel.py` reads the in-sample books
 only (fade, ORB, doji, burst); there is no forward ORB, doji or burst book to
-mix in. Forward data to 2026-12-28 lives in the forward record (the forward
-book's last trade is 2026-12-28), the ≥6% log and `reports/progress.html`; the
+mix in. Forward data to 2026-12-31 lives in the forward record (the forward
+book's last trade is 2026-12-28; no fade trade qualified on 2026-12-29 .. 2026-12-31),
+the ≥6% log and `reports/progress.html`; the
 freshness guard `forward_freshness.py` is FRESH (exit 0). `panel_date_check.py` guards the split (SNAPSHOT,
 exit 0) and is a `refresh_forward.py` step.
 

@@ -1,0 +1,4 @@
+chain5 started Fri Jan  1 09:51:52 UTC 2027
+refresh5: EXIT=0 at Fri Jan  1 10:50:37 UTC 2027
+freshness rc=0: VERDICT: FRESH - the forward record holds the latest completed declared session (2026-12-31). at Fri Jan  1 10:50:37 UTC 2027
+chain5 done Fri Jan  1 10:50:37 UTC 2027

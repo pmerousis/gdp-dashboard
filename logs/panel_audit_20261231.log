@@ -1,0 +1,103 @@
+book      fade_book_ext.csv                n= 344 sess=114 sym=196 2026-05-04..2026-11-24 mean_pnl=+0.4159 win=54.1% dup(sess,sym)=0 md5=2a78c24339dcf52e3653b13451e69a7e
+era_raw   fade_book_oos.csv                n= 148 sess= 60 sym=110 2026-01-20..2026-04-30 mean_pnl=-0.1380 win=52.0% dup(sess,sym)=0 md5=1f5198605c071a1a0f34e62bc96045f1
+era_clean fade_book_oos_clean.csv          n= 146 sess= 59 sym=109 2026-01-20..2026-04-30 mean_pnl=-0.1883 win=51.4% dup(sess,sym)=0 md5=7193dbb3c34d62d6d30d1045245e4096
+A_clean   fade_book_era2_a_clean.csv       n= 252 sess=111 sym=165 2025-07-01..2026-01-16 mean_pnl=+0.4869 win=56.0% dup(sess,sym)=0 md5=dd1b2e4edfb6e67b1f399b4da665efcb
+B_clean   fade_book_era2_b_clean.csv       n= 180 sess= 59 sym=142 2025-03-03..2025-06-30 mean_pnl=+0.5893 win=57.8% dup(sess,sym)=0 md5=1e9782b576be98b64a57bd4bcea8a946
+forward   fade_book_fwd.csv                n=  43 sess= 17 sym= 38 2026-11-25..2026-12-28 mean_pnl=+0.1534 win=46.5% dup(sess,sym)=0 md5=0e3fb9be3f80b8593bfdde4edd96e810
+
+book gap bands n: {'3-6': 165, '6-10': 104, '>=10': 75} | mean all +0.4159 | >=6 n=179 mean +0.9539
+era_raw gap bands n: {'3-6': 78, '6-10': 49, '>=10': 21} | mean all -0.1380 | >=6 n=70 mean -0.1360
+era_clean gap bands n: {'3-6': 78, '6-10': 49, '>=10': 19} | mean all -0.1883 | >=6 n=68 mean -0.2438
+A_clean gap bands n: {'3-6': 158, '6-10': 67, '>=10': 27} | mean all +0.4869 | >=6 n=94 mean +0.4107
+B_clean gap bands n: {'3-6': 104, '6-10': 54, '>=10': 22} | mean all +0.5893 | >=6 n=76 mean +1.0956
+forward gap bands n: {'3-6': 30, '6-10': 11, '>=10': 2} | mean all +0.1534 | >=6 n=13 mean -0.4680
+
+overlap sessions era_raw era_clean 59 ['2026-01-20', '2026-01-21', '2026-01-22', '2026-01-23', '2026-01-26']
+
+ge6 log cols ['session', 'symbol', 'side', 'gap_pct', 'rvol', 'price', 'dollar_vol', 'gross', 'net'] n 13 sess 9 2026-11-25 2026-12-18
+      session symbol   side  gap_pct    rvol   price  dollar_vol   gross     net
+0  2026-11-25    HPE   LONG    6.718  0.0922   39.03   624923480  4.5926  4.5640
+1  2026-11-27   MRVL  SHORT    6.454  0.0644  135.69  3114306858 -3.1764 -3.2050
+2  2026-11-27   SNDK  SHORT    8.668  0.1592   77.66  2837362729 -9.6317 -9.6603
+A eligible 250 109
+== gross, seed 20261128, 10000 draws ==
+book 344                       n= 344 sess=114 mean +0.416% CI [-0.078, +0.902] win 54.1%
+era raw 148                    n= 148 sess= 60 mean -0.138% CI [-0.864, +0.658] win 52.0%
+era clean 146                  n= 146 sess= 59 mean -0.188% CI [-0.912, +0.603] win 51.4%
+A eligible 250                 n= 250 sess=109 mean +0.489% CI [+0.132, +0.845] win 56.0%
+B eligible 180                 n= 180 sess= 59 mean +0.589% CI [-0.028, +1.190] win 57.8%
+pooled A+B 430                 n= 430 sess=168 mean +0.531% CI [+0.199, +0.862] win 56.7%
+book+era_clean 490             n= 490 sess=173 mean +0.236% CI [-0.181, +0.654] win 53.3%
+book+era_raw 492               n= 492 sess=174 mean +0.249% CI [-0.169, +0.668] win 53.5%
+forward 43                     n=  43 sess= 17 mean +0.153% CI [-1.207, +1.507] win 46.5%
+
+== gap >=6% ==
+book |gap|>=6%                 n= 179 sess= 86 mean +0.954% CI [+0.284, +1.629] win 55.3%
+era raw |gap|>=6%              n=  70 sess= 38 mean -0.136% CI [-1.248, +1.060] win 50.0%
+era clean |gap|>=6%            n=  68 sess= 36 mean -0.244% CI [-1.361, +0.977] win 48.5%
+A eligible |gap|>=6%           n=  94 sess= 62 mean +0.411% CI [-0.153, +0.986] win 56.4%
+B eligible |gap|>=6%           n=  76 sess= 35 mean +1.096% CI [+0.089, +2.115] win 63.2%
+book+era_raw |gap|>=6%         n= 249 sess=124 mean +0.648% CI [+0.044, +1.240] win 53.8%
+book+era_clean |gap|>=6%       n= 247 sess=122 mean +0.624% CI [+0.021, +1.220] win 53.4%
+A+B |gap|>=6%                  n= 170 sess= 97 mean +0.717% CI [+0.166, +1.283] win 59.4%
+forward |gap|>=6%              n=  13 sess=  9 mean -0.468% CI [-3.422, +2.033] win 38.5%
+
+== sides ==
+book LONG                      n= 167 sess= 81 mean +0.467% CI [-0.177, +1.058] win 53.9%
+book SHORT                     n= 177 sess= 81 mean +0.367% CI [-0.374, +1.130] win 54.2%
+era raw LONG                   n=  63 sess= 36 mean +0.469% CI [-0.704, +1.726] win 54.0%
+era raw SHORT                  n=  85 sess= 43 mean -0.588% CI [-1.404, +0.276] win 50.6%
+A LONG                         n=  99 sess= 61 mean +0.564% CI [-0.176, +1.240] win 55.6%
+A SHORT                        n= 151 sess= 93 mean +0.441% CI [-0.036, +0.910] win 56.3%
+B LONG                         n=  85 sess= 40 mean +0.310% CI [-0.554, +1.223] win 55.3%
+B SHORT                        n=  95 sess= 44 mean +0.839% CI [-0.071, +1.735] win 60.0%
+forward LONG                   n=  19 sess= 11 mean +1.333% CI [+0.206, +2.555] win 57.9%
+forward SHORT                  n=  24 sess= 11 mean -0.780% CI [-2.474, +1.355] win 37.5%
+
+== forward >=6% LONG ==
+forward >=6% LONG              n=   5 sess=  5 mean +0.671% CI [-2.235, +3.576] win 40.0%
+
+ge6 log: n=13 sess=9 gross mean -0.468% net mean -0.497% LONG n=5 net mean +0.642% win 38.5%
+forward >=6 rows: 13 ['2026-11-25', '2026-11-27', '2026-12-02', '2026-12-04', '2026-12-07', '2026-12-09', '2026-12-16', '2026-12-17', '2026-12-18'] | ge6 rows: 13 ['2026-11-25', '2026-11-27', '2026-12-02', '2026-12-04', '2026-12-07', '2026-12-09', '2026-12-16', '2026-12-17', '2026-12-18']
+
+== descriptive OOS pools (no new verdict) ==
+OOS: era_clean + A + B (all)             n= 576 sess=227 mean +0.349% CI [+0.033, +0.671] win 55.4%
+OOS: era_clean + A + B + forward         n= 619 sess=244 mean +0.335% CI [+0.020, +0.650] win 54.8%
+OOS >=6%: era_clean + A + B              n= 238 sess=133 mean +0.442% CI [-0.102, +0.994] win 56.3%
+OOS >=6% incl forward                    n= 251 sess=142 mean +0.395% CI [-0.113, +0.911] win 55.4%
+OOS LONG: era_clean + A + B              n= 245 sess=136 mean +0.427% CI [-0.112, +0.961] win 54.7%
+OOS LONG incl forward                    n= 264 sess=147 mean +0.492% CI [-0.002, +1.000] win 54.9%
+OOS SHORT: era_clean + A + B             n= 331 sess=180 mean +0.291% CI [-0.138, +0.731] win 55.9%
+OOS SHORT incl forward                   n= 355 sess=191 mean +0.219% CI [-0.217, +0.660] win 54.6%
+book + OOS (all)                         n= 920 sess=341 mean +0.374% CI [+0.101, +0.640] win 54.9%
+daily_panel cols: ['session', 'strategy', 'symbol', 'side', 'entry_px', 'exit_px', 'gross', 'net', 'usd', 'note']
+          trades
+strategy        
+burst        390
+fade         344
+orb         2075
+top20        200
+
+ledger families: 15 sum variants: 433
+                                    family  variants
+              severity cut ladder (3..20%)         9
+                   cut/band policies R0-R3         4
+                                >=12% rule         1
+                            severity bands        10
+                       subset combinations       345
+                        entry variants A-J         7
+                               exit clocks         4
+                               stop ladder         5
+pre-market cells (volume, price, controls)        12
+                    burst overlay features        10
+                index kill-switch settings         8
+                 entry timing / fill rules         5
+               VWAP exit and stop variants         8
+                           gap-floor scans         2
+                    adaptive cut selection         3
+          trades  sessions   gross     net         usd      win
+strategy                                                       
+burst        390       104  0.2389  0.0151    588.4999  37.6923
+fade         344       114  0.4159  0.2359   8114.3384  52.0349
+orb         2075       143  0.1191 -0.0609 -12630.7828  46.0723
+top20        200        17  0.1148 -0.0652  -1305.0000  47.5000
